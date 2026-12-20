@@ -1300,7 +1300,7 @@
         <img src="assets/fractions-realworld.jpg" alt="草莓蛋糕切分、手搖飲與烘焙量杯、12顆馬卡龍禮盒三格實景圖" />
         <div class="rw-overlay-labels" aria-hidden="true">
           <span class="rw-pill">🍰 草莓蛋糕：等值分數</span>
-          <span class="rw-pill">🧋 手搖量杯：分數變小數</span>
+          <span class="rw-pill">🧋 半杯珍奶＆量杯：1/2 ＝ 0.5</span>
           <span class="rw-pill">🍬 12 顆馬卡龍：一盒幾分之幾</span>
         </div>
       </div>
@@ -1318,10 +1318,10 @@
         <div class="rw-card">
           <div>
             <span class="rw-tag mint">🧋 分數 ⇄ 小數</span>
-            <h3>半糖手搖飲＆烘焙量杯</h3>
-            <p>飲料的「半糖」就是 <span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <strong>0.5</strong>，「微糖（四分之一）」就是 <span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <strong>0.25</strong>，分數和小數只是換件衣服！</p>
+            <h3>半杯珍奶＆烘焙量杯</h3>
+            <p>喝掉一半還剩 <strong>半杯珍奶（<span class="frac"><span class="n">1</span><span class="d">2</span></span> 杯）</strong>，倒進透明烘焙量杯剛好停在正中間 <strong>0.5 杯</strong>刻度！分數和小數其實是在講同一件事！</p>
           </div>
-          <button class="try-lab-btn" type="button" data-preset-dec="1,4">▶ 去變身機試 1/4 = 0.25</button>
+          <button class="try-lab-btn" type="button" data-preset-dec="1,2">▶ 去變身機試 1/2 = 0.5</button>
         </div>
 
         <div class="rw-card">
@@ -1692,7 +1692,10 @@
 
       <div class="score-bar">
         <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
-        <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="back-link" href="math-fraction-ops.html">🍕 下一單元：分數加減＆減法借位 →</a>
+          <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+        </div>
       </div>
     </section>
 

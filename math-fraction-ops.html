@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小四數學｜分數加減＆減法借位大破關（含整數倍）</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var prefs = raw ? JSON.parse(raw) : {};
+        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fdf9fc;
+      --card: #ffffff;
+      --ink: #231942;
+      --muted: #5e548e;
+      --line: #eadcf5;
+      --primary: #db2777;
+      --primary-2: #7c3aed;
+      --primary-soft: #fdf2f8;
+      --violet-soft: #f5f3ff;
+      --must: #e11d48;
+      --must-bg: #fff1f2;
+      --must-border: #fecdd3;
+      --imp: #b45309;
+      --imp-bg: #fffbeb;
+      --imp-border: #fde68a;
+      --skip: #475569;
+      --skip-bg: #f1f5f9;
+      --skip-border: #cbd5e1;
+      --mem: #7c3aed;
+      --mem-bg: #f5f3ff;
+      --mem-border: #ddd6fe;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --bad: #be123c;
+      --bad-bg: #fff1f2;
+      --pink-a: #ec4899;
+      --pink-a-soft: #fce7f3;
+      --purple-b: #8b5cf6;
+      --purple-b-soft: #ede9fe;
+      --mint: #0d9488;
+      --mint-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --radius: 18px;
+      --shadow: 0 6px 22px rgba(124, 58, 237, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-weight: 800;
+      font-size: 0.92em;
+    }
+    .frac .n { padding: 0 4px 1px; border-bottom: 1.8px solid currentColor; }
+    .frac .d { padding: 1px 4px 0; }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      font-weight: 800;
+    }
+    .mixed .w { font-size: 1.08em; }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 249, 252, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .back-link:hover { border-color: var(--primary); color: var(--primary); }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-btn, .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .filter-btn:hover, .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .expand-all-btn {
+      border: 1px solid #f9a8d4;
+      background: #fdf2f8;
+      color: #be185d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .expand-all-btn.expanded { background: #db2777; color: #fff; border-color: #db2777; }
+    .expand-all-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #e11d48 0%, #db2777 45%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 12px 32px rgba(219, 39, 119, 0.24);
+      margin-bottom: 20px;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2rem); line-height: 1.28; }
+    .hero p { margin: 0 0 16px; color: #fdf2f8; font-size: 0.96rem; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .road-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .road-item.done { background: rgba(16, 185, 129, 0.28); border-color: rgba(167, 243, 208, 0.65); }
+    .stage-check { width: 18px; height: 18px; accent-color: #10b981; margin-top: 2px; cursor: pointer; flex-shrink: 0; }
+    .road-title { display: block; font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
+    .road-time { display: block; font-size: 0.76rem; color: #fce7f3; margin-top: 2px; }
+
+    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 800; }
+    .progress-bar { flex: 1; height: 10px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fde047, #34d399); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section.hidden-by-filter { display: none; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .sec-head h2 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .time-tag { font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+    .badge-must { background: var(--must-bg); color: var(--must); border: 1px solid var(--must-border); }
+    .badge-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
+    .badge-skip { background: var(--skip-bg); color: var(--skip); border: 1px solid var(--skip-border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .mini-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fffbfe; }
+    .mini-card h3 { margin: 0 0 8px; font-size: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .mini-card p { margin: 0 0 8px; font-size: 0.92rem; }
+    .mini-card p:last-child { margin-bottom: 0; }
+    .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    .mini-card li { margin: 4px 0; }
+
+    /* Real-World 3 Scenes */
+    .rw-figure {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f5eef8;
+      margin-bottom: 12px;
+    }
+    .rw-figure img { width: 100%; height: auto; display: block; }
+    .rw-overlay-labels {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+    .rw-pill {
+      justify-self: center;
+      background: rgba(35, 25, 66, 0.84);
+      color: #ffffff;
+      font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(35, 25, 66, 0.25);
+    }
+    .rw-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fffbfe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rw-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
+    .rw-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--pink-a-soft); color: var(--primary); margin-bottom: 6px; }
+    .rw-tag.purple { background: var(--purple-b-soft); color: var(--primary-2); }
+    .rw-tag.mint { background: var(--mint-soft); color: var(--mint); }
+    .rw-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .try-lab-btn {
+      align-self: flex-start;
+      border: 1px solid #f472b6;
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .try-lab-btn:hover { background: var(--primary); color: #ffffff; }
+
+    /* Deep Dive Clickable Expand */
+    details.deep-dive { margin-top: 14px; border: 1px solid #e9d5ff; border-radius: 14px; background: #faf5ff; overflow: hidden; }
+    details.deep-dive[open] { border-color: #c084fc; background: var(--card); box-shadow: 0 4px 14px rgba(139, 92, 246, 0.1); }
+    details.deep-dive summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #6d28d9;
+      background: #f5f3ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive summary:hover { background: #ede9fe; }
+    details.deep-dive summary::after {
+      content: '點我展開 ▾';
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7c3aed;
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.deep-dive[open] summary::after { content: '收起來 ▴'; background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
+    .deep-body { padding: 14px 16px 16px; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 1.78; }
+    .deep-body h4 { margin: 12px 0 4px; font-size: 0.96rem; color: var(--ink); }
+    .deep-body h4:first-child { margin-top: 0; }
+    .deep-body p { margin: 0 0 8px; }
+    .deep-body ul, .deep-body ol { margin: 4px 0 10px; padding-left: 20px; }
+    .deep-body li { margin: 4px 0; }
+    .deep-callout { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.9rem; }
+
+    /* Lab Controls & Stepper Engine */
+    .lab-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .seg-toggle { display: inline-flex; background: #f3e8ff; padding: 4px; border-radius: 12px; gap: 4px; flex-wrap: wrap; }
+    .seg-toggle button { border: none; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .seg-toggle button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(219, 39, 119, 0.28); }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .chip-btn.hot { border-color: #fda4af; background: #fff1f2; color: #be123c; }
+
+    .step-banner {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #fff1f2 0%, #f5f3ff 100%);
+      border: 2px solid #fbcfe8;
+      margin-bottom: 12px;
+    }
+    .eq-headline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .eq-formula { font-size: 1.22rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .eq-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      background: var(--must-bg);
+      color: var(--must);
+      border: 1px solid var(--must-border);
+    }
+    .eq-status-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .eq-status-pill.imp { background: var(--imp-bg); color: var(--imp); border-color: var(--imp-border); }
+
+    .step-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .step-action-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .step-action-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+    .step-action-btn.active-step { background: linear-gradient(135deg, #e11d48 0%, #db2777 100%); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28); }
+    .step-action-btn.done-step { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .step-explain { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 0.9rem; font-weight: 700; color: var(--ink); }
+
+    .lab-stage { border: 1px solid var(--line); border-radius: 16px; background: #fffbfe; padding: 14px; margin-bottom: 12px; }
+    .lab-stage svg { width: 100%; height: auto; display: block; }
+
+    .method-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .method-box { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
+    .method-box.m1 { border-color: #f9a8d4; background: #fff9fc; }
+    .method-box.m2 { border-color: #c4b5fd; background: #faf8ff; }
+    .method-box h4 { margin: 0 0 10px; font-size: 0.96rem; }
+    .method-line { padding: 7px 10px; border-radius: 10px; background: var(--bg); margin-bottom: 7px; font-size: 0.92rem; font-weight: 700; border-left: 3.5px solid var(--primary); }
+    .method-box.m2 .method-line { border-left-color: var(--primary-2); }
+    .method-line.final { background: var(--ok-bg); border-left-color: var(--ok); color: var(--ok); font-weight: 900; }
+
+    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .ctrl-panel { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
+    .ctrl-panel.panel-a { border-color: #f9a8d4; background: #fff9fc; }
+    .ctrl-panel.panel-b { border-color: #c4b5fd; background: #faf8ff; }
+    .ctrl-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 900; font-size: 0.94rem; }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 0.85rem; font-weight: 700; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .stepper { display: inline-flex; align-items: center; gap: 6px; }
+    .step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 900; font-size: 0.95rem; cursor: pointer; }
+    .step-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .val-pill { min-width: 28px; text-align: center; font-weight: 900; font-size: 0.94rem; }
+
+    .den-picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+    .den-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 5px 12px; border-radius: 10px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .den-btn.active { background: var(--primary-2); color: #fff; border-color: var(--primary-2); }
+
+    .mistake-card {
+      border: 1.5px dashed #fda4af;
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fff1f2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mistake-wrong { font-size: 0.96rem; font-weight: 900; color: #be123c; }
+    .mistake-ans { display: none; margin-top: 6px; padding: 9px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--ok-border); font-size: 0.86rem; line-height: 1.55; color: var(--ink); }
+    .mistake-ans.show { display: block; }
+    .action-pill { align-self: flex-start; border: 1.5px solid #f472b6; background: var(--card); color: var(--primary); padding: 6px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .action-pill:hover { background: var(--primary); color: #fff; }
+
+    .transform-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+      border: 1px solid #e9d5ff;
+      margin-bottom: 12px;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+    .t-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 5px; }
+    .t-step.result { background: #db2777; color: #fff; border-color: #db2777; font-size: 1.16rem; }
+    .t-arrow { font-size: 0.84rem; color: var(--primary-2); font-weight: 900; }
+
+    /* Memory Zone */
+    .mem-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .mem-btn { border: 1px solid #c4b5fd; background: var(--mem); color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .mem-btn.secondary { background: var(--card); color: var(--mem); }
+    .mem-list { display: flex; flex-direction: column; gap: 9px; }
+    .mem-row { background: var(--mem-bg); border: 1px solid var(--mem-border); border-radius: 13px; padding: 11px 13px; }
+    .mem-slogan { font-weight: 800; font-size: 0.95rem; color: #4c1d95; margin-bottom: 4px; line-height: 1.65; }
+    .mem-how { font-size: 0.83rem; color: var(--muted); }
+    .cloze { display: inline-block; min-width: 3.4em; text-align: center; padding: 1px 8px; border-radius: 8px; background: #ede9fe; color: #5b21b6; font-weight: 900; cursor: pointer; border: 1.5px solid #c4b5fd; user-select: none; }
+    .cloze.masked { background: #7c3aed; color: transparent; position: relative; }
+    .cloze.masked::after { content: '點我看'; color: #ffffff; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; }
+    .nomem-card { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 14px; padding: 14px 16px; }
+    .nomem-card h3 { margin: 0 0 8px; color: var(--ok); font-size: 1rem; }
+    .nomem-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: #166534; }
+    .nomem-card li { margin: 6px 0; }
+
+    /* Skip cards */
+    .skip-card { border: 1px solid var(--skip-border); background: var(--skip-bg); border-radius: 14px; padding: 13px 15px; }
+    .skip-card h3 { margin: 0 0 6px; font-size: 0.95rem; }
+    .skip-card p { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
+    .skip-note { font-size: 0.84rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 6px 10px; border-radius: 9px; margin-top: 6px; }
+
+    /* Quiz */
+    .quiz-item { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fffbfe; margin-bottom: 12px; }
+    .quiz-q { font-weight: 800; font-size: 0.96rem; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .opt-btn { text-align: left; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: var(--ok); }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: #f43f5e; color: var(--bad); }
+    .quiz-fb { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--ok-bg); color: #166534; border: 1px solid var(--ok-border); }
+    .quiz-fb.bad { background: var(--bad-bg); color: #9f1239; border: 1px solid var(--must-border); }
+
+    .story-box { background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 100%); border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 15px 16px; margin: 16px 0 12px; }
+    .story-box h3 { margin: 0 0 8px; color: #be185d; font-size: 1.02rem; }
+    .score-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--violet-soft); border: 1px solid #ddd6fe; margin-top: 12px; }
+    .score-text { font-weight: 900; font-size: 1rem; color: var(--ink); }
+
+    .save-footer { margin-top: 18px; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--line); background: var(--card); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .clear-save-btn { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .clear-save-btn:hover { border-color: var(--must); color: var(--must); }
+
+    /* Ask Gemini Drawer */
+    .ask-fab { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #ffffff; border: none; border-radius: 999px; padding: 12px 18px; font-size: 0.92rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(219, 39, 119, 0.36); transition: transform 0.15s; }
+    .ask-fab:hover { transform: translateY(-2px); }
+    .ask-drawer { position: fixed; right: 18px; bottom: 76px; z-index: 95; width: min(400px, calc(100vw - 24px)); max-height: min(76vh, 580px); background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.24); display: none; flex-direction: column; overflow: hidden; }
+    .ask-drawer.open { display: flex; }
+    .ask-head { background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ask-head-title { font-weight: 800; font-size: 0.94rem; display: flex; flex-direction: column; gap: 2px; }
+    .ask-head-sub { font-size: 0.72rem; color: #fce7f3; font-weight: 600; }
+    .ask-close { background: rgba(255, 255, 255, 0.2); color: #fff; border: none; width: 28px; height: 28px; border-radius: 999px; font-weight: 900; cursor: pointer; }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
+    .ask-ctx-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--primary-soft); color: var(--primary); font-weight: 700; cursor: pointer; user-select: none; }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .ask-quick-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ask-input { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.89rem; line-height: 1.5; background: var(--bg); color: var(--ink); }
+    .ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ask-send-btn { flex: 1; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .ask-copy-only { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 9px 11px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .ask-toast { display: none; padding: 8px 10px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); font-size: 0.8rem; font-weight: 700; }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; font-size: 0.76rem; }
+    .ask-fallback-box.show { display: block; }
+    .ask-fallback-box textarea { width: 100%; height: 76px; margin-top: 4px; font-size: 0.75rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px; }
+    .ask-history { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .ask-hist-title { font-size: 0.74rem; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
+    .ask-hist-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ask-hist-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .ask-hist-re { border: none; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --bg: #100e1c; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
+      --primary: #f472b6; --primary-2: #a78bfa; --primary-soft: #31152c; --violet-soft: #241b40;
+      --must: #fb7185; --must-bg: #351520; --must-border: #881337;
+      --imp: #fbbf24; --imp-bg: #2e220d; --imp-border: #78350f;
+      --skip: #cbd5e1; --skip-bg: #1e2438; --skip-border: #334155;
+      --mem: #c084fc; --mem-bg: #241840; --mem-border: #5b21b6;
+      --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
+      --bad: #fb7185; --bad-bg: #351520;
+      --pink-a: #f472b6; --pink-a-soft: #3d1834; --purple-b: #a78bfa; --purple-b-soft: #2c1e52;
+      --mint: #2dd4bf; --mint-soft: #112d2c; --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+    }
+    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.94); }
+    [data-theme="dark"] .mini-card, [data-theme="dark"] .rw-card, [data-theme="dark"] .lab-stage, [data-theme="dark"] .quiz-item { background: #141124; }
+    [data-theme="dark"] .ctrl-panel.panel-a, [data-theme="dark"] .method-box.m1 { background: #261428; border-color: #831843; }
+    [data-theme="dark"] .ctrl-panel.panel-b, [data-theme="dark"] .method-box.m2 { background: #1e1736; border-color: #5b21b6; }
+    [data-theme="dark"] .seg-toggle { background: #241b40; }
+    [data-theme="dark"] .step-banner { background: linear-gradient(135deg, #2d1424 0%, #21183b 100%); border-color: #831843; }
+    [data-theme="dark"] .transform-chain { background: linear-gradient(135deg, #21183b 0%, #2a142a 100%); border-color: #5b21b6; }
+    [data-theme="dark"] .chip-btn.hot { background: #3b1523; border-color: #9f1239; color: #fda4af; }
+    [data-theme="dark"] .mistake-card { background: #2c1320; border-color: #9f1239; }
+    [data-theme="dark"] .mistake-wrong { color: #fda4af; }
+    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
+    [data-theme="dark"] details.deep-dive summary { background: #241b40; color: #ddd6fe; }
+    [data-theme="dark"] details.deep-dive summary:hover { background: #2f2354; }
+    [data-theme="dark"] details.deep-dive summary::after { background: #161229; color: #c4b5fd; border-color: #6d28d9; }
+    [data-theme="dark"] .mem-slogan { color: #e9d5ff; }
+    [data-theme="dark"] .cloze { background: #3b1c69; color: #f3e8ff; border-color: #7c3aed; }
+    [data-theme="dark"] .nomem-card ul { color: #bbf7d0; }
+    [data-theme="dark"] .story-box { background: linear-gradient(135deg, #261c14 0%, #2a1427 100%); border-color: #831843; }
+    [data-theme="dark"] .story-box h3 { color: #f9a8d4; }
+    [data-theme="dark"] .quiz-fb.ok { color: #86efac; }
+    [data-theme="dark"] .quiz-fb.bad { color: #fda4af; }
+    [data-theme="dark"] .expand-all-btn { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
+    [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">← 回國小學習總目錄</a>
+      <div class="filter-group" role="group" aria-label="考點篩選">
+        <button class="filter-btn active" data-filter="all">全部顯示</button>
+        <button class="filter-btn" data-filter="must">🔥 只看段考必考</button>
+        <button class="filter-btn" data-filter="core">🔥+⭐ 必讀＋加分</button>
+        <button class="filter-btn" data-filter="skip">🚫 不用硬背</button>
+        <button class="expand-all-btn" id="expandAllBtn">📖 全部展開詳解</button>
+        <button class="theme-btn" id="themeToggleBtn">🌙 星空深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & 22-min Roadmap -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill">🍕 小四數學・計算專攻</span>
+        <span class="pill">🔥 減法借位一次打通</span>
+        <span class="pill">📐 2D 考題條 ／ 🍕 披薩分切 ／ 🧮 雙解法對照</span>
+      </div>
+      <h1>分數算數大破關：加減規則＆減法借位救星！</h1>
+      <p>分數減法最常卡住，是因為大家容易忘記：<strong>「借 1 個完整的，不是變 10 片，是看它切成幾片（分母）！」</strong>自己按按鈕拆開 1 個披薩、倒一次鮮奶量杯，減法從此秒懂！</p>
+
+      <div class="roadmap">
+        <div class="road-item" id="roadItem1">
+          <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
+          <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">1. 真實生活看規則</span>
+            <span class="road-time">4 分鐘・披薩／量杯／緞帶</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem2">
+          <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2關完成" />
+          <a href="#stage2" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">2. 減法借位魔法台</span>
+            <span class="road-time">8 分鐘・親手拆開 1 整個</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem3">
+          <input type="checkbox" class="stage-check" data-stage="3" aria-label="標記第3關完成" />
+          <a href="#stage3" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">3. 整數倍＆4 句口訣</span>
+            <span class="road-time">5 分鐘・抓包 3 大錯法</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem4">
+          <input type="checkbox" class="stage-check" data-stage="4" aria-label="標記第4關完成" />
+          <a href="#stage4" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">4. 減法實戰 8 題闖關</span>
+            <span class="road-time">5 分鐘・班級慶生挑戰</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <span>破關進度</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0 / 4 完成</span>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Real-World 3 Scenes (100% Exact Visual Count & Authentic Daily Speech!) -->
+    <section class="section" id="stage1" data-level="must">
+      <div class="sec-head">
+        <h2>1. 先從真實生活看懂：平常哪裡真的在算分數加減？ <span class="time-tag">4 分鐘</span></h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="rw-figure">
+        <img src="assets/fraction-ops-realworld.jpg" alt="2個各切4片披薩加小盤1片、2杯量杯鮮奶倒掉3/4杯剩1又1/4杯、3個禮物盒配3條等長粉紅緞帶三格實景圖" />
+        <div class="rw-overlay-labels" aria-hidden="true">
+          <span class="rw-pill">🍕 派對披薩：2又1/4 個借位減</span>
+          <span class="rw-pill">🥛 烘焙鮮奶：2 杯 − 3/4 杯</span>
+          <span class="rw-pill">🎀 包裝緞帶：3/4 公尺 × 3 個</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag">🔥 減法借位主角</span>
+            <h3>派對切塊披薩（每個切 4 片）</h3>
+            <p>數數看圖裡：桌上有 <strong>2 個完整披薩 ＋ 小盤 1 片（2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個）</strong>！若要分給客人 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 個</strong>，小盤只有 1 片不夠拿 3 片 → <strong>拿其中 1 整個披薩（4 片）來分</strong>，湊成 5 片就夠拿啦！</p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset="pizzaBorrow">▶ 去魔法台分 2又1/4 − 1又3/4</button>
+        </div>
+
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag purple">🥛 整數減分數</span>
+            <h3>烘焙食譜量杯鮮奶</h3>
+            <p>數數看圖裡：原本準備 <strong>2 整杯鮮奶</strong>（每杯 4 格），做鬆餅倒出 <strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯</strong>到粉紅小碗！<strong>只要倒右邊那 1 杯（拆成 <span class="frac"><span class="n">4</span><span class="d">4</span></span> 杯）</strong>，左邊滿杯不動，所以剛好剩 <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong>！</p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset="milkWholeSub">▶ 去魔法台試 2 − 3/4</button>
+        </div>
+
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag mint">🎀 分數 × 整數</span>
+            <h3>包裝 3 個禮物的粉紅緞帶</h3>
+            <p>數數看圖裡：要包裝 <strong>3 個禮物</strong>，每條粉紅緞帶長 <strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> 公尺</strong>！3 條合起來需要 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ <strong>2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 公尺</strong>，分母不動只乘分子！</p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset-mul="0,3,4,3">▶ 去計算機試 3/4 × 3</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>📏 規則總整理：為什麼「分母永遠不動」？ <span class="badge badge-must">🔥 必考</span></h3>
+          <p>分母是「<strong>每一小片的大小名字</strong>」（例如 1 個披薩切 4 片，每片都叫「四分之一個」）。</p>
+          <ul>
+            <li><strong>加法</strong>：1 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＋ 2 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＝ 3 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」（<span class="frac"><span class="n">3</span><span class="d">4</span></span>）</li>
+            <li><strong>減法</strong>：3 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」− 1 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＝ 2 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」（<span class="frac"><span class="n">2</span><span class="d">4</span></span>）</li>
+          </ul>
+          <p style="margin-top:6px;color:var(--must);font-weight:800;">⚠️ 千萬不要把分母相減（4 − 4 ＝ 0 就完蛋啦！）。</p>
+        </div>
+        <div class="mini-card">
+          <h3>✂️ 分數減法卡住時，永遠只有 3 種情況！ <span class="badge badge-must">🔥 必考</span></h3>
+          <ul>
+            <li><strong>情況 1（直接減）</strong>：分子夠減（如 2<span class="frac"><span class="n">3</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>）→ 整數減整數、分子減分子 ＝ <strong>1<span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>。</li>
+            <li><strong>情況 2（整數拆 1 個）</strong>：如 2 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> → 先把 2 杯改成 <strong>1<span class="frac"><span class="n">4</span><span class="d">4</span></span> 杯</strong>，再減 ＝ <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong>。</li>
+            <li><strong>情況 3（分子不夠減，借 1 個！）</strong>：如 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> → 借 1 整個拆出 4 片變 <strong>1<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>，再減 ＝ <strong><span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>！</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 還有一點點不懂？點我展開白話小教室：為什麼「借 1」不是加 10，而是加分母？</summary>
+        <div class="deep-body">
+          <h4>1. 想一想以前學的「小時與分鐘」或整數減法！</h4>
+          <ul>
+            <li>整數減法（像 31 − 14）：1 個十裡面有 <strong>10 個一</strong>，所以借 1 會變出 <strong>＋10</strong>。</li>
+            <li>時間減法（像 2 小時 15 分 − 1 小時 30 分）：1 小時有 <strong>60 分鐘</strong>，所以借 1 小時會變出 <strong>＋60 分鐘</strong>（絕不是 ＋10 分鐘！）。</li>
+          </ul>
+          <h4>2. 分數也是一模一樣的道理：看「分母」切幾片！</h4>
+          <ul>
+            <li>如果 1 個披薩切 <strong>4 片</strong>（分母 4），拆開 1 整個就會多出 <strong>＋4 片</strong>！所以 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 借 1 後 → 整數少 1（2→1）、分子加 4（1＋4＝5）→ 變成 <strong>1<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>！</li>
+            <li>如果 1 個大披薩切 <strong>8 片</strong>（分母 8），拆開 1 整個就會多出 <strong>＋8 片</strong>！所以 3<span class="frac"><span class="n">1</span><span class="d">8</span></span> 借 1 後 → 變成 <strong>2<span class="frac"><span class="n">9</span><span class="d">8</span></span></strong>！</li>
+          </ul>
+          <div class="deep-callout">💡 <strong>防呆秘訣</strong>：借 1 拆開的瞬間，整數「<strong>減 1</strong>」、分子「<strong>加分母</strong>」，分母永遠不動！</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- STAGE 2: Interactive Borrowing Playground A -->
+    <section class="section" id="stage2" data-level="must">
+      <div class="sec-head">
+        <h2>2. 減法借位魔法台：親手按按鈕借 1、拿走、看答案！ <span class="time-tag">8 分鐘</span></h2>
+        <span class="badge badge-must">🔥 減法救星</span>
+      </div>
+
+      <div class="lab-toolbar">
+        <div class="seg-toggle" role="group" aria-label="選擇加法或減法">
+          <button type="button" class="active" data-op="sub">➖ 減法（重點專攻）</button>
+          <button type="button" data-op="add">➕ 加法（滿整進位）</button>
+        </div>
+        <div class="seg-toggle" role="group" aria-label="切換顯示模式">
+          <button type="button" class="active" data-view="2d">📐 2D 考題條</button>
+          <button type="button" data-view="pizza">🍕 派對披薩實境</button>
+          <button type="button" data-view="methods">🧮 雙解法對照</button>
+        </div>
+      </div>
+
+      <div class="preset-row" aria-label="快速套用真實生活題型">
+        <button type="button" class="chip-btn hot" data-preset="pizzaBorrow">🍕 披薩借位（左圖）：2又1/4 − 1又3/4</button>
+        <button type="button" class="chip-btn hot" data-preset="milkWholeSub">🥛 鮮奶量杯（中圖）：2 − 3/4</button>
+        <button type="button" class="chip-btn hot" data-preset="bigPizza8">🍕 8 片大披薩：3又1/8 − 1又5/8</button>
+        <button type="button" class="chip-btn" data-preset="ribbonSub">🎀 緞帶剪掉：4 − 1又2/5</button>
+        <button type="button" class="chip-btn" data-preset="milkAddCarry">🥛 鮮奶加法進位：1又3/4 ＋ 1又3/4</button>
+      </div>
+
+      <!-- Interactive Step-by-Step Banner -->
+      <div class="step-banner">
+        <div class="eq-headline">
+          <div class="eq-formula" id="eqFormula"></div>
+          <span class="eq-status-pill" id="eqStatusPill"></span>
+        </div>
+        <div class="step-controls" id="stepControls">
+          <button type="button" class="step-action-btn" id="btnStep0">① 看原題</button>
+          <button type="button" class="step-action-btn" id="btnStep1">② ✂️ 拆開 1 整個（借 1！）</button>
+          <button type="button" class="step-action-btn" id="btnStep2">③ 🤚 拿走減數看答案</button>
+        </div>
+        <div class="step-explain" id="stepExplain"></div>
+      </div>
+
+      <!-- Visual Stage -->
+      <div class="lab-stage" id="labAStage">
+        <svg id="labASvg" viewBox="0 0 820 278" role="img" aria-label="分數加減借位視覺圖"></svg>
+        <div id="methodCompareWrap" class="method-compare" style="display:none;"></div>
+      </div>
+
+      <!-- Denominator & Number Controls -->
+      <div class="den-picker" role="group" aria-label="選擇分母（1整個切幾片）">
+        <span style="font-size:0.85rem;font-weight:800;color:var(--muted);">1 整個平分幾份（分母）：</span>
+        <button type="button" class="den-btn active" data-op-den="4">分母 4</button>
+        <button type="button" class="den-btn" data-op-den="5">分母 5</button>
+        <button type="button" class="den-btn" data-op-den="6">分母 6</button>
+        <button type="button" class="den-btn" data-op-den="8">分母 8</button>
+        <button type="button" class="den-btn" data-op-den="10">分母 10</button>
+      </div>
+
+      <div class="ctrl-grid">
+        <div class="ctrl-panel panel-a">
+          <div class="ctrl-head">
+            <span style="color:var(--pink-a);" id="panelATitle">💗 原本有的（被減數）</span>
+            <span id="valADisp"></span>
+          </div>
+          <div class="ctrl-row">
+            <span>整數（幾個完整）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-op-step="wA,-1">−</button>
+              <span class="val-pill" id="wADisp">2</span>
+              <button type="button" class="step-btn" data-op-step="wA,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>零散分子（多幾份）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-op-step="nA,-1">−</button>
+              <span class="val-pill" id="nADisp">1</span>
+              <button type="button" class="step-btn" data-op-step="nA,1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-panel panel-b">
+          <div class="ctrl-head">
+            <span style="color:var(--purple-b);" id="panelBTitle">💜 要拿走的（減數）</span>
+            <span id="valBDisp"></span>
+          </div>
+          <div class="ctrl-row">
+            <span>整數（幾個完整）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-op-step="wB,-1">−</button>
+              <span class="val-pill" id="wBDisp">1</span>
+              <button type="button" class="step-btn" data-op-step="wB,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>零散分子（多幾份）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-op-step="nB,-1">−</button>
+              <span class="val-pill" id="nBDisp">3</span>
+              <button type="button" class="step-btn" data-op-step="nB,1">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mistake Detective Mini-Experiment -->
+      <h3 style="margin:14px 0 8px;font-size:1rem;">🕵️‍♀️ 抓包小偵探：小糊塗最常犯的 3 個減法錯法，你能抓出哪裡錯嗎？</h3>
+      <div class="grid-3">
+        <div class="mistake-card">
+          <div>
+            <div class="mistake-wrong">❌ 錯法 1：借 1 當成借 10！</div>
+            <p style="margin:4px 0 0;font-size:0.86rem;">小糊塗算 3<span class="frac"><span class="n">1</span><span class="d">8</span></span> − 1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 個披薩，借 1 後把分子寫成 <strong>11</strong>（2<span class="frac"><span class="n">11</span><span class="d">8</span></span> − 1<span class="frac"><span class="n">5</span><span class="d">8</span></span> ＝ 1<span class="frac"><span class="n">6</span><span class="d">8</span></span>）</p>
+          </div>
+          <button type="button" class="action-pill" data-reveal-mistake="m1">🔍 點我看哪裡錯！</button>
+          <div class="mistake-ans" id="m1">
+            <strong>抓到了！</strong>1 個大披薩只切 <strong>8 片</strong>（分母是 8），不是 10 片！借 1 個是 1 ＋ 8 ＝ <strong>9 片</strong>（2<span class="frac"><span class="n">9</span><span class="d">8</span></span>），減 1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 正確答案是 <strong>1<span class="frac"><span class="n">4</span><span class="d">8</span></span> 個</strong>！
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div>
+            <div class="mistake-wrong">❌ 錯法 2：不夠減竟然倒著減！</div>
+            <p style="margin:4px 0 0;font-size:0.86rem;">小糊塗看 1 不夠減 3，就自己偷改成 <strong>3 − 1 ＝ 2</strong>，寫成 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> ＝ <strong>1<span class="frac"><span class="n">2</span><span class="d">4</span></span></strong></p>
+          </div>
+          <button type="button" class="action-pill" data-reveal-mistake="m2">🔍 點我看哪裡錯！</button>
+          <div class="mistake-ans" id="m2">
+            <strong>抓到了！</strong>減法<strong>絕對不能倒過來減</strong>！盤上 1 片不夠分 3 片，拆了 1 個完整披薩後整數 2 已經變成 <strong>1</strong>（1<span class="frac"><span class="n">5</span><span class="d">4</span></span>），再減 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 只剩 <strong><span class="frac"><span class="n">2</span><span class="d">4</span></span> 個</strong>（半個披薩），不會剩 1<span class="frac"><span class="n">2</span><span class="d">4</span></span> 個！
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div>
+            <div class="mistake-wrong">❌ 錯法 3：整數減分數忘記整數少 1！</div>
+            <p style="margin:4px 0 0;font-size:0.86rem;">小糊塗算 2 杯鮮奶 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯，直接寫成 <strong>2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong> 或 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯</strong></p>
+          </div>
+          <button type="button" class="action-pill" data-reveal-mistake="m3">🔍 點我看哪裡錯！</button>
+          <div class="mistake-ans" id="m3">
+            <strong>抓到了！</strong>原本 2 杯鮮奶倒掉一點點，一定<strong>比 2 杯少</strong>（不可能越倒越多變 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯！）。把 1 杯拆成 <span class="frac"><span class="n">4</span><span class="d">4</span></span>（變成 1<span class="frac"><span class="n">4</span><span class="d">4</span></span> 杯），倒掉 <span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯，剛好剩 <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong>！
+          </div>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 還有一點點不懂？點我展開白話小教室：借位法 vs 全部變假分數法，我該選哪一種？</summary>
+        <div class="deep-body">
+          <h4>招式一：借 1 拆開法（推薦！數字小、算得快）</h4>
+          <p>步驟：① 檢查分子夠不夠減 → ② 不夠就「<strong>整數減 1，分子加分母</strong>」→ ③ 整數減整數、分子減分子。</p>
+          <h4>招式二：全部變假分數法（無敵保底法！考場怕借錯就用這招）</h4>
+          <p>把兩個數通通拆成單片（假分數）：例如 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span>，1<span class="frac"><span class="n">3</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">7</span><span class="d">4</span></span>。直接相減 <span class="frac"><span class="n">9−7</span><span class="d">4</span></span> ＝ <strong><span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>！</p>
+          <div class="deep-callout">💡 <strong>切換到上方「🧮 雙解法對照」</strong>，搭配 ①②③ 步驟按鈕一步步對照，驗算超安心！</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- STAGE 3A: Fraction x Integer -->
+    <section class="section" id="stage3" data-level="must">
+      <div class="sec-head">
+        <h2>3. 分數 × 整數（整數倍）量杯＆緞帶計算機 <span class="time-tag">3 分鐘</span></h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="chip-btn" data-preset-mul="0,3,4,3">🎀 右圖緞帶：3/4 公尺 × 3</button>
+        <button type="button" class="chip-btn" data-preset-mul="0,2,5,4">🥛 食譜鮮奶：2/5 杯 × 4</button>
+        <button type="button" class="chip-btn hot" data-preset-mul="1,2,5,3">🔥 帶分數倍：1又2/5 公尺 × 3</button>
+        <button type="button" class="chip-btn" data-preset-mul="1,3,8,2">🍕 派對披薩：1又3/8 個 × 2</button>
+      </div>
+
+      <div class="transform-chain" id="mulChain"></div>
+
+      <div class="lab-stage">
+        <svg id="labBSvg" viewBox="0 0 820 210" role="img" aria-label="分數乘以整數圖解"></svg>
+      </div>
+
+      <div class="ctrl-grid">
+        <div class="ctrl-panel panel-a">
+          <div class="ctrl-head"><span>🥛 每一份的分數</span><span id="mulFracLabel"></span></div>
+          <div class="ctrl-row">
+            <span>整數部分（0～2）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-mul-step="mw,-1">−</button>
+              <span class="val-pill" id="mwDisp">0</span>
+              <button type="button" class="step-btn" data-mul-step="mw,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>分子（1～分母−1）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-mul-step="mn,-1">−</button>
+              <span class="val-pill" id="mnDisp">3</span>
+              <button type="button" class="step-btn" data-mul-step="mn,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>分母（3, 4, 5, 6, 8）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-mul-step="md,-1">−</button>
+              <span class="val-pill" id="mdDisp">4</span>
+              <button type="button" class="step-btn" data-mul-step="md,1">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl-panel panel-b">
+          <div class="ctrl-head"><span>✨ 乘以幾倍（整數）</span><span id="mulKLabel">× 3</span></div>
+          <div class="ctrl-row">
+            <span>倍數（2～5 倍）</span>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-mul-step="mk,-1">−</button>
+              <span class="val-pill" id="mkDisp">3</span>
+              <button type="button" class="step-btn" data-mul-step="mk,1">+</button>
+            </div>
+          </div>
+          <p style="margin:8px 0 0;font-size:0.84rem;color:var(--muted);" id="mulTipText"></p>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 還有一點點不懂？點我展開白話小教室：帶分數 × 整數怎麼算才不會漏掉整數？</summary>
+        <div class="deep-body">
+          <h4>常見大粗心：1<span class="frac"><span class="n">2</span><span class="d">5</span></span> × 3 忘記把整數 1 也乘以 3！</h4>
+          <p>綁 1 個大禮物要 1<span class="frac"><span class="n">2</span><span class="d">5</span></span> 公尺緞帶，代表「1 整公尺 <strong>加上</strong> <span class="frac"><span class="n">2</span><span class="d">5</span></span> 公尺」。綁 3 個禮物，整數和分數都要各拿 3 份：</p>
+          <ul>
+            <li><strong>分開乘法</strong>：(1 × 3) ＋ (<span class="frac"><span class="n">2</span><span class="d">5</span></span> × 3) ＝ 3 ＋ <span class="frac"><span class="n">6</span><span class="d">5</span></span> ＝ 3 ＋ 1<span class="frac"><span class="n">1</span><span class="d">5</span></span> ＝ <strong>4<span class="frac"><span class="n">1</span><span class="d">5</span></span> 公尺</strong>！</li>
+            <li><strong>先變假分數法</strong>：1<span class="frac"><span class="n">2</span><span class="d">5</span></span> ＝ <span class="frac"><span class="n">7</span><span class="d">5</span></span>，再乘 3 ＝ <span class="frac"><span class="n">21</span><span class="d">5</span></span> ＝ <strong>4<span class="frac"><span class="n">1</span><span class="d">5</span></span> 公尺</strong>！兩種答案一模一樣！</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- Memory Zone -->
+    <section class="section" id="memZone" data-level="must">
+      <div class="sec-head">
+        <h2>🧠 考前必背 4 句計算救命口訣 vs 不用死背區</h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="mem-toolbar">
+            <span style="font-weight:900;color:var(--mem);">只要記這 4 句魔法口訣（點膠囊自測！）</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="mem-btn" id="maskAllBtn">🙈 全部遮起來自測</button>
+              <button type="button" class="mem-btn secondary" id="revealAllBtn">👁️ 全部揭曉</button>
+            </div>
+          </div>
+          <div class="mem-list">
+            <div class="mem-row">
+              <div class="mem-slogan">1️⃣ 加減最高鐵律：同分母加減，<span class="cloze">分母不動</span>，只把 <span class="cloze">分子</span> 相加減！</div>
+              <div class="mem-how">💭 分母是「一片的大小名字」，絕不能相減變 0。</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">2️⃣ 整數減分數：只拆 <span class="cloze">1 個整數</span> 變假分數（分母幾就變幾分之幾），其他整數先不動！</div>
+              <div class="mem-how">💭 例子：2 杯 − 3/4 杯 → 把 2 寫成 1又4/4 再減 ＝ 1又1/4 杯！</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">3️⃣ 減法借位救星：分子不夠減，整數 <span class="cloze">減 1</span>、分子 <span class="cloze">加分母</span>，絕不加 10 也不 <span class="cloze">倒著減</span>！</div>
+              <div class="mem-how">💭 例子：2又1/4 個披薩借 1 個 → 整數變 1、分子 1+4=5 → 1又5/4！</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">4️⃣ 分數乘整數：分母一樣 <span class="cloze">不動</span>，整數只乘 <span class="cloze">分子</span>（帶分數記得整數也要乘）！</div>
+              <div class="mem-how">💭 算出來分子超過分母，就湊整進位變帶分數！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nomem-card">
+          <h3>😌 這些不用死背！</h3>
+          <ul>
+            <li><strong>不用硬背「哪一招比較好」</strong>：「借 1 拆開法」和「全部變假分數法」都是 100% 正確的！數字小時用借位超快，緊張怕算錯時就全部變假分數！</li>
+            <li><strong>不用背「約分成最簡分數」</strong>：小四考卷還沒強制規定一定要約分（例如答案寫 <span class="frac"><span class="n">2</span><span class="d">4</span></span> 或 <span class="frac"><span class="n">1</span><span class="d">2</span></span> 在四年級都算對，除非題目特別指定）。</li>
+            <li><strong>不用背負數</strong>：小四分數減法永遠是大數減小數，不會出現負數！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skip Zone -->
+    <section class="section" id="skipZone" data-level="skip">
+      <div class="sec-head">
+        <h2>🚫 安心避雷區：這些四下段考不會考（五、六年級才學！）</h2>
+        <span class="badge badge-skip">🚫 段考不會考</span>
+      </div>
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>❌ 複雜異分母加減法</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種要先通分才能減的算式，是<strong>五年級上學期</strong>的進度。</p>
+          <div class="skip-note">✅ 四年級真正會考：同分母分數加減、整數減分數、帶分數借位減法！</div>
+        </div>
+        <div class="skip-card">
+          <h3>❌ 分數 × 分數、分數 ÷ 分數</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>才會學的！</p>
+          <div class="skip-note">✅ 四年級真正會考：分數 × 整數（整數倍，包含真分數、假分數、帶分數）。</div>
+        </div>
+        <div class="skip-card">
+          <h3>❌ 小數 − 大數（負數）</h3>
+          <p>國中才會教負分數，國小不會考不夠減變成負數。</p>
+          <div class="skip-note">✅ 四年級真正會考：大數減小數，但「分數部分不夠減」需要跟前面的整數借 1 個！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Quiz (100% Real-Life Scenarios!) -->
+    <section class="section" id="stage4" data-level="imp">
+      <div class="sec-head">
+        <h2>4. 減法＆計算實戰闖關：6 題生活精選 ＋ 班級慶生題組 <span class="time-tag">5 分鐘</span></h2>
+        <span class="badge badge-imp">⭐ 素養加分</span>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="story-box">
+        <h3>🍕 班級慶生會挑戰題組：大披薩分享派對（第 7～8 題）</h3>
+        <p style="margin:0;font-size:0.9rem;">
+          四年三班開慶生會，每個大披薩都切 <strong>8 片</strong>。活動一開始，餐桌上有 <strong>4<span class="frac"><span class="n">2</span><span class="d">8</span></span> 個</strong>大披薩。第一輪同學吃掉了 <strong>1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 個</strong>；過了一下子，老師又端來 <strong>2 盤</strong>剛烤好的披薩，每一盤剛好是 <strong><span class="frac"><span class="n">7</span><span class="d">8</span></span> 個</strong>（7 片熱騰騰的）！
+        </p>
+      </div>
+
+      <div id="storyQuizContainer"></div>
+
+      <div class="score-bar">
+        <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="back-link" href="math-fractions.html">🍰 回去複習：等值分數＆變小數</a>
+          <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="save-footer">
+      <span>💾 你的破關進度、深淺色主題、互動設定與測驗分數都會自動存在這台裝置裡。</span>
+      <button type="button" class="clear-save-btn" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
+    </div>
+  </main>
+
+  <!-- Floating Ask Gemini Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師提問區">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 國小數學老師</span>
+        <span class="ask-head-sub">自動帶入你正在算的減法算式・免 API Key</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前魔法台算式</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的題目</label>
+      </div>
+      <div class="ask-quick">
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點搞不懂帶分數減法借 1，可以用披薩或時間的例子再講一次嗎？">🍕 再講一次減法借 1</button>
+        <button type="button" class="ask-quick-btn" data-quick="整數減帶分數（像 4 − 1又2/5 公尺緞帶）我一直算錯，可以一步一步帶我做嗎？">🎀 帶我算整數減帶分數</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用真實生活場景（披薩、量杯牛奶、緞帶或小時）出 1 題小四分數減法借位練習題給我，等我答完再公佈答案！">📝 出一題借位讓我練</button>
+        <button type="button" class="ask-quick-btn" data-quick="為什麼分數加減時分母不能相加減？">❓ 為什麼分母不能減</button>
+      </div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一題分數減法卡住了？直接把題目打進來，老師一步一步帶你算～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+      <div class="ask-history" id="askHistoryWrap" style="display:none;">
+        <div class="ask-hist-title">
+          <span>最近提問紀錄</span>
+          <button type="button" class="ask-hist-re" id="askClearHistBtn">清除</button>
+        </div>
+        <div id="askHistoryList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'el_prefs_v1';
+      const UNIT_KEY = 'el_unit_math_fraction_ops_v1';
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+        } catch (e) {
+          return Object.assign({}, fallback);
+        }
+      }
+      function saveJSON(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      const prefs = loadJSON(PREFS_KEY, {
+        theme: document.documentElement.getAttribute('data-theme') || 'light',
+        examFilter: 'all',
+        viewMode: '2d'
+      });
+
+      const defaultUnit = {
+        stages: [false, false, false, false],
+        stagesDone: 0,
+        stagesTotal: 4,
+        deepOpen: false,
+        masked: false,
+        op: 'sub',
+        labView: '2d',
+        den: 4,
+        wA: 2,
+        nA: 1,
+        wB: 1,
+        nB: 3,
+        step: 0,
+        mw: 0,
+        mn: 3,
+        md: 4,
+        mk: 3,
+        quizPicks: {},
+        quizAnswered: 0,
+        quizScore: 0,
+        quizTotal: 8,
+        askHistory: []
+      };
+      let state = loadJSON(UNIT_KEY, defaultUnit);
+      if (!Array.isArray(state.stages) || state.stages.length !== 4) state.stages = [false, false, false, false];
+      if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+      if (!Array.isArray(state.askHistory)) state.askHistory = [];
+      if (!['2d', 'pizza', 'methods'].includes(state.labView)) state.labView = '2d';
+
+      function persistUnit() {
+        state.stagesDone = state.stages.filter(Boolean).length;
+        state.stagesTotal = 4;
+        saveJSON(UNIT_KEY, state);
+      }
+
+      function fracHtml(n, d) {
+        return `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+      }
+      function fmtValHtml(w, n, d) {
+        if (n === 0) return `<strong>${w}</strong>`;
+        if (w === 0) return fracHtml(n, d);
+        return `<span class="mixed"><span class="w">${w}</span>${fracHtml(n, d)}</span>`;
+      }
+      function fmtValText(w, n, d) {
+        if (n === 0) return `${w}`;
+        if (w === 0) return `${n}/${d}`;
+        return `${w}又${n}/${d}`;
+      }
+      function isDark() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      // 1. Theme Sync
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+        if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
+        renderLabA();
+        renderLabB();
+      }
+      themeBtn.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark', true));
+
+      // 2. Exam Filter & Expand All
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('section.section[data-level]');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+
+      function getVisibleDetails() {
+        const list = [];
+        sections.forEach(sec => {
+          if (!sec.classList.contains('hidden-by-filter')) {
+            sec.querySelectorAll('details.deep-dive').forEach(d => list.push(d));
+          }
+        });
+        return list;
+      }
+      function syncExpandBtn() {
+        const list = getVisibleDetails();
+        if (list.length === 0) {
+          expandAllBtn.disabled = true;
+          expandAllBtn.classList.remove('expanded');
+          expandAllBtn.textContent = '📖 全部展開詳解';
+          return;
+        }
+        expandAllBtn.disabled = false;
+        const allOpen = list.every(d => d.open);
+        expandAllBtn.classList.toggle('expanded', allOpen);
+        expandAllBtn.textContent = allOpen ? '⚡ 全部收合精簡' : '📖 全部展開詳解';
+      }
+      function applyFilter(f, persist) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+        sections.forEach(sec => {
+          const lv = sec.dataset.level;
+          let show = true;
+          if (f === 'must') show = lv === 'must';
+          else if (f === 'core') show = lv === 'must' || lv === 'imp';
+          else if (f === 'skip') show = lv === 'skip';
+          sec.classList.toggle('hidden-by-filter', !show);
+        });
+        if (persist) { prefs.examFilter = f; saveJSON(PREFS_KEY, prefs); }
+        syncExpandBtn();
+      }
+      filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter, true)));
+      expandAllBtn.addEventListener('click', () => {
+        const list = getVisibleDetails();
+        const shouldOpen = !list.every(d => d.open);
+        list.forEach(d => { d.open = shouldOpen; });
+        state.deepOpen = shouldOpen;
+        persistUnit();
+        syncExpandBtn();
+      });
+      document.querySelectorAll('details.deep-dive').forEach(d => {
+        if (state.deepOpen) d.open = true;
+        d.addEventListener('toggle', syncExpandBtn);
+      });
+
+      // 3. Roadmap Checkboxes
+      const stageChecks = document.querySelectorAll('.stage-check');
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+      function updateProgressUI() {
+        let done = 0;
+        stageChecks.forEach((chk, idx) => {
+          const checked = Boolean(state.stages[idx]);
+          chk.checked = checked;
+          if (checked) done++;
+          const card = document.getElementById('roadItem' + (idx + 1));
+          if (card) card.classList.toggle('done', checked);
+        });
+        progressFill.style.width = Math.round((done / 4) * 100) + '%';
+        progressText.textContent = done === 4 ? '🎉 4 / 4 全部破關！' : `${done} / 4 完成`;
+      }
+      stageChecks.forEach((chk, idx) => {
+        chk.addEventListener('change', () => { state.stages[idx] = chk.checked; persistUnit(); updateProgressUI(); });
+      });
+
+      // 4. Lab A: Subtraction Borrowing & Addition Carry Interactive Engine
+      const opBtns = document.querySelectorAll('[data-op]');
+      const viewBtns = document.querySelectorAll('[data-view]');
+      const opDenBtns = document.querySelectorAll('[data-op-den]');
+      const btnStep0 = document.getElementById('btnStep0');
+      const btnStep1 = document.getElementById('btnStep1');
+      const btnStep2 = document.getElementById('btnStep2');
+      const labASvg = document.getElementById('labASvg');
+      const methodCompareWrap = document.getElementById('methodCompareWrap');
+
+      function clampLabA() {
+        if (![4, 5, 6, 8, 10].includes(Number(state.den))) state.den = 4;
+        const d = state.den;
+        state.wA = Math.max(0, Math.min(4, Number(state.wA) || 0));
+        state.nA = Math.max(0, Math.min(d - 1, Number(state.nA) || 0));
+        state.wB = Math.max(0, Math.min(3, Number(state.wB) || 0));
+        state.nB = Math.max(0, Math.min(d - 1, Number(state.nB) || 0));
+        if (state.wA === 0 && state.nA === 0) state.nA = 1;
+        if (state.wB === 0 && state.nB === 0) state.nB = 1;
+
+        if (state.op === 'sub') {
+          let totA = state.wA * d + state.nA;
+          let totB = state.wB * d + state.nB;
+          if (totA < totB) {
+            totA = totB;
+            state.wA = Math.floor(totA / d);
+            state.nA = totA % d;
+          }
+          if (totA === 0) { state.wA = 1; state.nA = 0; }
+        }
+        state.step = Math.max(0, Math.min(2, Number(state.step) || 0));
+      }
+
+      function renderLabA() {
+        clampLabA();
+        const d = state.den;
+        const isSub = state.op === 'sub';
+        const totA = state.wA * d + state.nA;
+        const totB = state.wB * d + state.nB;
+        const resTot = isSub ? (totA - totB) : (totA + totB);
+        const resW = Math.floor(resTot / d);
+        const resN = resTot % d;
+        const needBorrow = isSub && (state.nA < state.nB);
+        const needCarry = !isSub && (state.nA + state.nB >= d);
+
+        opBtns.forEach(b => b.classList.toggle('active', b.dataset.op === state.op));
+        viewBtns.forEach(b => b.classList.toggle('active', b.dataset.view === state.labView));
+        opDenBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.opDen) === d));
+
+        document.getElementById('panelATitle').textContent = isSub ? '💗 原本有的（被減數）' : '💗 第一個數（被加數）';
+        document.getElementById('panelBTitle').textContent = isSub ? '💜 要拿走的（減數）' : '💜 加上去的（加數）';
+        document.getElementById('wADisp').textContent = state.wA;
+        document.getElementById('nADisp').textContent = state.nA;
+        document.getElementById('wBDisp').textContent = state.wB;
+        document.getElementById('nBDisp').textContent = state.nB;
+        document.getElementById('valADisp').innerHTML = fmtValHtml(state.wA, state.nA, d);
+        document.getElementById('valBDisp').innerHTML = fmtValHtml(state.wB, state.nB, d);
+
+        const opSym = isSub ? '−' : '＋';
+        const showAns = state.step === 2;
+        document.getElementById('eqFormula').innerHTML =
+          `<span style="color:var(--pink-a);">${fmtValHtml(state.wA, state.nA, d)}</span>` +
+          `<span>${opSym}</span>` +
+          `<span style="color:var(--purple-b);">${fmtValHtml(state.wB, state.nB, d)}</span>` +
+          `<span>＝</span>` +
+          `<span style="color:${showAns ? 'var(--ok)' : 'var(--muted)'};">${showAns ? fmtValHtml(resW, resN, d) : '？'}</span>`;
+
+        const pill = document.getElementById('eqStatusPill');
+        if (isSub) {
+          if (needBorrow) {
+            pill.className = 'eq-status-pill';
+            pill.textContent = `🚨 分子 ${state.nA} ＜ ${state.nB}，需要借 1 整個來拆！`;
+          } else {
+            pill.className = 'eq-status-pill ok';
+            pill.textContent = `✅ 分子 ${state.nA} 夠減 ${state.nB}，不用借位！`;
+          }
+        } else {
+          if (needCarry) {
+            pill.className = 'eq-status-pill imp';
+            pill.textContent = `✨ 分子 ${state.nA}＋${state.nB}＝${state.nA + state.nB} ≥ ${d}，湊滿 1 整個要進位！`;
+          } else {
+            pill.className = 'eq-status-pill ok';
+            pill.textContent = `✅ 分子沒滿 ${d}，直接相加就好！`;
+          }
+        }
+
+        btnStep0.textContent = '① 看原題';
+        if (isSub) {
+          btnStep1.style.display = needBorrow ? '' : 'none';
+          btnStep1.textContent = `② ✂️ 拆開 1 整個（借 1 變 ＋${d} 片！）`;
+          btnStep2.textContent = needBorrow ? '③ 🤚 拿走減數看答案' : '② 🤚 直接減完看答案';
+        } else {
+          btnStep1.style.display = needCarry ? '' : 'none';
+          btnStep1.textContent = `② ➕ 先合起來（變 ${fmtValText(state.wA + state.wB, state.nA + state.nB, d)}）`;
+          btnStep2.textContent = needCarry ? `③ ✨ 滿 ${d} 片湊成 1 整個進位！` : '② ➕ 合起來看答案';
+        }
+
+        if ((isSub && !needBorrow || !isSub && !needCarry) && state.step === 1) state.step = 2;
+
+        btnStep0.className = 'step-action-btn' + (state.step === 0 ? ' active-step' : ' done-step');
+        btnStep1.className = 'step-action-btn' + (state.step === 1 ? ' active-step' : (state.step > 1 ? ' done-step' : ''));
+        btnStep2.className = 'step-action-btn' + (state.step === 2 ? ' active-step' : '');
+
+        const expEl = document.getElementById('stepExplain');
+        if (isSub) {
+          if (state.step === 0) {
+            expEl.innerHTML = needBorrow
+              ? `👀 看零散部分：原本只有 <strong>${state.nA} 片</strong>，但要拿走 <strong>${state.nB} 片</strong>，不夠拿！快按上面的 <strong>「② ✂️ 拆開 1 整個」</strong> 借 ${d} 片出來！`
+              : `👀 看零散部分：原本有 <strong>${state.nA} 片</strong>，要拿走 <strong>${state.nB} 片</strong>，完全夠拿！按「直接減完看答案」看看剩下多少！`;
+          } else if (state.step === 1) {
+            expEl.innerHTML = `✂️ <strong>借 1 拆開成功！</strong>完整個數從 <strong>${state.wA} → ${state.wA - 1}</strong>；拆開那 1 整個變出 <strong>${d} 片</strong>，跟原本的 ${state.nA} 片合起來變成 <strong>${state.nA + d} 片</strong>！（${fmtValHtml(state.wA, state.nA, d)} ＝ <strong>${fmtValHtml(state.wA - 1, state.nA + d, d)}</strong>）現在按 ③ 拿走減數！`;
+          } else {
+            const effW = needBorrow ? (state.wA - 1) : state.wA;
+            const effN = needBorrow ? (state.nA + d) : state.nA;
+            expEl.innerHTML = `🎉 <strong>算出來啦！</strong>整數：<strong>${effW} − ${state.wB} ＝ ${resW}</strong>；分子：<strong>${effN} − ${state.nB} ＝ ${resN}</strong> → 最後剩下 <strong>${fmtValHtml(resW, resN, d)}</strong>！`;
+          }
+        } else {
+          if (state.step === 0) {
+            expEl.innerHTML = `👀 準備把 <strong>${fmtValHtml(state.wA, state.nA, d)}</strong> 和 <strong>${fmtValHtml(state.wB, state.nB, d)}</strong> 合在一起！分母都是 <strong>${d}</strong>，分母不動喔！`;
+          } else if (state.step === 1) {
+            const fullPhrase = (state.nA + state.nB === d) ? `剛好湊滿 1 整個（${d} 片）` : `超過 1 整個（${d} 片）`;
+            expEl.innerHTML = `➕ 整數先加：${state.wA} ＋ ${state.wB} ＝ <strong>${state.wA + state.wB}</strong>；分子先加：${state.nA} ＋ ${state.nB} ＝ <strong>${state.nA + state.nB} 片</strong>！已經${fullPhrase}了，快按 ③ 進位！`;
+          } else {
+            expEl.innerHTML = needCarry
+              ? `🎉 <strong>進位完成！</strong>從 ${state.nA + state.nB} 片中拿出 ${d} 片湊成 <strong>＋1 整個</strong>（${state.wA + state.wB}＋1＝${resW}），剩下 ${resN} 片 → 答案 <strong>${fmtValHtml(resW, resN, d)}</strong>！`
+              : `🎉 <strong>算出來啦！</strong>整數 ${state.wA}＋${state.wB}＝${resW}，分子 ${state.nA}＋${state.nB}＝${resN} → 答案 <strong>${fmtValHtml(resW, resN, d)}</strong>！`;
+          }
+        }
+
+        // Methods View (synced with steps 0 / 1 / 2)
+        if (state.labView === 'methods') {
+          labASvg.style.display = 'none';
+          methodCompareWrap.style.display = 'grid';
+          const showStep1 = state.step >= 1;
+          const showStep2 = state.step === 2;
+          const maskedLine = (hint) => `<div class="method-line" style="opacity:0.62;border-left-style:dashed;">🔒 ${hint}</div>`;
+          if (isSub) {
+            const effW = needBorrow ? (state.wA - 1) : state.wA;
+            const effN = needBorrow ? (state.nA + d) : state.nA;
+            methodCompareWrap.innerHTML = `
+              <div class="method-box m1">
+                <h4>✂️ 招式一：借 1 拆開法（數字小、最推薦！）</h4>
+                <div class="method-line">原題：${fmtValHtml(state.wA, state.nA, d)} − ${fmtValHtml(state.wB, state.nB, d)}</div>
+                ${needBorrow
+                  ? (showStep1
+                    ? `<div class="method-line">① 分子 ${state.nA} 不夠減 ${state.nB} → 整數借 1（${state.wA}→${effW}），分子加分母（${state.nA}＋${d}＝${effN}）<br>變成：<strong>${fmtValHtml(effW, effN, d)}</strong> − ${fmtValHtml(state.wB, state.nB, d)}</div>`
+                    : maskedLine('先按上方「② ✂️ 拆開 1 整個」看借位變身！'))
+                  : `<div class="method-line">① 分子 ${state.nA} 夠減 ${state.nB}，直接算就行！</div>`}
+                ${showStep2
+                  ? `<div class="method-line">② 整數減整數：${effW} − ${state.wB} ＝ <strong>${resW}</strong>；分子減分子：${effN} − ${state.nB} ＝ <strong>${resN}</strong></div>
+                     <div class="method-line final">✅ 答案：${fmtValHtml(resW, resN, d)}</div>`
+                  : maskedLine('按上方「拿走減數看答案」揭曉計算結果！')}
+              </div>
+              <div class="method-box m2">
+                <h4>🛡️ 招式二：全部變假分數法（無敵保底，絕不借錯！）</h4>
+                <div class="method-line">① 全部拆成單片：${fmtValHtml(state.wA, state.nA, d)} ＝ ${fracHtml(totA, d)}；${fmtValHtml(state.wB, state.nB, d)} ＝ ${fracHtml(totB, d)}</div>
+                ${showStep2
+                  ? `<div class="method-line">② 分母不動、分子直接相減：${fracHtml(totA + ' − ' + totB, d)} ＝ ${fracHtml(resTot, d)}</div>
+                     <div class="method-line">③ 每 ${d} 片湊回 1 整個：${resTot} ÷ ${d} ＝ <strong>${resW}</strong> 餘 <strong>${resN}</strong></div>
+                     <div class="method-line final">✅ 答案：${fmtValHtml(resW, resN, d)}（跟招式一完全一樣！）</div>`
+                  : maskedLine('按上方「拿走減數看答案」看假分數解法！')}
+              </div>`;
+          } else {
+            methodCompareWrap.innerHTML = `
+              <div class="method-box m1">
+                <h4>🥛 招式一：整數分數分開加法</h4>
+                <div class="method-line">① 整數相加：${state.wA} ＋ ${state.wB} ＝ <strong>${state.wA + state.wB}</strong>；分數相加：${fracHtml(state.nA, d)} ＋ ${fracHtml(state.nB, d)} ＝ ${fracHtml(state.nA + state.nB, d)}</div>
+                ${showStep2
+                  ? `${needCarry
+                      ? `<div class="method-line">② 滿 ${d} 進位：${fracHtml(state.nA + state.nB, d)} ＝ 1${resN > 0 ? fracHtml(resN, d) : ''} → 整數變 ${state.wA + state.wB}＋1＝<strong>${resW}</strong></div>`
+                      : `<div class="method-line">② 分子沒滿分母，不用進位！</div>`}
+                     <div class="method-line final">✅ 答案：${fmtValHtml(resW, resN, d)}</div>`
+                  : maskedLine('按上方最後一步驟按鈕揭曉答案！')}
+              </div>
+              <div class="method-box m2">
+                <h4>🛡️ 招式二：全部變假分數法</h4>
+                <div class="method-line">① 轉假分數：${fracHtml(totA, d)} ＋ ${fracHtml(totB, d)}</div>
+                ${showStep2
+                  ? `<div class="method-line">② 分母不動、分子相加：${fracHtml(totA + ' ＋ ' + totB, d)} ＝ ${fracHtml(resTot, d)}</div>
+                     <div class="method-line">③ 湊回完整個數：${resTot} ÷ ${d} ＝ <strong>${resW}</strong> 餘 <strong>${resN}</strong></div>
+                     <div class="method-line final">✅ 答案：${fmtValHtml(resW, resN, d)}</div>`
+                  : maskedLine('按上方最後一步驟按鈕看假分數解法！')}
+              </div>`;
+          }
+          return;
+        }
+
+        // SVG Drawing (2d or pizza)
+        labASvg.style.display = 'block';
+        methodCompareWrap.style.display = 'none';
+
+        const dark = isDark();
+        const ink = dark ? '#f5f3ff' : '#231942';
+        const muted = dark ? '#c4b5fd' : '#5e548e';
+        const emptyFill = dark ? '#241b40' : '#faf5ff';
+        const strokeCol = dark ? '#4c3a7a' : '#d8b4fe';
+        const pinkFill = dark ? '#f472b6' : '#ec4899';
+        const purpFill = dark ? '#a78bfa' : '#8b5cf6';
+        const goldFill = '#f59e0b';
+        const okFill = dark ? '#4ade80' : '#16a34a';
+
+        let svg = '';
+
+        // Draw one unit: either Round Pizza cut into d slices OR crisp 2D Bar of d slices
+        const drawUnit = (x, y, w, h, filledCount, fillColor, modeKind, opts) => {
+          opts = opts || {};
+          let s = '';
+          const boxBg = opts.opened ? (dark ? '#38240c' : '#fef3c7') : emptyFill;
+          const borderC = opts.opened ? goldFill : (opts.crossed ? '#e11d48' : strokeCol);
+          const dash = opts.opened ? 'stroke-dasharray="5 3"' : '';
+
+          if (modeKind === 'pizza') {
+            const cx = x + w / 2;
+            const cy = y + h / 2;
+            const r = Math.min(w, h) * 0.44;
+            // Plate
+            s += `<circle cx="${cx}" cy="${cy}" r="${r + 7}" fill="${boxBg}" stroke="${borderC}" stroke-width="${opts.opened ? 2.8 : 2}" ${dash} />`;
+            // Empty crust circle
+            s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${dark ? '#1a1430' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.5" />`;
+            for (let k = 0; k < d; k++) {
+              const a1 = -Math.PI / 2 + (k / d) * Math.PI * 2;
+              const a2 = -Math.PI / 2 + ((k + 1) / d) * Math.PI * 2;
+              const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+              const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+              const large = (a2 - a1) > Math.PI ? 1 : 0;
+              const isFilled = k < filledCount;
+              const isSubtracted = opts.crossFrom !== undefined && k >= opts.crossFrom && k < filledCount;
+              const isBorrowedPiece = opts.highlightFrom !== undefined && k >= opts.highlightFrom && k < filledCount;
+              if (isFilled) {
+                const colNow = isBorrowedPiece ? '#fbbf24' : (opts.secondFrom !== undefined && k >= opts.secondFrom ? purpFill : '#fb923c');
+                const op = (opts.crossed || isSubtracted) ? 0.25 : 0.92;
+                // Pizza slice crust + cheese
+                s += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${colNow}" opacity="${op}" />`;
+                const rIn = r * 0.84;
+                const ix1 = cx + rIn * Math.cos(a1), iy1 = cy + rIn * Math.sin(a1);
+                const ix2 = cx + rIn * Math.cos(a2), iy2 = cy + rIn * Math.sin(a2);
+                s += `<path d="M ${cx} ${cy} L ${ix1} ${iy1} A ${rIn} ${rIn} 0 ${large} 1 ${ix2} ${iy2} Z" fill="${isBorrowedPiece ? '#fde68a' : (opts.secondFrom !== undefined && k >= opts.secondFrom ? '#ddd6fe' : '#fed7aa')}" opacity="${op}" />`;
+                // Cute tomato dot on slice
+                const mid = (a1 + a2) / 2;
+                const tx = cx + r * 0.52 * Math.cos(mid);
+                const ty = cy + r * 0.52 * Math.sin(mid);
+                s += `<circle cx="${tx}" cy="${ty}" r="${d >= 8 ? 3.5 : 5}" fill="${isSubtracted || opts.crossed ? '#94a3b8' : '#e11d48'}" opacity="${op}" />`;
+                if (isSubtracted) {
+                  s += `<line x1="${tx - 7}" y1="${ty - 7}" x2="${tx + 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" />`;
+                  s += `<line x1="${tx + 7}" y1="${ty - 7}" x2="${tx - 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" />`;
+                }
+              }
+              s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="1.8" />`;
+            }
+            if (opts.crossed) {
+              s += `<line x1="${cx - r * 0.72}" y1="${cy - r * 0.72}" x2="${cx + r * 0.72}" y2="${cy + r * 0.72}" stroke="#e11d48" stroke-width="3.6" stroke-linecap="round" />`;
+              s += `<line x1="${cx + r * 0.72}" y1="${cy - r * 0.72}" x2="${cx - r * 0.72}" y2="${cy + r * 0.72}" stroke="#e11d48" stroke-width="3.6" stroke-linecap="round" />`;
+            }
+          } else {
+            s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${boxBg}" stroke="${borderC}" stroke-width="${opts.opened ? 2.5 : 2}" ${dash} />`;
+            const sw = (w - 8) / d;
+            for (let i = 0; i < d; i++) {
+              const sx = x + 4 + i * sw;
+              const isFilled = i < filledCount;
+              const isSubtracted = opts.crossFrom !== undefined && i >= opts.crossFrom && i < filledCount;
+              const isBorrowedPiece = opts.highlightFrom !== undefined && i >= opts.highlightFrom && i < filledCount;
+              const colNow = isBorrowedPiece ? goldFill : (opts.secondFrom !== undefined && i >= opts.secondFrom ? purpFill : fillColor);
+              const op = (opts.crossed || isSubtracted) ? 0.25 : 0.88;
+              s += `<rect x="${sx + 1}" y="${y + 5}" width="${Math.max(2, sw - 2)}" height="${h - 10}" rx="4" fill="${isFilled ? colNow : (dark ? '#1a1430' : '#ffffff')}" opacity="${isFilled ? op : 1}" stroke="${strokeCol}" stroke-width="1" />`;
+              if (isFilled && (opts.crossed || isSubtracted)) {
+                s += `<line x1="${sx + 3}" y1="${y + 8}" x2="${sx + sw - 3}" y2="${y + h - 8}" stroke="#e11d48" stroke-width="2.2" />`;
+                s += `<line x1="${sx + sw - 3}" y1="${y + 8}" x2="${sx + 3}" y2="${y + h - 8}" stroke="#e11d48" stroke-width="2.2" />`;
+              }
+            }
+            if (opts.crossed) {
+              s += `<line x1="${x + 10}" y1="${y + 10}" x2="${x + w - 10}" y2="${y + h - 10}" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`;
+              s += `<line x1="${x + w - 10}" y1="${y + 10}" x2="${x + 10}" y2="${y + h - 10}" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`;
+            }
+          }
+          if (opts.tag) {
+            s += `<text x="${x + w / 2}" y="${y + h + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="${opts.tagColor || muted}">${opts.tag}</text>`;
+          }
+          return s;
+        };
+
+        if (isSub) {
+          const borrowed = needBorrow && state.step >= 1;
+          const subtracted = state.step === 2;
+          const keptWholes = borrowed ? (state.wA - 1) : state.wA;
+          const looseTotal = borrowed ? (state.nA + d) : state.nA;
+
+          const boxesCount = state.wA + (state.nA > 0 ? 1 : 0);
+          const boxW = boxesCount >= 5 ? 132 : 146;
+          const gap = 14;
+          const totalRowW = boxesCount * boxW + Math.max(0, boxesCount - 1) * gap;
+          const startX = Math.max(18, (820 - totalRowW) / 2);
+
+          svg += `<text x="410" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}">` +
+            (state.step === 0
+              ? `🍕 原本有 ${fmtValText(state.wA, state.nA, d)} 個（每 1 整個平分 ${d} 片）`
+              : (state.step === 1
+                ? `✂️ 把第 ${state.wA} 整個拆開來分！完整剩 ${keptWholes} 個，零散變 ${state.nA} ＋ ${d} ＝ ${looseTotal} 片（${fmtValText(keptWholes, looseTotal, d)}）`
+                : `🎉 拿走 ${fmtValText(state.wB, state.nB, d)} 個（紅色打叉），剩下 ${fmtValText(resW, resN, d)} 個！`)) +
+            `</text>`;
+
+          for (let i = 0; i < state.wA; i++) {
+            const bx = startX + i * (boxW + gap);
+            const isOpenedBox = borrowed && (i === state.wA - 1);
+            const isCrossedWhole = subtracted && !isOpenedBox && (i >= keptWholes - state.wB);
+            let opts = {};
+            if (isOpenedBox) {
+              const crossInOrig = subtracted ? Math.min(state.nA, state.nB) : 0;
+              const crossInOpened = subtracted ? Math.max(0, state.nB - crossInOrig) : 0;
+              opts = {
+                opened: true,
+                highlightFrom: 0,
+                crossFrom: subtracted ? (d - crossInOpened) : undefined,
+                tag: subtracted ? `拆開的那個（拿走 ${crossInOpened} 片）` : `✂️ 拆開借來（＋${d} 片）`,
+                tagColor: goldFill
+              };
+              svg += drawUnit(bx, 48, boxW, 100, d, goldFill, state.labView, opts);
+            } else {
+              opts = {
+                crossed: isCrossedWhole,
+                tag: isCrossedWhole ? `拿走 1 整個` : `完整 #${i + 1}`,
+                tagColor: isCrossedWhole ? '#e11d48' : muted
+              };
+              svg += drawUnit(bx, 48, boxW, 100, d, pinkFill, state.labView, opts);
+            }
+          }
+
+          if (state.nA > 0) {
+            const bx = startX + state.wA * (boxW + gap);
+            const crossInOrig = subtracted ? Math.min(state.nA, state.nB) : 0;
+            const opts = {
+              crossFrom: (subtracted && crossInOrig > 0) ? (state.nA - crossInOrig) : undefined,
+              tag: subtracted
+                ? (crossInOrig > 0 ? `原零散（拿走 ${crossInOrig} 片）` : `原零散 ${state.nA}/${d}（留著沒動）`)
+                : `原零散 ${state.nA}/${d} 個`,
+              tagColor: (subtracted && crossInOrig > 0) ? '#e11d48' : pinkFill
+            };
+            svg += drawUnit(bx, 48, boxW, 100, state.nA, pinkFill, state.labView, opts);
+          }
+
+          svg += `<rect x="44" y="186" width="732" height="74" rx="14" fill="${emptyFill}" stroke="${subtracted ? okFill : strokeCol}" stroke-width="2" />`;
+          if (state.step === 0) {
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${ink}">目標：要拿走 ${state.wB} 整個 ＋ ${state.nB} 片</text>`;
+            svg += `<text x="410" y="242" text-anchor="middle" font-size="13.5" font-weight="800" fill="${needBorrow ? '#e11d48' : okFill}">` +
+              (needBorrow ? `⚠️ 現在零散只有 ${state.nA} 片，不夠拿 ${state.nB} 片！點上方「② ✂️ 拆開 1 整個」借 ${d} 片出來！` : `✅ 零散有 ${state.nA} 片夠拿 ${state.nB} 片！點上方「直接減完看答案」！`) +
+              `</text>`;
+          } else if (state.step === 1) {
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${goldFill}">✨ 變身完成：${fmtValText(state.wA, state.nA, d)} ＝ ${keptWholes} 整個 ＋ ${looseTotal} 片（${fmtValText(keptWholes, looseTotal, d)}）</text>`;
+            svg += `<text x="410" y="242" text-anchor="middle" font-size="13.5" font-weight="800" fill="${muted}">現在零散有 ${looseTotal} 片 ≥ ${state.nB} 片，夠減了！點「③ 🤚 拿走減數看答案」！</text>`;
+          } else {
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="15.5" font-weight="900" fill="${okFill}">🎉 最後剩下：${resW} 整個 ＋ ${resN} 片 ＝ ${fmtValText(resW, resN, d)}</text>`;
+            svg += `<text x="410" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">整數：${keptWholes} − ${state.wB} ＝ ${resW}　｜　分子：${looseTotal} − ${state.nB} ＝ ${resN}（分母 ${d} 不動！）</text>`;
+          }
+        } else {
+          // Addition Visual Story
+          const carried = state.step === 2;
+          const sumW = state.wA + state.wB;
+          const sumN = state.nA + state.nB;
+          const addCarryNote = sumN === d ? `剛好湊滿 1 整個（${d} 片）` : `超過 1 整個（${d} 片）`;
+          svg += `<text x="410" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}">` +
+            (state.step === 0
+              ? `🥛 準備相加：💗 ${fmtValText(state.wA, state.nA, d)} ＋ 💜 ${fmtValText(state.wB, state.nB, d)}`
+              : (state.step === 1
+                ? `➕ 先分開相加：整數 ${sumW} 個，零散 ${state.nA}＋${state.nB}＝${sumN} 片（${addCarryNote}！）`
+                : `🎉 加完結果：${fmtValText(resW, resN, d)}！`)) +
+            `</text>`;
+
+          if (!carried) {
+            svg += `<rect x="44" y="50" width="210" height="100" rx="14" fill="${emptyFill}" stroke="${pinkFill}" stroke-width="2" />`;
+            svg += `<text x="149" y="94" text-anchor="middle" font-size="15" font-weight="900" fill="${pinkFill}">整數總計</text>`;
+            svg += `<text x="149" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="${ink}">${state.wA} ＋ ${state.wB} ＝ ${sumW} 整個</text>`;
+
+            svg += drawUnit(286, 50, 190, 100, state.nA, pinkFill, state.labView, { tag: `💗 零散 ${state.nA}/${d}`, tagColor: pinkFill });
+            svg += `<text x="502" y="106" text-anchor="middle" font-size="24" font-weight="900" fill="${ink}">＋</text>`;
+            svg += drawUnit(530, 50, 190, 100, state.nB, purpFill, state.labView, { tag: `💜 零散 ${state.nB}/${d}`, tagColor: purpFill });
+          } else {
+            svg += `<rect x="44" y="50" width="210" height="100" rx="14" fill="${emptyFill}" stroke="${okFill}" stroke-width="2.2" />`;
+            svg += `<text x="149" y="92" text-anchor="middle" font-size="14.5" font-weight="900" fill="${okFill}">最後整數</text>`;
+            svg += `<text x="149" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="${ink}">${resW} 整個${needCarry ? ' (含進位+1)' : ''}</text>`;
+            if (needCarry) {
+              svg += drawUnit(286, 50, 190, 100, d, pinkFill, state.labView, { secondFrom: state.nA, opened: true, tag: `✨ 湊滿 ${d}/${d} 進位變 ＋1 整個！`, tagColor: goldFill });
+              if (resN > 0) {
+                svg += drawUnit(516, 50, 190, 100, resN, purpFill, state.labView, { tag: `剩下零散 ${resN}/${d}`, tagColor: purpFill });
+              }
+            } else {
+              svg += drawUnit(286, 50, 240, 100, resN, pinkFill, state.labView, { secondFrom: state.nA, tag: `合併零散 ${resN}/${d}`, tagColor: okFill });
+            }
+          }
+
+          svg += `<rect x="44" y="186" width="732" height="72" rx="14" fill="${emptyFill}" stroke="${carried ? okFill : strokeCol}" stroke-width="2" />`;
+          svg += `<text x="410" y="228" text-anchor="middle" font-size="15" font-weight="900" fill="${carried ? okFill : ink}">` +
+            (carried
+              ? `🎉 答案：${fmtValText(state.wA, state.nA, d)} ＋ ${fmtValText(state.wB, state.nB, d)} ＝ ${fmtValText(resW, resN, d)}（分母 ${d} 始終不動！）`
+              : `💡 分子相加：${state.nA} ＋ ${state.nB} ＝ ${sumN}（${needCarry ? `${sumN === d ? `剛好滿 ${d} 片` : `超過 ${d} 片`}，湊成 1 整個進位！` : `還沒滿 ${d} 片，直接寫答案！`}）`) +
+            `</text>`;
+        }
+
+        labASvg.innerHTML = svg;
+      }
+
+      opBtns.forEach(b => b.addEventListener('click', () => { state.op = b.dataset.op; state.step = 0; persistUnit(); renderLabA(); }));
+      viewBtns.forEach(b => b.addEventListener('click', () => { state.labView = b.dataset.view; persistUnit(); renderLabA(); }));
+      opDenBtns.forEach(b => b.addEventListener('click', () => { state.den = Number(b.dataset.opDen); state.step = 0; persistUnit(); renderLabA(); }));
+      document.querySelectorAll('[data-op-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [k, delta] = btn.dataset.opStep.split(',');
+          state[k] = Number(state[k]) + Number(delta);
+          state.step = 0;
+          persistUnit();
+          renderLabA();
+        });
+      });
+
+      btnStep0.addEventListener('click', () => { state.step = 0; persistUnit(); renderLabA(); });
+      btnStep1.addEventListener('click', () => { state.step = 1; persistUnit(); renderLabA(); });
+      btnStep2.addEventListener('click', () => { state.step = 2; persistUnit(); renderLabA(); });
+
+      const PRESETS = {
+        pizzaBorrow: { op: 'sub', den: 4, wA: 2, nA: 1, wB: 1, nB: 3, step: 0, labView: 'pizza' },
+        milkWholeSub: { op: 'sub', den: 4, wA: 2, nA: 0, wB: 0, nB: 3, step: 0, labView: '2d' },
+        bigPizza8: { op: 'sub', den: 8, wA: 3, nA: 1, wB: 1, nB: 5, step: 0, labView: 'pizza' },
+        ribbonSub: { op: 'sub', den: 5, wA: 4, nA: 0, wB: 1, nB: 2, step: 0, labView: '2d' },
+        milkAddCarry: { op: 'add', den: 4, wA: 1, nA: 3, wB: 1, nB: 3, step: 0, labView: '2d' }
+      };
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          Object.assign(state, p);
+          persistUnit();
+          renderLabA();
+          if (btn.classList.contains('try-lab-btn')) {
+            document.getElementById('stage2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-reveal-mistake]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.revealMistake);
+          if (!target) return;
+          const open = target.classList.toggle('show');
+          btn.textContent = open ? '收起解析 ▴' : '🔍 點我看哪裡錯！';
+        });
+      });
+
+      // 5. Lab B: Fraction x Integer
+      const MUL_DENS = [3, 4, 5, 6, 8];
+      const mulChain = document.getElementById('mulChain');
+      const labBSvg = document.getElementById('labBSvg');
+
+      function clampLabB() {
+        if (!MUL_DENS.includes(Number(state.md))) state.md = 4;
+        state.mw = Math.max(0, Math.min(2, Number(state.mw) || 0));
+        state.mn = Math.max(1, Math.min(state.md - 1, Number(state.mn) || 1));
+        state.mk = Math.max(2, Math.min(5, Number(state.mk) || 3));
+      }
+
+      function renderLabB() {
+        clampLabB();
+        const { mw, mn, md, mk } = state;
+        document.getElementById('mwDisp').textContent = mw;
+        document.getElementById('mnDisp').textContent = mn;
+        document.getElementById('mdDisp').textContent = md;
+        document.getElementById('mkDisp').textContent = mk;
+        document.getElementById('mulFracLabel').innerHTML = fmtValHtml(mw, mn, md);
+        document.getElementById('mulKLabel').textContent = `× ${mk}`;
+
+        const impNum = mw * md + mn;
+        const totNum = impNum * mk;
+        const resW = Math.floor(totNum / md);
+        const resN = totNum % md;
+
+        let html = `<span class="t-step">${fmtValHtml(mw, mn, md)} × ${mk}</span>`;
+        if (mw > 0) {
+          html += `<span class="t-arrow">先變假分數 ➔</span>`;
+          html += `<span class="t-step">${fracHtml(impNum, md)} × ${mk}</span>`;
+        }
+        html += `<span class="t-arrow">只乘分子・分母不動 ➔</span>`;
+        if (totNum >= md) {
+          html += `<span class="t-step">${fracHtml(totNum, md)}</span>`;
+          html += `<span class="t-arrow">湊整 ➔</span>`;
+        }
+        html += `<span class="t-step result">${fmtValHtml(resW, resN, md)}</span>`;
+        mulChain.innerHTML = html;
+
+        document.getElementById('mulTipText').innerHTML = mw > 0
+          ? `💡 分開乘也行：整數 ${mw}×${mk}＝${mw * mk}，分數 ${mn}/${md}×${mk}＝${mn * mk}/${md}，合起來一樣是 <strong>${fmtValText(resW, resN, md)}</strong>！`
+          : `💡 記住：${mn}/${md} × ${mk} 就是拿 ${mk} 份「${mn}/${md}」合在一起，分子變 ${mn}×${mk}＝${totNum}，分母 ${md} 不動！`;
+
+        const dark = isDark();
+        const ink = dark ? '#f5f3ff' : '#231942';
+        const muted = dark ? '#c4b5fd' : '#5e548e';
+        const emptyFill = dark ? '#241b40' : '#faf5ff';
+        const strokeCol = dark ? '#4c3a7a' : '#d8b4fe';
+        const pinkFill = dark ? '#f472b6' : '#ec4899';
+        const purpFill = dark ? '#a78bfa' : '#8b5cf6';
+        const okFill = dark ? '#4ade80' : '#16a34a';
+
+        let svg = '';
+        const leftZoneW = 490;
+        const leftStart = 20;
+        const gap = 10;
+        const groupW = Math.floor((leftZoneW - gap * (mk - 1)) / mk);
+        const cupH = 88;
+        const cy = 48;
+        svg += `<text x="${leftStart + leftZoneW / 2}" y="24" text-anchor="middle" font-size="13.5" font-weight="900" fill="${ink}">一共 ${mk} 份（每份都是 ${fmtValText(mw, mn, md)}）</text>`;
+
+        const drawMiniCup = (x, y, w, h, ratio, fillCol) => {
+          let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${emptyFill}" stroke="${strokeCol}" stroke-width="1.8" />`;
+          const fh = Math.max(3, ratio * (h - 6));
+          s += `<rect x="${x + 3}" y="${y + h - 3 - fh}" width="${Math.max(4, w - 6)}" height="${fh}" rx="4" fill="${fillCol}" opacity="0.85" />`;
+          for (let t = 1; t < md; t++) {
+            const ty = y + (t / md) * h;
+            s += `<line x1="${x + 3}" y1="${ty}" x2="${x + Math.min(12, w * 0.35)}" y2="${ty}" stroke="${ink}" stroke-width="1.1" opacity="0.55" />`;
+          }
+          return s;
+        };
+
+        for (let i = 0; i < mk; i++) {
+          const gx = leftStart + i * (groupW + gap);
+          if (mw === 0) {
+            svg += drawMiniCup(gx + 6, cy, groupW - 12, cupH, mn / md, pinkFill);
+          } else {
+            svg += `<rect x="${gx}" y="${cy - 6}" width="${groupW}" height="${cupH + 12}" rx="11" fill="none" stroke="${strokeCol}" stroke-width="1.4" stroke-dasharray="4 3" />`;
+            const subCount = mw + 1;
+            const subGap = 4;
+            const subW = Math.floor((groupW - 10 - subGap * (subCount - 1)) / subCount);
+            for (let c = 0; c < mw; c++) {
+              svg += drawMiniCup(gx + 5 + c * (subW + subGap), cy, subW, cupH, 1, purpFill);
+            }
+            svg += drawMiniCup(gx + 5 + mw * (subW + subGap), cy, subW, cupH, mn / md, pinkFill);
+          }
+          svg += `<text x="${gx + groupW / 2}" y="${cy + cupH + 22}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${muted}">第 ${i + 1} 份</text>`;
+        }
+
+        const arrowX = leftStart + leftZoneW + 12;
+        svg += `<text x="${arrowX + 12}" y="98" text-anchor="middle" font-size="24" font-weight="900" fill="${okFill}">➔</text>`;
+
+        const resX = arrowX + 36;
+        const resBoxW = Math.max(220, 798 - resX);
+        svg += `<rect x="${resX}" y="38" width="${resBoxW}" height="128" rx="16" fill="${emptyFill}" stroke="${okFill}" stroke-width="2.5" />`;
+        svg += `<text x="${resX + resBoxW / 2}" y="72" text-anchor="middle" font-size="14" font-weight="900" fill="${muted}">全部合起來共有</text>`;
+        svg += `<text x="${resX + resBoxW / 2}" y="114" text-anchor="middle" font-size="28" font-weight="900" fill="${okFill}">${fmtValText(resW, resN, md)}</text>`;
+        svg += `<text x="${resX + resBoxW / 2}" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="${ink}">（共 ${totNum} 個 1/${md} ＝ ${totNum}/${md}）</text>`;
+
+        labBSvg.innerHTML = svg;
+      }
+
+      document.querySelectorAll('[data-mul-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [k, deltaStr] = btn.dataset.mulStep.split(',');
+          const delta = Number(deltaStr);
+          if (k === 'md') {
+            const idx = MUL_DENS.indexOf(state.md);
+            state.md = MUL_DENS[Math.max(0, Math.min(MUL_DENS.length - 1, idx + delta))];
+          } else {
+            state[k] = Number(state[k]) + delta;
+          }
+          persistUnit();
+          renderLabB();
+        });
+      });
+
+      document.querySelectorAll('[data-preset-mul]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [mw, mn, md, mk] = btn.dataset.presetMul.split(',').map(Number);
+          state.mw = mw; state.mn = mn; state.md = md; state.mk = mk;
+          persistUnit();
+          renderLabB();
+          if (btn.classList.contains('try-lab-btn')) {
+            document.getElementById('stage3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 6. Cloze Self-Test
+      const clozes = document.querySelectorAll('.cloze');
+      function applyMasked(m, persist) {
+        state.masked = m;
+        clozes.forEach(c => c.classList.toggle('masked', m));
+        if (persist) persistUnit();
+      }
+      clozes.forEach(c => c.addEventListener('click', () => c.classList.toggle('masked')));
+      document.getElementById('maskAllBtn').addEventListener('click', () => applyMasked(true, true));
+      document.getElementById('revealAllBtn').addEventListener('click', () => applyMasked(false, true));
+
+      // 7. Quiz (100% Real-Life Scenarios!)
+      const QUIZ = [
+        {
+          id: 'q1',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '1. 做鬆餅準備了 2 杯鮮奶，用掉 3/4 杯後，還剩下幾杯鮮奶？（2 − 3/4）',
+          opts: ['2又1/4 杯', '1又3/4 杯', '1又1/4 杯', '2又3/4 杯'],
+          ans: 2,
+          exp: '口訣「只拆 1 個整數」：把 2 杯寫成 1又4/4 杯，倒掉 3/4 杯，剛好剩下 1又1/4 杯！'
+        },
+        {
+          id: 'q2',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '2. 派對桌上有 3又1/8 個大披薩（每個切 8 片），大家吃掉 1又5/8 個，還剩幾個？',
+          opts: ['2又4/8 個', '1又4/8 個', '1又6/8 個', '2又6/8 個'],
+          ans: 1,
+          exp: '分子 1 不夠減 5！口訣「整數減 1、分子加分母」：3又1/8 → 2又9/8（1＋8＝9）。再減 1又5/8 ＝ 1又4/8 個！'
+        },
+        {
+          id: 'q3',
+          group: 'single',
+          badge: '🔥 防粗心抓錯',
+          badgeClass: 'badge-must',
+          q: '3. 小糊塗算「5又2/8 公尺緞帶 − 2又7/8 公尺緞帶」時寫成「3又5/8 公尺」，請問正確答案應該是多少？',
+          opts: ['3又5/8 公尺（小糊塗算對了）', '2又5/8 公尺', '2又3/8 公尺', '2又1/8 公尺'],
+          ans: 2,
+          exp: '小糊塗犯了「倒著減（7−2=5）」的錯！正確要把 5又2/8 借 1 變 4又10/8（2＋8＝10），再減 2又7/8 ＝ 2又3/8 公尺！'
+        },
+        {
+          id: 'q4',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '4. 一捲布置教室用的彩帶長 5 公尺，剪掉 2又3/5 公尺做氣球串，還剩幾公尺？（5 − 2又3/5）',
+          opts: ['3又3/5 公尺', '3又2/5 公尺', '2又3/5 公尺', '2又2/5 公尺'],
+          ans: 3,
+          exp: '把 5 公尺拆 1 公尺出來變 4又5/5 公尺！整數 4 − 2 ＝ 2，分數 5/5 − 3/5 ＝ 2/5，合起來是 2又2/5 公尺！'
+        },
+        {
+          id: 'q5',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '5. 做蛋糕用了 1又3/4 杯鮮奶，做布丁又用了 1又3/4 杯鮮奶，一共用了幾杯？（小心進位！）',
+          opts: ['2又6/8 杯', '2又2/4 杯', '3又2/4 杯', '3又1/4 杯'],
+          ans: 2,
+          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6，得到 2又6/4。從 6 拿 4 湊成 1 整杯進位，剩下 2 → 3又2/4 杯！'
+        },
+        {
+          id: 'q6',
+          group: 'single',
+          badge: '⭐ 素養加分',
+          badgeClass: 'badge-imp',
+          q: '6. 包裝 1 個生日禮物需要 1又2/5 公尺緞帶，包裝 3 個一樣的禮物一共需要幾公尺？（1又2/5 × 3）',
+          opts: ['3又2/5 公尺', '1又6/5 公尺', '4又1/5 公尺', '3又6/15 公尺'],
+          ans: 2,
+          exp: '整數跟分數都要乘 3！(1×3) ＋ (2/5 × 3) ＝ 3 ＋ 6/5 ＝ 3 ＋ 1又1/5 ＝ 4又1/5 公尺！（或先變 7/5 × 3 ＝ 21/5 ＝ 4又1/5！）'
+        },
+        {
+          id: 'q7',
+          group: 'story',
+          badge: '🌟 素養題組 (1)',
+          badgeClass: 'badge-imp',
+          q: '7. 餐桌上原本有 4又2/8 個大披薩，第一輪同學吃掉了 1又5/8 個，請問桌上還剩下幾個披薩？',
+          opts: ['3又3/8 個', '2又5/8 個', '2又7/8 個', '3又5/8 個'],
+          ans: 1,
+          exp: '4又2/8 − 1又5/8：分子 2 不夠減 5，拆 1 個披薩變 3又10/8（2＋8＝10）！再減 1又5/8 ＝ 2又5/8 個！'
+        },
+        {
+          id: 'q8',
+          group: 'story',
+          badge: '🌟 素養題組 (2)',
+          badgeClass: 'badge-imp',
+          q: '8. 接上題，老師又端來 2 盤披薩（每盤 7/8 個），加上第一輪剩下的，現在桌上總共有幾個披薩？',
+          opts: ['4又3/8 個', '3又4/8 個', '3又12/8 個', '4又1/8 個'],
+          ans: 0,
+          exp: '先算老師端來的：7/8 × 2 ＝ 14/8 ＝ 1又6/8 個。再加第一輪剩的 2又5/8 個：2又5/8 ＋ 1又6/8 ＝ 3又11/8 ＝ 4又3/8 個！'
+        }
+      ];
+
+      function renderQuiz() {
+        const singleBox = document.getElementById('quizContainer');
+        const storyBox = document.getElementById('storyQuizContainer');
+        singleBox.innerHTML = '';
+        storyBox.innerHTML = '';
+
+        QUIZ.forEach(item => {
+          const picked = state.quizPicks[item.id];
+          const answered = typeof picked === 'number';
+          const wrap = document.createElement('div');
+          wrap.className = 'quiz-item';
+          wrap.innerHTML = `
+            <div class="quiz-q">
+              <span class="badge ${item.badgeClass}">${item.badge}</span>
+              <span>${item.q}</span>
+            </div>
+            <div class="opt-grid">
+              ${item.opts.map((opt, idx) => {
+                let cls = 'opt-btn';
+                if (answered) {
+                  if (idx === item.ans) cls += ' correct';
+                  else if (idx === picked) cls += ' wrong';
+                }
+                return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="quiz-fb ${answered ? ('show ' + (picked === item.ans ? 'ok' : 'bad')) : ''}">
+              ${answered ? ((picked === item.ans ? '🎉 答對了！' : '💡 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+            </div>
+          `;
+          if (item.group === 'single') singleBox.appendChild(wrap);
+          else storyBox.appendChild(wrap);
+        });
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
+        persistUnit();
+
+        const scoreText = document.getElementById('scoreText');
+        if (ansCount === 0) scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
+        else if (ansCount < QUIZ.length) scoreText.textContent = `目前答對：${score} / ${ansCount} 題（總共 ${QUIZ.length} 題，繼續加油！）`;
+        else if (score === QUIZ.length) scoreText.textContent = `🏆 滿分大破關！${score} / ${QUIZ.length} 題全對！分數減法大魔王被你打敗啦！`;
+        else if (score >= 6) scoreText.textContent = `🌟 超厲害！答對 ${score} / ${QUIZ.length} 題！把錯的那幾題回魔法台拆一次就滿分囉！`;
+        else scoreText.textContent = `💪 答對 ${score} / ${QUIZ.length} 題！回上面的魔法台多按幾次「✂️ 拆開 1 整個」，很快就會通喔！`;
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn[data-qid]');
+        if (!btn || btn.disabled) return;
+        state.quizPicks[btn.dataset.qid] = Number(btn.dataset.idx);
+        renderQuiz();
+      });
+      document.getElementById('resetQuizBtn').addEventListener('click', () => { state.quizPicks = {}; renderQuiz(); });
+
+      // 8. Clear Save
+      document.getElementById('clearSaveBtn').addEventListener('click', () => {
+        if (!confirm('確定要重設這一頁的關卡勾選、魔法台算式和測驗分數嗎？（不會影響深淺色主題）')) return;
+        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultUnit));
+        document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
+        applyMasked(false, false);
+        updateProgressUI();
+        renderLabA();
+        renderLabB();
+        renderQuiz();
+        renderAskHistory();
+        syncExpandBtn();
+      });
+
+      // 9. Ask Gemini Floating Drawer
+      const askFab = document.getElementById('askFab');
+      const askDrawer = document.getElementById('askDrawer');
+      const askCloseBtn = document.getElementById('askCloseBtn');
+      const askInput = document.getElementById('askInput');
+      const askToast = document.getElementById('askToast');
+      const askFallbackBox = document.getElementById('askFallbackBox');
+      const askFallbackText = document.getElementById('askFallbackText');
+
+      askFab.addEventListener('click', () => { askDrawer.classList.toggle('open'); if (askDrawer.classList.contains('open')) askInput.focus(); });
+      askCloseBtn.addEventListener('click', () => askDrawer.classList.remove('open'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && askDrawer.classList.contains('open')) askDrawer.classList.remove('open'); });
+      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => { askInput.value = btn.dataset.quick; askInput.focus(); });
+      });
+
+      function buildPrompt(userQ) {
+        const lines = [
+          '請扮演親切、有耐心的台灣國小四年級數學老師，正在教一位小四女生「分數加減規則、減法借位、與分數的整數倍」（108 課綱國小四年級，絕不使用五年級異分母通分或國中公式）。',
+          '她最容易卡在「分數減法（整數減分數、帶分數分子不夠減要借 1）」，請用真實生活中真的會這樣講的例子（例如切塊披薩、烘焙量杯鮮奶、包裝緞帶公尺、小時與分鐘），一步一步溫柔講解。',
+          ''
+        ];
+        if (document.getElementById('askIncLab').checked) {
+          const opSym = state.op === 'sub' ? '−' : '＋';
+          lines.push('【我目前魔法台正在算的題目】');
+          lines.push(`- ${fmtValText(state.wA, state.nA, state.den)} ${opSym} ${fmtValText(state.wB, state.nB, state.den)}`);
+          lines.push(`- 整數倍計算機：${fmtValText(state.mw, state.mn, state.md)} × ${state.mk}`);
+          lines.push('');
+        }
+        if (document.getElementById('askIncWrong').checked) {
+          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          if (wrongs.length > 0) {
+            lines.push('【我剛剛測驗答錯的題目】');
+            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}；正確是：${w.opts[w.ans]}）`); });
+            lines.push('');
+          }
+        }
+        lines.push(`【我想問的問題】\n${userQ || '請用真實生活例子再教我一次分數減法借位！'}`);
+        return lines.join('\n');
+      }
+
+      function copyPromptSafe(text) {
+        return new Promise((resolve) => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+          } else { resolve(fallbackCopy(text)); }
+        });
+      }
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function renderAskHistory() {
+        const wrap = document.getElementById('askHistoryWrap');
+        const list = document.getElementById('askHistoryList');
+        if (!state.askHistory.length) { wrap.style.display = 'none'; return; }
+        wrap.style.display = 'flex';
+        list.innerHTML = state.askHistory.slice(0, 6).map((q, i) => `
+          <div class="ask-hist-item">
+            <span class="ask-hist-q">${q.replace(/</g, '&lt;')}</span>
+            <button type="button" class="ask-hist-re" data-reask="${i}">填入</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('askHistoryList').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-reask]');
+        if (!b) return;
+        askInput.value = state.askHistory[Number(b.dataset.reask)] || '';
+        askInput.focus();
+      });
+      document.getElementById('askClearHistBtn').addEventListener('click', () => { state.askHistory = []; persistUnit(); renderAskHistory(); });
+
+      async function handleAsk(openGemini) {
+        const q = askInput.value.trim();
+        const prompt = buildPrompt(q);
+        if (q) {
+          state.askHistory = [q, ...state.askHistory.filter(x => x !== q)].slice(0, 6);
+          persistUnit();
+          renderAskHistory();
+        }
+        const ok = await copyPromptSafe(prompt);
+        askFallbackText.value = prompt;
+        askFallbackBox.classList.toggle('show', !ok);
+        askToast.textContent = ok
+          ? (openGemini ? '✅ 已複製完整提問！已開啟 Gemini，直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
+        askToast.classList.add('show');
+        if (openGemini) window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      }
+      document.getElementById('askSendBtn').addEventListener('click', () => handleAsk(true));
+      document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
+      askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
+
+      // Init
+      applyTheme(prefs.theme || 'light', false);
+      applyFilter(prefs.examFilter || 'all', false);
+      applyMasked(Boolean(state.masked), false);
+      updateProgressUI();
+      renderQuiz();
+      renderAskHistory();
+      syncExpandBtn();
+    })();
+  </script>
+</body>
+</html>

@@ -664,7 +664,7 @@
 
     <nav class="filter-bar" aria-label="科目篩選">
       <button class="subj-btn active" data-subj="all">全部科目</button>
-      <button class="subj-btn" data-subj="math">🔢 數學 (1)</button>
+      <button class="subj-btn" data-subj="math">🔢 數學 (2)</button>
       <button class="subj-btn" data-subj="science">🌿 自然 (即將推出)</button>
       <button class="subj-btn" data-subj="chinese">📖 國語 (即將推出)</button>
       <button class="subj-btn" data-subj="social">🌏 社會 / 英語 (即將推出)</button>
@@ -673,7 +673,7 @@
     <!-- Math -->
     <section class="subject-block" data-subj="math">
       <div class="subject-title">
-        <span>🔢 數學科（1 個單元）</span>
+        <span>🔢 數學科（2 個單元）</span>
         <span class="curriculum-hint">📋 依台灣 108 課綱順序：四下後半 → 五上</span>
       </div>
 
@@ -697,6 +697,28 @@
             <div class="tier-links">
               <a class="tier-btn" href="math-fractions.html" data-unit-key="el_unit_math_fractions_v1">
                 <span class="tier-title">🍰 進入分數互動教材 (22m) →</span>
+                <span class="progress-pill" data-progress-slot>尚未開始</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="unit-card" data-order="4b-fraction-ops">
+            <div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">分數計算專攻 · 減法救星</span>
+                <span>22 分鐘互動冒險</span>
+              </div>
+              <h2>分數算數大破關：加減規則＆減法借位救星！</h2>
+              <p class="unit-desc">專治分數減法卡關！派對披薩／烘焙鮮奶量杯／禮物緞帶實景圖＋親手按「✂️ 拆開 1 整個」互動借位台＋「借 1 法 vs 假分數法」雙解法對照＋抓包 3 大錯法＋8 題生活實戰。</p>
+              <div class="tags">
+                <span class="badge badge-must">🔥 帶分數減法借 1 &amp; 整數減分數</span>
+                <span class="badge badge-must">🔥 加法進位 &amp; 分數×整數</span>
+                <span class="badge badge-skip">🚫 五年級複雜異分母通分</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <a class="tier-btn" href="math-fraction-ops.html" data-unit-key="el_unit_math_fraction_ops_v1">
+                <span class="tier-title">🍕 進入分數加減＆借位專攻 (22m) →</span>
                 <span class="progress-pill" data-progress-slot>尚未開始</span>
               </a>
             </div>
@@ -1465,12 +1487,13 @@
 - **`⭐ 素養加分`**：生活情境應用、數線綜合、防粗心陷阱，拿 95～100 分的關鍵。
 - **`🚫 段考不會考`**：五、六年級才會教的進階算式（如複雜異分母通分加減、分數乘除分數、循環小數）——**務必補註「✅ 四下段考真正會考的是什麼」**，避免多慮或超綱壓力。
 
-### 4. 真實世界 3 大生活場景 ＋ 無文字寫實配圖
-- 每個單元設計 **3 個小四女生真實有感的生活物件**（例如：草莓鮮奶油蛋糕、手搖飲半糖微糖與量杯、12 顆裝馬卡龍禮盒、紙膠帶／緞帶、便利商店集點貼紙、文具盒等）。
+### 4. 真實世界 3 大生活場景 ＋ 無文字寫實配圖（嚴格圖文一致＋真生活說法）
+- 每個單元設計 **3 個真實生活中真的會這樣講、小四女生有感的生活物件**（例如：派對切塊披薩「$2\frac{1}{4}$ 個」、烘焙鮮奶量杯「$2$ 杯倒掉 $\frac{3}{4}$ 杯」、手作包裝緞帶「每條 $\frac{3}{4}$ 公尺」、草莓蛋糕切分、12 顆馬卡龍禮盒等）。**嚴禁生活中不存在的硬掰量詞**（例：沒人會說「$3\frac{1}{2}$ 條巧克力」或「$1\frac{4}{6}$ 盒甜甜圈」）。
+- **圖文數量 100% 嚴格一致**：圖片裡出現的數量、切法、剩餘份數，必須與下方卡片文字及按鈕預設算式**完全相同**，給小學生看絕不能出現「圖畫 2 個、字寫 3 個」的落差。
 - 每張卡片附 **`▶ 去魔法台試試看`** 按鈕，點擊直接滑到互動台並載入該情境參數。
 - **寫實圖生成 SOP**：
   1. 呼叫 `image-generator` 生成 **16:9 無文字 3 格寫實圖**（**嚴禁圖內放中文字或數字**以免亂碼）。
-  2. 以 `read_file` **目視驗收成品**，確認構圖清晰、數學比例正確、零亂碼後，存至 `assets/<短名>-realworld.jpg`。
+  2. 以 `read_file` **目視驗收並逐一清點圖中物品數量**，確認與文字 100% 一致、比例正確、零亂碼後，存至 `assets/<短名>-realworld.jpg`。
   3. 在 HTML 內用 `<img>` 嵌入，並以 HTML 疊加三格標籤與對應解說卡。
 
 ### 5. 高互動魔法台：2D 考題圖預設 ＋ 生活實境／數線 Toggle
@@ -1518,8 +1541,10 @@ elementary/
 ├── METHODOLOGY.md                   # 本文件：國小教學方法論與接力指南
 ├── index.html                       # 國小互動學習總目錄（含主題同步、進度顯示與 Markdown 閱讀器）
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
+├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
 ├── assets/
-│   └── fractions-realworld.jpg      # 分數單元三大生活場景寫實圖（草莓蛋糕／手搖量杯／馬卡龍盒）
+│   ├── fractions-realworld.jpg      # 分數單元三大生活場景寫實圖（草莓蛋糕／手搖量杯／馬卡龍盒）
+│   └── fraction-ops-realworld.jpg   # 分數加減借位三大生活場景寫實圖（派對披薩／鮮奶量杯／禮物緞帶）
 └── .agents/plugins/elementary-peer/
     ├── plugin.json                  # 專案內建副 Agent 設定
     └── agents/study-buddy.md        # 小四同班好朋友試讀 Agent
@@ -1533,6 +1558,7 @@ elementary/
 
 - **數學（四下後半重點，對應康軒／翰林／南一 108 課綱）**
   - [x] 四下後半｜分數：等值分數、簡單異分母比較、分數與小數互換＆數線（`math-fractions.html`）
+  - [x] 四年級計算專攻｜分數算數大破關：加減規則、減法借位拆盒＆分數的整數倍（`math-fraction-ops.html`）
   - [ ] 四下後半｜小數乘以整數（`math-decimal-mul.html`）
   - [ ] 四下後半｜周長與面積（長方形／正方形複合圖形）（`math-area-perimeter.html`）
   - [ ] 四下後半｜時間的計算（跨日／經過時間加減）（`math-time.html`）
@@ -1564,9 +1590,10 @@ elementary/
 2. **雙層結構——「表層極精簡可愛 ＋ 可點擊展開（Clickable Expand）白話小教室」**：
    - **表層（預設顯示）**：短句、圖示、口訣與互動操作，一眼看懂、零壓迫感。
    - **內層（點擊展開 `<details class="deep-dive">` 折疊區）**：每個核心觀念與易錯點下方都附上「`📖 還有一點點不懂？點我展開白話小教室`」，一步一步慢慢拆解「為什麼？怎麼想？哪裡最容易粗心？」，並於頂部提供「`📖 全部展開詳解 / ⚡ 全部收合精簡`」切換鈕。
-3. **貼近小四女生日常的 3 大真實生活場景 ＋ 寫實配圖**：
-   - 每個單元必須舉 **3 個小四女生生活中真正摸得到、看得到、喜歡的事物**（例如：草莓蛋糕切分、手搖飲甜度刻度／烘焙量杯、馬卡龍禮盒、紙膠帶／緞帶長度、便利商店集點貼紙、文具尺等），避免老套無聊的例題。
-   - 每張卡片附 **`▶ 去魔法台試試看`** 按鈕，點擊直接跳轉互動區並套用對應數值。
+3. **貼近小四女生日常的 3 大真實生活場景 ＋ 寫實配圖（嚴格圖文 100% 一致＋真生活說法）**：
+   - 每個單元必須舉 **3 個真實生活中真的會這樣講、小四女生摸得到也看得到的事物**（例如：烘焙量杯倒「$1\frac{1}{4}$ 杯鮮奶」、派對分「$2\frac{1}{4}$ 個披薩」、剪「$\frac{3}{4}$ 公尺緞帶」、看「$1\frac{1}{2}$ 小時」鐘面、12 顆裝馬卡龍禮盒等）。**嚴禁課本式硬掰說法**（例如現實中沒人會講「$3\frac{1}{2}$ 條巧克力」或「$1\frac{4}{6}$ 盒甜甜圈」）。
+   - **圖文數量 100% 嚴格一致（小學生零混淆原則）**：寫實圖裡畫了幾個披薩、幾杯牛奶、切幾片、拿走幾片，下方文字、標籤與預設算式數字**必須完全一模一樣**；目視驗收圖片時必須逐一清點數量，若圖與文對不上就一定要重畫或改齊，絕不讓小學生數出來跟字寫的不一樣！
+   - 每張卡片附 **`▶ 去魔法台試試看`** 按鈕，點擊直接跳轉互動區並套用與圖片一模一樣的對應數值。
    - 每個單元生成一張 **16:9 無文字 3 格寫實圖**（存於 `assets/<單元短名>-realworld.jpg`），圖內嚴禁中文字與數字以免變形，對應標籤以 HTML 疊加。
 4. **動手玩出「啊哈！」時刻（含防粗心陷阱實驗）**：
    - 互動區預設顯示清爽的 **`📐 2D 考題圖`**（對齊學校考卷畫法），並提供一鍵切換 **`🍰 生活實境版`**／**`📏 數線對照版`**（共用同一組參數，切換不重置）。
