@@ -512,6 +512,283 @@
     .ask-hist-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .ask-hist-re { border: none; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
+    /* Interactive 4-Scene Storybook Theater */
+    .story-theater {
+      border: 1.5px solid #fbcfe8;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fffbfe;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
+    }
+    .st-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 640px) { .st-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .st-tab {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .st-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .st-tab.active {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+    }
+    .st-stage {
+      position: relative;
+      background: #fdf2f8;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .st-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .st-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(35, 25, 66, 0.85);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .st-caption {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .st-dialogue {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .st-math-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--violet-soft);
+      border: 1px solid #ddd6fe;
+    }
+    .st-math-eq {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .st-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* Notebook Paper Slow-Motion Calculation Board */
+    .notebook-board {
+      border: 1.5px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background-color: #fffdf7;
+      background-image:
+        linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .nb-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--primary-2);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .nb-lines { display: flex; flex-direction: column; gap: 8px; }
+    .nb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--line);
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+    .nb-row.active-row { border-color: #f472b6; background: #fff7fb; }
+    .nb-row.done-row { border-color: #4ade80; background: #f0fdf4; }
+    .nb-tag {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      white-space: nowrap;
+    }
+    .strike-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 3px;
+    }
+    .strike-old {
+      color: #94a3b8;
+      text-decoration: line-through;
+      text-decoration-color: #e11d48;
+      text-decoration-thickness: 2.5px;
+      font-size: 1.05em;
+    }
+    .borrow-new {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.92em;
+      font-weight: 900;
+      transform: translateY(-6px);
+    }
+    .borrow-add {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 1px 6px;
+      border-radius: 7px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+      font-size: 0.78em;
+      font-weight: 900;
+    }
+    .lock-den {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid #99f6e4;
+    }
+
+    /* Guided Interactive Fill-in-the-Blank Coach */
+    .coach-card {
+      border: 2px solid #f9a8d4;
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #fff9fc 0%, #faf5ff 100%);
+    }
+    .coach-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .coach-streak {
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+    .coach-problem {
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-align: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .coach-step {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .coach-step.locked { opacity: 0.5; pointer-events: none; }
+    .coach-step.passed { border-color: #22c55e; background: var(--ok-bg); }
+    .coach-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+    .coach-input {
+      width: 56px;
+      height: 38px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 900;
+      border: 2px solid #c4b5fd;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .coach-input:focus { outline: none; border-color: var(--primary); }
+    .coach-fb {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .coach-fb.show { display: block; }
+    .coach-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .coach-fb.hint { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
+
     /* Dark Theme */
     [data-theme="dark"] {
       --bg: #100e1c; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
@@ -548,6 +825,15 @@
     [data-theme="dark"] .quiz-fb.bad { color: #fda4af; }
     [data-theme="dark"] .expand-all-btn { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
     [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
+    [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
+    [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
+    [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
+    [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
+    [data-theme="dark"] .nb-row.active-row { background: #2d1428; border-color: #f472b6; }
+    [data-theme="dark"] .nb-row.done-row { background: #0f291e; border-color: #4ade80; }
+    [data-theme="dark"] .borrow-add { background: #2e220d; color: #fcd34d; border-color: #b45309; }
+    [data-theme="dark"] .lock-den { background: #112d2c; color: #2dd4bf; border-color: #0f766e; }
+    [data-theme="dark"] .coach-card { background: linear-gradient(135deg, #241428 0%, #1c1633 100%); border-color: #9d174d; }
   </style>
 </head>
 <body>
@@ -582,15 +868,15 @@
         <div class="road-item" id="roadItem1">
           <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
           <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">1. 真實生活看規則</span>
-            <span class="road-time">4 分鐘・披薩／量杯／緞帶</span>
+            <span class="road-title">1. 小美繪本小劇場</span>
+            <span class="road-time">4 分鐘・4 幕動畫看懂借 1</span>
           </a>
         </div>
         <div class="road-item" id="roadItem2">
           <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2關完成" />
           <a href="#stage2" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">2. 減法借位魔法台</span>
-            <span class="road-time">8 分鐘・親手拆開 1 整個</span>
+            <span class="road-title">2. 借位魔法＋手寫板</span>
+            <span class="road-time">8 分鐘・親手填空練算式</span>
           </a>
         </div>
         <div class="road-item" id="roadItem3">
@@ -616,48 +902,38 @@
       </div>
     </section>
 
-    <!-- STAGE 1: Real-World 3 Scenes (100% Exact Visual Count & Authentic Daily Speech!) -->
+    <!-- STAGE 1: 4-Scene Illustrated Storybook Theater + Core Rules -->
     <section class="section" id="stage1" data-level="must">
       <div class="sec-head">
-        <h2>1. 先從真實生活看懂：平常哪裡真的在算分數加減？ <span class="time-tag">4 分鐘</span></h2>
+        <h2>1. 🎬 小美的分數小劇場：4 幕連貫故事一次看懂減法借位！ <span class="time-tag">4 分鐘</span></h2>
         <span class="badge badge-must">🔥 段考必考</span>
       </div>
 
-      <div class="rw-figure">
-        <img src="assets/fraction-ops-realworld.jpg" alt="2個各切4片披薩加小盤1片、2杯量杯鮮奶倒掉3/4杯剩1又1/4杯、3個禮物盒配3條等長粉紅緞帶三格實景圖" />
-        <div class="rw-overlay-labels" aria-hidden="true">
-          <span class="rw-pill">🍕 派對披薩：2又1/4 個借位減</span>
-          <span class="rw-pill">🥛 烘焙鮮奶：2 杯 − 3/4 杯</span>
-          <span class="rw-pill">🎀 包裝緞帶：3/4 公尺 × 3 個</span>
+      <div class="story-theater" id="storyTheater">
+        <div class="st-tabs" role="tablist" aria-label="選擇故事劇幕">
+          <button type="button" class="st-tab active" data-scene="0">第 1 幕：糟糕不夠分！</button>
+          <button type="button" class="st-tab" data-scene="1">第 2 幕：拆開借 1！</button>
+          <button type="button" class="st-tab" data-scene="2">第 3 幕：開心分完！</button>
+          <button type="button" class="st-tab" data-scene="3">第 4 幕：量杯倒鮮奶！</button>
         </div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom: 14px;">
-        <div class="rw-card">
-          <div>
-            <span class="rw-tag">🔥 減法借位主角</span>
-            <h3>派對切塊披薩（每個切 4 片）</h3>
-            <p>數數看圖裡：桌上有 <strong>2 個完整披薩 ＋ 小盤 1 片（2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個）</strong>！若要分給客人 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 個</strong>，小盤只有 1 片不夠拿 3 片 → <strong>拿其中 1 整個披薩（4 片）來分</strong>，湊成 5 片就夠拿啦！</p>
-          </div>
-          <button class="try-lab-btn" type="button" data-preset="pizzaBorrow">▶ 去魔法台分 2又1/4 − 1又3/4</button>
+        <div class="st-stage">
+          <img id="storyImg" src="assets/ops-story-1-start.jpg" alt="小美的分數故事繪本圖" />
+          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
         </div>
-
-        <div class="rw-card">
-          <div>
-            <span class="rw-tag purple">🥛 整數減分數</span>
-            <h3>烘焙食譜量杯鮮奶</h3>
-            <p>數數看圖裡：原本準備 <strong>2 整杯鮮奶</strong>（每杯 4 格），做鬆餅倒出 <strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯</strong>到粉紅小碗！<strong>只要倒右邊那 1 杯（拆成 <span class="frac"><span class="n">4</span><span class="d">4</span></span> 杯）</strong>，左邊滿杯不動，所以剛好剩 <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong>！</p>
+        <div class="st-caption">
+          <div class="st-dialogue" id="storyDialogue"></div>
+          <div class="st-math-strip">
+            <div class="st-math-eq" id="storyMathEq"></div>
+            <button type="button" class="try-lab-btn" id="storyTryBtn">▶ 把這幕數字搬去魔法台自己玩！</button>
           </div>
-          <button class="try-lab-btn" type="button" data-preset="milkWholeSub">▶ 去魔法台試 2 − 3/4</button>
-        </div>
-
-        <div class="rw-card">
-          <div>
-            <span class="rw-tag mint">🎀 分數 × 整數</span>
-            <h3>包裝 3 個禮物的粉紅緞帶</h3>
-            <p>數數看圖裡：要包裝 <strong>3 個禮物</strong>，每條粉紅緞帶長 <strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> 公尺</strong>！3 條合起來需要 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ <strong>2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 公尺</strong>，分母不動只乘分子！</p>
+          <div class="st-nav">
+            <div class="st-nav-group">
+              <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
+              <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
+              <button type="button" class="mem-btn" id="storyAutoBtn">🎬 自動播放故事</button>
+            </div>
+            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">💡 每張圖裡的披薩片數和量杯刻度，都能一格一格數出來喔！</span>
           </div>
-          <button class="try-lab-btn" type="button" data-preset-mul="0,3,4,3">▶ 去計算機試 3/4 × 3</button>
         </div>
       </div>
 
@@ -745,6 +1021,9 @@
         <svg id="labASvg" viewBox="0 0 820 278" role="img" aria-label="分數加減借位視覺圖"></svg>
         <div id="methodCompareWrap" class="method-compare" style="display:none;"></div>
       </div>
+
+      <!-- Notebook Paper Slow-Motion Calculation Board -->
+      <div class="notebook-board" id="notebookBoard" aria-live="polite"></div>
 
       <!-- Denominator & Number Controls -->
       <div class="den-picker" role="group" aria-label="選擇分母（1整個切幾片）">
@@ -851,6 +1130,61 @@
           <div class="deep-callout">💡 <strong>切換到上方「🧮 雙解法對照」</strong>，搭配 ①②③ 步驟按鈕一步步對照，驗算超安心！</div>
         </div>
       </details>
+    </section>
+
+    <!-- STAGE 2.5: Interactive Step-by-Step Guided Coach -->
+    <section class="section" id="coachZone" data-level="must">
+      <div class="sec-head">
+        <h2>🎮 換你當小老師！手把手減法借位填空教練 <span class="time-tag">無限陪練</span></h2>
+        <span class="badge badge-must">🔥 考卷下筆不卡關</span>
+      </div>
+
+      <div class="coach-card">
+        <div class="coach-head">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="chip-btn hot" data-coach-preset="0">練習 1：3又1/6 − 1又4/6</button>
+            <button type="button" class="chip-btn" data-coach-preset="1">練習 2：2 − 3/5</button>
+            <button type="button" class="chip-btn" data-coach-preset="2">練習 3：4 − 1又2/7</button>
+            <button type="button" class="chip-btn" data-coach-preset="3">練習 4：3又2/8 − 1又5/8</button>
+            <button type="button" class="mem-btn" id="coachRandBtn">🎲 隨機出新題</button>
+          </div>
+          <span class="coach-streak" id="coachStreak">🌟 已親手算對：0 題</span>
+        </div>
+
+        <div class="coach-problem" id="coachProblem"></div>
+
+        <div class="coach-step" id="coachStep1">
+          <div style="font-weight:900;font-size:0.95rem;" id="coachStep1Title">第 1 步：分子不夠減！請幫前面的數「借 1 整個」變身</div>
+          <div class="coach-input-row">
+            <span id="coachOrigA"></span>
+            <span>借 1 變成 ➔</span>
+            <input type="number" inputmode="numeric" class="coach-input" id="inBorrowW" placeholder="整數" aria-label="借位後的新整數" />
+            <span>又</span>
+            <input type="number" inputmode="numeric" class="coach-input" id="inBorrowN" placeholder="分子" aria-label="借位後的新分子" />
+            <span>/</span>
+            <strong id="coachDen1">6</strong>
+            <span class="lock-den">🔒 分母不動</span>
+            <button type="button" class="mem-btn" id="checkStep1Btn">✅ 檢查第 1 步</button>
+          </div>
+          <div class="coach-fb" id="coachFb1"></div>
+        </div>
+
+        <div class="coach-step locked" id="coachStep2">
+          <div style="font-weight:900;font-size:0.95rem;">第 2 步：現在夠減了！把「整數 − 整數」、「分子 − 分子」填進去</div>
+          <div class="coach-input-row">
+            <span id="coachSubLine"></span>
+            <span>＝</span>
+            <input type="number" inputmode="numeric" class="coach-input" id="inAnsW" placeholder="整數" aria-label="答案的整數部分" />
+            <span>又</span>
+            <input type="number" inputmode="numeric" class="coach-input" id="inAnsN" placeholder="分子" aria-label="答案的分子部分" />
+            <span>/</span>
+            <strong id="coachDen2">6</strong>
+            <button type="button" class="mem-btn" id="checkStep2Btn">🎉 檢查最後答案</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">💡 如果最後整數剛好減成 0，整數那格填 <strong>0</strong>（或留空）都可以喔！</div>
+          <div class="coach-fb" id="coachFb2"></div>
+        </div>
+      </div>
     </section>
 
     <!-- STAGE 3A: Fraction x Integer -->
@@ -1119,6 +1453,7 @@
         quizAnswered: 0,
         quizScore: 0,
         quizTotal: 8,
+        coachSolved: 0,
         askHistory: []
       };
       let state = loadJSON(UNIT_KEY, defaultUnit);
@@ -1363,6 +1698,9 @@
               : `🎉 <strong>算出來啦！</strong>整數 ${state.wA}＋${state.wB}＝${resW}，分子 ${state.nA}＋${state.nB}＝${resN} → 答案 <strong>${fmtValHtml(resW, resN, d)}</strong>！`;
           }
         }
+
+        // Always update Notebook Paper Slow-Motion Calculation Board in sync!
+        renderNotebookBoard(d, isSub, needBorrow, needCarry, resW, resN);
 
         // Methods View (synced with steps 0 / 1 / 2)
         if (state.labView === 'methods') {
@@ -1680,6 +2018,274 @@
         });
       });
 
+      function renderNotebookBoard(d, isSub, needBorrow, needCarry, resW, resN) {
+        const nb = document.getElementById('notebookBoard');
+        if (!nb) return;
+        const step = state.step;
+        let rows = '';
+        if (isSub) {
+          const effW = needBorrow ? (state.wA - 1) : state.wA;
+          const effN = needBorrow ? (state.nA + d) : state.nA;
+          rows += `<div class="nb-row ${step === 0 ? 'active-row' : ''}">` +
+            `<span class="nb-tag">第 1 行・抄原題</span>` +
+            `<span>${fmtValHtml(state.wA, state.nA, d)} − ${fmtValHtml(state.wB, state.nB, d)}</span>` +
+            `<span class="lock-den">🔒 分母 ${d} 鎖住不動</span>` +
+            `</div>`;
+          if (needBorrow) {
+            if (step >= 1) {
+              const strikeWhole = `<span class="strike-wrap"><span class="strike-old">${state.wA}</span><span class="borrow-new">${effW}</span></span>`;
+              const addBubble = state.nA === 0
+                ? `${fracHtml(d, d)}<span class="borrow-add">拆 1 變 ${d}/${d}</span>`
+                : `${fracHtml(state.nA + '＋' + d, d)}<span class="borrow-add">＋分母 ${d}</span>`;
+              rows += `<div class="nb-row ${step === 1 ? 'active-row' : ''}">` +
+                `<span class="nb-tag">第 2 行・考卷劃掉借 1</span>` +
+                `<span>${strikeWhole}${addBubble} ＝ <strong>${fmtValHtml(effW, effN, d)}</strong> − ${fmtValHtml(state.wB, state.nB, d)}</span>` +
+                `</div>`;
+            } else {
+              rows += `<div class="nb-row" style="opacity:0.65;border-style:dashed;">` +
+                `<span class="nb-tag">第 2 行・等待借 1</span>` +
+                `<span>分子 ${state.nA} 不夠減 ${state.nB} → 按上方「② ✂️ 拆開 1 整個」看考卷上怎麼劃掉改寫！</span>` +
+                `</div>`;
+            }
+          }
+          if (step === 2) {
+            rows += `<div class="nb-row done-row">` +
+              `<span class="nb-tag" style="background:var(--ok-bg);color:var(--ok);">最後一行・寫答案</span>` +
+              `<span>整數 (${effW} − ${state.wB} ＝ <strong>${resW}</strong>)　分子 (${effN} − ${state.nB} ＝ <strong>${resN}</strong>) ➔ 答：<strong>${fmtValHtml(resW, resN, d)}</strong></span>` +
+              `</div>`;
+          } else {
+            rows += `<div class="nb-row" style="opacity:0.6;border-style:dashed;">` +
+              `<span class="nb-tag">最後一行</span>` +
+              `<span>按上方「拿走減數看答案」，看最後一行怎麼寫！</span>` +
+              `</div>`;
+          }
+        } else {
+          const sumW = state.wA + state.wB;
+          const sumN = state.nA + state.nB;
+          rows += `<div class="nb-row ${step === 0 ? 'active-row' : ''}">` +
+            `<span class="nb-tag">第 1 行・抄原題</span>` +
+            `<span>${fmtValHtml(state.wA, state.nA, d)} ＋ ${fmtValHtml(state.wB, state.nB, d)}</span>` +
+            `<span class="lock-den">🔒 分母 ${d} 鎖住不動</span>` +
+            `</div>`;
+          if (step >= 1) {
+            rows += `<div class="nb-row ${step === 1 ? 'active-row' : ''}">` +
+              `<span class="nb-tag">第 2 行・分開相加</span>` +
+              `<span>整數 ${state.wA}＋${state.wB}＝<strong>${sumW}</strong>，分子 ${state.nA}＋${state.nB}＝<strong>${sumN}</strong> ➔ ${fmtValHtml(sumW, sumN, d)}</span>` +
+              `</div>`;
+          }
+          if (step === 2) {
+            rows += `<div class="nb-row done-row">` +
+              `<span class="nb-tag" style="background:var(--ok-bg);color:var(--ok);">最後一行・寫答案</span>` +
+              `<span>${needCarry ? `滿 ${d} 進位 <span class="borrow-add">整數 ＋1</span> ➔ ` : ''}答：<strong>${fmtValHtml(resW, resN, d)}</strong></span>` +
+              `</div>`;
+          }
+        }
+        nb.innerHTML = `<div class="nb-title"><span>✏️ 考卷手寫計算慢動作板（考卷上照這樣寫絕不會錯！）</span><span>分母不動・一步一行</span></div><div class="nb-lines">${rows}</div>`;
+      }
+
+      // 4B. Stage 1 Interactive 4-Scene Storybook Theater
+      const STORY_SCENES = [
+        {
+          img: 'assets/ops-story-1-start.jpg',
+          badge: '第 1 幕 / 共 4 幕・發現問題！',
+          dialogue: '👧 <strong>小美苦惱地說：</strong>「派對桌上有 <strong>2 個完整披薩（每個切 4 片）＋ 小盤上 1 片</strong>，一共 <strong>2又1/4 個</strong>。小晴他們要拿走 <strong>1 個又 3 片（1又3/4 個）</strong>，可是盤上只有 1 片，怎麼拿得出 3 片呢？」',
+          math: () => `原題：${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？ <span class="eq-status-pill">🚨 1 片 ＜ 3 片，不夠減！</span>`,
+          preset: 'pizzaBorrow',
+          btnText: '▶ 用 2又1/4 − 1又3/4 去魔法台操作！'
+        },
+        {
+          img: 'assets/ops-story-2-borrow.jpg',
+          badge: '第 2 幕 / 共 4 幕・借 1 拆開！',
+          dialogue: '💡 <strong>小美眼睛一亮：</strong>「啊哈！把其中 <strong>1 個完整披薩（4 片）</strong> 拿來倒進白托盤裡！原本 2 個完整變 <strong>1 個完整</strong>，托盤上原本 1 片 ＋ 新拆開的 4 片 ＝ <strong>5 片</strong>（數數看，真的有 5 片喔！）。」',
+          math: () => `借 1 變身：${fmtValHtml(2, 1, 4)} ➔ <span class="strike-wrap"><span class="strike-old">2</span><span class="borrow-new">1</span></span>${fracHtml('1＋4', 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong>`,
+          preset: 'pizzaBorrow',
+          btnText: '▶ 去魔法台親手按「拆開 1 整個」！'
+        },
+        {
+          img: 'assets/ops-story-3-take.jpg',
+          badge: '第 3 幕 / 共 4 幕・輕鬆分完！',
+          dialogue: '😊 <strong>小晴開心接過托盤：</strong>「謝謝小美！我拿走 <strong>1 個完整披薩 ＋ 3 片（1又3/4 個）</strong>！看看小美面前的白盤子，5 片減 3 片，清清楚楚剩下 <strong>2 片（2/4 個）</strong>！」',
+          math: () => `算完囉：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);">${fracHtml(2, 4)}</strong>（半個披薩！）`,
+          preset: 'pizzaBorrow',
+          btnText: '▶ 去魔法台換其他披薩數字試試！'
+        },
+        {
+          img: 'assets/ops-story-4-milk.jpg',
+          badge: '第 4 幕 / 共 4 幕・烘焙量杯（整數減分數）！',
+          dialogue: '🥛 <strong>小美換上圍裙做鬆餅：</strong>「桌上原本有 <strong>2 整杯鮮奶</strong>（每杯 4 格），食譜要倒掉 <strong>3/4 杯</strong>進粉紅碗！左邊那 1 整杯不動，只把右邊 1 杯拆成 4/4 杯倒出 3 格，右杯剛好剩 <strong>1 格（1/4 杯）</strong>，合起來剩 <strong>1又1/4 杯</strong>！」',
+          math: () => `整數減分數：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);">${fmtValHtml(1, 1, 4)} 杯</strong>`,
+          preset: 'milkWholeSub',
+          btnText: '▶ 用 2 − 3/4 去魔法台操作！'
+        }
+      ];
+      let curScene = 0;
+      let autoPlayTimer = null;
+      const stTabs = document.querySelectorAll('.st-tab');
+      const storyImg = document.getElementById('storyImg');
+      const storyBadge = document.getElementById('storyBadge');
+      const storyDialogue = document.getElementById('storyDialogue');
+      const storyMathEq = document.getElementById('storyMathEq');
+      const storyTryBtn = document.getElementById('storyTryBtn');
+      const storyAutoBtn = document.getElementById('storyAutoBtn');
+
+      function renderStoryScene(idx) {
+        curScene = (idx + STORY_SCENES.length) % STORY_SCENES.length;
+        const sc = STORY_SCENES[curScene];
+        storyImg.src = sc.img;
+        storyBadge.textContent = sc.badge;
+        storyDialogue.innerHTML = sc.dialogue;
+        storyMathEq.innerHTML = sc.math();
+        storyTryBtn.textContent = sc.btnText;
+        storyTryBtn.dataset.preset = sc.preset;
+        stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
+      }
+      function stopAutoPlay() {
+        if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
+        storyAutoBtn.textContent = '🎬 自動播放故事';
+      }
+      stTabs.forEach(t => t.addEventListener('click', () => { stopAutoPlay(); renderStoryScene(Number(t.dataset.scene)); }));
+      document.getElementById('storyPrevBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene - 1); });
+      document.getElementById('storyNextBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene + 1); });
+      storyAutoBtn.addEventListener('click', () => {
+        if (autoPlayTimer) { stopAutoPlay(); return; }
+        storyAutoBtn.textContent = '⏸ 暫停播放';
+        autoPlayTimer = setInterval(() => { renderStoryScene(curScene + 1); }, 4200);
+      });
+      storyTryBtn.addEventListener('click', () => {
+        stopAutoPlay();
+        const p = PRESETS[storyTryBtn.dataset.preset];
+        if (!p) return;
+        Object.assign(state, p);
+        state.step = curScene === 1 ? 1 : (curScene === 2 ? 2 : 0);
+        persistUnit();
+        renderLabA();
+        document.getElementById('stage2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 4C. Interactive Step-by-Step Guided Fill-in-the-Blank Coach
+      const COACH_PRESETS = [
+        { wA: 3, nA: 1, wB: 1, nB: 4, d: 6, unit: '個披薩' },
+        { wA: 2, nA: 0, wB: 0, nB: 3, d: 5, unit: '杯鮮奶' },
+        { wA: 4, nA: 0, wB: 1, nB: 2, d: 7, unit: '公尺緞帶' },
+        { wA: 3, nA: 2, wB: 1, nB: 5, d: 8, unit: '個大披薩' }
+      ];
+      let coachCur = Object.assign({}, COACH_PRESETS[0]);
+      let coachStep1Done = false;
+      let coachCurCounted = false;
+
+      function loadCoachProblem(prob) {
+        coachCur = Object.assign({}, prob);
+        coachStep1Done = false;
+        coachCurCounted = false;
+        const { wA, nA, wB, nB, d, unit } = coachCur;
+        document.getElementById('coachProblem').innerHTML =
+          `${fmtValHtml(wA, nA, d)} − ${fmtValHtml(wB, nB, d)} ＝ ？ <span style="font-size:0.86rem;color:var(--muted);">（${unit}）</span>`;
+        document.getElementById('coachOrigA').innerHTML = fmtValHtml(wA, nA, d);
+        document.getElementById('coachDen1').textContent = d;
+        document.getElementById('coachDen2').textContent = d;
+        document.getElementById('coachStep1Title').textContent = nA === 0
+          ? `第 1 步：整數 ${wA} 沒有分數可減！請只拆 1 個整數變假分數：`
+          : `第 1 步：分子 ${nA} 不夠減 ${nB}！請幫前面的數「借 1 整個」變身：`;
+
+        const s1 = document.getElementById('coachStep1');
+        const s2 = document.getElementById('coachStep2');
+        s1.classList.remove('passed');
+        s2.classList.add('locked');
+        s2.classList.remove('passed');
+        ['inBorrowW', 'inBorrowN', 'inAnsW', 'inAnsN'].forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('coachFb1').className = 'coach-fb';
+        document.getElementById('coachFb2').className = 'coach-fb';
+        document.getElementById('coachSubLine').innerHTML = '';
+        document.getElementById('coachStreak').textContent = `🌟 已親手算對：${state.coachSolved || 0} 題`;
+      }
+
+      document.querySelectorAll('[data-coach-preset]').forEach(btn => {
+        btn.addEventListener('click', () => loadCoachProblem(COACH_PRESETS[Number(btn.dataset.coachPreset)]));
+      });
+      document.getElementById('coachRandBtn').addEventListener('click', () => {
+        const dens = [4, 5, 6, 7, 8, 9, 10];
+        const d = dens[Math.floor(Math.random() * dens.length)];
+        const wA = 2 + Math.floor(Math.random() * 4); // 2..5
+        const nA = Math.floor(Math.random() * (d - 2)); // 0..d-3
+        const nB = (nA + 1) + Math.floor(Math.random() * (d - 1 - nA)); // strictly > nA
+        const wB = Math.floor(Math.random() * wA); // 0..wA-1 so result >= 0
+        const units = ['個披薩', '杯鮮奶', '公尺緞帶', '小時'];
+        loadCoachProblem({ wA, nA, wB, nB, d, unit: units[Math.floor(Math.random() * units.length)] });
+      });
+
+      document.getElementById('checkStep1Btn').addEventListener('click', () => {
+        const { wA, nA, wB, nB, d } = coachCur;
+        const expW = wA - 1;
+        const expN = nA + d;
+        const rawW = document.getElementById('inBorrowW').value.trim();
+        const rawN = document.getElementById('inBorrowN').value.trim();
+        const fb = document.getElementById('coachFb1');
+        if (rawW === '' || rawN === '') {
+          fb.className = 'coach-fb show hint';
+          fb.textContent = '✏️ 先把「新整數」和「新分子」兩個格子都填上數字再檢查喔！';
+          return;
+        }
+        const uw = Number(rawW), un = Number(rawN);
+        if (uw === expW && un === expN) {
+          coachStep1Done = true;
+          document.getElementById('coachStep1').classList.add('passed');
+          fb.className = 'coach-fb show ok';
+          fb.innerHTML = `🎉 太棒了！第 1 步借位完全正確（${fmtValHtml(wA, nA, d)} ＝ <strong>${fmtValHtml(expW, expN, d)}</strong>）！現在解鎖第 2 步，算出最後答案吧！`;
+          const s2 = document.getElementById('coachStep2');
+          s2.classList.remove('locked');
+          document.getElementById('coachSubLine').innerHTML = `${fmtValHtml(expW, expN, d)} − ${fmtValHtml(wB, nB, d)}`;
+          document.getElementById('inAnsW').focus();
+          return;
+        }
+        fb.className = 'coach-fb show hint';
+        if (un === nA + 10) {
+          fb.textContent = `🕵️‍♀️ 抓到經典小粗心啦！你是不是幫分子加了 10？這裡分母是 ${d}，拆 1 整個只有 ＋${d} 份（不是 ＋10），再算算看 ${nA} ＋ ${d} ＝ ？`;
+        } else if (uw === wA && un === expN) {
+          fb.textContent = `👍 分子 ${expN} 算超對！不過別忘記已經跟前面借走 1 整個了，原本的整數 ${wA} 要減 1 變成多少呢？`;
+        } else if (un === d && nA > 0) {
+          fb.textContent = `💡 拆開 1 整個有 ${d} 份沒錯，但別忘了要加上原本就有的 ${nA} 份喔（${nA} ＋ ${d} ＝ ？）！`;
+        } else {
+          fb.textContent = `💪 再試一次！記住口訣：「整數減 1（${wA} − 1 ＝ ?），分子加分母（${nA} ＋ ${d} ＝ ?）」！`;
+        }
+      });
+
+      document.getElementById('checkStep2Btn').addEventListener('click', () => {
+        if (!coachStep1Done) return;
+        const { wA, nA, wB, nB, d, unit } = coachCur;
+        const effW = wA - 1, effN = nA + d;
+        const expW = effW - wB, expN = effN - nB;
+        const rawW = document.getElementById('inAnsW').value.trim();
+        const rawN = document.getElementById('inAnsN').value.trim();
+        const fb = document.getElementById('coachFb2');
+        if (rawN === '' || (expW > 0 && rawW === '')) {
+          fb.className = 'coach-fb show hint';
+          fb.textContent = '✏️ 記得把答案的整數和分子都填好喔！';
+          return;
+        }
+        const uw = rawW === '' ? 0 : Number(rawW);
+        const un = Number(rawN);
+        if (uw === expW && un === expN) {
+          document.getElementById('coachStep2').classList.add('passed');
+          if (!coachCurCounted) {
+            coachCurCounted = true;
+            state.coachSolved = (state.coachSolved || 0) + 1;
+            persistUnit();
+            document.getElementById('coachStreak').textContent = `🌟 已親手算對：${state.coachSolved} 題`;
+          }
+          fb.className = 'coach-fb show ok';
+          fb.innerHTML = `🏆 <strong>答對滿分！！</strong> ${fmtValHtml(wA, nA, d)} − ${fmtValHtml(wB, nB, d)} ＝ <strong>${fmtValHtml(expW, expN, d)} ${unit}</strong>！你已經完全掌握分數減法借位了，點「🎲 隨機出新題」再挑戰一題吧！`;
+          return;
+        }
+        fb.className = 'coach-fb show hint';
+        if (un === nB - nA) {
+          fb.textContent = `🕵️‍♀️ 小心喔！不能用原本的 ${nB} − ${nA} 倒著減，要用第 1 步借完的新分子 ${effN} − ${nB} ＝ ？`;
+        } else if (uw === wA - wB) {
+          fb.textContent = `💡 整數差一點點！別忘記前面已經借走 1 整個變成 ${effW} 了，所以整數是 ${effW} − ${wB} ＝ ？`;
+        } else {
+          fb.textContent = `💪 再算算看：整數 ${effW} − ${wB} ＝ ？，分子 ${effN} − ${nB} ＝ ？`;
+        }
+      });
+
       // 5. Lab B: Fraction x Integer
       const MUL_DENS = [3, 4, 5, 6, 8];
       const mulChain = document.getElementById('mulChain');
@@ -1972,6 +2578,9 @@
         state = JSON.parse(JSON.stringify(defaultUnit));
         document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
         applyMasked(false, false);
+        stopAutoPlay();
+        renderStoryScene(0);
+        loadCoachProblem(COACH_PRESETS[0]);
         updateProgressUI();
         renderLabA();
         renderLabB();
@@ -2081,6 +2690,8 @@
       askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
 
       // Init
+      renderStoryScene(0);
+      loadCoachProblem(COACH_PRESETS[0]);
       applyTheme(prefs.theme || 'light', false);
       applyFilter(prefs.examFilter || 'all', false);
       applyMasked(Boolean(state.masked), false);
