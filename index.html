@@ -1527,7 +1527,7 @@
 2. **設計 3 大生活場景並生成寫實圖**：呼叫 `image-generator` → `read_file` 目視驗收 → 存入 `assets/<短名>-realworld.jpg`。
 3. **撰寫單檔互動教材**：檔名 `<科目>-<英文短名>.html`（含 4 關進度條、3 生活場景圖卡、雙模式以上互動魔法台、必背口訣遮字自測、`<details class="deep-dive">` 白話小教室、避雷區、6 題單題＋1 組素養題組、深淺主題與 `localStorage` 持久化、以及「💬 問 Gemini 老師」抽屜）。
 4. **同步更新 `index.html`**：依台灣 108 課綱年級與學期順序插入單元卡、更新該科單元數與 `data-unit-key`。
-5. **語法、資源與流暢度檢查**：確認圖片存在、以 `node` 驗證 HTML 內所有 `<script>` 零語法錯誤，並在瀏覽器實測畫面、互動與效能。
+5. **語法、資源與畫面檢查**：確認圖片存在且逐片清點無誤、以 `node` 驗證 HTML 內所有 `<script>` 零語法錯誤，並在瀏覽器實測正常畫面與互動流程（**本教材專案一律免跑 4 倍 CPU 限流 FPS 壓測**）。
 6. **呼叫小四試讀夥伴（`study-buddy`）檢核**：檢查語氣、字數、有無超綱詞彙與小 bug，並立即修正。
 7. **自動 Git Commit**：驗證無誤後執行 `git add -A` 與 `git commit -m "feat: 新增<年級科目><單元>互動教材"`（不自動 push）。
 
@@ -1628,9 +1628,9 @@ elementary/
   - 基礎單元：`<科目>-<單元英文短名>.html`（例：`math-fractions.html`）。
   - 進階挑戰版（選擇性，僅針對易卡關重點單元）：`<科目>-<單元英文短名>-plus.html`。
   - 每次新增或更新單元時，**同步更新根目錄 `index.html`**（依 108 課綱年級與學期順序排版），並同步更新 `index.html` 內的 Markdown 文件閱讀器（若 `METHODOLOGY.md` 或 `AGENTS.md` 有更新，一併更新其內嵌離線快照）。
-- **單檔自包含與 60fps 流暢度**：
+- **單檔自包含與流暢度（本專案免跑 4 倍 CPU 限流壓測）**：
   - 純 HTML / CSS / SVG / JS，無外部 CDN 依賴，離線雙擊即可跑，電腦、iPad 與手機觸控都順手。
-  - 動畫嚴格遵守高效渲染原則：只用 `transform` 與 `opacity` 驅動過渡、不在移動中的 SVG 節點掛載即時 `<filter>`、互動圖表採事件驅動重繪（不空轉迴圈），確保 iPad Safari 與筆電都能穩定 60fps。
+  - 開發時維持高效渲染原則（以 `transform` 與 `opacity` 驅動過渡、不在移動中的 SVG 節點掛載即時 `<filter>`、互動圖表採事件驅動重繪），但**本教材專案一律不再執行「4 倍 CPU 限流（4x CPU Throttling）」幀率壓測**，只需確認語法、圖片與正常瀏覽器互動畫面無誤即可。
 - **深／淺色主題與 `localStorage` 持久化**：
   - 共用偏好 Key：`el_prefs_v1`（同步 `{ theme, examFilter, viewMode }`）。
   - 總目錄 Key：`el_index_v1`（同步科目篩選）。
