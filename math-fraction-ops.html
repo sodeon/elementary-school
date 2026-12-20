@@ -848,7 +848,7 @@
         height: auto;
         min-height: 100dvh;
         overflow: visible;
-        padding: 44px 6px 76px;
+        padding: 46px 6px 14px;
         gap: 8px;
         justify-content: flex-start;
       }
@@ -867,9 +867,29 @@
       .align-math-cell { font-size: 0.96rem; padding: 6px 9px; }
       .aha-wrap { align-items: flex-start; }
       .wiz-opts, .wiz-opts.cols-3, .grid-3 { grid-template-columns: 1fr; }
-      .wiz-footer { height: auto; flex-wrap: wrap; padding: 2px 2px 8px; }
+      .wiz-footer { height: auto; flex-wrap: wrap; padding: 2px 2px 6px; }
       .kbd-mini { display: none; }
-      .ask-fab { right: 10px; bottom: 12px; padding: 8px 13px; font-size: 0.8rem; }
+      .ask-fab {
+        top: 6px;
+        right: 8px;
+        bottom: auto;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
+      }
+      .ask-fab .ask-fab-label { display: none; }
+      .ask-drawer {
+        top: 46px;
+        right: 8px;
+        bottom: auto;
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 60px);
+      }
     }
     @media (min-width: 760px) and (max-height: 610px) {
       html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
@@ -1156,7 +1176,7 @@
   </div>
 
   <!-- Always-Available Bottom-Right Ask Gemini FAB & Drawer -->
-  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜" title="問 Gemini 老師">💬<span class="ask-fab-label"> 問 Gemini 老師</span></button>
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
