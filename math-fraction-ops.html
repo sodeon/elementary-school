@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>" />
-  <title>小四數學｜從零慢慢學會分數加減與借位</title>
+  <title>小四數學｜分數加減與借位（全螢幕沉浸精靈）</title>
   <script>
     (function () {
       try {
         const raw = localStorage.getItem('el_prefs_v1');
         if (raw) {
-          const prefs = JSON.parse(raw);
-          if (prefs && (prefs.theme === 'dark' || prefs.theme === 'light')) {
-            document.documentElement.setAttribute('data-theme', prefs.theme);
+          const p = JSON.parse(raw);
+          if (p && (p.theme === 'dark' || p.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', p.theme);
           }
         }
       } catch (e) {}
@@ -20,14 +20,15 @@
   </script>
   <style>
     :root {
-      --bg: #fdf9fc;
+      --bg: #fff9fd;
+      --rail-bg: #fff3fa;
       --card: #ffffff;
-      --ink: #231942;
-      --muted: #5e548e;
-      --line: #ede4f5;
+      --ink: #271b3d;
+      --muted: #6b5a8a;
+      --line: #eddcf6;
       --primary: #db2777;
       --primary-2: #7c3aed;
-      --primary-soft: #fce7f3;
+      --primary-soft: #fdf2f8;
       --violet-soft: #f3e8ff;
       --ok: #15803d;
       --ok-bg: #dcfce7;
@@ -35,79 +36,32 @@
       --warm: #b45309;
       --warm-bg: #fef3c7;
       --warm-border: #fcd34d;
-      --radius: 20px;
       --shadow: 0 8px 26px rgba(124, 58, 237, 0.08);
+      --img-h: clamp(235px, calc(100dvh - 412px), 420px);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.68;
-      padding-bottom: 78px;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Ultra-Slim Non-Sticky Top Bar (Direct into Scenario!) */
-    .topbar {
-      background: rgba(253, 249, 252, 0.96);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 7px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .back-link {
-      text-decoration: none;
-      color: var(--primary-2);
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--violet-soft);
-      border: 1.5px solid #ddd6fe;
-    }
-    .top-title {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .theme-btn {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .container { max-width: 980px; margin: 0 auto; padding: 10px 14px 0; }
-
-    /* Standard Math Fraction Display */
+    /* Fraction & Mixed Number Typography (100% Taiwan 108 Standard) */
     .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
       margin: 0 3px;
-      line-height: 1.05;
+      line-height: 1.04;
       font-weight: 900;
     }
     .frac .n { padding: 0 4px 2px; border-bottom: 2px solid currentColor; font-size: 0.92em; }
@@ -115,71 +69,257 @@
     .mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-weight: 900; }
     .mixed .w { font-size: 1.12em; }
 
-    /* DIRECT-INTO-SCENARIO STORYBOOK THEATER (Zero Hero, Zero Meta/Legend Bar, Zero Loop-Pill Bar!) */
-    .story-theater {
-      border: 1.5px solid #fbcfe8;
-      border-radius: 20px;
+    /* ============================================================
+       APP SHELL: Left Scenario Sidebar + Full-Viewport Wizard Stage
+       Pressing first ArrowRight enters TRUE IMMERSION MODE!
+       ============================================================ */
+    .app-shell {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
       overflow: hidden;
-      background: var(--card);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      scroll-margin-top: 8px;
+      position: relative;
     }
-    .st-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+
+    /* Left Scenario Sidebar (Hides completely in Immersion Mode!) */
+    .side-rail {
+      width: 236px;
+      flex-shrink: 0;
+      height: 100dvh;
+      background: var(--rail-bg);
+      border-right: 1.5px solid var(--line);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, padding 0.28s ease, border-color 0.22s ease;
+    }
+    body.immersion .side-rail {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      opacity: 0;
+      border-right-color: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rail-top { display: flex; flex-direction: column; gap: 9px; }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      padding: 8px 10px;
-      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
-      border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 720px) { .st-tabs { grid-template-columns: repeat(2, 1fr); } }
-    .st-tab {
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--primary-2);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      white-space: nowrap;
+    }
+    .back-link:hover { opacity: 0.88; }
+    .theme-btn {
       border: 1.5px solid var(--line);
       background: var(--card);
-      color: var(--muted);
-      padding: 6px 6px;
-      border-radius: 11px;
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
-      text-align: center;
-      line-height: 1.25;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
     }
-    .st-tab:hover { border-color: var(--primary); color: var(--primary); }
-    .st-tab.active {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.24);
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .unit-badge {
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+    }
+    .unit-badge h1 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .unit-badge p {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    /* HUGE Unobstructed Illustration (Supports smooth GPU opacity Before -> After crossfade!) */
-    .st-stage {
-      background: linear-gradient(180deg, #fdf6fa 0%, #f8f4ff 100%);
+    .rail-group-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--muted);
+      padding: 2px 6px 0;
+      letter-spacing: 0.03em;
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-item {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .rail-item:hover { background: var(--card); border-color: var(--line); }
+    .rail-item.active {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.24);
+    }
+    .rail-item .rail-check { font-size: 0.76rem; opacity: 0.85; }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .rail-util-btn {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rail-util-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .rail-util-btn.gemini-rail {
+      background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 100%);
+      border-color: #d8b4fe;
+      color: var(--primary-2);
+    }
+    .rail-util-btn.reset-rail { color: var(--muted); font-size: 0.74rem; }
+
+    /* Whisper-Quiet Immersion Escape Pill (Only visible during Immersion Mode) */
+    .exit-immersion-btn {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 60;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, border-color 0.15s, color 0.15s;
+    }
+    body.immersion .exit-immersion-btn {
+      opacity: 0.7;
+      pointer-events: auto;
+    }
+    body.immersion .exit-immersion-btn:hover,
+    body.immersion .exit-immersion-btn:focus-visible {
+      opacity: 1;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ============================================================
+       MAIN WIZARD STAGE: 100dvh, ZERO Vertical Scroll!
+       ============================================================ */
+    .wizard-main {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
+      padding: 12px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
+    }
+
+    .wizard-inner {
+      width: 100%;
+      max-width: 920px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* ---- MODE A: STORYBOOK VIEW (PIXEL-LOCKED IMAGE SLOT!) ---- */
+    .story-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-view.hidden { display: none; }
+
+    /* LOCKED HEIGHT IMAGE SLOT: NEVER resizes across Beat 1/2/3 OR Immersion toggle! */
+    .img-stage-slot {
+      height: var(--img-h);
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fdf6fa 0%, #f8f4ff 100%);
+      border: 1.5px solid #fbcfe8;
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
     .st-stage-frame {
       position: relative;
-      display: inline-flex;
-      justify-content: center;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      display: flex;
       align-items: center;
-      max-width: 100%;
+      justify-content: center;
     }
-    .st-stage img {
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      max-height: min(46vh, 420px);
+    .st-stage-frame img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
     }
-    .st-stage img.st-img-after {
+    .st-stage-frame img.st-img-after {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -188,31 +328,35 @@
       pointer-events: none;
       transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .st-stage img.st-img-after.show { opacity: 1; }
-    .st-stage-frame.anim-scene-in { animation: stFadePop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .st-stage-frame img.st-img-after.show { opacity: 1; }
+    .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-    /* Compact Stage Area Below Picture */
-    .st-body {
-      padding: 10px 14px 11px;
+    /* Scenario Info Deck below the Locked Illustration (Safety auto-scroll only on ultra-short windows) */
+    .info-deck {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: flex-start;
+      overflow-y: auto;
     }
 
     .hl-a { background: #fce7f3; color: #9d174d; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-b { background: #ede9fe; color: #5b21b6; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-c { background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
 
-    /* Beat 1: Pure Big-Avatar Natural Dialogue */
+    /* Beat 1: Big-Avatar Natural Dialogue */
     .chat-card {
-      border-radius: 16px;
-      padding: 11px 14px;
+      border-radius: 18px;
+      padding: 13px 16px;
       background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%);
       border: 2px solid #fbcfe8;
-      animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .chat-list { display: flex; flex-direction: column; gap: 9px; }
-    .chat-row { display: flex; align-items: center; gap: 12px; animation: chatIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .chat-row { display: flex; align-items: center; gap: 13px; animation: chatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .chat-row.speaker-qing, .chat-row.speaker-mew, .chat-row.speaker-rayquaza { flex-direction: row-reverse; }
     .chat-avatar-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; }
     .chat-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; box-shadow: 0 3px 9px rgba(219, 39, 119, 0.18); background: #fff; }
@@ -223,10 +367,10 @@
       border: 2px solid #f9a8d4;
       border-radius: 16px;
       border-top-left-radius: 4px;
-      padding: 10px 14px;
+      padding: 11px 15px;
       font-size: 1.06rem;
       font-weight: 700;
-      line-height: 1.62;
+      line-height: 1.6;
       color: var(--ink);
     }
     .speaker-qing .chat-avatar { border-color: #14b8a6; }
@@ -239,18 +383,19 @@
     .speaker-rayquaza .chat-name { background: #dcfce7; color: #15803d; }
     .speaker-rayquaza .chat-bubble { border-color: #4ade80; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0fdf4; }
 
-    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK (Left: Life <-> Right: Math Translation + Integrated Calculation Below!) */
+    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK */
     .unified-box {
-      border-radius: 16px;
-      padding: 9px 12px;
+      border-radius: 17px;
+      padding: 8px 12px;
       background: linear-gradient(135deg, #fffafd 0%, #f5f3ff 100%);
       border: 2px solid #d8b4fe;
-      animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .align-rows { display: flex; flex-direction: column; gap: 5px; }
+    .align-rows { display: flex; flex-direction: column; gap: 4px; }
     .align-row {
       display: grid;
-      grid-template-columns: 1.38fr 40px 1fr;
+      grid-template-columns: 1.38fr 38px 1fr;
       gap: 6px;
       align-items: center;
     }
@@ -260,25 +405,25 @@
       gap: 8px;
       background: #ffffff;
       border: 1.8px solid #f9a8d4;
-      border-radius: 11px;
-      padding: 5px 10px;
-      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 0.91rem;
       font-weight: 800;
-      line-height: 1.36;
+      line-height: 1.32;
       color: var(--ink);
     }
     .align-row.tone-b .align-life-cell { border-color: #c4b5fd; }
     .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
-    .align-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
+    .align-mini-av { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
     .align-mini-av.qing { border-color: #14b8a6; }
     .align-mini-av.rayquaza { border-color: #16a34a; }
     .align-conn {
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: #8b5cf6;
       white-space: nowrap;
-      animation: alignArrowPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: alignArrowPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: var(--dly, 0ms);
     }
     .align-math-cell {
@@ -288,40 +433,39 @@
       gap: 5px;
       background: #ffffff;
       border: 1.8px solid #f472b6;
-      border-radius: 11px;
-      padding: 5px 10px;
-      font-size: 1.02rem;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 1rem;
       font-weight: 900;
       color: #9d174d;
-      animation: alignSlideRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: alignSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: var(--dly, 0ms);
     }
     .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
     .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
 
     .why-strip {
-      margin-top: 6px;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.85);
+      margin-top: 5px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.88);
       border: 1.5px dashed #a78bfa;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      line-height: 1.44;
+      line-height: 1.4;
       color: #3b2667;
     }
 
-    /* Integrated Math Calculation + Back-to-Picture INSIDE the EXACT SAME unified box (Beat 3) */
     .calc-inline {
-      margin-top: 6px;
-      padding: 7px 11px;
-      border-radius: 12px;
+      margin-top: 5px;
+      padding: 6px 11px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
       border: 2px solid #4ade80;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      animation: cardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      gap: 3px;
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .calc-eq-row {
       display: flex;
@@ -333,7 +477,7 @@
       color: var(--ink);
     }
     .calc-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 900;
       padding: 2px 9px;
       border-radius: 999px;
@@ -345,148 +489,226 @@
       font-size: 0.9rem;
       font-weight: 800;
       color: #14532d;
-      line-height: 1.48;
+      line-height: 1.44;
     }
 
-    /* Compact Single-Row Control Strip */
-    .st-controls {
+    /* ---- MODE B: WIZARD CARDS VIEW (Warmups, Completion Gate, 1-per-Slide Quiz) ---- */
+    .wizard-card-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+    .wizard-card-view.hidden { display: none; }
+
+    .wiz-panel {
+      width: 100%;
+      max-width: 740px;
+      margin: auto;
+      background: var(--card);
+      border: 2px solid #e9d5ff;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wiz-panel.solved { border-color: #4ade80; background: #f0fdf4; }
+    .wiz-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      margin-bottom: 12px;
+    }
+    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-title {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wiz-prompt {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .wiz-opts.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .wiz-opt-btn {
+      border: 2px solid #d8b4fe;
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
+    }
+    .wiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+    .wiz-opt-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .wiz-opt-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .wiz-fb {
+      margin-top: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.62;
+      display: none;
+    }
+    .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
+    .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
+    .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-substep {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #86efac;
+      display: none;
+    }
+    .wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
+    .wiz-helper-row {
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-right: 64px;
     }
-    @media (max-width: 720px), (min-width: 1360px) { .st-controls { padding-right: 0; } }
-    .st-ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .beat-dots { display: inline-flex; align-items: center; gap: 5px; padding: 0 6px; }
+    .ghost-btn {
+      border: 1.5px dashed #c4b5fd;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ---- BOTTOM WIZARD FOOTER BAR (Fixed 48px, Ultra-Clean!) ---- */
+    .wiz-footer {
+      width: 100%;
+      max-width: 920px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+    }
+    .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
+    .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
     .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #e2d9f3; transition: transform 0.16s, background 0.16s; }
-    .beat-dot.on { background: var(--primary); transform: scale(1.25); }
+    .beat-dot.on { background: var(--primary); transform: scale(1.28); }
     .beat-dot.done { background: #a78bfa; }
 
     .action-pill {
       border: 1.5px solid var(--line);
       background: var(--card);
       color: var(--ink);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
     }
     .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-    .action-pill:disabled { opacity: 0.42; cursor: default; }
+    .action-pill:disabled { opacity: 0.38; cursor: default; }
+
     .next-btn {
       border: none;
       background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
       color: #fff;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(219, 39, 119, 0.24);
     }
     .next-btn.done { background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
-    .kbd-mini { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
-
-    /* Secondary Sections Below the Fold */
-    .section {
+    .next-btn.soft-skip {
       background: var(--card);
+      color: var(--muted);
       border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: none;
     }
-    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
-    .sec-head h2 { margin: 0; font-size: 1.08rem; font-weight: 900; }
-    .soft-tag { font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); }
+    .next-btn.soft-skip:hover { border-color: var(--primary); color: var(--primary); }
+    .kbd-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
 
-    .warmup-grid { display: flex; flex-direction: column; gap: 11px; }
-    .warmup-card { border-radius: 15px; padding: 13px 15px; border: 2px solid var(--line); background: #fffbfe; }
-    .warmup-card.solved { border-color: #4ade80; background: #f0fdf4; }
-    .warmup-badge { display: inline-block; font-size: 0.78rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); margin-bottom: 6px; }
-    .warmup-card.solved .warmup-badge { background: #dcfce7; color: #15803d; }
-    .warmup-prompt { font-size: 0.98rem; font-weight: 800; margin: 0 0 9px; line-height: 1.62; }
-    .warmup-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .warmup-btn {
-      border: 2px solid #d8b4fe;
+    /* ---- CLEAN MODALS (Parent Note & Clock Borrowing Story — Zero Page Scroll!) ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 44, 0.52);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(680px, 100%);
+      max-height: 86dvh;
+      overflow-y: auto;
       background: var(--card);
-      color: var(--ink);
-      padding: 8px 15px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-weight: 900;
-      cursor: pointer;
+      border: 2px solid #d8b4fe;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 22px 60px rgba(20, 12, 42, 0.34);
+      animation: cardIn 0.22s ease both;
     }
-    .warmup-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .warmup-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
-    .warmup-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
-    .warmup-fb { margin-top: 8px; padding: 8px 11px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; line-height: 1.55; display: none; }
-    .warmup-fb.show { display: block; }
-    .warmup-fb.ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok-border); }
-    .warmup-fb.try { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
-    .warmup-substep { margin-top: 11px; padding-top: 11px; border-top: 1.5px dashed #86efac; display: none; }
-    .warmup-substep.show { display: block; animation: cardIn 0.28s ease both; }
-
-    details.deep-dive { margin-top: 12px; border: 1.5px solid #ddd6fe; border-radius: 14px; background: #faf5ff; overflow: hidden; }
-    details.deep-dive summary { cursor: pointer; padding: 10px 14px; font-weight: 900; font-size: 0.92rem; color: var(--primary-2); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    details.deep-dive summary::-webkit-details-marker { display: none; }
-    details.deep-dive summary::after { content: '點我聽小故事 ▾'; font-size: 0.76rem; padding: 2px 9px; border-radius: 999px; background: var(--card); border: 1px solid #c4b5fd; }
-    details.deep-dive[open] summary::after { content: '收起來 ▴'; }
-    .deep-body { padding: 4px 16px 14px; font-size: 0.92rem; line-height: 1.72; }
-    .deep-body ul { margin: 5px 0 8px; padding-left: 20px; }
-
-    /* Default-Folded Quiz & Parent Note */
-    details.section-fold > summary {
-      list-style: none;
-      cursor: pointer;
+    .modal-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 2px;
-      user-select: none;
+      margin-bottom: 12px;
     }
-    details.section-fold > summary::-webkit-details-marker { display: none; }
-    .fold-title-wrap h2 { margin: 0; font-size: 1.04rem; font-weight: 900; color: var(--ink); }
-    .fold-pill { font-size: 0.78rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); border: 1.5px solid #c4b5fd; }
-    .quiz-fold .fold-pill { background: var(--primary-soft); color: var(--primary); border-color: #f9a8d4; }
-    details.section-fold[open] > summary .fold-pill::after { content: ' ▴'; }
-    details.section-fold:not([open]) > summary .fold-pill::after { content: ' ▾'; }
-    .fold-body { margin-top: 12px; }
-
-    .quiz-item { border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; background: #fffbfe; }
-    .quiz-q { font-size: 0.96rem; font-weight: 800; margin-bottom: 9px; line-height: 1.58; }
-    .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
-    .opt-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 11px; border-radius: 11px; font-size: 0.9rem; font-weight: 800; text-align: left; cursor: pointer; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
-    .opt-btn.wrong { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
-    .quiz-fb { display: none; margin-top: 8px; padding: 8px 11px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; line-height: 1.58; }
-    .quiz-fb.show { display: block; }
-    .quiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok-border); }
-    .quiz-fb.bad { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
-    .score-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
-    .score-text { font-weight: 900; font-size: 0.92rem; color: var(--primary-2); }
-    .mem-btn { border: 1.5px solid #c4b5fd; background: var(--violet-soft); color: var(--primary-2); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
-
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+    .modal-close {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
     .skip-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #f8fafc; font-size: 0.87rem; }
     .skip-card h3 { margin: 0 0 5px; font-size: 0.92rem; }
     .skip-card p { margin: 0 0 7px; color: var(--muted); }
     .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
+    .clock-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.78; font-size: 0.96rem; }
 
-    .save-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--line); font-size: 0.8rem; color: var(--muted); }
-    .clear-save-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-
-    /* Ask Gemini Drawer */
-    .ask-fab { position: fixed; right: 16px; bottom: 16px; z-index: 80; border: none; background: linear-gradient(135deg, #ec4899 0%, #7c3aed 100%); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 900; cursor: pointer; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.34); }
-    .ask-drawer { position: fixed; right: 16px; bottom: 68px; width: min(380px, calc(100vw - 32px)); max-height: 75vh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 90; display: none; flex-direction: column; overflow: hidden; }
+    /* Ask Gemini Drawer (Hidden in Immersion Mode unless explicitly opened from menu) */
+    .ask-drawer { position: fixed; right: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
     .ask-drawer.open { display: flex; }
     .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.92rem; }
@@ -507,38 +729,41 @@
     .ask-fallback-box.show { display: flex; }
     .ask-fallback-box textarea { width: 100%; height: 84px; font-size: 0.76rem; border-radius: 8px; padding: 6px; }
 
-    @keyframes stFadePop { from { opacity: 0.35; transform: scale(1.014); } to { opacity: 1; transform: scale(1); } }
-    @keyframes cardIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    @keyframes chatIn { from { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.985); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(16px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.84); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes stFadePop { from { opacity: 0.45; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardIn { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes chatIn { from { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.988); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
 
-    @media (max-width: 640px) {
-      .st-stage img { max-height: none; }
+    /* Graceful Responsive Fallback ONLY for narrow phones or ultra-short windows */
+    @media (max-width: 759px), (max-height: 610px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100dvh; flex-direction: column; }
+      .side-rail { width: 100%; height: auto; border-right: none; border-bottom: 1.5px solid var(--line); }
+      body.immersion .side-rail { display: none; }
+      .wizard-main { height: auto; overflow: visible; padding: 10px 12px 16px; }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
+      .img-stage-slot { height: auto; }
+      .st-stage-frame { width: 100%; height: auto; }
       .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
-      .align-conn { font-size: 0.92rem; transform: rotate(90deg); }
-      .top-title { display: none; }
-      .chat-avatar-box { width: 52px; }
-      .chat-avatar { width: 48px; height: 48px; }
-      .chat-bubble { font-size: 0.98rem; padding: 9px 11px; }
+      .align-conn { transform: rotate(90deg); }
+      .wiz-opts, .wiz-opts.cols-3, .grid-3 { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .calc-inline, .align-conn, .align-math-cell { animation: none !important; }
-      .st-stage img.st-img-after { transition: none !important; }
+      .side-rail, .st-stage-frame img.st-img-after { transition: none !important; }
+      .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .calc-inline, .align-conn, .align-math-cell, .wiz-panel { animation: none !important; }
     }
 
     /* Dark Theme */
     [data-theme="dark"] {
-      --bg: #100e1c; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
+      --bg: #100e1c; --rail-bg: #151126; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
       --primary: #f472b6; --primary-2: #a78bfa; --primary-soft: #31152c; --violet-soft: #241b40;
       --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
       --warm: #fcd34d; --warm-bg: #2e220d; --warm-border: #92400e;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.44);
     }
-    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.96); }
-    [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
-    [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
-    [data-theme="dark"] .st-stage { background: #100d1e; border-bottom-color: #2e264a; }
+    [data-theme="dark"] .img-stage-slot { background: #141024; border-color: #831843; }
+    [data-theme="dark"] .exit-immersion-btn { background: rgba(26, 22, 43, 0.88); }
     [data-theme="dark"] .hl-a { background: #4a1533; color: #fbcfe8; }
     [data-theme="dark"] .hl-b { background: #2e1d5c; color: #ddd6fe; }
     [data-theme="dark"] .hl-c { background: #452809; color: #fde68a; }
@@ -558,206 +783,143 @@
     [data-theme="dark"] .align-math-cell { border-color: #ec4899; color: #f9a8d4; }
     [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
     [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
-    [data-theme="dark"] .why-strip { background: rgba(26, 22, 43, 0.8); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .why-strip { background: rgba(26, 22, 43, 0.85); border-color: #7c3aed; color: #e9d5ff; }
     [data-theme="dark"] .calc-inline { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #16a34a; }
     [data-theme="dark"] .calc-pill { background: #452809; color: #fde68a; border-color: #b45309; }
     [data-theme="dark"] .calc-back-row { color: #bbf7d0; }
     [data-theme="dark"] .beat-dot { background: #3b265e; }
-    [data-theme="dark"] .warmup-card, [data-theme="dark"] .quiz-item, [data-theme="dark"] .skip-card { background: #141124; }
-    [data-theme="dark"] .warmup-card.solved { background: #0f291e; border-color: #166534; }
-    [data-theme="dark"] .warmup-btn.ok, [data-theme="dark"] .opt-btn.correct { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
-    [data-theme="dark"] .warmup-btn.try, [data-theme="dark"] .opt-btn.wrong { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
-    [data-theme="dark"] .warmup-fb.ok, [data-theme="dark"] .quiz-fb.ok, [data-theme="dark"] .skip-note { color: #bbf7d0; background: #0f291e; }
-    [data-theme="dark"] .warmup-fb.try, [data-theme="dark"] .quiz-fb.bad { color: #fde68a; background: #2e220d; }
-    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
-    [data-theme="dark"] .fold-pill { background: #241b40; color: #ddd6fe; border-color: #6d28d9; }
-    [data-theme="dark"] .quiz-fold .fold-pill { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
+    [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note { color: #bbf7d0; background: #0f291e; }
+    [data-theme="dark"] .wiz-fb.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .skip-card { background: #141124; }
+    [data-theme="dark"] .rail-util-btn.gemini-rail { background: #241b40; border-color: #6d28d9; color: #ddd6fe; }
   </style>
 </head>
 <body>
 
-  <!-- Slim Non-Sticky Top Bar: Direct into Story! -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="back-link" href="index.html">← 回總目錄</a>
-      <h1 class="top-title">🍕 分數加減與借位：跟著故事慢慢學</h1>
-      <button class="theme-btn" id="themeToggleBtn">🌙 星空深色</button>
+  <!-- Whisper-Quiet Corner Escape Pill (Only shown in Immersion Mode) -->
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" title="回到選單 (Esc)">☰ 選單</button>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO RAIL (Auto-hides completely when first ArrowRight enters Immersion Mode!) -->
+    <aside class="side-rail" id="sideRail" aria-label="故事與精靈選單">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回總目錄</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 深色</button>
+        </div>
+
+        <div class="unit-badge">
+          <h1>🍕 分數加減與借位</h1>
+          <p>按 → / 空白鍵 進入全沉浸學習</p>
+        </div>
+
+        <div class="rail-group-label">故事小劇場（共 5 幕）</div>
+        <nav class="rail-nav" id="railNav" aria-label="選擇劇幕或練習">
+          <button type="button" class="rail-item active" data-step="story-0"><span>🌱 1. 夢幻數披薩</span></button>
+          <button type="button" class="rail-item" data-step="story-1"><span>🌿 2. 烈空座吃鬆餅</span></button>
+          <button type="button" class="rail-item" data-step="story-2"><span>🌳 3. 披薩不夠拿？</span></button>
+          <button type="button" class="rail-item" data-step="story-3"><span>🌳 4. 借 1 個來拆開</span></button>
+          <button type="button" class="rail-item" data-step="story-4"><span>🌳 5. 分完剩多少？</span></button>
+          <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
+          <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 生活小練習（6 題）</span><span class="rail-check" id="railQuizStatus">0/6</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="openClockModalBtn">🕐 借 1 為什麼不是加 10？</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">👪 安心筆記（四年級範圍）</button>
+        <button type="button" class="rail-util-btn gemini-rail" id="askFab">💬 問 Gemini 老師</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
+      </div>
+    </aside>
+
+    <!-- [備註] 互動魔法台暫時移走，目前聚焦全螢幕零捲動繪本精靈與沉浸體驗；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE (100dvh, Non-Scrollable!) -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <!-- VIEW A: STORYBOOK VIEW (PIXEL-LOCKED ILLUSTRATION + SCENARIO INFO ONLY) -->
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="分數加減故事繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <!-- VIEW B: WIZARD CARDS (Warmup 1-3, Completion Gate, 1-per-Slide Quiz 1-6, Result) -->
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <!-- ULTRA-CLEAN BOTTOM WIZARD CONTROLS (← / Primary Next / Beat Dots / Hint) -->
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 翻譯成數學 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true">
+            <span class="beat-dot on"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 進入沉浸學習</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Clock Borrowing Analogy (Zero Page Scroll!) -->
+  <div class="modal-backdrop" id="clockModal" role="dialog" aria-modal="true" aria-label="為什麼借 1 不是加 10">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🕐 為什麼「借 1」不是加 10，而是加分母？</h2>
+        <button type="button" class="modal-close" data-close-modal="clockModal" aria-label="關閉">✕</button>
+      </div>
+      <p style="margin:0 0 8px;">想想看我們平常看時鐘的時候：</p>
+      <ul class="clock-list">
+        <li><strong>整數減法</strong>（像 31 − 14）：1 個十裡面有 <strong>10 個一</strong>，所以借 1 會多出 <strong>10</strong>。</li>
+        <li><strong>時間減法</strong>（像 2 小時 15 分 − 1 小時 30 分）：1 小時有 <strong>60 分鐘</strong>，借 1 小時會多出 <strong>60 分鐘</strong>（不是多 10 分鐘！）。</li>
+        <li><strong>披薩分數減法</strong>：1 個披薩切 <strong>4 片</strong>，借 1 個就多出 <strong>4 片</strong>；切 <strong>8 片</strong>就多出 <strong>8 片</strong>！</li>
+      </ul>
+      <p style="margin:0;font-weight:900;color:var(--primary-2);">💡 只要看「1 整個切成幾片（分母）」，借 1 個就會變出跟分母一樣多的片數！</p>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- DIRECT INTO SCENARIO: Zero Hero, Zero Legend Bar, Zero Loop-Pill Bar! -->
-    <div class="story-theater" id="storyTheater">
-      <div class="st-tabs" role="tablist" aria-label="選擇學習故事">
-        <button type="button" class="st-tab active" data-scene="0">🌱 1. 夢幻數披薩</button>
-        <button type="button" class="st-tab" data-scene="1">🌿 2. 烈空座吃鬆餅</button>
-        <button type="button" class="st-tab" data-scene="2">🌳 3. 披薩不夠拿？</button>
-        <button type="button" class="st-tab" data-scene="3">🌳 4. 借 1 個來拆開</button>
-        <button type="button" class="st-tab" data-scene="4">🌳 5. 分完剩多少？</button>
+  <!-- MODAL 2: Parent & Student Peace-of-Mind Note (Not stacked below the page!) -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="給家長和小孩的安心筆記">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>👪 給家長和小孩的安心筆記：哪些四年級先不用學？</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
       </div>
-      <div class="st-stage">
-        <div class="st-stage-frame" id="storyStageFrame">
-          <img id="storyImg" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="分數加減故事繪本圖" />
-          <img id="storyImgAfter" class="st-img-after" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="" aria-hidden="true" />
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>先不用學：異分母加減</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種分母不同要先通分的減法，是<strong>五年級</strong>才教的。</p>
+          <div class="skip-note">✅ 小四只要學會：分母相同的分數加減、整數減分數、帶分數借 1！</div>
         </div>
-      </div>
-      <div class="st-body">
-        <div id="storyStageBox"></div>
-        <div class="st-controls">
-          <div class="st-ctrl-group">
-            <button type="button" class="action-pill" id="loopPrevBtn">◀ 上一步</button>
-            <button type="button" class="next-btn" id="loopNextBtn">翻譯成數學 (→) ▶</button>
-            <span class="beat-dots" id="beatDots" aria-hidden="true">
-              <span class="beat-dot on"></span>
-              <span class="beat-dot"></span>
-              <span class="beat-dot"></span>
-            </span>
-          </div>
-          <div class="st-ctrl-group">
-            <span class="kbd-mini">⌨️ 按 → / 空白鍵 往下走</span>
-            <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
-            <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
-          </div>
+        <div class="skip-card">
+          <h3>先不用學：分數乘除分數</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數，是<strong>五下～六上</strong>才會學到的進度。</p>
+          <div class="skip-note">✅ 小四只要學會：同分母加減，以及簡單的分數乘以整數。</div>
+        </div>
+        <div class="skip-card">
+          <h3>先不用學：負分數與強制約分</h3>
+          <p>國小不會考較小的數減掉較大的數（變成負數），四年級也還沒規定答案一定要約分。</p>
+          <div class="skip-note">✅ 答案寫 <span class="frac"><span class="n">2</span><span class="d">4</span></span> 或 <span class="frac"><span class="n">1</span><span class="d">2</span></span> 都可以，先真正懂觀念最重要！</div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- [備註] 互動魔法台暫時移走，目前聚焦把「從零慢慢學會」繪本小劇場做到最直覺；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
-
-    <!-- Gentle Step-by-Step Warmup (1 easy question per station) -->
-    <section class="section" id="warmupZone">
-      <div class="sec-head">
-        <h2>✨ 剛看完故事，換你幫寶可夢試試看！（每站只要想 1 題）</h2>
-        <span class="soft-tag">不計分・猜錯也會溫柔提示</span>
-      </div>
-
-      <div class="warmup-grid">
-        <div class="warmup-card" id="wCard1">
-          <span class="warmup-badge">🌱 第 1 站小暖身：分母不動</span>
-          <p class="warmup-prompt">
-            大披薩平分成 <strong>6 片</strong>。小美盤上有 <span class="frac"><span class="n">2</span><span class="d">6</span></span> 個，夢幻盤上有 <span class="frac"><span class="n">3</span><span class="d">6</span></span> 個。兩盤合起來一共有幾個披薩？
-          </p>
-          <div class="warmup-opts">
-            <button type="button" class="warmup-btn" data-w="1" data-ans="ok"><span class="frac"><span class="n">5</span><span class="d">6</span></span> 個</button>
-            <button type="button" class="warmup-btn" data-w="1" data-ans="try"><span class="frac"><span class="n">5</span><span class="d">12</span></span> 個</button>
-          </div>
-          <div class="warmup-fb" id="wFb1"></div>
-        </div>
-
-        <div class="warmup-card" id="wCard2">
-          <span class="warmup-badge">🌿 第 2 站小暖身：先拆 1 個完整的</span>
-          <p class="warmup-prompt">
-            下午茶烤了 <strong>2 個</strong> 4 塊格子鬆餅，烈空座這次只吃掉 <span class="frac"><span class="n">1</span><span class="d">4</span></span> 個（1 塊）。小美這邊還剩幾個鬆餅？
-          </p>
-          <div class="warmup-opts">
-            <button type="button" class="warmup-btn" data-w="2" data-ans="ok"><span class="mixed"><span class="w">1</span><span class="frac"><span class="n">3</span><span class="d">4</span></span></span> 個</button>
-            <button type="button" class="warmup-btn" data-w="2" data-ans="try2"><span class="mixed"><span class="w">2</span><span class="frac"><span class="n">3</span><span class="d">4</span></span></span> 個</button>
-            <button type="button" class="warmup-btn" data-w="2" data-ans="try3"><span class="mixed"><span class="w">1</span><span class="frac"><span class="n">1</span><span class="d">4</span></span></span> 個</button>
-          </div>
-          <div class="warmup-fb" id="wFb2"></div>
-        </div>
-
-        <div class="warmup-card" id="wCard3">
-          <span class="warmup-badge">🌳 第 3 站小暖身：慢慢分兩步借 1！</span>
-          <p class="warmup-prompt">
-            桌上有 <strong><span class="mixed"><span class="w">3</span><span class="frac"><span class="n">1</span><span class="d">4</span></span></span> 個</strong>披薩（每個切 4 片），要分給朋友 <strong><span class="mixed"><span class="w">1</span><span class="frac"><span class="n">3</span><span class="d">4</span></span></span> 個</strong>。<br />
-            <strong>第 ① 小步</strong>：盤上 1 片不夠拿 3 片，把其中 1 個完整披薩拆成 4 片移過來。拆完後，<strong><span class="mixed"><span class="w">3</span><span class="frac"><span class="n">1</span><span class="d">4</span></span></span></strong> 會變成多少？
-          </p>
-          <div class="warmup-opts">
-            <button type="button" class="warmup-btn" data-w="3a" data-ans="ok"><span class="mixed"><span class="w">2</span><span class="frac"><span class="n">5</span><span class="d">4</span></span></span></button>
-            <button type="button" class="warmup-btn" data-w="3a" data-ans="ten"><span class="mixed"><span class="w">2</span><span class="frac"><span class="n">11</span><span class="d">4</span></span></span></button>
-            <button type="button" class="warmup-btn" data-w="3a" data-ans="forgot"><span class="mixed"><span class="w">3</span><span class="frac"><span class="n">5</span><span class="d">4</span></span></span></button>
-          </div>
-          <div class="warmup-fb" id="wFb3a"></div>
-
-          <div class="warmup-substep" id="wSub3b">
-            <p class="warmup-prompt" style="margin-bottom:8px;">
-              <strong>第 ② 小步（最後一步！）</strong>：現在準備好 <strong><span class="mixed"><span class="w">2</span><span class="frac"><span class="n">5</span><span class="d">4</span></span></span></strong>，分給朋友 <strong><span class="mixed"><span class="w">1</span><span class="frac"><span class="n">3</span><span class="d">4</span></span></span></strong> 後，還剩下多少？
-            </p>
-            <div class="warmup-opts">
-              <button type="button" class="warmup-btn" data-w="3b" data-ans="ok"><span class="mixed"><span class="w">1</span><span class="frac"><span class="n">2</span><span class="d">4</span></span></span> 個</button>
-              <button type="button" class="warmup-btn" data-w="3b" data-ans="try"><span class="mixed"><span class="w">2</span><span class="frac"><span class="n">2</span><span class="d">4</span></span></span> 個</button>
-            </div>
-            <div class="warmup-fb" id="wFb3b"></div>
-          </div>
-        </div>
-      </div>
-
-      <details class="deep-dive">
-        <summary>📖 還想再多聽一次：為什麼「借 1」不是加 10，而是加分母？</summary>
-        <div class="deep-body">
-          <p>想想看我們平常看時鐘的時候：</p>
-          <ul>
-            <li><strong>整數減法</strong>（像 31 − 14）：1 個十裡面有 <strong>10 個一</strong>，所以借 1 會多出 <strong>10</strong>。</li>
-            <li><strong>時間減法</strong>（像 2 小時 15 分 − 1 小時 30 分）：1 小時有 <strong>60 分鐘</strong>，借 1 小時會多出 <strong>60 分鐘</strong>（不是多 10 分鐘！）。</li>
-            <li><strong>披薩分數減法</strong>：1 個披薩切 <strong>4 片</strong>，借 1 個就多出 <strong>4 片</strong>；切 <strong>8 片</strong>就多出 <strong>8 片</strong>！</li>
-          </ul>
-          <p style="margin:0;font-weight:800;color:var(--primary-2);">💡 只要看「1 整個切成幾片（分母）」，借 1 個就會變出跟分母一樣多的片數！</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- Default-Folded Gentle Practice -->
-    <section class="section" id="stage4">
-      <details class="section-fold quiz-fold" id="quizFold">
-        <summary>
-          <div class="fold-title-wrap">
-            <h2>🌟 都看懂了嗎？想試試看的話，點我展開「6 題生活小練習」</h2>
-          </div>
-          <span class="fold-pill" id="quizFoldBadge">準備好再點我展開（0 / 6 題）</span>
-        </summary>
-        <div class="fold-body">
-          <div id="quizContainer"></div>
-          <div class="score-bar">
-            <div class="score-text" id="scoreText">目前完成：0 / 6 題（慢慢想，點選答案就會告訴你為什麼喔！）</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="back-link" href="math-fractions.html">🍰 回上一單元：等值分數＆變小數</a>
-              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新練習</button>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- Default-Folded Parent & Student Peace-of-Mind Note -->
-    <section class="section" id="skipZone">
-      <details class="section-fold" id="skipFold">
-        <summary>
-          <div class="fold-title-wrap">
-            <h2>👪 給家長和小孩的安心筆記：哪些四年級先不用學？</h2>
-          </div>
-          <span class="fold-pill">點我展開看範圍</span>
-        </summary>
-        <div class="fold-body">
-          <div class="grid-3">
-            <div class="skip-card">
-              <h3>先不用學：異分母加減</h3>
-              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種分母不同要先通分的減法，是<strong>五年級</strong>才教的。</p>
-              <div class="skip-note">✅ 小四只要學會：分母相同的分數加減、整數減分數、帶分數借 1！</div>
-            </div>
-            <div class="skip-card">
-              <h3>先不用學：分數乘除分數</h3>
-              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數，是<strong>五下～六上</strong>才會學到的進度。</p>
-              <div class="skip-note">✅ 小四只要學會：同分母加減，以及簡單的分數乘以整數。</div>
-            </div>
-            <div class="skip-card">
-              <h3>先不用學：負分數與強制約分</h3>
-              <p>國小不會考較小的數減掉較大的數（變成負數），四年級也還沒規定答案一定要約分。</p>
-              <div class="skip-note">✅ 答案寫 <span class="frac"><span class="n">2</span><span class="d">4</span></span> 或 <span class="frac"><span class="n">1</span><span class="d">2</span></span> 都可以，先真正懂觀念最重要！</div>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <div class="save-footer">
-      <span>💾 你的學習進度、深淺色主題和小練習紀錄都會自動存在這台裝置裡。</span>
-      <button type="button" class="clear-save-btn" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
-    </div>
-  </main>
-
-  <!-- Floating Ask Gemini Drawer -->
-  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
+  <!-- Ask Gemini Drawer -->
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
@@ -768,7 +930,7 @@
     </div>
     <div class="ask-body">
       <div class="ask-ctx-box">
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事幕</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的精靈畫面</label>
         <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
       </div>
       <div class="ask-quick">
@@ -823,7 +985,16 @@
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
         state.stagesTotal = 3;
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
         saveJSON(UNIT_KEY, state);
+        updateRailBadges();
       }
 
       function fracHtml(n, d) {
@@ -845,12 +1016,12 @@
       const themeBtn = document.getElementById('themeToggleBtn');
       function applyTheme(t, persist) {
         document.documentElement.setAttribute('data-theme', t);
-        themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+        themeBtn.textContent = t === 'dark' ? '☀️ 淺色' : '🌙 深色';
         if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
       }
-      themeBtn.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark', true));
+      themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
 
-      // 2. Direct-Into-Scenario 5-Scene Theater (3 Ultra-Clean Beats: Dialogue -> Side-by-Side Translation -> Integrated Calculation + Picture Check!)
+      // 2. Story Data (Exact Before -> After State Logic & Zero-Spoiler Alignment)
       const AVATARS = {
         mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
         qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
@@ -957,320 +1128,7 @@
         }
       ];
 
-      let curScene = 0;
-      let beat = 1; // 1: Dialogue, 2: Aligned Translation, 3: Integrated Calc + Picture Check (appended inside SAME unified box!)
-      let renderedSceneForBox = -1;
-      let lastShownImgUrl = '';
-      let sceneAnimRaf1 = 0;
-      let sceneAnimRaf2 = 0;
-      const stTabs = document.querySelectorAll('.st-tab');
-      const storyStageFrame = document.getElementById('storyStageFrame');
-      const storyImg = document.getElementById('storyImg');
-      const storyImgAfter = document.getElementById('storyImgAfter');
-      const storyStageBox = document.getElementById('storyStageBox');
-      const loopPrevBtn = document.getElementById('loopPrevBtn');
-      const loopNextBtn = document.getElementById('loopNextBtn');
-      const storyPrevBtn = document.getElementById('storyPrevBtn');
-      const storyNextBtn = document.getElementById('storyNextBtn');
-      const beatDots = document.querySelectorAll('#beatDots .beat-dot');
-      const storyTheaterEl = document.getElementById('storyTheater');
-
-      function scrollToTheaterTop() {
-        if (!storyTheaterEl) return;
-        requestAnimationFrame(() => {
-          const top = Math.max(0, storyTheaterEl.getBoundingClientRect().top + window.scrollY - 8);
-          window.scrollTo({ top, behavior: 'smooth' });
-        });
-      }
-
-      function buildCalcInlineHtml(sc) {
-        return `<div class="calc-inline" id="calcInlineBox">
-          <div class="calc-eq-row">
-            <span class="calc-pill">${sc.calcPill}</span>
-            <span>${sc.calcEq()}</span>
-            <span style="font-size:0.83rem;font-weight:700;color:var(--muted);">（${sc.calcNote()}）</span>
-          </div>
-          <div class="calc-back-row">${sc.back()}</div>
-        </div>`;
-      }
-
-      function renderBeat() {
-        const sc = STORY_SCENES[curScene];
-        // Smooth GPU opacity crossfade: Before image on Beats 1-2 -> After image on Beat 3 (when scene has imgAfter)
-        const showAfter = Boolean(sc.imgAfter && beat >= 3);
-        storyImgAfter.classList.toggle('show', showAfter);
-        lastShownImgUrl = showAfter ? sc.imgAfter : sc.img;
-
-        if (beat === 1) {
-          renderedSceneForBox = -1;
-          const chatsHtml = sc.chats.map((c, idx) => {
-            const av = AVATARS[c.who];
-            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 75}ms;">
-              <div class="chat-avatar-box">
-                <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
-                <span class="chat-name">${av.name}</span>
-              </div>
-              <div class="chat-bubble">${c.text}</div>
-            </div>`;
-          }).join('');
-          storyStageBox.innerHTML = `<div class="chat-card"><div class="chat-list">${chatsHtml}</div></div>`;
-        } else {
-          // Beat 2 & Beat 3 share the EXACT SAME unified DOM node — zero re-animation flicker, why-strip stays visible!
-          const existingUnified = renderedSceneForBox === curScene ? storyStageBox.querySelector('.unified-box') : null;
-          if (!existingUnified) {
-            const rowsHtml = sc.alignRows().map((r, idx) => {
-              const av = AVATARS[r.who];
-              return `<div class="align-row ${r.tone}">
-                <div class="align-life-cell">
-                  <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
-                  <span>${r.life}</span>
-                </div>
-                <div class="align-conn" style="--dly:${idx * 60}ms;">—➔</div>
-                <div class="align-math-cell" style="--dly:${idx * 60 + 35}ms;">${r.math}</div>
-              </div>`;
-            }).join('');
-
-            storyStageBox.innerHTML = `<div class="unified-box">
-              <div class="align-rows">${rowsHtml}</div>
-              <div class="why-strip">${sc.why()}</div>
-              ${beat >= 3 ? buildCalcInlineHtml(sc) : ''}
-            </div>`;
-            renderedSceneForBox = curScene;
-          } else {
-            const existingCalc = existingUnified.querySelector('#calcInlineBox');
-            if (beat >= 3 && !existingCalc) {
-              existingUnified.insertAdjacentHTML('beforeend', buildCalcInlineHtml(sc));
-            } else if (beat === 2 && existingCalc) {
-              existingCalc.remove();
-            }
-          }
-        }
-
-        beatDots.forEach((d, i) => {
-          d.classList.toggle('on', i + 1 === beat);
-          d.classList.toggle('done', i + 1 < beat);
-        });
-
-        loopPrevBtn.disabled = (curScene === 0 && beat === 1);
-        storyPrevBtn.disabled = (curScene === 0);
-        storyNextBtn.disabled = (curScene === STORY_SCENES.length - 1);
-
-        if (beat === 1) {
-          loopNextBtn.classList.remove('done');
-          loopNextBtn.textContent = '② 翻譯成數學 (→) ▶';
-        } else if (beat === 2) {
-          loopNextBtn.classList.remove('done');
-          loopNextBtn.textContent = sc.step3Btn || '③ 算一算＋看回大圖 (→) ▶';
-        } else {
-          loopNextBtn.classList.add('done');
-          loopNextBtn.textContent = curScene < STORY_SCENES.length - 1
-            ? '✅ 懂了！按 → 去下一幕 ▶'
-            : '✅ 5 幕都看懂了！往下玩 3 題小暖身 ↓';
-        }
-      }
-
-      function renderStoryScene(idx, shouldScroll, initBeat) {
-        curScene = Math.max(0, Math.min(STORY_SCENES.length - 1, idx));
-        beat = initBeat || 1;
-        renderedSceneForBox = -1;
-        const sc = STORY_SCENES[curScene];
-        const initShowAfter = Boolean(sc.imgAfter && beat >= 3);
-        const nextVisibleUrl = initShowAfter ? sc.imgAfter : sc.img;
-        const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
-
-        if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
-        if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
-        storyStageFrame.classList.remove('anim-scene-in');
-
-        // Lock opacity state instantaneously (zero flash when stepping backward into Beat 3!)
-        storyImgAfter.style.transition = 'none';
-        storyImg.src = sc.img;
-        if (sc.imgAfter) {
-          storyImgAfter.src = sc.imgAfter;
-          storyImgAfter.style.display = 'block';
-          storyImgAfter.classList.toggle('show', initShowAfter);
-        } else {
-          storyImgAfter.classList.remove('show');
-          storyImgAfter.style.display = 'none';
-        }
-        void storyImgAfter.offsetWidth;
-        storyImgAfter.style.transition = '';
-
-        // Only animate frame entrance when the visible image actually changes!
-        if (!isSameVisibleImg && lastShownImgUrl !== '') {
-          sceneAnimRaf1 = requestAnimationFrame(() => {
-            sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
-          });
-        }
-
-        stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
-        renderBeat();
-        if (shouldScroll) scrollToTheaterTop();
-      }
-
-      function stepForward() {
-        if (beat < 3) {
-          beat += 1;
-          renderBeat();
-        } else if (curScene < STORY_SCENES.length - 1) {
-          renderStoryScene(curScene + 1, true, 1);
-        } else {
-          document.getElementById('warmupZone').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-      function stepBackward() {
-        if (beat > 1) {
-          beat -= 1;
-          renderBeat();
-        } else if (curScene > 0) {
-          renderStoryScene(curScene - 1, true, 3);
-        }
-      }
-
-      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
-        const urls = new Set();
-        STORY_SCENES.forEach(s => { urls.add(s.img); if (s.imgAfter) urls.add(s.imgAfter); });
-        urls.forEach(u => {
-          const im = new Image();
-          im.decoding = 'async';
-          im.src = u;
-          if (im.decode) im.decode().catch(() => {});
-        });
-      });
-
-      stTabs.forEach(t => t.addEventListener('click', () => { renderStoryScene(Number(t.dataset.scene), true, 1); t.blur(); }));
-      storyPrevBtn.addEventListener('click', () => { renderStoryScene(curScene - 1, true, 1); storyPrevBtn.blur(); });
-      storyNextBtn.addEventListener('click', () => { renderStoryScene(curScene + 1, true, 1); storyNextBtn.blur(); });
-      loopPrevBtn.addEventListener('click', () => { stepBackward(); loopPrevBtn.blur(); });
-      loopNextBtn.addEventListener('click', () => { stepForward(); loopNextBtn.blur(); });
-
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName || '').toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
-        const drawer = document.getElementById('askDrawer');
-        if (drawer && drawer.classList.contains('open')) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          stepForward();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stepBackward();
-        } else if (e.key === ' ' || e.code === 'Space') {
-          if (tag === 'summary' || tag === 'button' || tag === 'a') return;
-          const rect = storyTheaterEl.getBoundingClientRect();
-          if (rect.bottom > 100 && rect.top < window.innerHeight - 60) {
-            e.preventDefault();
-            stepForward();
-          }
-        }
-      });
-
-      // 3. Gentle Per-Station Warmup Cards (with persistence restore!)
-      function restoreWarmups() {
-        if (state.stages[0]) {
-          document.getElementById('wCard1').classList.add('solved');
-          const b1 = document.querySelector('.warmup-btn[data-w="1"][data-ans="ok"]');
-          if (b1) b1.classList.add('ok');
-          const fb1 = document.getElementById('wFb1');
-          fb1.className = 'warmup-fb show ok';
-          fb1.innerHTML = richFrac('🎉 答對了！2 片和 3 片合起來是 5 片，每片一樣是 1/6，所以是 5/6 個！');
-        }
-        if (state.stages[1]) {
-          document.getElementById('wCard2').classList.add('solved');
-          const b2 = document.querySelector('.warmup-btn[data-w="2"][data-ans="ok"]');
-          if (b2) b2.classList.add('ok');
-          const fb2 = document.getElementById('wFb2');
-          fb2.className = 'warmup-fb show ok';
-          fb2.innerHTML = richFrac('🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，加上沒動的 1 個完整 ＝ 1又3/4 個！');
-        }
-        if (state.stages[2]) {
-          document.getElementById('wCard3').classList.add('solved');
-          const b3a = document.querySelector('.warmup-btn[data-w="3a"][data-ans="ok"]');
-          const b3b = document.querySelector('.warmup-btn[data-w="3b"][data-ans="ok"]');
-          if (b3a) b3a.classList.add('ok');
-          if (b3b) b3b.classList.add('ok');
-          const fb3a = document.getElementById('wFb3a');
-          fb3a.className = 'warmup-fb show ok';
-          fb3a.innerHTML = richFrac('🎉 完全正確！3 個拿走 1 個剩 2 個，拆出的 4 片加原本 1 片變 5 片 ➔ 2又5/4！來完成第 ② 小步吧！');
-          document.getElementById('wSub3b').classList.add('show');
-          const fb3b = document.getElementById('wFb3b');
-          fb3b.className = 'warmup-fb show ok';
-          fb3b.innerHTML = richFrac('🏆 大成功！2 − 1 ＝ 1，5 − 3 ＝ 2，答案就是 1又2/4 個！分數借位完全學會啦！');
-        }
-      }
-
-      document.querySelectorAll('.warmup-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const w = btn.dataset.w;
-          const ans = btn.dataset.ans;
-          document.querySelectorAll(`.warmup-btn[data-w="${w}"]`).forEach(b => b.classList.remove('ok', 'try'));
-
-          if (w === '1') {
-            const fb = document.getElementById('wFb1');
-            if (ans === 'ok') {
-              btn.classList.add('ok');
-              document.getElementById('wCard1').classList.add('solved');
-              fb.className = 'warmup-fb show ok';
-              fb.innerHTML = richFrac('🎉 答對了！2 片和 3 片合起來是 5 片，每片一樣是 1/6，所以是 5/6 個！');
-              state.stages[0] = true; persistUnit();
-            } else {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.textContent = '💭 小提醒：把 2 片和 3 片放一起時，披薩有變小塊成 12 片嗎？沒有喔，分母 6 不動！再試一次～';
-            }
-          } else if (w === '2') {
-            const fb = document.getElementById('wFb2');
-            if (ans === 'ok') {
-              btn.classList.add('ok');
-              document.getElementById('wCard2').classList.add('solved');
-              fb.className = 'warmup-fb show ok';
-              fb.innerHTML = richFrac('🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，加上沒動的 1 個完整 ＝ 1又3/4 個！');
-              state.stages[1] = true; persistUnit();
-            } else if (ans === 'try2') {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.innerHTML = richFrac('💭 想想看：原本只有 2 個鬆餅，吃掉 1 塊後一定比 2 個少，不會變成 2又3/4 個喔！試著把 2 拆成 1又4/4 再減 1/4～');
-            } else {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.innerHTML = richFrac('💭 這次烈空座只吃 1 塊喔！先把 2 拆成 1又4/4，4 塊吃掉 1 塊，剩下 4 − 1 ＝ 3 塊！');
-            }
-          } else if (w === '3a') {
-            const fb = document.getElementById('wFb3a');
-            if (ans === 'ok') {
-              btn.classList.add('ok');
-              fb.className = 'warmup-fb show ok';
-              fb.innerHTML = richFrac('🎉 完全正確！3 個拿走 1 個剩 2 個，拆出的 4 片加原本 1 片變 5 片 ➔ 2又5/4！來完成第 ② 小步吧！');
-              document.getElementById('wSub3b').classList.add('show');
-            } else if (ans === 'ten') {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.textContent = '💭 小心陷阱！1 個披薩只有 4 片，拆開會多出 4 片（1＋4＝5），不會變出 10 片喔！';
-            } else {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.textContent = '💭 記得已經從 3 個完整披薩裡拿 1 個去拆開了，完整的從 3 變成 2 個喔！';
-            }
-          } else if (w === '3b') {
-            const fb = document.getElementById('wFb3b');
-            if (ans === 'ok') {
-              btn.classList.add('ok');
-              document.getElementById('wCard3').classList.add('solved');
-              fb.className = 'warmup-fb show ok';
-              fb.innerHTML = richFrac('🏆 大成功！2 − 1 ＝ 1，5 − 3 ＝ 2，答案就是 1又2/4 個！分數借位完全學會啦！');
-              state.stages[2] = true; persistUnit();
-            } else {
-              btn.classList.add('try');
-              fb.className = 'warmup-fb show try';
-              fb.textContent = '💭 整數也要記得減：原本剩 2 個完整，分給朋友 1 個完整，2 − 1 ＝ 1 個！';
-            }
-          }
-        });
-      });
-
-      // 4. Default-Folded Gentle Practice (6 progressive real-life questions)
+      // 3. Quiz Data (1 question per Wizard slide!)
       const QUIZ = [
         {
           id: 'q1',
@@ -1309,84 +1167,593 @@
         },
         {
           id: 'q6',
-          q: '6. 【小小進位練習】下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個，一共吃了幾個？（提示：滿 4 塊就會湊成 1 個完整的喔！）',
+          q: '6. 【⭐ 加分挑戰・小小進位】下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個，一共吃了幾個？（提示：滿 4 塊就會湊成 1 個完整的喔！）',
           opts: ['2又6/8 個', '2又2/4 個', '3又2/4 個', '3又1/4 個'],
           ans: 2,
           exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6（2又6/4）。滿 4 塊就湊成 1 整個進位，剩 2 塊 ➔ 3又2/4 個！'
         }
       ];
 
-      function renderQuiz() {
-        const box = document.getElementById('quizContainer');
-        box.innerHTML = '';
-        QUIZ.forEach(item => {
-          const picked = state.quizPicks[item.id];
-          const answered = typeof picked === 'number';
-          const wrap = document.createElement('div');
-          wrap.className = 'quiz-item';
-          wrap.innerHTML = `
-            <div class="quiz-q">${richFrac(item.q)}</div>
-            <div class="opt-grid">
-              ${item.opts.map((opt, idx) => {
-                let cls = 'opt-btn';
-                if (answered) {
-                  if (idx === item.ans) cls += ' correct';
-                  else if (idx === picked) cls += ' wrong';
-                }
-                return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${richFrac(opt)}</button>`;
-              }).join('')}
-            </div>
-            <div class="quiz-fb ${answered ? ('show ' + (picked === item.ans ? 'ok' : 'bad')) : ''}">
-              ${answered ? richFrac((picked === item.ans ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
-            </div>
-          `;
-          box.appendChild(wrap);
+      // ============================================================
+      // WIZARD STATE MACHINE (Pure Keyboard ← / → Non-Scrollable!)
+      // ============================================================
+      // Wizard Steps:
+      //  0..14 : Story Scenes (5 scenes x 3 beats)
+      //  15..17: Warmup 1, Warmup 2, Warmup 3
+      //  18    : Quiz Gate (Gentle choice: start 6-question practice or return to menu)
+      //  19..24: Quiz Q1..Q6 (1 question per slide!)
+      //  25    : Quiz Summary
+      const TOTAL_STORY_BEATS = STORY_SCENES.length * 3; // 15
+      const WARMUP_START = TOTAL_STORY_BEATS; // 15..17
+      const QUIZ_GATE_STEP = WARMUP_START + 3; // 18
+      const QUIZ_START_STEP = QUIZ_GATE_STEP + 1; // 19..24
+      const QUIZ_END_STEP = QUIZ_START_STEP + QUIZ.length; // 25
+
+      let wizStep = 0;
+      let immersion = false;
+      let renderedStoryScene = -1;
+      let renderedUnifiedScene = -1;
+      let lastShownImgUrl = '';
+      let sceneAnimRaf1 = 0;
+      let sceneAnimRaf2 = 0;
+      let warmup3aSolved = false;
+      let warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+
+      const storyView = document.getElementById('storyView');
+      const wizardCardView = document.getElementById('wizardCardView');
+      const storyStageFrame = document.getElementById('storyStageFrame');
+      const storyImg = document.getElementById('storyImg');
+      const storyImgAfter = document.getElementById('storyImgAfter');
+      const storyStageBox = document.getElementById('storyStageBox');
+      const wizPrevBtn = document.getElementById('wizPrevBtn');
+      const wizNextBtn = document.getElementById('wizNextBtn');
+      const beatDotsEl = document.getElementById('beatDots');
+      const kbdHint = document.getElementById('kbdHint');
+      const railItems = document.querySelectorAll('.rail-item');
+      const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+
+      function setImmersion(on) {
+        immersion = Boolean(on);
+        document.body.classList.toggle('immersion', immersion);
+        if (immersion) {
+          document.getElementById('askDrawer').classList.remove('open');
+        }
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Esc 回選單' : '⌨️ 按 → 進入沉浸學習';
+      }
+
+      function updateRailBadges() {
+        const wDone = state.stages.filter(Boolean).length;
+        const wEl = document.getElementById('railWarmupStatus');
+        if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
+        let qAns = 0, qOk = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
         });
+        const qEl = document.getElementById('railQuizStatus');
+        if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
+      }
+
+      function syncRailActive() {
+        let activeKey = 'story-0';
+        if (wizStep < TOTAL_STORY_BEATS) activeKey = `story-${Math.floor(wizStep / 3)}`;
+        else if (wizStep < QUIZ_GATE_STEP) activeKey = 'warmup-0';
+        else activeKey = 'quiz-gate';
+        railItems.forEach(btn => btn.classList.toggle('active', btn.dataset.step === activeKey));
+      }
+
+      function buildCalcInlineHtml(sc) {
+        return `<div class="calc-inline" id="calcInlineBox">
+          <div class="calc-eq-row">
+            <span class="calc-pill">${sc.calcPill}</span>
+            <span>${sc.calcEq()}</span>
+            <span style="font-size:0.83rem;font-weight:700;color:var(--muted);">（${sc.calcNote()}）</span>
+          </div>
+          <div class="calc-back-row">${sc.back()}</div>
+        </div>`;
+      }
+
+      function renderDots(count, currentIndex) {
+        beatDotsEl.innerHTML = Array.from({ length: count }, (_, i) => {
+          const cls = i === currentIndex ? 'beat-dot on' : (i < currentIndex ? 'beat-dot done' : 'beat-dot');
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+
+      function renderStoryStep(sceneIdx, beat) {
+        storyView.classList.remove('hidden');
+        wizardCardView.classList.add('hidden');
+
+        const sc = STORY_SCENES[sceneIdx];
+        const showAfter = Boolean(sc.imgAfter && beat >= 3);
+        const nextVisibleUrl = showAfter ? sc.imgAfter : sc.img;
+        const sceneChanged = (renderedStoryScene !== sceneIdx);
+
+        if (sceneChanged) {
+          renderedStoryScene = sceneIdx;
+          renderedUnifiedScene = -1;
+          const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
+          if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
+          if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
+          storyStageFrame.classList.remove('anim-scene-in');
+
+          // Lock exact Before/After state instantaneously (zero backward flash!)
+          storyImgAfter.style.transition = 'none';
+          storyImg.src = sc.img;
+          if (sc.imgAfter) {
+            storyImgAfter.src = sc.imgAfter;
+            storyImgAfter.style.display = 'block';
+            storyImgAfter.classList.toggle('show', showAfter);
+          } else {
+            storyImgAfter.classList.remove('show');
+            storyImgAfter.style.display = 'none';
+          }
+          void storyImgAfter.offsetWidth;
+          storyImgAfter.style.transition = '';
+
+          if (!isSameVisibleImg && lastShownImgUrl !== '') {
+            sceneAnimRaf1 = requestAnimationFrame(() => {
+              sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
+            });
+          }
+        } else {
+          // Same scene beat step: smooth GPU opacity Before <-> After crossfade!
+          storyImgAfter.classList.toggle('show', showAfter);
+        }
+        lastShownImgUrl = nextVisibleUrl;
+
+        // Render Scenario Info Deck
+        if (beat === 1) {
+          renderedUnifiedScene = -1;
+          const chatsHtml = sc.chats.map((c, idx) => {
+            const av = AVATARS[c.who];
+            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 70}ms;">
+              <div class="chat-avatar-box">
+                <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
+                <span class="chat-name">${av.name}</span>
+              </div>
+              <div class="chat-bubble">${c.text}</div>
+            </div>`;
+          }).join('');
+          storyStageBox.innerHTML = `<div class="chat-card"><div class="chat-list">${chatsHtml}</div></div>`;
+        } else {
+          const existingUnified = renderedUnifiedScene === sceneIdx ? storyStageBox.querySelector('.unified-box') : null;
+          if (!existingUnified) {
+            const rowsHtml = sc.alignRows().map((r, idx) => {
+              const av = AVATARS[r.who];
+              return `<div class="align-row ${r.tone}">
+                <div class="align-life-cell">
+                  <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                  <span>${r.life}</span>
+                </div>
+                <div class="align-conn" style="--dly:${idx * 55}ms;">—➔</div>
+                <div class="align-math-cell" style="--dly:${idx * 55 + 30}ms;">${r.math}</div>
+              </div>`;
+            }).join('');
+            storyStageBox.innerHTML = `<div class="unified-box">
+              <div class="align-rows">${rowsHtml}</div>
+              <div class="why-strip">${sc.why()}</div>
+              ${beat >= 3 ? buildCalcInlineHtml(sc) : ''}
+            </div>`;
+            renderedUnifiedScene = sceneIdx;
+          } else {
+            const existingCalc = existingUnified.querySelector('#calcInlineBox');
+            if (beat >= 3 && !existingCalc) existingUnified.insertAdjacentHTML('beforeend', buildCalcInlineHtml(sc));
+            else if (beat === 2 && existingCalc) existingCalc.remove();
+          }
+        }
+
+        // Footer Controls
+        wizPrevBtn.disabled = (wizStep === 0 && !immersion);
+        wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+        renderDots(3, beat - 1);
+        wizNextBtn.classList.remove('soft-skip');
+
+        if (beat === 1) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = '② 翻譯成數學 (→) ▶';
+        } else if (beat === 2) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = sc.step3Btn || '③ 算一算＋看回大圖 (→) ▶';
+        } else {
+          wizNextBtn.classList.add('done');
+          wizNextBtn.textContent = sceneIdx < STORY_SCENES.length - 1
+            ? '✅ 懂了！按 → 去下一幕 ▶'
+            : '✅ 5 幕都懂了！按 → 玩小暖身 ▶';
+        }
+      }
+
+      function renderWarmupSlide(wIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const solved = state.stages[wIdx];
+        let html = '';
+
+        if (wIdx === 0) {
+          const tryMsg = warmupLastTry[0] === 'try' ? '💭 小提醒：把 2 片和 3 片放一起時，披薩有變小塊成 12 片嗎？沒有喔，分母 6 不動！再試一次～' : '';
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">✨ 小暖身 1 / 3：分母不動（不計分）</span>
+            <p class="wiz-prompt">大披薩平分成 <strong>6 片</strong>。小美盤上有 ${fracHtml(2, 6)} 個，夢幻盤上有 ${fracHtml(3, 6)} 個。兩盤合起來一共有幾個披薩？</p>
+            <div class="wiz-opts">
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>${fracHtml(5, 6)} 個</button>
+              <button type="button" class="wiz-opt-btn ${!solved && warmupLastTry[0] === 'try' ? 'try' : ''}" data-w="0" data-ans="try" ${solved ? 'disabled' : ''}>${fracHtml(5, 12)} 個</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? richFrac('🎉 答對了！2 片和 3 片合起來是 5 片，每片一樣是 1/6，所以是 5/6 個！按 → 繼續下一題～') : tryMsg}
+            </div>
+          </div>`;
+        } else if (wIdx === 1) {
+          const t = warmupLastTry[1];
+          const tryMsg = t === 'try2'
+            ? richFrac('💭 想想看：原本只有 2 個鬆餅，吃掉 1 塊後一定比 2 個少，不會變成 2又3/4 個喔！試著把 2 拆成 1又4/4 再減 1/4～')
+            : (t === 'try3' ? richFrac('💭 這次烈空座只吃 1 塊喔！先把 2 拆成 1又4/4，4 塊吃掉 1 塊，剩下 4 − 1 ＝ 3 塊！') : '');
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🌿 小暖身 2 / 3：先拆 1 個完整的（不計分）</span>
+            <p class="wiz-prompt">下午茶烤了 <strong>2 個</strong> 4 塊格子鬆餅，烈空座這次只吃掉 ${fracHtml(1, 4)} 個（1 塊）。小美這邊還剩幾個鬆餅？</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 3, 4)} 個</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>${fmtValHtml(2, 3, 4)} 個</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try3' ? 'try' : ''}" data-w="1" data-ans="try3" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 1, 4)} 個</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? richFrac('🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，加上沒動的 1 個完整 ＝ 1又3/4 個！按 → 繼續～') : tryMsg}
+            </div>
+          </div>`;
+        } else {
+          const stepADone = solved || warmup3aSolved;
+          const ta = warmupLastTry['3a'];
+          const msgA = ta === 'ten'
+            ? '💭 小心陷阱！1 個披薩只有 4 片，拆開會多出 4 片（1＋4＝5），不會變出 10 片喔！'
+            : (ta === 'forgot' ? '💭 記得已經從 3 個完整披薩裡拿 1 個去拆開了，完整的從 3 變成 2 個喔！' : '');
+          const tb = warmupLastTry['3b'];
+          const msgB = tb === 'try' ? '💭 整數也要記得減：原本剩 2 個完整，分給朋友 1 個完整，2 − 1 ＝ 1 個！' : '';
+
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🌳 小暖身 3 / 3：分兩步慢慢借 1！</span>
+            <p class="wiz-prompt" style="margin-bottom:10px;">
+              桌上有 <strong>${fmtValHtml(3, 1, 4)} 個</strong>披薩（每個切 4 片），要分給朋友 <strong>${fmtValHtml(1, 3, 4)} 個</strong>。<br />
+              <strong>第 ① 小步</strong>：盤上 1 片不夠拿 3 片，拆 1 個完整披薩移過來。拆完後 <strong>${fmtValHtml(3, 1, 4)}</strong> 會變成多少？
+            </p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${stepADone ? 'ok' : ''}" data-w="3a" data-ans="ok" ${stepADone ? 'disabled' : ''}>${fmtValHtml(2, 5, 4)}</button>
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'ten' ? 'try' : ''}" data-w="3a" data-ans="ten" ${stepADone ? 'disabled' : ''}>${fmtValHtml(2, 11, 4)}</button>
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'forgot' ? 'try' : ''}" data-w="3a" data-ans="forgot" ${stepADone ? 'disabled' : ''}>${fmtValHtml(3, 5, 4)}</button>
+            </div>
+            <div class="wiz-fb ${stepADone ? 'show ok' : (msgA ? 'show try' : '')}">
+              ${stepADone ? richFrac('🎉 完全正確！3 個拿走 1 個剩 2 個，拆出的 4 片加原本 1 片變 5 片 ➔ 2又5/4！來完成第 ② 小步吧！') : msgA}
+            </div>
+
+            <div class="wiz-substep ${stepADone ? 'show' : ''}">
+              <p class="wiz-prompt" style="margin-bottom:10px;">
+                <strong>第 ② 小步（最後一步！）</strong>：現在準備好 <strong>${fmtValHtml(2, 5, 4)}</strong>，分給朋友 <strong>${fmtValHtml(1, 3, 4)}</strong> 後，還剩下多少？
+              </p>
+              <div class="wiz-opts">
+                <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="3b" data-ans="ok" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 2, 4)} 個</button>
+                <button type="button" class="wiz-opt-btn ${!solved && tb === 'try' ? 'try' : ''}" data-w="3b" data-ans="try" ${solved ? 'disabled' : ''}>${fmtValHtml(2, 2, 4)} 個</button>
+              </div>
+              <div class="wiz-fb ${solved ? 'show ok' : (msgB ? 'show try' : '')}">
+                ${solved ? richFrac('🏆 大成功！2 − 1 ＝ 1，5 − 3 ＝ 2，答案就是 1又2/4 個！分數借位完全學會啦！') : msgB}
+              </div>
+            </div>
+
+            <div class="wiz-helper-row">
+              <button type="button" class="ghost-btn" data-open-modal="clockModal">🕐 還想聽一次：為什麼借 1 不是加 10？（時鐘小故事）</button>
+            </div>
+          </div>`;
+        }
+
+        wizardCardView.innerHTML = html;
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 上一步';
+        renderDots(3, wIdx);
+        wizNextBtn.classList.toggle('done', solved);
+        wizNextBtn.classList.toggle('soft-skip', !solved);
+        wizNextBtn.textContent = solved
+          ? (wIdx < 2 ? '🎉 下一題小暖身 (→) ▶' : '🎉 完成小暖身 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizGate() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
 
         let ansCount = 0, score = 0;
         QUIZ.forEach(q => {
           const p = state.quizPicks[q.id];
           if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
         });
-        state.quizAnswered = ansCount;
-        state.quizScore = score;
-        state.quizTotal = QUIZ.length;
-        persistUnit();
 
-        const badge = document.getElementById('quizFoldBadge');
-        if (badge) {
-          badge.textContent = ansCount === 0
-            ? `準備好再點我展開（0 / ${QUIZ.length} 題）`
-            : (score === QUIZ.length ? `🏆 全部學會 ${score} / ${QUIZ.length} 題！` : `已完成 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
-        }
-        const scoreText = document.getElementById('scoreText');
-        if (ansCount === 0) scoreText.textContent = `目前完成：0 / ${QUIZ.length} 題（慢慢想，點選答案就會告訴你為什麼喔！）`;
-        else if (score === QUIZ.length) scoreText.textContent = `🏆 太棒了！${score} / ${QUIZ.length} 題全部答對，分數加減借位完全學會啦！`;
-        else scoreText.textContent = `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！不急，有不確定隨時回上面的故事再看一遍喔！`;
+        wizardCardView.innerHTML = `<div class="wiz-panel">
+          <span class="wiz-kicker">🎉 故事與暖身大破關！</span>
+          <h2 class="wiz-title">太棒了！分數加減與借位的故事都看懂囉！</h2>
+          <p class="wiz-prompt" style="margin-bottom:8px;">
+            接下來有 <strong>6 題超生活的小練習</strong>（一次只出現 1 題、慢慢想不用急）。準備好了嗎？
+            ${ansCount > 0 ? `<br /><span style="color:var(--primary-2);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
+          </p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 6 題小練習 (→) ▶</button>
+            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／看安心筆記</button>
+            <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回小暖身';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('done', 'soft-skip');
+        wizNextBtn.textContent = '開始 6 題小練習 (→) ▶';
       }
 
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.opt-btn[data-qid]');
-        if (!btn || btn.disabled) return;
-        state.quizPicks[btn.dataset.qid] = Number(btn.dataset.idx);
-        renderQuiz();
-      });
-      document.getElementById('resetQuizBtn').addEventListener('click', () => { state.quizPicks = {}; renderQuiz(); });
+      function renderQuizSlide(qIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
 
-      // 5. Clear Save
+        const item = QUIZ[qIdx];
+        const picked = state.quizPicks[item.id];
+        const answered = typeof picked === 'number';
+        const isCorrect = answered && picked === item.ans;
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
+          <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+          <p class="wiz-prompt">${richFrac(item.q)}</p>
+          <div class="wiz-opts">
+            ${item.opts.map((opt, idx) => {
+              let cls = 'wiz-opt-btn';
+              if (answered) {
+                if (idx === item.ans) cls += ' ok';
+                else if (idx === picked) cls += ' try';
+              }
+              return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${richFrac(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
+            ${answered ? richFrac((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = qIdx === 0 ? '◀ 回準備頁' : '◀ 上一題';
+        renderDots(QUIZ.length, qIdx);
+        wizNextBtn.classList.toggle('done', answered);
+        wizNextBtn.classList.toggle('soft-skip', !answered);
+        wizNextBtn.textContent = answered
+          ? (qIdx < QUIZ.length - 1 ? '🎉 下一題 (→) ▶' : '🏆 看本次成績 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizSummary() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        const headline = score === QUIZ.length
+          ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
+          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
+          <span class="wiz-kicker">🎊 本單元練習完成</span>
+          <h2 class="wiz-title">${headline}</h2>
+          <p class="wiz-prompt">不急喔！只要記住「分母看每片多大、不夠減就拆 1 個完整的」，以後不管披薩切 4 片還是 8 片都會算！</p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn done" id="summaryRestartStoryBtn">🔁 從第 1 幕再看一次故事</button>
+            <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 題</button>
+            <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
+            <a class="back-link" href="math-fractions.html" style="padding:8px 14px;font-size:0.86rem;">🍰 回上一單元：等值分數＆變小數</a>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回第 6 題';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('soft-skip');
+        wizNextBtn.classList.add('done');
+        wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 幕 ▶';
+      }
+
+      function renderWizard() {
+        syncRailActive();
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const sceneIdx = Math.floor(wizStep / 3);
+          const beat = (wizStep % 3) + 1;
+          renderStoryStep(sceneIdx, beat);
+        } else if (wizStep < QUIZ_GATE_STEP) {
+          renderWarmupSlide(wizStep - WARMUP_START);
+        } else if (wizStep === QUIZ_GATE_STEP) {
+          renderQuizGate();
+        } else if (wizStep < QUIZ_END_STEP) {
+          renderQuizSlide(wizStep - QUIZ_START_STEP);
+        } else {
+          renderQuizSummary();
+        }
+      }
+
+      function stepForward() {
+        // FIRST RIGHT PRESS ENTERS TRUE IMMERSION MODE!
+        if (!immersion && wizStep < QUIZ_END_STEP) setImmersion(true);
+
+        if (wizStep < QUIZ_END_STEP) {
+          wizStep += 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        } else {
+          wizStep = 0;
+          renderWizard();
+        }
+      }
+
+      function stepBackward() {
+        if (wizStep > 0) {
+          wizStep -= 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        }
+      }
+
+      // Preload all 6 illustrations smoothly in idle time
+      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
+        const urls = new Set();
+        STORY_SCENES.forEach(s => { urls.add(s.img); if (s.imgAfter) urls.add(s.imgAfter); });
+        urls.forEach(u => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = u;
+          if (im.decode) im.decode().catch(() => {});
+        });
+      });
+
+      // Controls & Sidebar Navigation
+      wizNextBtn.addEventListener('click', () => { stepForward(); wizNextBtn.blur(); });
+      wizPrevBtn.addEventListener('click', () => { stepBackward(); wizPrevBtn.blur(); });
+      exitImmersionBtn.addEventListener('click', () => { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
+
+      railItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.step;
+          if (key.startsWith('story-')) wizStep = Number(key.replace('story-', '')) * 3;
+          else if (key === 'warmup-0') wizStep = WARMUP_START;
+          else if (key === 'quiz-gate') wizStep = QUIZ_GATE_STEP;
+          renderWizard();
+          btn.blur();
+        });
+      });
+
+      // Delegated clicks inside Wizard Card View (Warmups, Quiz options, Gate buttons)
+      wizardCardView.addEventListener('click', (e) => {
+        const wBtn = e.target.closest('.wiz-opt-btn[data-w]');
+        if (wBtn) {
+          const w = wBtn.dataset.w;
+          const ans = wBtn.dataset.ans;
+          if (w === '0') {
+            if (ans === 'ok') { state.stages[0] = true; warmupLastTry[0] = null; persistUnit(); }
+            else warmupLastTry[0] = ans;
+            renderWarmupSlide(0);
+          } else if (w === '1') {
+            if (ans === 'ok') { state.stages[1] = true; warmupLastTry[1] = null; persistUnit(); }
+            else warmupLastTry[1] = ans;
+            renderWarmupSlide(1);
+          } else if (w === '3a') {
+            if (ans === 'ok') { warmup3aSolved = true; warmupLastTry['3a'] = null; }
+            else warmupLastTry['3a'] = ans;
+            renderWarmupSlide(2);
+          } else if (w === '3b') {
+            if (ans === 'ok') { state.stages[2] = true; warmupLastTry['3b'] = null; persistUnit(); }
+            else warmupLastTry['3b'] = ans;
+            renderWarmupSlide(2);
+          }
+          wBtn.blur();
+          return;
+        }
+
+        const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
+        if (qBtn && !qBtn.disabled) {
+          state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          persistUnit();
+          renderWizard();
+          qBtn.blur();
+          return;
+        }
+
+        if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
+        if (e.target.closest('#gateShowMenuBtn') || e.target.closest('#summaryOpenMenuBtn')) { setImmersion(false); renderWizard(); return; }
+        if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
+          setImmersion(false);
+          document.getElementById('askDrawer').classList.add('open');
+          document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
+        if (e.target.closest('#summaryResetQuizBtn')) {
+          state.quizPicks = {};
+          persistUnit();
+          wizStep = QUIZ_START_STEP;
+          renderWizard();
+          return;
+        }
+        const modalTrig = e.target.closest('[data-open-modal]');
+        if (modalTrig) { openModal(modalTrig.dataset.openModal); modalTrig.blur(); }
+      });
+
+      // Modals (Clock Story & Parent Peace-of-Mind Note)
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      }
+      document.getElementById('openClockModalBtn').addEventListener('click', (e) => { openModal('clockModal'); e.currentTarget.blur(); });
+      document.getElementById('openSkipModalBtn').addEventListener('click', (e) => { openModal('skipModal'); e.currentTarget.blur(); });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeAllModals());
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); });
+      });
+
+      // Global Keyboard Navigation (→ / Space / ← / Esc)
+      document.addEventListener('keydown', (e) => {
+        const drawer = document.getElementById('askDrawer');
+        const hasModal = Boolean(document.querySelector('.modal-backdrop.open'));
+
+        if (e.key === 'Escape') {
+          if (hasModal) { closeAllModals(); return; }
+          if (drawer && drawer.classList.contains('open')) { drawer.classList.remove('open'); return; }
+          if (immersion) { setImmersion(false); renderWizard(); return; }
+          return;
+        }
+
+        if (hasModal) return;
+        if (drawer && drawer.classList.contains('open')) return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepForward();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBackward();
+        } else if (e.key === ' ' || e.code === 'Space') {
+          if (tag === 'button' || tag === 'a') return;
+          e.preventDefault();
+          stepForward();
+        }
+      });
+
+      // Clear Save
       document.getElementById('clearSaveBtn').addEventListener('click', () => {
         if (!confirm('確定要重設這一頁的學習紀錄和小練習嗎？（不會影響深淺色主題）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
-        document.querySelectorAll('.warmup-card').forEach(c => c.classList.remove('solved'));
-        document.querySelectorAll('.warmup-btn').forEach(b => b.classList.remove('ok', 'try'));
-        document.querySelectorAll('.warmup-fb').forEach(f => { f.className = 'warmup-fb'; f.textContent = ''; });
-        document.getElementById('wSub3b').classList.remove('show');
-        renderStoryScene(0, false, 1);
-        renderQuiz();
+        warmup3aSolved = false;
+        warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+        wizStep = 0;
+        setImmersion(false);
+        updateRailBadges();
+        renderWizard();
       });
 
-      // 6. Ask Gemini Drawer
+      // Ask Gemini Drawer
       const askFab = document.getElementById('askFab');
       const askDrawer = document.getElementById('askDrawer');
       const askCloseBtn = document.getElementById('askCloseBtn');
@@ -1395,12 +1762,23 @@
       const askFallbackBox = document.getElementById('askFallbackBox');
       const askFallbackText = document.getElementById('askFallbackText');
 
-      askFab.addEventListener('click', () => { askDrawer.classList.toggle('open'); if (askDrawer.classList.contains('open')) askInput.focus(); });
-      askCloseBtn.addEventListener('click', () => askDrawer.classList.remove('open'));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && askDrawer.classList.contains('open')) askDrawer.classList.remove('open'); });
+      askFab.addEventListener('click', () => { askDrawer.classList.toggle('open'); if (askDrawer.classList.contains('open')) askInput.focus(); else askFab.blur(); });
+      askCloseBtn.addEventListener('click', () => { askDrawer.classList.remove('open'); askCloseBtn.blur(); });
       document.querySelectorAll('.ask-quick-btn').forEach(btn => {
         btn.addEventListener('click', () => { askInput.value = btn.dataset.quick; askInput.focus(); });
       });
+
+      function describeCurrentStep() {
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const s = Math.floor(wizStep / 3);
+          const b = (wizStep % 3) + 1;
+          return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
+        }
+        if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 6 題小練習';
+        if (wizStep < QUIZ_END_STEP) return `生活小練習 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 題`;
+        return '生活小練習完成頁';
+      }
 
       function buildPrompt(userQ) {
         const lines = [
@@ -1409,9 +1787,8 @@
           ''
         ];
         if (document.getElementById('askIncLab').checked) {
-          const sc = STORY_SCENES[curScene];
-          lines.push('【我目前正在看的故事進度】');
-          lines.push(`- ${sc.title}（目前在第 ${beat} / 3 步）`);
+          lines.push('【我目前正在看的精靈畫面】');
+          lines.push(`- ${describeCurrentStep()}`);
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
@@ -1461,10 +1838,9 @@
       askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
 
       // Init
-      renderStoryScene(0, false, 1);
       applyTheme(prefs.theme || 'light', false);
-      restoreWarmups();
-      renderQuiz();
+      updateRailBadges();
+      renderWizard();
     })();
   </script>
 </body>
