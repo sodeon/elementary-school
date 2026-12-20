@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小四數學｜分數加減＆減法借位大破關（含整數倍）</title>
+  <title>小四數學｜從零慢慢學會分數加減與借位</title>
   <script>
     (function () {
       try {
-        var raw = localStorage.getItem('el_prefs_v1');
-        var prefs = raw ? JSON.parse(raw) : {};
-        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', t);
+        const raw = localStorage.getItem('el_prefs_v1');
+        if (raw) {
+          const prefs = JSON.parse(raw);
+          if (prefs && (prefs.theme === 'dark' || prefs.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', prefs.theme);
+          }
+        }
       } catch (e) {}
     })();
   </script>
@@ -20,524 +23,201 @@
       --card: #ffffff;
       --ink: #231942;
       --muted: #5e548e;
-      --line: #eadcf5;
+      --line: #ede4f5;
       --primary: #db2777;
       --primary-2: #7c3aed;
-      --primary-soft: #fdf2f8;
-      --violet-soft: #f5f3ff;
-      --must: #e11d48;
-      --must-bg: #fff1f2;
-      --must-border: #fecdd3;
-      --imp: #b45309;
-      --imp-bg: #fffbeb;
-      --imp-border: #fde68a;
-      --skip: #475569;
-      --skip-bg: #f1f5f9;
-      --skip-border: #cbd5e1;
-      --mem: #7c3aed;
-      --mem-bg: #f5f3ff;
-      --mem-border: #ddd6fe;
+      --primary-soft: #fce7f3;
+      --violet-soft: #f3e8ff;
       --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --bad: #be123c;
-      --bad-bg: #fff1f2;
-      --pink-a: #ec4899;
-      --pink-a-soft: #fce7f3;
-      --purple-b: #8b5cf6;
-      --purple-b-soft: #ede9fe;
-      --mint: #0d9488;
-      --mint-soft: #f0fdfa;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --radius: 18px;
-      --shadow: 0 6px 22px rgba(124, 58, 237, 0.08);
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --warm: #b45309;
+      --warm-bg: #fef3c7;
+      --warm-border: #fcd34d;
+      --mint: #0f766e;
+      --mint-soft: #ccfbf1;
+      --radius: 20px;
+      --shadow: 0 8px 28px rgba(124, 58, 237, 0.08);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      padding-bottom: 96px;
+      line-height: 1.72;
+      padding-bottom: 84px;
     }
 
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      line-height: 1.05;
-      margin: 0 2px;
-      font-weight: 800;
-      font-size: 0.92em;
-    }
-    .frac .n { padding: 0 4px 1px; border-bottom: 1.8px solid currentColor; }
-    .frac .d { padding: 1px 4px 0; }
-    .mixed {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      vertical-align: middle;
-      font-weight: 800;
-    }
-    .mixed .w { font-size: 1.08em; }
-
-    /* Sticky Top Nav */
+    /* Clean Non-Sticky Top Bar (Zero exam cramming clutter) */
     .topbar {
       background: rgba(253, 249, 252, 0.96);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
     .back-link {
       text-decoration: none;
-      color: var(--muted);
+      color: var(--primary-2);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
+      background: var(--violet-soft);
+      border: 1.5px solid #ddd6fe;
     }
-    .back-link:hover { border-color: var(--primary); color: var(--primary); }
-
-    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .filter-btn, .theme-btn {
-      border: 1px solid var(--line);
+    .back-link:hover { opacity: 0.9; }
+    .theme-btn {
+      border: 1.5px solid var(--line);
       background: var(--card);
-      color: var(--muted);
-      padding: 6px 12px;
+      color: var(--ink);
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
     }
-    .filter-btn:hover, .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .expand-all-btn {
-      border: 1px solid #f9a8d4;
-      background: #fdf2f8;
-      color: #be185d;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .expand-all-btn.expanded { background: #db2777; color: #fff; border-color: #db2777; }
-    .expand-all-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px 16px 0; }
 
-    /* Hero */
+    /* Warm Welcome Header */
     .hero {
-      background: linear-gradient(135deg, #e11d48 0%, #db2777 45%, #7c3aed 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 26px 24px 22px;
-      box-shadow: 0 12px 32px rgba(219, 39, 119, 0.24);
-      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff5fa 0%, #f5f0ff 55%, #ecfdf5 100%);
+      border: 1.5px solid #fbcfe8;
+      border-radius: 24px;
+      padding: 20px 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.34);
       padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary-2);
+      border: 1px solid #e9d5ff;
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3.2vw, 2rem); line-height: 1.28; }
-    .hero p { margin: 0 0 16px; color: #fdf2f8; font-size: 0.96rem; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.32rem, 3vw, 1.72rem); line-height: 1.3; }
+    .hero p { margin: 0 0 14px; color: var(--muted); font-size: 0.96rem; font-weight: 600; }
 
-    .roadmap {
+    /* 3 Gentle Stations Path */
+    .station-path {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
     }
-    .road-item {
+    @media (max-width: 720px) { .station-path { grid-template-columns: 1fr; } }
+    .station-card {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 14px;
+      align-items: center;
+      gap: 9px;
       padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--line);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
-    .road-item.done { background: rgba(16, 185, 129, 0.28); border-color: rgba(167, 243, 208, 0.65); }
-    .stage-check { width: 18px; height: 18px; accent-color: #10b981; margin-top: 2px; cursor: pointer; flex-shrink: 0; }
-    .road-title { display: block; font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
-    .road-time { display: block; font-size: 0.76rem; color: #fce7f3; margin-top: 2px; }
+    .station-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .station-card.done { background: var(--ok-bg); border-color: var(--ok-border); }
+    .station-card input[type="checkbox"] { width: 18px; height: 18px; accent-color: #16a34a; cursor: pointer; flex-shrink: 0; }
+    .station-btn-link { flex: 1; background: none; border: none; padding: 0; text-align: left; cursor: pointer; color: inherit; }
+    .station-title { display: block; font-size: 0.9rem; font-weight: 900; color: var(--ink); }
+    .station-sub { display: block; font-size: 0.77rem; font-weight: 700; color: var(--muted); margin-top: 1px; }
 
-    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; font-weight: 800; }
-    .progress-bar { flex: 1; height: 10px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fde047, #34d399); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+    .progress-bar { flex: 1; height: 9px; border-radius: 999px; background: rgba(124, 58, 237, 0.12); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #10b981); border-radius: 999px; transition: width 0.25s ease; }
 
     /* Sections */
     .section {
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .section.hidden-by-filter { display: none; }
-    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .sec-head h2 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .time-tag { font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); }
-
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
-    .badge-must { background: var(--must-bg); color: var(--must); border: 1px solid var(--must-border); }
-    .badge-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
-    .badge-skip { background: var(--skip-bg); color: var(--skip); border: 1px solid var(--skip-border); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .mini-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fffbfe; }
-    .mini-card h3 { margin: 0 0 8px; font-size: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .mini-card p { margin: 0 0 8px; font-size: 0.92rem; }
-    .mini-card p:last-child { margin-bottom: 0; }
-    .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
-    .mini-card li { margin: 4px 0; }
-
-    /* Real-World 3 Scenes */
-    .rw-figure {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #f5eef8;
-      margin-bottom: 12px;
-    }
-    .rw-figure img { width: 100%; height: auto; display: block; }
-    .rw-overlay-labels {
-      position: absolute;
-      top: 10px;
-      left: 0;
-      right: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 0 10px;
-      pointer-events: none;
-    }
-    .rw-pill {
-      justify-self: center;
-      background: rgba(35, 25, 66, 0.84);
-      color: #ffffff;
-      font-size: clamp(0.68rem, 1.5vw, 0.82rem);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(35, 25, 66, 0.25);
-    }
-    .rw-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
-      background: #fffbfe;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .rw-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
-    .rw-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--pink-a-soft); color: var(--primary); margin-bottom: 6px; }
-    .rw-tag.purple { background: var(--purple-b-soft); color: var(--primary-2); }
-    .rw-tag.mint { background: var(--mint-soft); color: var(--mint); }
-    .rw-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .try-lab-btn {
-      align-self: flex-start;
-      border: 1px solid #f472b6;
-      background: var(--card);
-      color: var(--primary);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.81rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .try-lab-btn:hover { background: var(--primary); color: #ffffff; }
-
-    /* Deep Dive Clickable Expand */
-    details.deep-dive { margin-top: 14px; border: 1px solid #e9d5ff; border-radius: 14px; background: #faf5ff; overflow: hidden; }
-    details.deep-dive[open] { border-color: #c084fc; background: var(--card); box-shadow: 0 4px 14px rgba(139, 92, 246, 0.1); }
-    details.deep-dive summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 11px 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #6d28d9;
-      background: #f5f3ff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      user-select: none;
-    }
-    details.deep-dive summary::-webkit-details-marker { display: none; }
-    details.deep-dive summary:hover { background: #ede9fe; }
-    details.deep-dive summary::after {
-      content: '點我展開 ▾';
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #7c3aed;
-      background: #ffffff;
-      border: 1px solid #ddd6fe;
-      padding: 2px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    details.deep-dive[open] summary::after { content: '收起來 ▴'; background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
-    .deep-body { padding: 14px 16px 16px; border-top: 1px solid var(--line); font-size: 0.92rem; line-height: 1.78; }
-    .deep-body h4 { margin: 12px 0 4px; font-size: 0.96rem; color: var(--ink); }
-    .deep-body h4:first-child { margin-top: 0; }
-    .deep-body p { margin: 0 0 8px; }
-    .deep-body ul, .deep-body ol { margin: 4px 0 10px; padding-left: 20px; }
-    .deep-body li { margin: 4px 0; }
-    .deep-callout { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.9rem; }
-
-    /* Lab Controls & Stepper Engine */
-    .lab-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .seg-toggle { display: inline-flex; background: #f3e8ff; padding: 4px; border-radius: 12px; gap: 4px; flex-wrap: wrap; }
-    .seg-toggle button { border: none; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
-    .seg-toggle button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(219, 39, 119, 0.28); }
-
-    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .chip-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .chip-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .chip-btn.hot { border-color: #fda4af; background: #fff1f2; color: #be123c; }
-
-    .step-banner {
-      border-radius: 16px;
-      padding: 14px 16px;
-      background: linear-gradient(135deg, #fff1f2 0%, #f5f3ff 100%);
-      border: 2px solid #fbcfe8;
-      margin-bottom: 12px;
-    }
-    .eq-headline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .eq-formula { font-size: 1.22rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .eq-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      background: var(--must-bg);
-      color: var(--must);
-      border: 1px solid var(--must-border);
-    }
-    .eq-status-pill.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
-    .eq-status-pill.imp { background: var(--imp-bg); color: var(--imp); border-color: var(--imp-border); }
-
-    .step-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .step-action-btn {
       border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
-    .step-action-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
-    .step-action-btn.active-step { background: linear-gradient(135deg, #e11d48 0%, #db2777 100%); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28); }
-    .step-action-btn.done-step { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
-    .step-explain { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 0.9rem; font-weight: 700; color: var(--ink); }
-
-    .lab-stage { border: 1px solid var(--line); border-radius: 16px; background: #fffbfe; padding: 14px; margin-bottom: 12px; }
-    .lab-stage svg { width: 100%; height: auto; display: block; }
-
-    .method-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
-    .method-box { border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--card); }
-    .method-box.m1 { border-color: #f9a8d4; background: #fff9fc; }
-    .method-box.m2 { border-color: #c4b5fd; background: #faf8ff; }
-    .method-box h4 { margin: 0 0 10px; font-size: 0.96rem; }
-    .method-line { padding: 7px 10px; border-radius: 10px; background: var(--bg); margin-bottom: 7px; font-size: 0.92rem; font-weight: 700; border-left: 3.5px solid var(--primary); }
-    .method-box.m2 .method-line { border-left-color: var(--primary-2); }
-    .method-line.final { background: var(--ok-bg); border-left-color: var(--ok); color: var(--ok); font-weight: 900; }
-
-    .ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .ctrl-panel { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
-    .ctrl-panel.panel-a { border-color: #f9a8d4; background: #fff9fc; }
-    .ctrl-panel.panel-b { border-color: #c4b5fd; background: #faf8ff; }
-    .ctrl-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 900; font-size: 0.94rem; }
-    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 0.85rem; font-weight: 700; }
-    .ctrl-row:last-child { margin-bottom: 0; }
-    .stepper { display: inline-flex; align-items: center; gap: 6px; }
-    .step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 900; font-size: 0.95rem; cursor: pointer; }
-    .step-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .val-pill { min-width: 28px; text-align: center; font-weight: 900; font-size: 0.94rem; }
-
-    .den-picker { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
-    .den-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 5px 12px; border-radius: 10px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
-    .den-btn.active { background: var(--primary-2); color: #fff; border-color: var(--primary-2); }
-
-    .mistake-card {
-      border: 1.5px dashed #fda4af;
-      border-radius: 14px;
-      padding: 13px 14px;
-      background: #fff1f2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .mistake-wrong { font-size: 0.96rem; font-weight: 900; color: #be123c; }
-    .mistake-ans { display: none; margin-top: 6px; padding: 9px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--ok-border); font-size: 0.86rem; line-height: 1.55; color: var(--ink); }
-    .mistake-ans.show { display: block; }
-    .action-pill { align-self: flex-start; border: 1.5px solid #f472b6; background: var(--card); color: var(--primary); padding: 6px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .action-pill:hover { background: var(--primary); color: #fff; }
-
-    .transform-chain {
+    .sec-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
-      border: 1px solid #e9d5ff;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
-      font-size: 1.04rem;
-      font-weight: 800;
     }
-    .t-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 5px; }
-    .t-step.result { background: #db2777; color: #fff; border-color: #db2777; font-size: 1.16rem; }
-    .t-arrow { font-size: 0.84rem; color: var(--primary-2); font-weight: 900; }
+    .sec-head h2 { margin: 0; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .soft-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+    }
 
-    /* Memory Zone */
-    .mem-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .mem-btn { border: 1px solid #c4b5fd; background: var(--mem); color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
-    .mem-btn.secondary { background: var(--card); color: var(--mem); }
-    .mem-list { display: flex; flex-direction: column; gap: 9px; }
-    .mem-row { background: var(--mem-bg); border: 1px solid var(--mem-border); border-radius: 13px; padding: 11px 13px; }
-    .mem-slogan { font-weight: 800; font-size: 0.95rem; color: #4c1d95; margin-bottom: 4px; line-height: 1.65; }
-    .mem-how { font-size: 0.83rem; color: var(--muted); }
-    .cloze { display: inline-block; min-width: 3.4em; text-align: center; padding: 1px 8px; border-radius: 8px; background: #ede9fe; color: #5b21b6; font-weight: 900; cursor: pointer; border: 1.5px solid #c4b5fd; user-select: none; }
-    .cloze.masked { background: #7c3aed; color: transparent; position: relative; }
-    .cloze.masked::after { content: '點我看'; color: #ffffff; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; }
-    .nomem-card { background: var(--ok-bg); border: 1px solid var(--ok-border); border-radius: 14px; padding: 14px 16px; }
-    .nomem-card h3 { margin: 0 0 8px; color: var(--ok); font-size: 1rem; }
-    .nomem-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: #166534; }
-    .nomem-card li { margin: 6px 0; }
+    /* Standard Math Fraction Display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.05;
+      font-weight: 900;
+    }
+    .frac .n { padding: 0 4px 2px; border-bottom: 2px solid currentColor; font-size: 0.92em; }
+    .frac .d { padding: 2px 4px 0; font-size: 0.92em; }
+    .mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-weight: 900; }
+    .mixed .w { font-size: 1.12em; }
 
-    /* Skip cards */
-    .skip-card { border: 1px solid var(--skip-border); background: var(--skip-bg); border-radius: 14px; padding: 13px 15px; }
-    .skip-card h3 { margin: 0 0 6px; font-size: 0.95rem; }
-    .skip-card p { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
-    .skip-note { font-size: 0.84rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 6px 10px; border-radius: 9px; margin-top: 6px; }
-
-    /* Quiz */
-    .quiz-item { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fffbfe; margin-bottom: 12px; }
-    .quiz-q { font-weight: 800; font-size: 0.96rem; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
-    .opt-btn { text-align: left; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 10px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .opt-btn:disabled { cursor: default; }
-    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: var(--ok); }
-    .opt-btn.wrong { background: var(--bad-bg); border-color: #f43f5e; color: var(--bad); }
-    .quiz-fb { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; }
-    .quiz-fb.show { display: block; }
-    .quiz-fb.ok { background: var(--ok-bg); color: #166534; border: 1px solid var(--ok-border); }
-    .quiz-fb.bad { background: var(--bad-bg); color: #9f1239; border: 1px solid var(--must-border); }
-
-    .story-box { background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 100%); border: 1.5px solid #fbcfe8; border-radius: 14px; padding: 15px 16px; margin: 16px 0 12px; }
-    .story-box h3 { margin: 0 0 8px; color: #be185d; font-size: 1.02rem; }
-    .score-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--violet-soft); border: 1px solid #ddd6fe; margin-top: 12px; }
-    .score-text { font-weight: 900; font-size: 1rem; color: var(--ink); }
-
-    .save-footer { margin-top: 18px; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--line); background: var(--card); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .clear-save-btn { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .clear-save-btn:hover { border-color: var(--must); color: var(--must); }
-
-    /* Ask Gemini Drawer */
-    .ask-fab { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #ffffff; border: none; border-radius: 999px; padding: 12px 18px; font-size: 0.92rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(219, 39, 119, 0.36); transition: transform 0.15s; }
-    .ask-fab:hover { transform: translateY(-2px); }
-    .ask-drawer { position: fixed; right: 18px; bottom: 76px; z-index: 95; width: min(400px, calc(100vw - 24px)); max-height: min(76vh, 580px); background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.24); display: none; flex-direction: column; overflow: hidden; }
-    .ask-drawer.open { display: flex; }
-    .ask-head { background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ask-head-title { font-weight: 800; font-size: 0.94rem; display: flex; flex-direction: column; gap: 2px; }
-    .ask-head-sub { font-size: 0.72rem; color: #fce7f3; font-weight: 600; }
-    .ask-close { background: rgba(255, 255, 255, 0.2); color: #fff; border: none; width: 28px; height: 28px; border-radius: 999px; font-weight: 900; cursor: pointer; }
-    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
-    .ask-ctx-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--primary-soft); color: var(--primary); font-weight: 700; cursor: pointer; user-select: none; }
-    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ask-quick-btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    .ask-quick-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .ask-input { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 0.89rem; line-height: 1.5; background: var(--bg); color: var(--ink); }
-    .ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ask-send-btn { flex: 1; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-    .ask-copy-only { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 9px 11px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .ask-toast { display: none; padding: 8px 10px; border-radius: 10px; background: var(--ok-bg); color: var(--ok); font-size: 0.8rem; font-weight: 700; }
-    .ask-toast.show { display: block; }
-    .ask-fallback-box { display: none; font-size: 0.76rem; }
-    .ask-fallback-box.show { display: block; }
-    .ask-fallback-box textarea { width: 100%; height: 76px; margin-top: 4px; font-size: 0.75rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 6px; }
-    .ask-history { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .ask-hist-title { font-size: 0.74rem; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
-    .ask-hist-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .ask-hist-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .ask-hist-re { border: none; background: var(--primary-soft); color: var(--primary); border-radius: 6px; padding: 3px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
-
-    /* Interactive 4-Scene Storybook Theater */
+    /* Interactive 5-Scene Gentle Ladder Storybook Theater */
     .story-theater {
       border: 1.5px solid #fbcfe8;
       border-radius: 18px;
       overflow: hidden;
       background: #fffbfe;
-      margin-bottom: 14px;
-      scroll-margin-top: 12px;
       box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
     }
     .st-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      padding: 10px 12px;
+      padding: 9px 10px;
       background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
       border-bottom: 1px solid var(--line);
     }
-    @media (max-width: 640px) { .st-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .st-tabs { grid-template-columns: repeat(2, 1fr); } }
     .st-tab {
       border: 1.5px solid var(--line);
       background: var(--card);
       color: var(--muted);
-      padding: 7px 8px;
+      padding: 7px 6px;
       border-radius: 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
+      line-height: 1.3;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .st-tab:hover { border-color: var(--primary); color: var(--primary); }
@@ -545,7 +225,7 @@
       background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.24);
     }
     .st-meta-bar {
       display: flex;
@@ -568,12 +248,7 @@
       font-size: 0.82rem;
       font-weight: 800;
     }
-    .st-who-legend {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .st-who-legend { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .who-chip {
       display: inline-flex;
       align-items: center;
@@ -587,15 +262,11 @@
       border: 2px solid #f472b6;
       box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
     }
-    .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
-    .who-chip.rayquaza { border-color: #16a34a; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.14); }
-    .who-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
+    .who-chip.qing { border-color: #14b8a6; }
+    .who-chip.mew { border-color: #f472b6; }
+    .who-chip.rayquaza { border-color: #16a34a; }
+    .who-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; display: block; }
+
     .st-stage {
       position: relative;
       background: linear-gradient(180deg, #fdf6fa 0%, #f8f4ff 100%);
@@ -608,19 +279,29 @@
     .st-stage img {
       width: 100%;
       height: auto;
-      max-height: min(49vh, 450px);
+      max-height: min(47vh, 430px);
       object-fit: contain;
       display: block;
     }
-    .st-stage img.anim-scene-in {
-      animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .st-stage img.anim-scene-in { animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .st-caption { padding: 13px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .loop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .loop-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .loop-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .st-caption {
-      padding: 13px 16px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .loop-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .loop-pill.reached { background: var(--violet-soft); border-color: #c4b5fd; color: var(--primary-2); }
+    .loop-pill.current { background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; border-color: transparent; }
+
     .kbd-hint {
       display: inline-flex;
       align-items: center;
@@ -646,12 +327,65 @@
       box-shadow: 0 1px 0 #c4b5fd;
     }
 
-    /* Inline Phrase Highlights (matching left life phrase <-> right math card) */
     .hl-a { background: #fce7f3; color: #9d174d; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-b { background: #ede9fe; color: #5b21b6; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-c { background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
 
-    /* Side-by-Side Alignment Board (Beat 2+: Life Dialogue LEFT <-> Math Translation RIGHT) */
+    .loop-stack { display: flex; flex-direction: column; gap: 10px; }
+    .loop-card {
+      border-radius: 16px;
+      padding: 12px 15px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      animation: loopCardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .loop-card.step-life { background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%); border-color: #fbcfe8; }
+    .loop-card.step-think { background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%); border-color: #93c5fd; }
+    .loop-card.step-result { background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%); border-color: #86efac; }
+    .loop-card-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+    .step-life .loop-card-head { background: #fce7f3; color: #be185d; }
+    .step-think .loop-card-head { background: #dbeafe; color: #1d4ed8; }
+    .step-result .loop-card-head { background: #dcfce7; color: #15803d; }
+
+    /* Big Avatar Chat Bubbles */
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .chat-row { display: flex; align-items: flex-start; gap: 12px; animation: chatBubbleIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-row.speaker-qing, .chat-row.speaker-mew, .chat-row.speaker-rayquaza { flex-direction: row-reverse; }
+    .chat-avatar-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; }
+    .chat-avatar { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; box-shadow: 0 4px 10px rgba(219, 39, 119, 0.2); background: #fff; }
+    .chat-name { font-size: 0.76rem; font-weight: 900; padding: 1px 8px; border-radius: 999px; background: #fce7f3; color: #be185d; white-space: nowrap; }
+    .chat-bubble {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 18px;
+      border-top-left-radius: 4px;
+      padding: 12px 15px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .speaker-qing .chat-avatar { border-color: #14b8a6; }
+    .speaker-qing .chat-name { background: #ccfbf1; color: #0f766e; }
+    .speaker-qing .chat-bubble { border-color: #5eead4; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #f0fdfa; }
+    .speaker-mew .chat-avatar { border-color: #f472b6; }
+    .speaker-mew .chat-name { background: #fce7f3; color: #be185d; }
+    .speaker-mew .chat-bubble { border-color: #f9a8d4; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #fff5fa; }
+    .speaker-rayquaza .chat-avatar { border-color: #16a34a; }
+    .speaker-rayquaza .chat-name { background: #dcfce7; color: #15803d; }
+    .speaker-rayquaza .chat-bubble { border-color: #4ade80; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #f0fdf4; }
+
+    /* Side-by-Side Alignment Board */
     .align-board {
       border-radius: 16px;
       padding: 12px 14px;
@@ -659,36 +393,17 @@
       border: 2px solid #d8b4fe;
       animation: loopCardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .align-cols-head {
+    .align-cols-head, .align-row {
       display: grid;
       grid-template-columns: 1.35fr 46px 1fr;
       gap: 8px;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-      font-weight: 900;
     }
-    .align-col-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
+    .align-cols-head { margin-bottom: 8px; font-size: 0.8rem; font-weight: 900; }
+    .align-col-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; width: fit-content; }
     .align-col-tag.life { background: #fce7f3; color: #be185d; }
     .align-col-tag.math { background: #ede9fe; color: #6d28d9; }
-    .align-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .align-row {
-      display: grid;
-      grid-template-columns: 1.35fr 46px 1fr;
-      gap: 8px;
-      align-items: center;
-    }
+    .align-rows { display: flex; flex-direction: column; gap: 7px; }
     .align-life-cell {
       display: flex;
       align-items: center;
@@ -696,32 +411,195 @@
       background: #ffffff;
       border: 2px solid #f9a8d4;
       border-radius: 13px;
-      padding: 8px 11px;
-      font-size: 0.98rem;
+      padding: 7px 11px;
+      font-size: 0.96rem;
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--ink);
     }
     .align-row.tone-b .align-life-cell { border-color: #c4b5fd; }
     .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
-    .align-mini-av {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 2px solid #ec4899;
-    }
+    .align-mini-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
     .align-mini-av.qing { border-color: #14b8a6; }
     .align-mini-av.rayquaza { border-color: #16a34a; }
-    .speaker-rayquaza { flex-direction: row-reverse; }
-    .speaker-rayquaza .chat-avatar { border-color: #16a34a; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24); }
-    .speaker-rayquaza .chat-name { background: #dcfce7; color: #15803d; }
-    .speaker-rayquaza .chat-bubble { border-color: #4ade80; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #f0fdf4; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.1); }
-    .speaker-rayquaza .chat-bubble strong { color: #15803d; }
+    .align-conn {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #8b5cf6;
+      white-space: nowrap;
+      animation: alignArrowPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-math-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 13px;
+      padding: 7px 11px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #9d174d;
+      animation: alignSlideRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
+    .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
+    .map-why-box {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px dashed #a78bfa;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.58;
+      color: #3b2667;
+    }
 
-    /* Collapsible Section Fold (Default Folded for Skip Zone & Quiz to prevent overwhelm) */
-    details.section-fold { border-radius: 16px; }
+    /* Gentle Private-Tutor 3-Second Thinking Pause (Beat 3) */
+    .think-q { font-size: 1.02rem; font-weight: 900; color: var(--ink); margin-bottom: 9px; }
+    .think-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .think-opt-btn {
+      border: 2px solid #93c5fd;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 10px 13px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.48;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .think-opt-btn:hover { transform: translateY(-1px); border-color: #3b82f6; background: #eff6ff; }
+    .think-opt-btn.picked-ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .think-opt-btn.picked-try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .think-fb {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.55;
+      display: none;
+    }
+    .think-fb.show { display: block; }
+    .think-fb.ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok-border); }
+    .think-fb.try { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
+
+    /* Beat 4 Combined Result Strip */
+    .result-eq-line { font-size: 1.08rem; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+    .result-tip-line { font-size: 0.92rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .result-back-line {
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #86efac;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #14532d;
+      line-height: 1.6;
+    }
+
+    /* Controls */
+    .loop-next-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 2px; }
+    .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .action-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .action-pill:disabled { opacity: 0.45; cursor: default; }
+    .loop-next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(219, 39, 119, 0.25);
+    }
+    .loop-next-btn.done { background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%); box-shadow: 0 5px 14px rgba(22, 163, 74, 0.24); }
+
+    /* Step-by-Step Micro-Warmup Ladder (Replaces high-school rule wall & cloze memorization) */
+    .warmup-grid { display: flex; flex-direction: column; gap: 12px; }
+    .warmup-card {
+      border-radius: 16px;
+      padding: 15px 17px;
+      border: 2px solid var(--line);
+      background: #fffbfe;
+    }
+    .warmup-card.solved { border-color: #4ade80; background: #f0fdf4; }
+    .warmup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .warmup-badge { font-size: 0.8rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); }
+    .warmup-card.solved .warmup-badge { background: #dcfce7; color: #15803d; }
+    .warmup-prompt { font-size: 1.02rem; font-weight: 800; margin: 0 0 10px; line-height: 1.65; }
+    .warmup-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .warmup-btn {
+      border: 2px solid #d8b4fe;
+      background: var(--card);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .warmup-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .warmup-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .warmup-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .warmup-fb { margin-top: 9px; padding: 9px 12px; border-radius: 11px; font-size: 0.92rem; font-weight: 800; line-height: 1.58; display: none; }
+    .warmup-fb.show { display: block; }
+    .warmup-fb.ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok-border); }
+    .warmup-fb.try { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
+    .warmup-substep {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #86efac;
+      display: none;
+    }
+    .warmup-substep.show { display: block; animation: loopCardIn 0.3s ease both; }
+
+    /* Optional Deep-Dive Story */
+    details.deep-dive {
+      margin-top: 14px;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 16px;
+      background: #faf5ff;
+      overflow: hidden;
+    }
+    details.deep-dive summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: var(--primary-2);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive summary::after { content: '點我聽小故事 ▾'; font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--card); border: 1px solid #c4b5fd; }
+    details.deep-dive[open] summary::after { content: '收起來 ▴'; }
+    .deep-body { padding: 4px 18px 16px; font-size: 0.95rem; line-height: 1.75; }
+    .deep-body ul { margin: 6px 0 10px; padding-left: 20px; }
+
+    /* Collapsible Default-Folded Quiz & Parent Peace-of-Mind Zone */
     details.section-fold > summary {
       list-style: none;
       cursor: pointer;
@@ -735,8 +613,7 @@
     }
     details.section-fold > summary::-webkit-details-marker { display: none; }
     .fold-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .fold-title-wrap h2 { margin: 0; font-size: 1.12rem; font-weight: 900; color: var(--ink); }
-    .fold-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fold-title-wrap h2 { margin: 0; font-size: 1.08rem; font-weight: 900; color: var(--ink); }
     .fold-pill {
       font-size: 0.8rem;
       font-weight: 900;
@@ -750,732 +627,296 @@
     details.section-fold[open] > summary .fold-pill::after { content: ' ▴'; }
     details.section-fold:not([open]) > summary .fold-pill::after { content: ' ▾'; }
     .fold-body { margin-top: 14px; }
-    .align-conn {
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #8b5cf6;
-      animation: alignArrowPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .align-math-cell {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: #ffffff;
-      border: 2px solid #f472b6;
-      border-radius: 13px;
-      padding: 8px 12px;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: #9d174d;
-      box-shadow: 0 3px 10px rgba(139, 92, 246, 0.08);
-      animation: alignSlideRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
-    .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
-    @keyframes alignSlideRight {
-      from { opacity: 0; transform: translate3d(20px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes alignArrowPop {
-      from { opacity: 0; transform: translate3d(-6px, 0, 0) scale(0.8); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @media (max-width: 640px) {
-      .st-stage img { max-height: none; }
-      .align-cols-head { display: none; }
-      .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
-      .align-conn { font-size: 0.95rem; transform: rotate(90deg); }
-    }
 
-    /* 4-Step Closed Loop Header & Cards */
-    .loop-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    /* Quiz Items (Inside Folded Card) */
+    .quiz-item {
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fffbfe;
     }
-    .loop-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .loop-pill {
+    .quiz-q { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; line-height: 1.6; }
+    .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
       border: 1.5px solid var(--line);
       background: var(--card);
-      color: var(--muted);
-      padding: 5px 11px;
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .opt-btn.wrong { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .quiz-fb { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 11px; font-size: 0.89rem; font-weight: 700; line-height: 1.6; }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1px solid var(--ok-border); }
+    .quiz-fb.bad { background: var(--warm-bg); color: #92400e; border: 1px solid var(--warm-border); }
+    .score-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .score-text { font-weight: 900; font-size: 0.94rem; color: var(--primary-2); }
+    .mem-btn {
+      border: 1.5px solid #c4b5fd;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
-    .loop-pill:hover { border-color: var(--primary); color: var(--primary); }
-    .loop-pill.reached {
-      background: var(--violet-soft);
-      border-color: #c4b5fd;
-      color: var(--primary-2);
-    }
-    .loop-pill.current {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
-    }
-    .loop-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .loop-card {
-      border-radius: 16px;
-      padding: 13px 16px;
-      border: 2px solid var(--line);
-      background: var(--card);
-      animation: loopCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .loop-card.step-life {
-      background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%);
-      border-color: #fbcfe8;
-    }
-    .loop-card.step-translate {
-      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
-      border-color: #c4b5fd;
-    }
-    .loop-card.step-calc {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border-color: #fcd34d;
-    }
-    .loop-card.step-back {
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
-      border-color: #86efac;
-    }
-    .loop-card-head {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .step-life .loop-card-head { background: #fce7f3; color: #be185d; }
-    .step-translate .loop-card-head { background: #ede9fe; color: #6d28d9; }
-    .step-calc .loop-card-head { background: #fef3c7; color: #b45309; }
-    .step-back .loop-card-head { background: #dcfce7; color: #15803d; }
 
-    /* Big Avatar Chat Bubbles */
-    .chat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .chat-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      animation: chatBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .chat-row.speaker-qing { flex-direction: row-reverse; }
-    .chat-avatar-box {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      width: 72px;
-    }
-    .chat-avatar {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3.5px solid #ec4899;
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.22);
-      background: #fff;
-    }
-    .speaker-qing .chat-avatar {
-      border-color: #14b8a6;
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
-    }
-    .chat-name {
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #fce7f3;
-      color: #be185d;
-      white-space: nowrap;
-    }
-    .speaker-qing .chat-name {
-      background: #ccfbf1;
-      color: #0f766e;
-    }
-    .chat-bubble {
-      position: relative;
-      flex: 1;
-      background: #ffffff;
-      border: 2px solid #f9a8d4;
-      border-radius: 18px;
-      border-top-left-radius: 4px;
-      padding: 13px 16px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.72;
-      color: var(--ink);
-      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.08);
-    }
-    .speaker-qing .chat-bubble {
-      border-color: #5eead4;
-      border-top-left-radius: 18px;
-      border-top-right-radius: 4px;
-      background: #f0fdfa;
-      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.09);
-    }
-    .chat-bubble strong { color: #be185d; }
-    .speaker-qing .chat-bubble strong { color: #0f766e; }
+    /* Parent Note Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+    .skip-card { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #f8fafc; font-size: 0.88rem; }
+    .skip-card h3 { margin: 0 0 6px; font-size: 0.94rem; }
+    .skip-card p { margin: 0 0 8px; color: var(--muted); }
+    .skip-note { padding: 7px 10px; border-radius: 10px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.83rem; }
 
-    /* Mapping & Result Rows inside Loop Cards */
-    .map-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .map-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .map-life-chip {
-      background: #fff;
-      border: 1.5px solid #f9a8d4;
-      color: #9d174d;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
-    .map-arrow {
-      color: var(--primary-2);
-      font-weight: 900;
-      font-size: 1.05rem;
-    }
-    .map-math-chip {
-      background: #fff;
-      border: 1.5px solid #a78bfa;
-      color: #5b21b6;
-      padding: 3px 11px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .map-why-box {
-      margin-top: 10px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px dashed #a78bfa;
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.68;
-      color: #3b2667;
-    }
-    .map-why-box strong { color: #6d28d9; }
-    .loop-calc-body {
-      font-size: 1.08rem;
-      font-weight: 900;
-      line-height: 1.75;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .loop-back-body {
-      font-size: 1.06rem;
-      font-weight: 800;
-      line-height: 1.7;
-      color: #14532d;
-    }
-    .loop-next-row {
+    /* Footer */
+    .save-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 2px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px dashed var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .loop-next-btn {
-      border: none;
-      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-      color: #fff;
-      padding: 10px 18px;
+    .clear-save-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.94rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Ask Gemini Floating Drawer */
+    .ask-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(219, 39, 119, 0.28);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.34);
     }
-    .loop-next-btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .loop-next-btn.done {
-      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
-      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.26);
+    .ask-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      width: min(390px, calc(100vw - 32px));
+      max-height: 76vh;
+      background: var(--card);
+      border: 2px solid #d8b4fe;
+      border-radius: 20px;
+      box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .st-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-    }
-    .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .ask-drawer.open { display: flex; }
+    .ask-head { padding: 12px 15px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.94rem; }
+    .ask-head-sub { font-size: 0.74rem; opacity: 0.9; font-weight: 700; }
+    .ask-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 900; }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-ctx-pill { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn { border: 1px solid #ddd6fe; background: var(--bg); color: var(--ink); padding: 5px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .ask-input { width: 100%; min-height: 76px; border: 1.5px solid #c4b5fd; border-radius: 12px; padding: 9px 11px; font-family: inherit; font-size: 0.9rem; background: var(--bg); color: var(--ink); resize: vertical; }
+    .ask-actions { display: flex; gap: 8px; }
+    .ask-send-btn { flex: 1; border: none; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; padding: 9px 12px; border-radius: 12px; font-weight: 900; font-size: 0.86rem; cursor: pointer; }
+    .ask-copy-only { border: 1.5px solid #c4b5fd; background: var(--card); color: var(--primary-2); padding: 9px 12px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .ask-toast { display: none; font-size: 0.8rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 7px 10px; border-radius: 10px; }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+    .ask-fallback-box.show { display: flex; }
+    .ask-fallback-box textarea { width: 100%; height: 90px; font-size: 0.78rem; border-radius: 8px; padding: 6px; }
 
-    /* 60fps Compositor-Only Keyframes (transform & opacity ONLY) */
-    @keyframes stFadePop {
-      from { opacity: 0.35; transform: scale(1.018); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes loopCardIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes chatBubbleIn {
-      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes nbRowIn {
-      from { opacity: 0; transform: translate3d(-10px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes svgSliceBurst {
-      0% { opacity: 0.55; transform: translate3d(0, 0, 0) scale(0.9); }
-      60% { opacity: 1; transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(1.04); }
-      100% { opacity: 1; transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(1); }
-    }
-    @keyframes svgTakeAway {
-      0% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 0.25; transform: translate3d(10px, -12px, 0) scale(0.88); }
-    }
-    @keyframes svgBarPop {
-      0% { opacity: 0.35; transform: translate3d(0, -10px, 0) scale(0.9); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes svgCarryCelebrate {
-      0% { opacity: 0.5; transform: scale(0.88); }
-      60% { opacity: 1; transform: scale(1.04); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes svgCrossIn {
-      0% { opacity: 0; transform: scale(0.5); }
-      100% { opacity: 0.92; transform: scale(1); }
-    }
-    .anim-split-slice {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgSliceBurst 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .anim-bar-pop {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgBarPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .anim-take-away {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgTakeAway 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .anim-carry-pop {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgCarryCelebrate 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .anim-cross-in {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgCrossIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-    }
-    .nb-row.active-row, .nb-row.done-row {
-      animation: nbRowIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @media (max-width: 560px) {
-      .chat-avatar-box { width: 58px; }
-      .chat-avatar { width: 54px; height: 54px; }
-      .chat-bubble { font-size: 1rem; padding: 11px 13px; }
+    /* Animations (transform & opacity only) */
+    @keyframes stFadePop { from { opacity: 0.35; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
+    @keyframes loopCardIn { from { opacity: 0; transform: translate3d(0, 9px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes chatBubbleIn { from { opacity: 0; transform: translate3d(0, 7px, 0) scale(0.98); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(18px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-6px, 0, 0) scale(0.82); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+
+    @media (max-width: 640px) {
+      .st-stage img { max-height: none; }
+      .align-cols-head { display: none; }
+      .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+      .align-conn { font-size: 0.95rem; transform: rotate(90deg); }
+      .chat-avatar-box { width: 54px; }
+      .chat-avatar { width: 50px; height: 50px; }
+      .chat-bubble { font-size: 0.98rem; padding: 10px 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .st-stage img.anim-scene-in, .loop-card, .chat-row,
-      .anim-split-slice, .anim-bar-pop, .anim-take-away,
-      .anim-carry-pop, .anim-cross-in, .nb-row.active-row, .nb-row.done-row {
-        animation: none !important;
-      }
+      .st-stage img.anim-scene-in, .loop-card, .chat-row, .align-conn, .align-math-cell { animation: none !important; }
     }
-
-    /* Notebook Paper Slow-Motion Calculation Board */
-    .notebook-board {
-      border: 1.5px solid #c4b5fd;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background-color: #fffdf7;
-      background-image:
-        linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-    .nb-title {
-      font-size: 0.86rem;
-      font-weight: 900;
-      color: var(--primary-2);
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .nb-lines { display: flex; flex-direction: column; gap: 8px; }
-    .nb-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid var(--line);
-      font-size: 1.02rem;
-      font-weight: 800;
-    }
-    .nb-row.active-row { border-color: #f472b6; background: #fff7fb; }
-    .nb-row.done-row { border-color: #4ade80; background: #f0fdf4; }
-    .nb-tag {
-      font-size: 0.74rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--violet-soft);
-      color: var(--primary-2);
-      white-space: nowrap;
-    }
-    .strike-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      margin: 0 3px;
-    }
-    .strike-old {
-      color: #94a3b8;
-      text-decoration: line-through;
-      text-decoration-color: #e11d48;
-      text-decoration-thickness: 2.5px;
-      font-size: 1.05em;
-    }
-    .borrow-new {
-      display: inline-block;
-      margin-left: 3px;
-      padding: 0 6px;
-      border-radius: 8px;
-      background: #e11d48;
-      color: #fff;
-      font-size: 0.92em;
-      font-weight: 900;
-      transform: translateY(-6px);
-    }
-    .borrow-add {
-      display: inline-block;
-      margin-left: 3px;
-      padding: 1px 6px;
-      border-radius: 7px;
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #f59e0b;
-      font-size: 0.78em;
-      font-weight: 900;
-    }
-    .lock-den {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--mint-soft);
-      color: var(--mint);
-      border: 1px solid #99f6e4;
-    }
-
-    /* Guided Interactive Fill-in-the-Blank Coach */
-    .coach-card {
-      border: 2px solid #f9a8d4;
-      border-radius: 18px;
-      padding: 16px 18px;
-      background: linear-gradient(135deg, #fff9fc 0%, #faf5ff 100%);
-    }
-    .coach-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .coach-streak {
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--ok-border);
-    }
-    .coach-problem {
-      font-size: 1.25rem;
-      font-weight: 900;
-      text-align: center;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      margin-bottom: 12px;
-    }
-    .coach-step {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      margin-bottom: 10px;
-    }
-    .coach-step.locked { opacity: 0.5; pointer-events: none; }
-    .coach-step.passed { border-color: #22c55e; background: var(--ok-bg); }
-    .coach-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 1.02rem;
-      font-weight: 800;
-    }
-    .coach-input {
-      width: 56px;
-      height: 38px;
-      text-align: center;
-      font-size: 1.08rem;
-      font-weight: 900;
-      border: 2px solid #c4b5fd;
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .coach-input:focus { outline: none; border-color: var(--primary); }
-    .coach-fb {
-      display: none;
-      margin-top: 9px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.55;
-    }
-    .coach-fb.show { display: block; }
-    .coach-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
-    .coach-fb.hint { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
 
     /* Dark Theme */
     [data-theme="dark"] {
       --bg: #100e1c; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
       --primary: #f472b6; --primary-2: #a78bfa; --primary-soft: #31152c; --violet-soft: #241b40;
-      --must: #fb7185; --must-bg: #351520; --must-border: #881337;
-      --imp: #fbbf24; --imp-bg: #2e220d; --imp-border: #78350f;
-      --skip: #cbd5e1; --skip-bg: #1e2438; --skip-border: #334155;
-      --mem: #c084fc; --mem-bg: #241840; --mem-border: #5b21b6;
       --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
-      --bad: #fb7185; --bad-bg: #351520;
-      --pink-a: #f472b6; --pink-a-soft: #3d1834; --purple-b: #a78bfa; --purple-b-soft: #2c1e52;
+      --warm: #fcd34d; --warm-bg: #2e220d; --warm-border: #92400e;
       --mint: #2dd4bf; --mint-soft: #112d2c; --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
     }
-    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.94); }
-    [data-theme="dark"] .mini-card, [data-theme="dark"] .rw-card, [data-theme="dark"] .lab-stage, [data-theme="dark"] .quiz-item { background: #141124; }
-    [data-theme="dark"] .ctrl-panel.panel-a, [data-theme="dark"] .method-box.m1 { background: #261428; border-color: #831843; }
-    [data-theme="dark"] .ctrl-panel.panel-b, [data-theme="dark"] .method-box.m2 { background: #1e1736; border-color: #5b21b6; }
-    [data-theme="dark"] .seg-toggle { background: #241b40; }
-    [data-theme="dark"] .step-banner { background: linear-gradient(135deg, #2d1424 0%, #21183b 100%); border-color: #831843; }
-    [data-theme="dark"] .transform-chain { background: linear-gradient(135deg, #21183b 0%, #2a142a 100%); border-color: #5b21b6; }
-    [data-theme="dark"] .chip-btn.hot { background: #3b1523; border-color: #9f1239; color: #fda4af; }
-    [data-theme="dark"] .mistake-card { background: #2c1320; border-color: #9f1239; }
-    [data-theme="dark"] .mistake-wrong { color: #fda4af; }
-    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
-    [data-theme="dark"] details.deep-dive summary { background: #241b40; color: #ddd6fe; }
-    [data-theme="dark"] details.deep-dive summary:hover { background: #2f2354; }
-    [data-theme="dark"] details.deep-dive summary::after { background: #161229; color: #c4b5fd; border-color: #6d28d9; }
-    [data-theme="dark"] .mem-slogan { color: #e9d5ff; }
-    [data-theme="dark"] .cloze { background: #3b1c69; color: #f3e8ff; border-color: #7c3aed; }
-    [data-theme="dark"] .nomem-card ul { color: #bbf7d0; }
-    [data-theme="dark"] .story-box { background: linear-gradient(135deg, #261c14 0%, #2a1427 100%); border-color: #831843; }
-    [data-theme="dark"] .story-box h3 { color: #f9a8d4; }
-    [data-theme="dark"] .quiz-fb.ok { color: #86efac; }
-    [data-theme="dark"] .quiz-fb.bad { color: #fda4af; }
-    [data-theme="dark"] .expand-all-btn { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
-    [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
+    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.96); }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg, #251328 0%, #1c1636 55%, #0f2620 100%); border-color: #831843; }
+    [data-theme="dark"] .pill, [data-theme="dark"] .station-card { background: rgba(26, 22, 43, 0.9); border-color: #3b265e; }
+    [data-theme="dark"] .station-card.done { background: #0f291e; border-color: #166534; }
     [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
     [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
     [data-theme="dark"] .st-meta-bar { background: #1b1630; border-bottom-color: #3b265e; }
-    [data-theme="dark"] .st-stage { background: #100d1e; border-bottom-color: #2e264a; }
     [data-theme="dark"] .st-badge { background: #3b265e; color: #f5f3ff; }
     [data-theme="dark"] .who-chip { background: #141124; color: #f5f3ff; }
+    [data-theme="dark"] .st-stage { background: #100d1e; border-bottom-color: #2e264a; }
     [data-theme="dark"] .kbd-hint { background: #241b40; border-color: #5b21b6; color: #ddd6fe; }
     [data-theme="dark"] .kbd-cap { background: #141124; border-color: #7c3aed; color: #f5f3ff; box-shadow: 0 1px 0 #7c3aed; }
     [data-theme="dark"] .hl-a { background: #4a1533; color: #fbcfe8; }
     [data-theme="dark"] .hl-b { background: #2e1d5c; color: #ddd6fe; }
     [data-theme="dark"] .hl-c { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
+    [data-theme="dark"] .loop-card.step-think { background: linear-gradient(135deg, #131d38 0%, #19183b 100%); border-color: #2563eb; }
+    [data-theme="dark"] .loop-card.step-result { background: linear-gradient(135deg, #0d291e 0%, #241d0f 100%); border-color: #166534; }
+    [data-theme="dark"] .step-life .loop-card-head { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .step-think .loop-card-head { background: #1e3a8a; color: #bfdbfe; }
+    [data-theme="dark"] .step-result .loop-card-head { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .chat-bubble { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
+    [data-theme="dark"] .speaker-qing .chat-bubble { background: #102627; border-color: #0f766e; }
+    [data-theme="dark"] .speaker-mew .chat-bubble { background: #261428; border-color: #be185d; }
+    [data-theme="dark"] .speaker-rayquaza .chat-bubble { background: #0d281b; border-color: #15803d; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .speaker-rayquaza .chat-name { background: #123d28; color: #86efac; }
     [data-theme="dark"] .align-board { background: linear-gradient(135deg, #211329 0%, #191536 100%); border-color: #6d28d9; }
     [data-theme="dark"] .align-col-tag.life { background: #4a1533; color: #f9a8d4; }
     [data-theme="dark"] .align-col-tag.math { background: #2e1d5c; color: #ddd6fe; }
-    [data-theme="dark"] .align-life-cell { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
+    [data-theme="dark"] .align-life-cell, [data-theme="dark"] .align-math-cell { background: #1a162b; }
+    [data-theme="dark"] .align-life-cell { border-color: #9d174d; color: #f5f3ff; }
     [data-theme="dark"] .align-row.tone-b .align-life-cell { border-color: #6d28d9; }
     [data-theme="dark"] .align-row.tone-c .align-life-cell { border-color: #b45309; }
-    [data-theme="dark"] .align-math-cell { background: #1a162b; border-color: #ec4899; color: #f9a8d4; }
+    [data-theme="dark"] .align-math-cell { border-color: #ec4899; color: #f9a8d4; }
     [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
     [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
-    [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
-    [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
-    [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
-    [data-theme="dark"] .loop-card.step-back { background: linear-gradient(135deg, #0d291e 0%, #0f2622 100%); border-color: #166534; }
-    [data-theme="dark"] .step-life .loop-card-head { background: #4a1533; color: #f9a8d4; }
-    [data-theme="dark"] .step-translate .loop-card-head { background: #2e1d5c; color: #ddd6fe; }
-    [data-theme="dark"] .step-calc .loop-card-head { background: #452809; color: #fde68a; }
-    [data-theme="dark"] .step-back .loop-card-head { background: #123d28; color: #86efac; }
-    [data-theme="dark"] .chat-bubble { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
-    [data-theme="dark"] .speaker-qing .chat-bubble { background: #102627; border-color: #0f766e; }
-    [data-theme="dark"] .chat-bubble strong { color: #f9a8d4; }
-    [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
-    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
-    [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
-    [data-theme="dark"] .speaker-rayquaza .chat-bubble { background: #0d281b; border-color: #15803d; }
-    [data-theme="dark"] .speaker-rayquaza .chat-bubble strong { color: #86efac; }
-    [data-theme="dark"] .speaker-rayquaza .chat-name { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.8); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .think-opt-btn { background: #141124; border-color: #3b82f6; color: #f5f3ff; }
+    [data-theme="dark"] .think-opt-btn.picked-ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .think-opt-btn.picked-try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] .think-fb.ok, [data-theme="dark"] .warmup-fb.ok, [data-theme="dark"] .quiz-fb.ok { color: #bbf7d0; }
+    [data-theme="dark"] .think-fb.try, [data-theme="dark"] .warmup-fb.try, [data-theme="dark"] .quiz-fb.bad { color: #fde68a; }
+    [data-theme="dark"] .result-back-line { background: #11241c; border-color: #166534; color: #bbf7d0; }
+    [data-theme="dark"] .warmup-card, [data-theme="dark"] .quiz-item, [data-theme="dark"] .skip-card { background: #141124; }
+    [data-theme="dark"] .warmup-card.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .warmup-btn.ok, [data-theme="dark"] .opt-btn.correct { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .warmup-btn.try, [data-theme="dark"] .opt-btn.wrong { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
     [data-theme="dark"] .fold-pill { background: #241b40; color: #ddd6fe; border-color: #6d28d9; }
     [data-theme="dark"] .quiz-fold .fold-pill { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
-    [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
-    [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
-    [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
-    [data-theme="dark"] .map-why-box strong { color: #c4b5fd; }
-    [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
-    [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
-    [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
-    [data-theme="dark"] .nb-row.active-row { background: #2d1428; border-color: #f472b6; }
-    [data-theme="dark"] .nb-row.done-row { background: #0f291e; border-color: #4ade80; }
-    [data-theme="dark"] .borrow-add { background: #2e220d; color: #fcd34d; border-color: #b45309; }
-    [data-theme="dark"] .lock-den { background: #112d2c; color: #2dd4bf; border-color: #0f766e; }
-    [data-theme="dark"] .coach-card { background: linear-gradient(135deg, #241428 0%, #1c1633 100%); border-color: #9d174d; }
+    [data-theme="dark"] .skip-note { background: #0f291e; color: #bbf7d0; }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
+  <!-- Clean Non-Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="back-link" href="index.html">← 回國小學習總目錄</a>
-      <div class="filter-group" role="group" aria-label="考點篩選">
-        <button class="filter-btn active" data-filter="all">全部顯示</button>
-        <button class="filter-btn" data-filter="must">🔥 只看段考必考</button>
-        <button class="filter-btn" data-filter="core">🔥+⭐ 必讀＋加分</button>
-        <button class="filter-btn" data-filter="skip">🚫 不用硬背</button>
-        <button class="expand-all-btn" id="expandAllBtn">📖 全部展開詳解</button>
-        <button class="theme-btn" id="themeToggleBtn">🌙 星空深色</button>
-      </div>
+      <button class="theme-btn" id="themeToggleBtn">🌙 星空深色</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero & 22-min Roadmap -->
+    <!-- Warm Elementary Learning Welcome -->
     <section class="hero">
       <div class="hero-meta">
-        <span class="pill">🍕 小四數學・計算專攻</span>
-        <span class="pill">🔥 減法借位一次打通</span>
-        <span class="pill">⌨️ 支援 → / 空白鍵 互動繪本小劇場</span>
+        <span class="pill">🍕 小四數學・從零慢慢學會</span>
+        <span class="pill">🐉 夢幻＆烈空座陪你學</span>
+        <span class="pill">⌨️ 按 → 或 空白鍵 一步步看</span>
       </div>
-      <h1>分數算數大破關：加減規則＆減法借位救星！</h1>
-      <p>分數減法最常卡住，是因為大家容易忘記：<strong>「就像 1 小時拆成 60 分，披薩切 4 片拆 1 個就掉出 4 片（不是 10 片）！」</strong>跟著小美和小晴的繪本故事，按 <strong>→</strong> 或 <strong>空白鍵</strong> 一步步把生活對照成數學吧！</p>
+      <h1>分數加減不害怕：從「數有幾片」慢慢學會借 1！</h1>
+      <p>不用急、也不用背公式！我們分成 <strong>3 個小站</strong>，從最簡單的數披薩開始，一步一步看懂，每走完一小站再玩 1 題輕鬆的小猜謎！</p>
 
-      <div class="roadmap" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="road-item" id="roadItem1">
-          <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
-          <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">1. 小美繪本小劇場</span>
-            <span class="road-time">8 分鐘・按 → 對照生活與數學</span>
-          </a>
+      <div class="station-path">
+        <div class="station-card" id="roadItem1">
+          <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1站完成" />
+          <button type="button" class="station-btn-link" data-jump-scene="0">
+            <span class="station-title">🌱 第 1 站：為什麼分母不動？</span>
+            <span class="station-sub">第 1 幕・夢幻來數披薩</span>
+          </button>
         </div>
-        <div class="road-item" id="roadItem2">
-          <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2關完成" />
-          <a href="#memZone" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">2. 必背 4 句口訣＆避雷</span>
-            <span class="road-time">4 分鐘・5 秒遮字自測</span>
-          </a>
+        <div class="station-card" id="roadItem2">
+          <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2站完成" />
+          <button type="button" class="station-btn-link" data-jump-scene="1">
+            <span class="station-title">🌿 第 2 站：先拆 1 個完整的！</span>
+            <span class="station-sub">第 2 幕・烈空座吃鬆餅</span>
+          </button>
         </div>
-        <div class="road-item" id="roadItem3">
-          <input type="checkbox" class="stage-check" data-stage="3" aria-label="標記第3關完成" />
-          <a href="#stage4" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">3. 減法實戰 8 題闖關</span>
-            <span class="road-time">5 分鐘・班級慶生挑戰</span>
-          </a>
+        <div class="station-card" id="roadItem3">
+          <input type="checkbox" class="stage-check" data-stage="3" aria-label="標記第3站完成" />
+          <button type="button" class="station-btn-link" data-jump-scene="2">
+            <span class="station-title">🌳 第 3 站：盤上已有散片怎麼借？</span>
+            <span class="station-sub">第 3～5 幕・小美＆小晴分披薩</span>
+          </button>
         </div>
       </div>
 
       <div class="progress-wrap">
-        <span>破關進度</span>
+        <span>慢慢學進度</span>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <span id="progressText">0 / 3 完成</span>
+        <span id="progressText">0 / 3 站完成</span>
       </div>
     </section>
 
-    <!-- STAGE 1: 4-Scene Illustrated Storybook Theater + Core Rules -->
-    <section class="section" id="stage1" data-level="must">
+    <!-- CORE: 5-Scene Gentle Ladder Storybook Theater -->
+    <section class="section" id="stage1">
       <div class="sec-head">
-        <h2>1. 🎬 小美的分數小劇場：4 幕連貫故事一次看懂減法借位！ <span class="time-tag">4 分鐘</span></h2>
-        <span class="badge badge-must">🔥 段考必考</span>
+        <h2>🎬 跟著故事一步一步學（由淺入深 5 幕）</h2>
+        <span class="soft-tag">按 → 或 空白鍵 慢慢往下看</span>
       </div>
 
       <div class="story-theater" id="storyTheater">
-        <div class="st-tabs" role="tablist" aria-label="選擇故事劇幕">
-          <button type="button" class="st-tab active" data-scene="0">第 1 幕：糟糕不夠分！</button>
-          <button type="button" class="st-tab" data-scene="1">第 2 幕：拆開借 1！</button>
-          <button type="button" class="st-tab" data-scene="2">第 3 幕：開心分完！</button>
-          <button type="button" class="st-tab" data-scene="3">第 4 幕：烈空座吃鬆餅！</button>
+        <div class="st-tabs" role="tablist" aria-label="選擇學習劇幕">
+          <button type="button" class="st-tab active" data-scene="0">🌱 1. 夢幻數披薩</button>
+          <button type="button" class="st-tab" data-scene="1">🌿 2. 烈空座吃鬆餅</button>
+          <button type="button" class="st-tab" data-scene="2">🌳 3. 披薩不夠拿？</button>
+          <button type="button" class="st-tab" data-scene="3">🌳 4. 移 4 片變 5 片</button>
+          <button type="button" class="st-tab" data-scene="4">🌳 5. 分完剩 2 片！</button>
         </div>
         <div class="st-meta-bar">
-          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
+          <span class="st-badge" id="storyBadge">🌱 第 1 站・第 1 幕 / 共 5 幕</span>
           <div class="st-who-legend" id="storyWhoLegend" aria-label="本幕登場角色"></div>
         </div>
         <div class="st-stage">
-          <img id="storyImg" src="assets/ops-story-1-start.jpg" decoding="async" alt="小美的分數故事繪本圖" />
+          <img id="storyImg" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="分數加減故事繪本圖" />
         </div>
         <div class="st-caption">
           <div class="loop-bar">
-            <div class="loop-pills" role="tablist" aria-label="四步閉環學習">
-              <button type="button" class="loop-pill current" data-loop-step="1">① 💬 生活對話</button>
-              <button type="button" class="loop-pill" data-loop-step="2">② 🔄 左右對照翻譯</button>
-              <button type="button" class="loop-pill" data-loop-step="3">③ 🧮 數學算一算</button>
-              <button type="button" class="loop-pill" data-loop-step="4">④ 🎉 回到生活看答案</button>
+            <div class="loop-pills" role="tablist" aria-label="四步慢慢學">
+              <button type="button" class="loop-pill current" data-loop-step="1">① 💬 看圖聽故事</button>
+              <button type="button" class="loop-pill" data-loop-step="2">② 🔄 左右對照成數學</button>
+              <button type="button" class="loop-pill" data-loop-step="3">③ 🤔 停下來想 3 秒</button>
+              <button type="button" class="loop-pill" data-loop-step="4">④ 🎉 算式＋回圖確認</button>
             </div>
             <span class="kbd-hint">⌨️ <span class="kbd-cap">→</span> / <span class="kbd-cap">空白鍵</span> 下一步 ｜ <span class="kbd-cap">←</span> 上一步</span>
           </div>
@@ -1493,157 +934,140 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>📏 規則總整理：為什麼「分母永遠不動」？ <span class="badge badge-must">🔥 必考</span></h3>
-          <p>分母是「<strong>每 1 整個平分成幾片</strong>」（例如 1 個披薩切 4 片，1 片就是 <span class="frac"><span class="n">1</span><span class="d">4</span></span> 個）。加減的時候只是數「有幾片」，每片大小不變，所以<strong>分母保持不動</strong>：</p>
-          <ul>
-            <li><strong>加法</strong>：1 片和 2 片合起來是 3 片 ➔ 標準算式：<strong><span class="frac"><span class="n">1</span><span class="d">4</span></span> ＋ <span class="frac"><span class="n">2</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">3</span><span class="d">4</span></span></strong></li>
-            <li><strong>減法</strong>：3 片拿走 1 片剩下 2 片 ➔ 標準算式：<strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span></strong></li>
-          </ul>
-          <p style="margin-top:6px;color:var(--must);font-weight:800;">⚠️ 千萬不要把分母相減（4 − 4 ＝ 0 就完蛋啦！）。</p>
+    <!-- [備註] 互動魔法台暫時移走，目前聚焦把「從零慢慢學會」繪本小劇場做到最直覺；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
+
+    <!-- Gentle Step-by-Step Micro-Warmup (1 easy question per station, NO formula cramming!) -->
+    <section class="section" id="warmupZone">
+      <div class="sec-head">
+        <h2>✨ 剛看完故事，換你幫寶可夢試試看！（每站只要想 1 題）</h2>
+        <span class="soft-tag">不計分・猜錯也會溫柔提示喔</span>
+      </div>
+
+      <div class="warmup-grid">
+        <!-- Station 1 Warmup -->
+        <div class="warmup-card" id="wCard1">
+          <div class="warmup-head">
+            <span class="warmup-badge">🌱 第 1 站小暖身：分母不動</span>
+          </div>
+          <p class="warmup-prompt">
+            大披薩平分成 <strong>6 片</strong>。小美盤上有 <span class="frac"><span class="n">2</span><span class="d">6</span></span> 個，夢幻盤上有 <span class="frac"><span class="n">3</span><span class="d">6</span></span> 個。兩盤合起來一共有幾個披薩？
+          </p>
+          <div class="warmup-opts">
+            <button type="button" class="warmup-btn" data-w="1" data-ans="ok"><span class="frac"><span class="n">5</span><span class="d">6</span></span> 個</button>
+            <button type="button" class="warmup-btn" data-w="1" data-ans="try"><span class="frac"><span class="n">5</span><span class="d">12</span></span> 個</button>
+          </div>
+          <div class="warmup-fb" id="wFb1"></div>
         </div>
-        <div class="mini-card">
-          <h3>✂️ 分數減法卡住時，永遠只有 3 種情況！ <span class="badge badge-must">🔥 必考</span></h3>
-          <ul>
-            <li><strong>情況 1（直接減）</strong>：分子夠減（如 2<span class="frac"><span class="n">3</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>）→ 整數減整數、分子減分子 ＝ <strong>1<span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>。</li>
-            <li><strong>情況 2（整數拆 1 個）</strong>：如 2 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> → 先把 2 個鬆餅改成 <strong>1<span class="frac"><span class="n">4</span><span class="d">4</span></span> 個</strong>，再減 ＝ <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個</strong>。</li>
-            <li><strong>情況 3（分子不夠減，借 1 個！）</strong>：如 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> → 借 1 整個拆出 4 片變 <strong>1<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>，再減 ＝ <strong><span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>！</li>
-          </ul>
+
+        <!-- Station 2 Warmup -->
+        <div class="warmup-card" id="wCard2">
+          <div class="warmup-head">
+            <span class="warmup-badge">🌿 第 2 站小暖身：先拆 1 個完整的</span>
+          </div>
+          <p class="warmup-prompt">
+            下午茶烤了 <strong>2 個</strong> 4 塊格子鬆餅，烈空座這次比較客氣，只吃掉 <span class="frac"><span class="n">1</span><span class="d">4</span></span> 個（1 塊）。<br />
+            💭 小提示：留 1 個完整的先不動，把另 1 個看成 <span class="frac"><span class="n">4</span><span class="d">4</span></span>（也就是 <strong>2 ＝ 1<span class="frac"><span class="n">4</span><span class="d">4</span></span></strong>），拿走 1 塊後還剩幾個？
+          </p>
+          <div class="warmup-opts">
+            <button type="button" class="warmup-btn" data-w="2" data-ans="ok">1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 個</button>
+            <button type="button" class="warmup-btn" data-w="2" data-ans="try2">2<span class="frac"><span class="n">3</span><span class="d">4</span></span> 個</button>
+            <button type="button" class="warmup-btn" data-w="2" data-ans="try3">1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個</button>
+          </div>
+          <div class="warmup-fb" id="wFb2"></div>
+        </div>
+
+        <!-- Station 3 Warmup (Split into 2 gentle baby steps!) -->
+        <div class="warmup-card" id="wCard3">
+          <div class="warmup-head">
+            <span class="warmup-badge">🌳 第 3 站小暖身：慢慢分兩步借 1！</span>
+          </div>
+          <p class="warmup-prompt">
+            桌上有 <strong>3<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個</strong>披薩（每個切 4 片），要分給朋友 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 個</strong>。<br />
+            <strong>第 ① 小步</strong>：盤上 1 片不夠拿 3 片，我們先從 3 個完整披薩裡拿 1 個拆成 4 片移過來。拆完後，<strong>3<span class="frac"><span class="n">1</span><span class="d">4</span></span></strong> 會變成多少？
+          </p>
+          <div class="warmup-opts">
+            <button type="button" class="warmup-btn" data-w="3a" data-ans="ok">2<span class="frac"><span class="n">5</span><span class="d">4</span></span></button>
+            <button type="button" class="warmup-btn" data-w="3a" data-ans="ten">2<span class="frac"><span class="n">11</span><span class="d">4</span></span></button>
+            <button type="button" class="warmup-btn" data-w="3a" data-ans="forgot">3<span class="frac"><span class="n">5</span><span class="d">4</span></span></button>
+          </div>
+          <div class="warmup-fb" id="wFb3a"></div>
+
+          <div class="warmup-substep" id="wSub3b">
+            <p class="warmup-prompt" style="margin-bottom:8px;">
+              <strong>第 ② 小步（就差最後一步！）</strong>：現在我們已經準備好 <strong>2<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>，拿走 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span></strong> 後（整數 2 − 1，分子 5 − 3），剩下多少？
+            </p>
+            <div class="warmup-opts">
+              <button type="button" class="warmup-btn" data-w="3b" data-ans="ok">1<span class="frac"><span class="n">2</span><span class="d">4</span></span> 個</button>
+              <button type="button" class="warmup-btn" data-w="3b" data-ans="try">2<span class="frac"><span class="n">2</span><span class="d">4</span></span> 個</button>
+            </div>
+            <div class="warmup-fb" id="wFb3b"></div>
+          </div>
         </div>
       </div>
 
       <details class="deep-dive">
-        <summary>📖 還有一點點不懂？點我展開白話小教室：為什麼「借 1」不是加 10，而是加分母？</summary>
+        <summary>📖 還想再多聽一次：為什麼「借 1」不是加 10，而是加分母？</summary>
         <div class="deep-body">
-          <h4>1. 想一想以前學的「小時與分鐘」或整數減法！</h4>
+          <p>想想看我們平常看時鐘的時候：</p>
           <ul>
-            <li>整數減法（像 31 − 14）：1 個十裡面有 <strong>10 個一</strong>，所以借 1 會變出 <strong>＋10</strong>。</li>
-            <li>時間減法（像 2 小時 15 分 − 1 小時 30 分）：1 小時有 <strong>60 分鐘</strong>，所以借 1 小時會變出 <strong>＋60 分鐘</strong>（絕不是 ＋10 分鐘！）。</li>
+            <li><strong>看整數減法</strong>（像 31 − 14）：1 個十裡面有 <strong>10 個一</strong>，所以借 1 會多出 <strong>10</strong>。</li>
+            <li><strong>看時間減法</strong>（像 2 小時 15 分 − 1 小時 30 分）：1 小時有 <strong>60 分鐘</strong>，借 1 小時會多出 <strong>60 分鐘</strong>（絕對不是多 10 分鐘！）。</li>
+            <li><strong>看披薩分數減法</strong>：1 個披薩切 <strong>4 片</strong>，借 1 個就會多出 <strong>4 片</strong>；如果大披薩切 <strong>8 片</strong>，借 1 個就會多出 <strong>8 片</strong>！</li>
           </ul>
-          <h4>2. 分數也是一模一樣的道理：看「分母」切幾片！</h4>
-          <ul>
-            <li>如果 1 個披薩切 <strong>4 片</strong>（分母 4），拆開 1 整個就會多出 <strong>＋4 片</strong>！所以 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 借 1 後 → 整數少 1（2→1）、分子加 4（1＋4＝5）→ 變成 <strong>1<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>！</li>
-            <li>如果 1 個大披薩切 <strong>8 片</strong>（分母 8），拆開 1 整個就會多出 <strong>＋8 片</strong>！所以 3<span class="frac"><span class="n">1</span><span class="d">8</span></span> 借 1 後 → 變成 <strong>2<span class="frac"><span class="n">9</span><span class="d">8</span></span></strong>！</li>
-          </ul>
-          <div class="deep-callout">💡 <strong>防呆秘訣</strong>：借 1 拆開的瞬間，整數「<strong>減 1</strong>」、分子「<strong>加分母</strong>」，分母永遠不動！</div>
+          <p style="margin:0;font-weight:800;color:var(--primary-2);">💡 所以只要看「1 整個切成幾片（分母）」，借 1 個就會變出跟分母一樣多的片數！</p>
         </div>
       </details>
     </section>
 
-    <!-- [備註] 互動魔法台（#stage2 減法借位魔法台、#coachZone 填空教練、#stage3 整數倍魔法台）暫時移走，目前聚焦把「繪本小劇場」打磨到最直覺；原始魔法台程式碼完整保留於 Git 歷史（commit dd3aadd），隨時可加回。 -->
-
-    <!-- Memory Zone -->
-    <section class="section" id="memZone" data-level="must">
-      <div class="sec-head">
-        <h2>🧠 考前必背 4 句計算救命口訣 vs 不用死背區</h2>
-        <span class="badge badge-must">🔥 段考必考</span>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <div class="mem-toolbar">
-            <span style="font-weight:900;color:var(--mem);">只要記這 4 句魔法口訣（點膠囊自測！）</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="mem-btn" id="maskAllBtn">🙈 全部遮起來自測</button>
-              <button type="button" class="mem-btn secondary" id="revealAllBtn">👁️ 全部揭曉</button>
-            </div>
+    <!-- Default-Folded Gentle Practice (No exam pressure!) -->
+    <section class="section" id="stage4">
+      <details class="section-fold quiz-fold" id="quizFold">
+        <summary>
+          <div class="fold-title-wrap">
+            <h2>🌟 都看懂了嗎？想試試看的話，點我展開「6 題生活小練習」</h2>
           </div>
-          <div class="mem-list">
-            <div class="mem-row">
-              <div class="mem-slogan">1️⃣ 加減最高鐵律：同分母加減，<span class="cloze">分母不動</span>，只把 <span class="cloze">分子</span> 相加減！</div>
-              <div class="mem-how">💭 分母是「一片的大小名字」，絕不能相減變 0。</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">2️⃣ 整數減分數：只拆 <span class="cloze">1 個整數</span> 變假分數（分母幾就變幾分之幾），其他整數先不動！</div>
-              <div class="mem-how">💭 例子：2 個格子鬆餅吃掉 3/4 個 → 把 2 寫成 1又4/4 再減 ＝ 1又1/4 個！</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">3️⃣ 減法借位救星：分子不夠減，整數 <span class="cloze">減 1</span>、分子 <span class="cloze">加分母</span>，絕不加 10 也不 <span class="cloze">倒著減</span>！</div>
-              <div class="mem-how">💭 例子：2又1/4 個披薩借 1 個 → 整數變 1、分子 1+4=5 → 1又5/4！</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">4️⃣ 分數乘整數：分母一樣 <span class="cloze">不動</span>，整數只乘 <span class="cloze">分子</span>（帶分數記得整數也要乘）！</div>
-              <div class="mem-how">💭 算出來分子超過分母，就湊整進位變帶分數！</div>
+          <span class="fold-pill" id="quizFoldBadge">準備好再點我展開（0 / 6 題）</span>
+        </summary>
+        <div class="fold-body">
+          <div id="quizContainer"></div>
+          <div class="score-bar">
+            <div class="score-text" id="scoreText">目前完成：0 / 6 題（慢慢想，點選答案就會告訴你為什麼喔！）</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="back-link" href="math-fractions.html">🍰 回上一單元：等值分數＆變小數</a>
+              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新練習</button>
             </div>
           </div>
         </div>
-
-        <div class="nomem-card">
-          <h3>😌 這些不用死背！</h3>
-          <ul>
-            <li><strong>不用硬背「哪一招比較好」</strong>：「借 1 拆開法」和「全部變假分數法」都是 100% 正確的！數字小時用借位超快，緊張怕算錯時就全部變假分數！</li>
-            <li><strong>不用背「約分成最簡分數」</strong>：小四考卷還沒強制規定一定要約分（例如答案寫 <span class="frac"><span class="n">2</span><span class="d">4</span></span> 或 <span class="frac"><span class="n">1</span><span class="d">2</span></span> 在四年級都算對，除非題目特別指定）。</li>
-            <li><strong>不用背負數</strong>：小四分數減法永遠是大數減小數，不會出現負數！</li>
-          </ul>
-        </div>
-      </div>
+      </details>
     </section>
 
-    <!-- Skip Zone (Default Folded) -->
-    <section class="section" id="skipZone" data-level="skip">
+    <!-- Default-Folded Parent & Student Peace-of-Mind Note -->
+    <section class="section" id="skipZone">
       <details class="section-fold" id="skipFold">
         <summary>
           <div class="fold-title-wrap">
-            <h2>🚫 安心避雷區：這些四下段考不會考（五、六年級才學！）</h2>
-            <span class="badge badge-skip">🚫 段考不會考</span>
+            <h2>👪 給家長和小孩的安心筆記：哪些四年級先不用學？</h2>
           </div>
-          <div class="fold-right">
-            <span class="fold-pill">點我展開偷看</span>
-          </div>
+          <span class="fold-pill">點我展開看範圍</span>
         </summary>
         <div class="fold-body">
           <div class="grid-3">
             <div class="skip-card">
-              <h3>❌ 複雜異分母加減法</h3>
-              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種要先通分才能減的算式，是<strong>五年級上學期</strong>的進度。</p>
-              <div class="skip-note">✅ 四年級真正會考：同分母分數加減、整數減分數、帶分數借位減法！</div>
+              <h3>先不用學：異分母加減</h3>
+              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種分母不同要先通分的減法，是<strong>五年級</strong>才教的。</p>
+              <div class="skip-note">✅ 小四只要學會：分母相同的分數加減、整數減分數、帶分數借 1！</div>
             </div>
             <div class="skip-card">
-              <h3>❌ 分數 × 分數、分數 ÷ 分數</h3>
-              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>才會學的！</p>
-              <div class="skip-note">✅ 四年級真正會考：分數 × 整數（整數倍，包含真分數、假分數、帶分數）。</div>
+              <h3>先不用學：分數乘除分數</h3>
+              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數，是<strong>五下～六上</strong>才會學到的進度。</p>
+              <div class="skip-note">✅ 小四只要學會：同分母加減，以及簡單的分數乘以整數。</div>
             </div>
             <div class="skip-card">
-              <h3>❌ 小數 − 大數（負數）</h3>
-              <p>國中才會教負分數，國小不會考不夠減變成負數。</p>
-              <div class="skip-note">✅ 四年級真正會考：大數減小數，但「分數部分不夠減」需要跟前面的整數借 1 個！</div>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- STAGE 4: Quiz (Default Folded so kids aren't startled by a wall of questions) -->
-    <section class="section" id="stage4" data-level="imp">
-      <details class="section-fold quiz-fold" id="quizFold">
-        <summary>
-          <div class="fold-title-wrap">
-            <h2>3. 🎮 減法＆計算實戰闖關：6 題生活精選 ＋ 班級慶生題組 <span class="time-tag">5 分鐘</span></h2>
-            <span class="badge badge-imp">⭐ 素養加分</span>
-          </div>
-          <div class="fold-right">
-            <span class="fold-pill" id="quizFoldBadge">準備好再點我展開挑戰（0 / 8 題）</span>
-          </div>
-        </summary>
-        <div class="fold-body">
-          <div id="quizContainer"></div>
-
-          <div class="story-box">
-            <h3>🍕 班級慶生會挑戰題組：大披薩分享派對（第 7～8 題）</h3>
-            <p style="margin:0;font-size:0.9rem;">
-              四年三班開慶生會，每個大披薩都切 <strong>8 片</strong>。活動一開始，餐桌上有 <strong>4<span class="frac"><span class="n">2</span><span class="d">8</span></span> 個</strong>大披薩。第一輪同學吃掉了 <strong>1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 個</strong>；過了一下子，老師又端來 <strong>2 盤</strong>剛烤好的披薩，每一盤剛好是 <strong><span class="frac"><span class="n">7</span><span class="d">8</span></span> 個</strong>（7 片熱騰騰的）！
-            </p>
-          </div>
-
-          <div id="storyQuizContainer"></div>
-
-          <div class="score-bar">
-            <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="back-link" href="math-fractions.html">🍰 回去複習：等值分數＆變小數</a>
-              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+              <h3>先不用學：負分數與強制約分</h3>
+              <p>國小不會考小數減大數變負數，四年級也還沒規定答案一定要約分。</p>
+              <div class="skip-note">✅ 答案寫 <span class="frac"><span class="n">2</span><span class="d">4</span></span> 或 <span class="frac"><span class="n">1</span><span class="d">2</span></span> 都可以，先真正懂觀念最重要！</div>
             </div>
           </div>
         </div>
@@ -1651,33 +1075,32 @@
     </section>
 
     <div class="save-footer">
-      <span>💾 你的破關進度、深淺色主題、互動設定與測驗分數都會自動存在這台裝置裡。</span>
+      <span>💾 你的學習站別勾選、深淺色主題和小練習紀錄都會自動存在這台裝置裡。</span>
       <button type="button" class="clear-save-btn" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
     </div>
   </main>
 
   <!-- Floating Ask Gemini Drawer -->
   <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
-  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師提問區">
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
         <span>👩‍🏫 問 Gemini 國小數學老師</span>
-        <span class="ask-head-sub">自動帶入你正在算的減法算式・免 API Key</span>
+        <span class="ask-head-sub">一步一步慢慢講・免 API Key</span>
       </div>
       <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
     </div>
     <div class="ask-body">
       <div class="ask-ctx-box">
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前小劇場劇幕</label>
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的題目</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事幕</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
       </div>
       <div class="ask-quick">
-        <button type="button" class="ask-quick-btn" data-quick="我還是有點搞不懂帶分數減法借 1，可以用披薩或時間的例子再講一次嗎？">🍕 再講一次減法借 1</button>
-        <button type="button" class="ask-quick-btn" data-quick="整數減帶分數（像 4 − 1又2/5 公尺緞帶）我一直算錯，可以一步一步帶我做嗎？">🎀 帶我算整數減帶分數</button>
-        <button type="button" class="ask-quick-btn" data-quick="請用真實生活場景（切塊披薩、格子鬆餅、包裝緞帶或小時）出 1 題小四分數減法借位練習題給我，等我答完再公佈答案！">📝 出一題借位讓我練</button>
-        <button type="button" class="ask-quick-btn" data-quick="為什麼分數加減時分母不能相加減？">❓ 為什麼分母不能減</button>
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點不懂為什麼分母不用加也不用減，可以用披薩再慢慢講一次嗎？">🍕 為什麼分母不動</button>
+        <button type="button" class="ask-quick-btn" data-quick="我還是不太懂帶分數減法借 1，可以用烈空座吃鬆餅或分披薩慢慢帶我走一遍嗎？">🐉 再慢慢講一次借 1</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用披薩或鬆餅出 1 題超簡單的小四分數減法讓我慢慢練習，先不要公布答案！">📝 出 1 題讓我試試看</button>
       </div>
-      <textarea class="ask-input" id="askInput" placeholder="哪一題分數減法卡住了？直接把題目打進來，老師一步一步帶你算～"></textarea>
+      <textarea class="ask-input" id="askInput" placeholder="哪一步還有點模糊？直接打進來，老師陪你一步步想～"></textarea>
       <div class="ask-actions">
         <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
         <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
@@ -1686,13 +1109,6 @@
       <div class="ask-fallback-box" id="askFallbackBox">
         <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
         <textarea id="askFallbackText" readonly></textarea>
-      </div>
-      <div class="ask-history" id="askHistoryWrap" style="display:none;">
-        <div class="ask-hist-title">
-          <span>最近提問紀錄</span>
-          <button type="button" class="ask-hist-re" id="askClearHistBtn">清除</button>
-        </div>
-        <div id="askHistoryList"></div>
       </div>
     </div>
   </aside>
@@ -1714,42 +1130,20 @@
         try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
       }
 
-      const prefs = loadJSON(PREFS_KEY, {
-        theme: document.documentElement.getAttribute('data-theme') || 'light',
-        examFilter: 'all',
-        viewMode: '2d'
-      });
-
+      const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
       const defaultUnit = {
         stages: [false, false, false],
         stagesDone: 0,
-        stagesTotal: 4,
-        deepOpen: false,
-        masked: false,
-        op: 'sub',
-        labView: '2d',
-        den: 4,
-        wA: 2,
-        nA: 1,
-        wB: 1,
-        nB: 3,
-        step: 0,
-        mw: 0,
-        mn: 3,
-        md: 4,
-        mk: 3,
+        stagesTotal: 3,
         quizPicks: {},
         quizAnswered: 0,
         quizScore: 0,
-        quizTotal: 8,
-        coachSolved: 0,
+        quizTotal: 6,
         askHistory: []
       };
       let state = loadJSON(UNIT_KEY, defaultUnit);
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
       if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
-      if (!Array.isArray(state.askHistory)) state.askHistory = [];
-      if (!['2d', 'pizza', 'methods'].includes(state.labView)) state.labView = '2d';
 
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
@@ -1765,16 +1159,9 @@
         if (w === 0) return fracHtml(n, d);
         return `<span class="mixed"><span class="w">${w}</span>${fracHtml(n, d)}</span>`;
       }
-      function fmtValText(w, n, d) {
-        if (n === 0) return `${w}`;
-        if (w === 0) return `${n}/${d}`;
-        return `${w}又${n}/${d}`;
-      }
-      function isDark() {
-        return document.documentElement.getAttribute('data-theme') === 'dark';
-      }
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
 
-      // 1. Th      // 1. Theme Sync
+      // 1. Theme Sync
       const themeBtn = document.getElementById('themeToggleBtn');
       function applyTheme(t, persist) {
         document.documentElement.setAttribute('data-theme', t);
@@ -1783,71 +1170,12 @@
       }
       themeBtn.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark', true));
 
-      // 2. Exam Filter & Expand All
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const sections = document.querySelectorAll('section.section[data-level]');
-      const expandAllBtn = document.getElementById('expandAllBtn');
-
-      function getVisibleDetails() {
-        const list = [];
-        sections.forEach(sec => {
-          if (!sec.classList.contains('hidden-by-filter')) {
-            sec.querySelectorAll('details.deep-dive').forEach(d => list.push(d));
-          }
-        });
-        return list;
-      }
-      function syncExpandBtn() {
-        const list = getVisibleDetails();
-        if (list.length === 0) {
-          expandAllBtn.disabled = true;
-          expandAllBtn.classList.remove('expanded');
-          expandAllBtn.textContent = '📖 全部展開詳解';
-          return;
-        }
-        expandAllBtn.disabled = false;
-        const allOpen = list.every(d => d.open);
-        expandAllBtn.classList.toggle('expanded', allOpen);
-        expandAllBtn.textContent = allOpen ? '⚡ 全部收合精簡' : '📖 全部展開詳解';
-      }
-      function applyFilter(f, persist) {
-        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
-        sections.forEach(sec => {
-          const lv = sec.dataset.level;
-          let show = true;
-          if (f === 'must') show = lv === 'must';
-          else if (f === 'core') show = lv === 'must' || lv === 'imp';
-          else if (f === 'skip') show = lv === 'skip';
-          sec.classList.toggle('hidden-by-filter', !show);
-        });
-        if (f === 'skip') {
-          const sf = document.getElementById('skipFold');
-          if (sf) sf.open = true;
-        }
-        if (persist) { prefs.examFilter = f; saveJSON(PREFS_KEY, prefs); }
-        syncExpandBtn();
-      }
-      filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter, true)));
-      expandAllBtn.addEventListener('click', () => {
-        const list = getVisibleDetails();
-        const shouldOpen = !list.every(d => d.open);
-        list.forEach(d => { d.open = shouldOpen; });
-        state.deepOpen = shouldOpen;
-        persistUnit();
-        syncExpandBtn();
-      });
-      document.querySelectorAll('details.deep-dive').forEach(d => {
-        if (state.deepOpen) d.open = true;
-        d.addEventListener('toggle', syncExpandBtn);
-      });
-
-      // 3. Roadmap Checkboxes (3 Focused Stages)
+      // 2. Gentle 3-Station Progress
       const stageChecks = document.querySelectorAll('.stage-check');
       const progressFill = document.getElementById('progressFill');
       const progressText = document.getElementById('progressText');
       function updateProgressUI() {
         let done = 0;
-        const total = stageChecks.length;
         stageChecks.forEach((chk, idx) => {
           const checked = Boolean(state.stages[idx]);
           chk.checked = checked;
@@ -1855,97 +1183,149 @@
           const card = document.getElementById('roadItem' + (idx + 1));
           if (card) card.classList.toggle('done', checked);
         });
-        progressFill.style.width = Math.round((done / Math.max(1, total)) * 100) + '%';
-        progressText.textContent = done === total ? `🎉 ${total} / ${total} 全部破關！` : `${done} / ${total} 完成`;
+        progressFill.style.width = Math.round((done / 3) * 100) + '%';
+        progressText.textContent = done === 3 ? '🎉 3 站都慢慢學會啦！' : `${done} / 3 站完成`;
       }
       stageChecks.forEach((chk, idx) => {
         chk.addEventListener('change', () => { state.stages[idx] = chk.checked; persistUnit(); updateProgressUI(); });
       });
 
-      // 4. Focused Storybook Theater (Keyboard → / Space / ← + Side-by-Side Life <-> Math Alignment)
-      // [備註] 互動魔法台暫時移走，目前聚焦把繪本小劇場的直覺體驗做到極致。
+      // 3. 5-Scene Gentle Ladder Storybook Theater (Keyboard → / Space / ← + Side-by-Side Alignment + 3-Sec Tutor Pause)
       const AVATARS = {
         mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
         qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
+        mew: { name: '🩷 夢幻', img: 'assets/avatar-mew.jpg', cls: 'speaker-mew', miniCls: '' },
         rayquaza: { name: '🐉 烈空座', img: 'assets/avatar-rayquaza.jpg', cls: 'speaker-rayquaza', miniCls: 'rayquaza' }
       };
+
       const STORY_SCENES = [
         {
+          img: 'assets/ops-story-0-same-den.jpg',
+          badge: '🌱 第 1 站・第 1 幕：為什麼分母不動？',
+          cast: ['mei', 'mew'],
+          chats: [
+            { who: 'mei', text: '「夢幻你看！這個披薩切成 4 片，我的白盤上有 <span class="hl-a">1 片</span>！」' },
+            { who: 'mew', text: '「咪～我這邊有 <span class="hl-b">2 片一樣大的</span>！我們兩個合起來，一共有 <span class="hl-c">3 片</span>喔！」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '小美盤上：<span class="hl-a">1 片</span>（每整個切 4 片）', math: `${fracHtml(1, 4)} 個` },
+            { who: 'mew', tone: 'tone-b', life: '夢幻盤上：<span class="hl-b">2 片</span>（一樣大的 1/4）', math: `${fracHtml(2, 4)} 個` },
+            { who: 'mei', tone: 'tone-c', life: '兩盤合起來共幾片？', math: `${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ ？` }
+          ],
+          why: '💡 <strong>為什麼要這樣寫？</strong>分母 4 記錄「每片有多大」，分子記錄「有幾片」，寫清楚才不會數錯！',
+          think: {
+            q: '🤔 停下來想 3 秒：小美 1 片和夢幻 2 片合起來是 3 片，請問每一片的大小有變小嗎？',
+            opts: [
+              { label: '沒有變小，每片都還是 1/4（所以是 3/4）', ok: true, fb: '🎉 答對了！每片披薩一樣大，只是片數從 1 和 2 合起來變 3，所以分母 4 不動！' },
+              { label: '有變小，分母要 4＋4＝8（變成 3/8）', ok: false, fb: '💭 抬頭瞄一下盤子喔！披薩沒有被再切小塊，每片都還是 1/4 那麼大，再選一次看看～' }
+            ]
+          },
+          eq: () => `標準算式：${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fracHtml(3, 4)}</strong>`,
+          tip: '💡 同分母加減時，只是在數「有幾片」，每片大小不變，所以<strong>分母永遠保持不動</strong>！',
+          back: () => '抬頭看兩盤披薩：左邊 <strong>1 片</strong> ＋ 右邊 <strong>2 片</strong> ＝ <strong>3 片一樣大的 1/4 披薩（3/4 個）</strong>！第 1 站你已經秒懂啦！'
+        },
+        {
+          img: 'assets/ops-story-4-waffle.jpg',
+          badge: '🌿 第 2 站・第 2 幕：先學會拆 1 個完整的！',
+          cast: ['mei', 'rayquaza'],
+          chats: [
+            { who: 'mei', text: '「下午茶烤了 <span class="hl-a">2 個完整的格子鬆餅</span>（每個天生分成 4 塊），烈空座想吃 <span class="hl-b">3 塊</span>！」' },
+            { who: 'rayquaza', text: '「吼～好香！我只拿右邊那個鬆餅的 <span class="hl-b">3 塊</span>，左邊那整個先不動，中間盤子還剩 <span class="hl-c">1 塊</span>喔！」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '原本有 <span class="hl-a">2 個完整鬆餅</span>（每個 4 塊）', math: '<strong>2</strong> 個' },
+            { who: 'rayquaza', tone: 'tone-b', life: '烈空座盤子上拿走的 <span class="hl-b">3 塊</span>', math: `${fracHtml(3, 4)} 個` },
+            { who: 'mei', tone: 'tone-c', life: '想算「桌上還剩幾個鬆餅」', math: `2 − ${fracHtml(3, 4)} ＝ ？` }
+          ],
+          why: '💡 <strong>為什麼要把 2 改寫成 1又4/4？</strong>就像拿 100 元買東西先換零錢，鬆餅一塊都沒少，卻馬上就能扣掉 3 塊！',
+          think: {
+            q: '🤔 停下來想 3 秒：要分給烈空座 3 塊，我們需要把 2 個鬆餅都拆開，還是只拆 1 個就夠了？',
+            opts: [
+              { label: '只拆 1 個變成 4 塊（1又4/4），就夠拿 3 塊！', ok: true, fb: '🎉 超聰明！左邊 1 個完整的乖乖放著不動，只拆右邊 1 個變成 4/4，4 塊減 3 塊剛好剩 1 塊！' },
+              { label: '2 個都要全部拆開才夠減', ok: false, fb: '💭 抬頭看最左邊的盤子～左邊那整個完全沒動到喔！只要拆 1 個就有 4 塊，夠拿 3 塊了！' }
+            ]
+          },
+          eq: () => `標準算式：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fmtValHtml(1, 1, 4)} 個</strong>`,
+          tip: '💡 整數減分數時，<strong>只拆 1 個整數</strong>（看分母是 4 就拆成 4/4），剩下的整數放著不動就好！',
+          back: () => '抬頭看三盤鬆餅：左盤 <strong>1 整個完整</strong>、中間盤剩 <strong>1 塊（1又1/4 個）</strong>，加上烈空座的 3 塊，剛好就是原本的 2 個鬆餅！'
+        },
+        {
           img: 'assets/ops-story-1-start.jpg',
-          badge: '第 1 幕 / 共 4 幕・發現問題！',
+          badge: '🌳 第 3 站・第 3 幕：盤上只有 1 片不夠拿 3 片！',
           cast: ['mei'],
           chats: [
-            { who: 'mei', text: '「糟糕！桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和盤上 1 片</span>。小晴那桌要拿走 <span class="hl-b">1 個完整再加 3 片</span>，盤上只有 1 片，怎麼拿得出 3 片啦？」' }
+            { who: 'mei', text: '「現在來試試稍微難一點點的情況！桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和盤上 1 片</span>，小晴那桌要拿 <span class="hl-b">1 個完整再加 3 片</span>，可是我盤上只有 1 片耶…」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '桌上原有：<span class="hl-a">2 個完整和 1 片</span>（每個切 4 片）', math: `${fmtValHtml(2, 1, 4)} 個` },
             { who: 'mei', tone: 'tone-b', life: '小晴要拿走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道「拿走後剩多少」', math: `${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
-          why: '💡 <strong>為什麼要這樣翻譯？</strong>拆成「完整幾個」和「零散幾片」，一眼揪出 1 片不夠拿 3 片，不用搬披薩試就能先想好怎麼分！',
-          calc: () => `
-            <div>先看零散片（分子）：<strong>1 ＜ 3</strong>，不夠減！</div>
-            <div style="font-size:0.94rem;color:var(--must);">🚨 不能偷懶倒著減成「3 − 1」喔！準備把旁邊的 1 個完整披薩拆開借出來！</div>`,
-          back: () => '抬頭看圖：白盤上真的只有 <strong>1 片</strong>不夠拿 3 片，所以小美決定從旁邊 <strong>2 個完整披薩</strong>裡挑 1 個拆開！按 <strong>→</strong> 看下一幕！'
+          why: '💡 <strong>為什麼要分成整數和分數寫？</strong>這樣一眼就能看出「零散 1 片 ＜ 要拿的 3 片」，馬上知道要動用剛剛第 2 站學會的「拆 1 個」！',
+          think: {
+            q: '🤔 停下來想 3 秒：盤上只有 1 片，小晴要拿 3 片，可以偷懶倒著算成 3 − 1 ＝ 2 嗎？',
+            opts: [
+              { label: '不行！要跟第 2 站一樣，從完整披薩拿 1 個來拆開！', ok: true, fb: '🎉 太棒了！你沒上當！盤上根本沒有 3 片，一定要從旁邊完整披薩拆 1 個來幫忙！' },
+              { label: '可以，拿大的 3 減小的 1 就好了', ok: false, fb: '💭 想想看：你盤子上只有 1 片，怎麼能直接拿 3 片出去呢？不能倒著減喔，試試看另一個！' }
+            ]
+          },
+          eq: () => `先檢查分子：<strong>1 ＜ 3</strong>（不夠減）➔ 準備跟旁邊的整數 <strong>2</strong> 借 1 個來拆開！`,
+          tip: '💡 剛剛第 2 站你已經學會把 1 個拆成 4 片了，按 <strong>→</strong> 看看小美把這 4 片移到白盤上會發生什麼事！',
+          back: () => '抬頭看圖：白盤上只有 <strong>1 片</strong>不夠分，旁邊還有 <strong>2 個完整的披薩</strong>可以借 1 個來拆！'
         },
         {
           img: 'assets/ops-story-2-borrow.jpg',
-          badge: '第 2 幕 / 共 4 幕・借 1 拆開！',
+          badge: '🌳 第 3 站・第 4 幕：把拆開的 4 片移過來變 5 片！',
           cast: ['mei'],
           chats: [
-            { who: 'mei', text: '「啊哈！我把其中 <span class="hl-a">1 個完整披薩的 4 片</span>移到白盤上！木板剩 <span class="hl-b">1 個完整</span>，白盤原本 1 片加上這 4 片，變成 <span class="hl-c">5 片</span>囉！」' }
+            { who: 'mei', text: '「用剛剛學會的那招！我把其中 <span class="hl-a">1 個完整披薩的 4 片</span>移到白盤上！木板剩 <span class="hl-b">1 個完整</span>，白盤原本 1 片加上這 4 片，變成 <span class="hl-c">5 片</span>囉！」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '木板上 2 個拆走 1 個 ➔ <span class="hl-a">剩 1 個完整</span>', math: '整數 2 變 1' },
             { who: 'mei', tone: 'tone-b', life: '白盤原本 1 片和新移來的 <span class="hl-b">4 片</span>', math: `${fracHtml(1, 4)} ＋ ${fracHtml(4, 4)} ＝ ${fracHtml(5, 4)}` },
             { who: 'mei', tone: 'tone-c', life: '現在桌上 <span class="hl-c">1 個完整和 5 片</span>', math: `${fmtValHtml(1, 5, 4)} 個` }
           ],
-          why: '💡 <strong>為什麼故意翻譯成 1又5/4？</strong>為了記住「已經拆掉 1 個、現在有 5 片可以拿」，才不會算到一半忘記整數少 1！',
-          calc: () => `
-            <div>標準算式：${fmtValHtml(2, 1, 4)} ＝ 1 ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong></div>
-            <div style="font-size:0.94rem;color:var(--muted);">💡 就像 <strong>1 小時拆成 60 分</strong>，披薩切 4 片拆 1 個就掉出 <strong>4 片</strong>（不是 10 片）！</div>`,
-          back: () => '抬頭數圖：左邊木板 <strong>1 個完整（4 片）</strong>和右邊圓形白盤的 <strong>5 片</strong>合起來一樣是 9 片，總量沒變，現在夠拿 3 片啦！'
+          why: '💡 <strong>為什麼故意寫成 1又5/4？</strong>把拆開的 4 片先記進分子，才不會算到一半忘記整數已經從 2 變 1！',
+          think: {
+            q: '🤔 停下來想 3 秒：白盤原本 1 片，再從完整披薩移來 4 片，現在白盤有幾片？（為什麼不是加 10？）',
+            opts: [
+              { label: '變成 1 ＋ 4 ＝ 5 片！（因為 1 個披薩只有 4 片）', ok: true, fb: '🎉 滿分觀念！就像 1 小時只有 60 分，披薩切 4 片拆 1 個就是掉出 4 片，不是 10 片！' },
+              { label: '借 1 要加 10，所以變成 1 ＋ 10 ＝ 11 片', ok: false, fb: '💭 抬頭數數白盤上的披薩喔！1 個披薩只有 4 片，拆開不會變出 10 片，數看看白盤有幾片～' }
+            ]
+          },
+          eq: () => `標準算式：${fmtValHtml(2, 1, 4)} ＝ 1 ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fmtValHtml(1, 5, 4)}</strong>`,
+          tip: '💡 就像 <strong>1 小時拆成 60 分</strong>，1 個披薩切 4 片拆開就是掉出 <strong>4 片</strong>（整數減 1、分子加分母 4）！',
+          back: () => '抬頭數數圖裡的披薩：左邊木板 <strong>1 個完整（4 片）</strong>和右邊圓形白盤的 <strong>5 片</strong>合起來一樣是 9 片，現在夠拿 3 片啦！'
         },
         {
           img: 'assets/ops-story-3-take.jpg',
-          badge: '第 3 幕 / 共 4 幕・開心分完！',
+          badge: '🌳 第 3 站・第 5 幕：輕鬆分完，剩下 2 片！',
           cast: ['mei', 'qing'],
           chats: [
             { who: 'qing', text: '「謝謝小美！我把這 <span class="hl-b">1 個完整披薩和 3 片</span>端去我們那桌囉！」' },
             { who: 'mei', text: '「不客氣！你看我白盤上，原本 <span class="hl-a">5 片</span>分走 3 片，剛好還剩 <span class="hl-c">2 片</span>耶！」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '剛剛桌上準備好：<span class="hl-a">1 個完整和 5 片</span>', math: `${fmtValHtml(1, 5, 4)} 個` },
+            { who: 'mei', tone: 'tone-a', life: '剛剛準備好：<span class="hl-a">1 個完整和 5 片</span>', math: `${fmtValHtml(1, 5, 4)} 個` },
             { who: 'qing', tone: 'tone-b', life: '小晴木托盤端走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` }
           ],
-          why: '💡 <strong>為什麼要這樣翻譯？</strong>寫成「完整對完整、零散對零散」，大的減大的、小的減小的，就算有 10 個披薩也一秒算對！',
-          calc: () => `
-            <div>整數：<strong>1 − 1 ＝ 0</strong>　｜　分子：<strong>5 − 3 ＝ 2</strong>（分母 4 鎖住不動！）</div>
-            <div>標準算式：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fracHtml(2, 4)}</strong></div>`,
+          why: '💡 <strong>為什麼要這樣對齊算？</strong>完整減完整、零散減零散，以後就算有 10 個披薩也一秒算對、不會數亂！',
+          think: {
+            q: '🤔 最後一題想 3 秒：1又5/4 拿走 1又3/4，完整披薩剛好拿完，白盤上 5 片減 3 片剩多少？',
+            opts: [
+              { label: '剩下 2 片，也就是 2/4 個！', ok: true, fb: '🏆 太厲害了！你已經從零一路學會最難的分數借位減法囉！' },
+              { label: '剩下 1又2/4 個', ok: false, fb: '💭 看看小晴的木托盤～她把剩下的那 1 個完整披薩也端走了，所以整數 1 − 1 ＝ 0 喔！' }
+            ]
+          },
+          eq: () => `標準算式：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fracHtml(2, 4)}</strong>`,
+          tip: '💡 整數：<strong>1 − 1 ＝ 0</strong>　｜　分子：<strong>5 − 3 ＝ 2</strong>（分母 4 始終鎖住不動！）',
           back: () => '抬頭看小美的圓形白盤：清清楚楚剩下 <strong>2 片披薩</strong>（剛好半個披薩），跟算出的 <strong>2/4</strong> 一片都不差！'
-        },
-        {
-          img: 'assets/ops-story-4-waffle.jpg',
-          badge: '第 4 幕 / 共 4 幕・烈空座吃鬆餅（整數減分數）！',
-          cast: ['mei', 'rayquaza'],
-          chats: [
-            { who: 'mei', text: '「下午茶烤了 <span class="hl-a">2 個完整的格子鬆餅</span>（每個天生分成 4 塊），烈空座來作客要吃 <span class="hl-b">3 塊</span>！」' },
-            { who: 'rayquaza', text: '「吼～好香！我只拿右邊那個鬆餅的 <span class="hl-b">3 塊</span>，左邊那整個沒動，中間盤子還剩 <span class="hl-c">1 塊</span>喔！」' }
-          ],
-          alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '原本準備 <span class="hl-a">2 個完整鬆餅</span>（把右邊 1 個看成 4 塊）', math: `2 ＝ ${fmtValHtml(1, 4, 4)} 個` },
-            { who: 'rayquaza', tone: 'tone-b', life: '烈空座盤子上拿走的 <span class="hl-b">3 塊</span>', math: `${fracHtml(3, 4)} 個` }
-          ],
-          why: '💡 <strong>為什麼把 2 翻譯成 1又4/4？</strong>就像拿 100 元買飲料先「換零錢」，鬆餅總量一塊沒變，卻馬上能輕鬆減掉 3/4！',
-          calc: () => `
-            <div>標準算式：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fmtValHtml(1, 1, 4)} 個</strong></div>
-            <div style="font-size:0.94rem;color:var(--muted);">💡 整數 1 不動，分子 4 − 3 ＝ 1，分母 4 鎖住不動！</div>`,
-          back: () => '抬頭看桌上三盤鬆餅：左盤 <strong>1 整個完整</strong>、中間盤剩 <strong>1 塊</strong>（共 <strong>1又1/4 個</strong>），加上右邊烈空座的 3 塊，剛好就是原本 2 個鬆餅！'
         }
       ];
 
       let curScene = 0;
       let loopStep = 1;
+      const thinkPicked = {}; // sceneIdx -> picked option index
       const stTabs = document.querySelectorAll('.st-tab');
       const loopPills = document.querySelectorAll('.loop-pill');
       const storyImg = document.getElementById('storyImg');
@@ -1958,9 +1338,9 @@
       const storyMetaEl = document.querySelector('#storyTheater .st-meta-bar');
 
       const LOOP_NEXT_LABELS = {
-        1: '② 按 → 左右對照「翻譯成數學」 ▶',
-        2: '③ 按 → 用數學算一算 ▶',
-        3: '④ 按 → 答案回到生活對圖 ▶'
+        1: '② 按 → 左右對照翻譯成數學 ▶',
+        2: '③ 按 → 停下來想 3 秒！ ▶',
+        3: '④ 按 → 看標準算式並回圖確認 ▶'
       };
 
       function scrollToStoryImage() {
@@ -1976,7 +1356,6 @@
         let html = '';
 
         if (loopStep === 1) {
-          // Beat 1: Pure Natural Life Dialogue with Big Avatars
           const chatsHtml = sc.chats.map((c, idx) => {
             const av = AVATARS[c.who];
             return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 80}ms;">
@@ -1988,11 +1367,10 @@
             </div>`;
           }).join('');
           html += `<div class="loop-card step-life">
-            <div class="loop-card-head">① 💬 生活對話（先看大圖，聽她們怎麼說）</div>
+            <div class="loop-card-head">① 💬 先看上面的圖，聽她們怎麼說</div>
             <div class="chat-list">${chatsHtml}</div>
           </div>`;
-        } else {
-          // Beat 2+: SIDE-BY-SIDE Alignment (Left: Life Dialogue phrases <-> Right: Math Translation!)
+        } else if (loopStep === 2) {
           const rowsHtml = sc.alignRows().map((r, idx) => {
             const av = AVATARS[r.who];
             return `<div class="align-row ${r.tone}">
@@ -2013,22 +1391,39 @@
             <div class="align-rows">${rowsHtml}</div>
             <div class="map-why-box">${sc.why}</div>
           </div>`;
-        }
-
-        if (loopStep >= 3) {
-          html += `<div class="loop-card step-calc">
-            <div class="loop-card-head">③ 🧮 用數學算一算</div>
-            <div class="loop-calc-body">${sc.calc()}</div>
+        } else if (loopStep === 3) {
+          const picked = thinkPicked[curScene];
+          const optsHtml = sc.think.opts.map((o, i) => {
+            let cls = 'think-opt-btn';
+            if (picked === i) cls += o.ok ? ' picked-ok' : ' picked-try';
+            return `<button type="button" class="${cls}" data-think-opt="${i}">${o.label}</button>`;
+          }).join('');
+          const chosen = typeof picked === 'number' ? sc.think.opts[picked] : null;
+          html += `<div class="loop-card step-think">
+            <div class="loop-card-head">③ 🤔 停下來自己想 3 秒（先猜猜看再看答案！）</div>
+            <div class="think-q">${sc.think.q}</div>
+            <div class="think-opts">${optsHtml}</div>
+            <div class="think-fb ${chosen ? ('show ' + (chosen.ok ? 'ok' : 'try')) : ''}">${chosen ? chosen.fb : ''}</div>
           </div>`;
-        }
-        if (loopStep >= 4) {
-          html += `<div class="loop-card step-back">
-            <div class="loop-card-head">④ 🎉 答案回到生活！（抬頭對圖驗證）</div>
-            <div class="loop-back-body">${sc.back()}</div>
+        } else {
+          html += `<div class="loop-card step-result">
+            <div class="loop-card-head">④ 🎉 標準算式 ＋ 抬頭看圖確認！</div>
+            <div class="result-eq-line">${sc.eq()}</div>
+            <div class="result-tip-line">${sc.tip}</div>
+            <div class="result-back-line">${sc.back()}</div>
           </div>`;
         }
 
         storyLoopStack.innerHTML = html;
+
+        // Bind think option buttons if on step 3
+        storyLoopStack.querySelectorAll('[data-think-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const optIdx = Number(btn.dataset.thinkOpt);
+            thinkPicked[curScene] = optIdx;
+            renderLoopCards();
+          });
+        });
 
         loopPills.forEach(p => {
           const s = Number(p.dataset.loopStep);
@@ -2043,8 +1438,8 @@
         } else {
           loopNextBtn.classList.add('done');
           loopNextBtn.textContent = curScene < STORY_SCENES.length - 1
-            ? '✅ 看懂了！按 → 前往下一幕 ▶'
-            : '✅ 4 幕全看懂！按 → 重看第 1 幕 ↺';
+            ? '✅ 這幕懂了！按 → 去下一幕 ▶'
+            : '✅ 5 幕全部看懂了！往下去玩每站 1 題小暖身 ↓';
         }
       }
 
@@ -2058,12 +1453,9 @@
         storyBadge.textContent = sc.badge;
         const isPair = sc.cast && sc.cast.length > 1;
         storyWhoLegend.innerHTML = (sc.cast || ['mei']).map(who => {
-          if (who === 'mei') {
-            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
-          }
-          if (who === 'rayquaza') {
-            return `<span class="who-chip rayquaza"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" />🐉 烈空座（右・天空龍）</span>`;
-          }
+          if (who === 'mei') return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
+          if (who === 'mew') return `<span class="who-chip mew"><img src="assets/avatar-mew.jpg" alt="夢幻" />🩷 夢幻（右・幻之寶可夢）</span>`;
+          if (who === 'rayquaza') return `<span class="who-chip rayquaza"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" />🐉 烈空座（右・天空龍）</span>`;
           return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
         }).join('');
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
@@ -2075,8 +1467,10 @@
         if (loopStep < 4) {
           loopStep += 1;
           renderLoopCards();
-        } else {
+        } else if (curScene < STORY_SCENES.length - 1) {
           renderStoryScene(curScene + 1, true, 1);
+        } else {
+          document.getElementById('warmupZone').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
       function stepTheaterBackward() {
@@ -2088,7 +1482,6 @@
         }
       }
 
-      // Idle pre-decode of the 4 story illustrations
       (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
         STORY_SCENES.forEach(s => {
           const im = new Image();
@@ -2099,6 +1492,9 @@
       });
 
       stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene), true, 1)));
+      document.querySelectorAll('[data-jump-scene]').forEach(btn => {
+        btn.addEventListener('click', () => renderStoryScene(Number(btn.dataset.jumpScene), true, 1));
+      });
       document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1, true, 1));
       document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1, true, 1));
       document.getElementById('storyJumpImgBtn').addEventListener('click', scrollToStoryImage);
@@ -2109,7 +1505,6 @@
         renderLoopCards();
       }));
 
-      // Keyboard navigation: Right Arrow / Space -> Next beat (and next scene); Left Arrow -> Prev beat
       document.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
@@ -2124,127 +1519,141 @@
           e.preventDefault();
           stepTheaterBackward();
         } else if (e.key === ' ' || e.code === 'Space') {
-          if (storyTheaterEl) {
-            const rect = storyTheaterEl.getBoundingClientRect();
-            if (rect.bottom > 100 && rect.top < window.innerHeight - 60) {
-              e.preventDefault();
-              stepTheaterForward();
-            }
+          const rect = storyTheaterEl.getBoundingClientRect();
+          if (rect.bottom > 100 && rect.top < window.innerHeight - 60) {
+            e.preventDefault();
+            stepTheaterForward();
           }
         }
       });
 
-      // 6. Cloze Self-Test
-      const clozes = document.querySelectorAll('.cloze');
-      function applyMasked(m, persist) {
-        state.masked = m;
-        clozes.forEach(c => c.classList.toggle('masked', m));
-        if (persist) persistUnit();
-      }
-      clozes.forEach(c => c.addEventListener('click', () => c.classList.toggle('masked')));
-      document.getElementById('maskAllBtn').addEventListener('click', () => applyMasked(true, true));
-      document.getElementById('revealAllBtn').addEventListener('click', () => applyMasked(false, true));
+      // 4. Gentle Per-Station Warmup Cards (1 easy question per station)
+      document.querySelectorAll('.warmup-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = btn.dataset.w;
+          const ans = btn.dataset.ans;
+          const group = document.querySelectorAll(`.warmup-btn[data-w="${w}"]`);
+          group.forEach(b => b.classList.remove('ok', 'try'));
 
-      // 7. Quiz (100% Real-Life Scenarios!)
+          if (w === '1') {
+            const fb = document.getElementById('wFb1');
+            if (ans === 'ok') {
+              btn.classList.add('ok');
+              document.getElementById('wCard1').classList.add('solved');
+              fb.className = 'warmup-fb show ok';
+              fb.textContent = '🎉 答對了！2 片和 3 片合起來是 5 片，每片一樣是 1/6，所以是 5/6 個！第 1 站順利學會囉！';
+              state.stages[0] = true; persistUnit(); updateProgressUI();
+            } else {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 小提醒：把 2 片和 3 片放一起時，披薩有變小塊成 12 片嗎？沒有喔，每片還是 1/6，分母 6 不動！再試一次～';
+            }
+          } else if (w === '2') {
+            const fb = document.getElementById('wFb2');
+            if (ans === 'ok') {
+              btn.classList.add('ok');
+              document.getElementById('wCard2').classList.add('solved');
+              fb.className = 'warmup-fb show ok';
+              fb.textContent = '🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，加上原本沒動的 1 個完整 ＝ 1又3/4 個！第 2 站過關！';
+              state.stages[1] = true; persistUnit(); updateProgressUI();
+            } else if (ans === 'try2') {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 仔細想想：原本只有 2 個鬆餅，吃掉 1 塊後一定比 2 個少，不可能變成 2又3/4 個喔！再試一次～';
+            } else {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 這次烈空座只吃了 1 塊喔！原本拆開的 4 塊吃掉 1 塊，還剩下 4 − 1 ＝ 3 塊！';
+            }
+          } else if (w === '3a') {
+            const fb = document.getElementById('wFb3a');
+            if (ans === 'ok') {
+              btn.classList.add('ok');
+              fb.className = 'warmup-fb show ok';
+              fb.textContent = '🎉 完全正確！3 個完整拿走 1 個剩 2 個，拆出的 4 片加原本 1 片變 5 片 ➔ 2又5/4！來完成最後第 ② 小步吧！';
+              document.getElementById('wSub3b').classList.add('show');
+            } else if (ans === 'ten') {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 小心陷阱！1 個披薩只有 4 片，拆開會多出 4 片（1＋4＝5），不會變出 10 片喔！';
+            } else {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 記得已經從 3 個完整披薩裡拿 1 個去拆開了，所以完整的從 3 變成 2 個喔！';
+            }
+          } else if (w === '3b') {
+            const fb = document.getElementById('wFb3b');
+            if (ans === 'ok') {
+              btn.classList.add('ok');
+              document.getElementById('wCard3').classList.add('solved');
+              fb.className = 'warmup-fb show ok';
+              fb.textContent = '🏆 大成功！2 − 1 ＝ 1，5 − 3 ＝ 2，答案就是 1又2/4 個！你已經把最難的分數借位完全學會啦！';
+              state.stages[2] = true; persistUnit(); updateProgressUI();
+            } else {
+              btn.classList.add('try');
+              fb.className = 'warmup-fb show try';
+              fb.textContent = '💭 整數也要記得減喔：原本剩 2 個完整，分給朋友 1 個完整，2 − 1 ＝ 1 個！';
+            }
+          }
+        });
+      });
+
+      // 5. Gentle Folded Practice (6 progressive real-life questions, easy -> borrowing)
       const QUIZ = [
         {
           id: 'q1',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '1. 下午茶烤了 2 個圓形格子鬆餅（每個分成 4 塊），烈空座吃掉 3/4 個後，還剩下幾個鬆餅？（2 − 3/4）',
-          opts: ['2又1/4 個', '1又3/4 個', '1又1/4 個', '2又3/4 個'],
-          ans: 2,
-          exp: '口訣「只拆 1 個整數」：把 2 個鬆餅寫成 1又4/4 個，吃掉 3/4 個，剛好剩下 1又1/4 個！'
+          q: '1. 【第 1 站練習】一個披薩切 8 片，小美吃了 2/8 個，夢幻吃了 3/8 個，兩個人一共吃了幾個？（2/8 ＋ 3/8）',
+          opts: ['5/8 個', '5/16 個', '1/8 個', '6/8 個'],
+          ans: 0,
+          exp: '每片都是 1/8 沒有變小，2 片和 3 片合起來是 5 片 ➔ 5/8 個！'
         },
         {
           id: 'q2',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '2. 派對桌上有 3又1/8 個大披薩（每個切 8 片），大家吃掉 1又5/8 個，還剩幾個？',
-          opts: ['2又4/8 個', '1又4/8 個', '1又6/8 個', '2又6/8 個'],
-          ans: 1,
-          exp: '分子 1 不夠減 5！口訣「整數減 1、分子加分母」：3又1/8 → 2又9/8（1＋8＝9）。再減 1又5/8 ＝ 1又4/8 個！'
+          q: '2. 【第 2 站練習】下午茶烤了 2 個 4 塊格子鬆餅，烈空座吃掉 3/4 個後，還剩下幾個鬆餅？（2 − 3/4）',
+          opts: ['2又1/4 個', '1又3/4 個', '1又1/4 個', '2又3/4 個'],
+          ans: 2,
+          exp: '留 1 個完整的先不動，把另 1 個拆成 4/4（2 ＝ 1又4/4），拿走 3/4 後剛好剩 1又1/4 個！'
         },
         {
           id: 'q3',
-          group: 'single',
-          badge: '🔥 防粗心抓錯',
-          badgeClass: 'badge-must',
-          q: '3. 一條緞帶長 5又2/8 公尺，剪掉 2又7/8 公尺（5又2/8 − 2又7/8）。小糊塗算成「3又5/8 公尺」，請問正確答案應該是多少？',
-          opts: ['3又5/8 公尺（小糊塗算對了）', '2又5/8 公尺', '2又3/8 公尺', '2又1/8 公尺'],
-          ans: 2,
-          exp: '小糊塗犯了「倒著減（7−2=5）」的錯！正確要把 5又2/8 借 1 變 4又10/8（2＋8＝10），再減 2又7/8 ＝ 2又3/8 公尺！'
+          q: '3. 【第 2 站練習】一條布置教室的彩帶長 5 公尺，剪掉 2又3/5 公尺做氣球串，還剩幾公尺？（5 − 2又3/5）',
+          opts: ['3又3/5 公尺', '3又2/5 公尺', '2又3/5 公尺', '2又2/5 公尺'],
+          ans: 3,
+          exp: '先拆 1 公尺變 5/5（5 ＝ 4又5/5），整數 4 − 2 ＝ 2，分子 5 − 3 ＝ 2，剩下 2又2/5 公尺！'
         },
         {
           id: 'q4',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '4. 一捲布置教室用的彩帶長 5 公尺，剪掉 2又3/5 公尺做氣球串，還剩幾公尺？（5 − 2又3/5）',
-          opts: ['3又3/5 公尺', '3又2/5 公尺', '2又3/5 公尺', '2又2/5 公尺'],
-          ans: 3,
-          exp: '把 5 公尺拆 1 公尺出來變 4又5/5 公尺！整數 4 − 2 ＝ 2，分數 5/5 − 3/5 ＝ 2/5，合起來是 2又2/5 公尺！'
+          q: '4. 【第 3 站練習】桌上有 3又1/8 個大披薩（每個切 8 片），大家吃掉 1又5/8 個，還剩幾個？',
+          opts: ['2又4/8 個', '1又4/8 個', '1又6/8 個', '2又6/8 個'],
+          ans: 1,
+          exp: '1 片不夠拿 5 片！拆 1 個 8 片披薩出來：3又1/8 ＝ 2又9/8（1＋8＝9），再減 1又5/8 ＝ 1又4/8 個！'
         },
         {
           id: 'q5',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '5. 下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個格子鬆餅，一共吃了幾個？（小心進位！）',
-          opts: ['2又6/8 個', '2又2/4 個', '3又2/4 個', '3又1/4 個'],
+          q: '5. 【防粗心挑戰】一條緞帶長 5又2/8 公尺，剪掉 2又7/8 公尺（5又2/8 − 2又7/8），還剩幾公尺？',
+          opts: ['3又5/8 公尺', '2又5/8 公尺', '2又3/8 公尺', '2又1/8 公尺'],
           ans: 2,
-          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6，得到 2又6/4。從 6 拿 4 湊成 1 整個進位，剩下 2 → 3又2/4 個！'
+          exp: '不能拿 7 − 2 倒著減喔！把 5又2/8 拆 1 公尺變 4又10/8（2＋8＝10），再減 2又7/8 ＝ 2又3/8 公尺！'
         },
         {
           id: 'q6',
-          group: 'single',
-          badge: '⭐ 素養加分',
-          badgeClass: 'badge-imp',
-          q: '6. 包裝 1 個生日禮物需要 1又2/5 公尺緞帶，包裝 3 個一樣的禮物一共需要幾公尺？（1又2/5 × 3）',
-          opts: ['3又2/5 公尺', '1又6/5 公尺', '4又1/5 公尺', '3又6/15 公尺'],
+          q: '6. 【小小進位練習】下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個，一共吃了幾個？',
+          opts: ['2又6/8 個', '2又2/4 個', '3又2/4 個', '3又1/4 個'],
           ans: 2,
-          exp: '整數跟分數都要乘 3！(1×3) ＋ (2/5 × 3) ＝ 3 ＋ 6/5 ＝ 3 ＋ 1又1/5 ＝ 4又1/5 公尺！（或先變 7/5 × 3 ＝ 21/5 ＝ 4又1/5！）'
-        },
-        {
-          id: 'q7',
-          group: 'story',
-          badge: '🌟 素養題組 (1)',
-          badgeClass: 'badge-imp',
-          q: '7. 餐桌上原本有 4又2/8 個大披薩，第一輪同學吃掉了 1又5/8 個，請問桌上還剩下幾個披薩？',
-          opts: ['3又3/8 個', '2又5/8 個', '2又7/8 個', '3又5/8 個'],
-          ans: 1,
-          exp: '4又2/8 − 1又5/8：分子 2 不夠減 5，拆 1 個披薩變 3又10/8（2＋8＝10）！再減 1又5/8 ＝ 2又5/8 個！'
-        },
-        {
-          id: 'q8',
-          group: 'story',
-          badge: '🌟 素養題組 (2)',
-          badgeClass: 'badge-imp',
-          q: '8. 接上題，老師又端來 2 盤披薩（每盤 7/8 個），加上第一輪剩下的，現在桌上總共有幾個披薩？',
-          opts: ['4又3/8 個', '3又4/8 個', '3又12/8 個', '4又1/8 個'],
-          ans: 0,
-          exp: '先算老師端來的：7/8 × 2 ＝ 14/8 ＝ 1又6/8 個。再加第一輪剩的 2又5/8 個：2又5/8 ＋ 1又6/8 ＝ 3又11/8 ＝ 4又3/8 個！'
+          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6（2又6/4）。滿 4 塊就湊成 1 整個進位，剩 2 塊 ➔ 3又2/4 個！'
         }
       ];
 
       function renderQuiz() {
-        const singleBox = document.getElementById('quizContainer');
-        const storyBox = document.getElementById('storyQuizContainer');
-        singleBox.innerHTML = '';
-        storyBox.innerHTML = '';
-
+        const box = document.getElementById('quizContainer');
+        box.innerHTML = '';
         QUIZ.forEach(item => {
           const picked = state.quizPicks[item.id];
           const answered = typeof picked === 'number';
           const wrap = document.createElement('div');
           wrap.className = 'quiz-item';
           wrap.innerHTML = `
-            <div class="quiz-q">
-              <span class="badge ${item.badgeClass}">${item.badge}</span>
-              <span>${item.q}</span>
-            </div>
+            <div class="quiz-q">${item.q}</div>
             <div class="opt-grid">
               ${item.opts.map((opt, idx) => {
                 let cls = 'opt-btn';
@@ -2256,11 +1665,10 @@
               }).join('')}
             </div>
             <div class="quiz-fb ${answered ? ('show ' + (picked === item.ans ? 'ok' : 'bad')) : ''}">
-              ${answered ? ((picked === item.ans ? '🎉 答對了！' : '💡 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+              ${answered ? ((picked === item.ans ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
             </div>
           `;
-          if (item.group === 'single') singleBox.appendChild(wrap);
-          else storyBox.appendChild(wrap);
+          box.appendChild(wrap);
         });
 
         let ansCount = 0, score = 0;
@@ -2273,18 +1681,16 @@
         state.quizTotal = QUIZ.length;
         persistUnit();
 
-        const quizFoldBadge = document.getElementById('quizFoldBadge');
-        if (quizFoldBadge) {
-          quizFoldBadge.textContent = ansCount === 0
-            ? `準備好再點我展開挑戰（0 / ${QUIZ.length} 題）`
-            : (score === QUIZ.length ? `🏆 滿分 ${score} / ${QUIZ.length} 題！` : `已答 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
+        const badge = document.getElementById('quizFoldBadge');
+        if (badge) {
+          badge.textContent = ansCount === 0
+            ? `準備好再點我展開（0 / ${QUIZ.length} 題）`
+            : (score === QUIZ.length ? `🏆 全部學會 ${score} / ${QUIZ.length} 題！` : `已完成 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
         }
         const scoreText = document.getElementById('scoreText');
-        if (ansCount === 0) scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
-        else if (ansCount < QUIZ.length) scoreText.textContent = `目前答對：${score} / ${ansCount} 題（總共 ${QUIZ.length} 題，繼續加油！）`;
-        else if (score === QUIZ.length) scoreText.textContent = `🏆 滿分大破關！${score} / ${QUIZ.length} 題全對！分數減法大魔王被你打敗啦！`;
-        else if (score >= 6) scoreText.textContent = `🌟 超厲害！答對 ${score} / ${QUIZ.length} 題！把錯的那幾題回小劇場再看一次就滿分囉！`;
-        else scoreText.textContent = `💪 答對 ${score} / ${QUIZ.length} 題！回上面的繪本小劇場按 → 多看幾次借 1 拆開，很快就會通喔！`;
+        if (ansCount === 0) scoreText.textContent = `目前完成：0 / ${QUIZ.length} 題（慢慢想，點選答案就會告訴你為什麼喔！）`;
+        else if (score === QUIZ.length) scoreText.textContent = `🏆 太棒了！${score} / ${QUIZ.length} 題全部答對，分數加減借位完全學會啦！`;
+        else scoreText.textContent = `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！不急，有不確定隨時回上面的故事再看一遍喔！`;
       }
 
       document.addEventListener('click', (e) => {
@@ -2293,26 +1699,24 @@
         state.quizPicks[btn.dataset.qid] = Number(btn.dataset.idx);
         renderQuiz();
       });
-      document.querySelectorAll('a[href="#stage4"]').forEach(a => {
-        a.addEventListener('click', () => { const qf = document.getElementById('quizFold'); if (qf) qf.open = true; });
-      });
       document.getElementById('resetQuizBtn').addEventListener('click', () => { state.quizPicks = {}; renderQuiz(); });
 
-      // 8. Clear Save
+      // 6. Clear Save
       document.getElementById('clearSaveBtn').addEventListener('click', () => {
-        if (!confirm('確定要重設這一頁的關卡勾選和測驗分數嗎？（不會影響深淺色主題）')) return;
+        if (!confirm('確定要重設這一頁的學習站別勾選和小練習紀錄嗎？（不會影響深淺色主題）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
-        document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
-        applyMasked(false, false);
+        Object.keys(thinkPicked).forEach(k => delete thinkPicked[k]);
+        document.querySelectorAll('.warmup-card').forEach(c => c.classList.remove('solved'));
+        document.querySelectorAll('.warmup-btn').forEach(b => b.classList.remove('ok', 'try'));
+        document.querySelectorAll('.warmup-fb').forEach(f => { f.className = 'warmup-fb'; f.textContent = ''; });
+        document.getElementById('wSub3b').classList.remove('show');
         renderStoryScene(0, false, 1);
         updateProgressUI();
         renderQuiz();
-        renderAskHistory();
-        syncExpandBtn();
       });
 
-      // 9. Ask Gemini Floating Drawer
+      // 7. Ask Gemini Floating Drawer
       const askFab = document.getElementById('askFab');
       const askDrawer = document.getElementById('askDrawer');
       const askCloseBtn = document.getElementById('askCloseBtn');
@@ -2330,25 +1734,25 @@
 
       function buildPrompt(userQ) {
         const lines = [
-          '請扮演親切、有耐心的台灣國小四年級數學老師，正在教一位小四女生「分數加減規則、減法借位、與分數的整數倍」（108 課綱國小四年級，絕不使用五年級異分母通分或國中公式）。',
-          '她最容易卡在「分數減法（整數減分數、帶分數分子不夠減要借 1）」，請用小四學生真實生活中的例子（例如切塊披薩、4 塊格子鬆餅、包裝緞帶公尺、小時與分鐘，不要用高中理化感的量杯），一步一步溫柔講解。',
+          '請扮演非常溫柔、有耐心的台灣國小四年級家教老師，正在陪一位小四女生「從零慢慢學會」分數加減與借位（108 課綱國小四年級，不用背公式、不用高中理化感的量杯，也不用五年級異分母通分）。',
+          '請用她喜歡的生活例子（例如切塊披薩、天生分 4 塊的格子鬆餅、包裝緞帶，甚至可以加入夢幻、烈空座、阿爾宙斯等寶可夢一起玩），每次只講一小步，確認她懂了再往下。',
           ''
         ];
         if (document.getElementById('askIncLab').checked) {
           const sc = STORY_SCENES[curScene];
-          lines.push('【我目前正在看的小劇場劇幕】');
+          lines.push('【我目前正在看的故事進度】');
           lines.push(`- ${sc.badge}（目前在第 ${loopStep} 步）`);
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
           const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
           if (wrongs.length > 0) {
-            lines.push('【我剛剛測驗答錯的題目】');
-            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}；正確是：${w.opts[w.ans]}）`); });
+            lines.push('【我剛才小練習想錯的題目】');
+            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });
             lines.push('');
           }
         }
-        lines.push(`【我想問的問題】\n${userQ || '請用真實生活例子再教我一次分數減法借位！'}`);
+        lines.push(`【我想問老師的問題】\n${userQ || '請用披薩或鬆餅，一步一步再慢慢帶我理解一次分數減法借 1！'}`);
         return lines.join('\n');
       }
 
@@ -2370,39 +1774,14 @@
         } catch (e) { return false; }
       }
 
-      function renderAskHistory() {
-        const wrap = document.getElementById('askHistoryWrap');
-        const list = document.getElementById('askHistoryList');
-        if (!state.askHistory.length) { wrap.style.display = 'none'; return; }
-        wrap.style.display = 'flex';
-        list.innerHTML = state.askHistory.slice(0, 6).map((q, i) => `
-          <div class="ask-hist-item">
-            <span class="ask-hist-q">${q.replace(/</g, '&lt;')}</span>
-            <button type="button" class="ask-hist-re" data-reask="${i}">填入</button>
-          </div>
-        `).join('');
-      }
-      document.getElementById('askHistoryList').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-reask]');
-        if (!b) return;
-        askInput.value = state.askHistory[Number(b.dataset.reask)] || '';
-        askInput.focus();
-      });
-      document.getElementById('askClearHistBtn').addEventListener('click', () => { state.askHistory = []; persistUnit(); renderAskHistory(); });
-
       async function handleAsk(openGemini) {
         const q = askInput.value.trim();
         const prompt = buildPrompt(q);
-        if (q) {
-          state.askHistory = [q, ...state.askHistory.filter(x => x !== q)].slice(0, 6);
-          persistUnit();
-          renderAskHistory();
-        }
         const ok = await copyPromptSafe(prompt);
         askFallbackText.value = prompt;
         askFallbackBox.classList.toggle('show', !ok);
         askToast.textContent = ok
-          ? (openGemini ? '✅ 已複製完整提問！已開啟 Gemini，直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          ? (openGemini ? '✅ 已複製！打開 Gemini 後直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
           : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
         askToast.classList.add('show');
         if (openGemini) window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
@@ -2414,12 +1793,8 @@
       // Init
       renderStoryScene(0, false, 1);
       applyTheme(prefs.theme || 'light', false);
-      applyFilter(prefs.examFilter || 'all', false);
-      applyMasked(Boolean(state.masked), false);
       updateProgressUI();
       renderQuiz();
-      renderAskHistory();
-      syncExpandBtn();
     })();
   </script>
 </body>
