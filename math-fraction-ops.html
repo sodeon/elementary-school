@@ -1075,17 +1075,18 @@
           step3Btn: '③ 檢查看看夠不夠減 (→) ▶',
           calcPill: '🔍 先檢查',
           chats: [
-            { who: 'mei', text: '「換個新挑戰！桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和白盤上 1 片</span>。小晴那桌要拿 <span class="hl-b">1 個完整再加 3 片</span>，可是我白盤上只有 1 片，怎麼拿得出 3 片啊？」' }
+            { who: 'qing', text: '「小美，我們那桌要拿 <span class="hl-b">1 個完整披薩再加 3 片</span>，我的空木托盤準備好囉！」' },
+            { who: 'mei', text: '「桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和白盤上 1 片</span>——可是白盤上只有 1 片，怎麼拿得出 3 片給你啊？」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '桌上原有：<span class="hl-a">2 個完整和 1 片</span>（每個切 4 片）', math: `${fmtValHtml(2, 1, 4)} 個` },
-            { who: 'mei', tone: 'tone-b', life: '小晴要拿走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
+            { who: 'qing', tone: 'tone-b', life: '小晴要拿走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道分出去後剩幾個？', math: `${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼要寫成帶分數？</strong>平常夠拿時，只要「完整減完整、零散減零散」就好；分開對齊後，馬上就能檢查夠不夠拿！',
           calcEq: () => `零散片數 <strong>1 ＜ 3</strong>（不夠拿！） ➔ 先從旁邊 2 個完整披薩裡借 1 個拆開！`,
           calcNote: () => '不能反過來拿 3 − 1，因為盤上真的只有 1 片喔',
-          back: () => '🎉 看回大圖：白盤真的只有 <strong>1 片</strong>，按 <strong>→</strong> 下一幕一起來幫小美把旁邊 1 個完整披薩拆開！'
+          back: () => '🎉 看回大圖：白盤真的只有 <strong>1 片</strong>，按 <strong>→</strong> 下一幕一起來幫小美把中間那 1 個完整披薩拆開！'
         },
         {
           img: 'assets/ops-story-1-start.jpg',
@@ -1094,17 +1095,17 @@
           step3Btn: '③ 拆開變身＋看大圖變化 (→) ▶',
           calcPill: '🧮 拆開變身',
           chats: [
-            { who: 'mei', text: '「用剛剛烈空座鬆餅那招！我打算把旁邊 <span class="hl-a">1 個完整披薩（4 片）</span>拆開移到白盤上——原本白盤上的 <span class="hl-b">1 片</span>加上這 4 片，這樣木板會剩幾個完整、白盤會變成幾片呢？」' }
+            { who: 'mei', text: '「用剛剛烈空座鬆餅那招！如果我把中間木板這 <span class="hl-a">1 個完整披薩（4 片）</span>拆開移到白盤上——原本白盤上的 <span class="hl-b">1 片</span>加上這 4 片，這樣木板會剩幾個完整、白盤會變成幾片呢？」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '現在桌上有：<span class="hl-a">2 個完整和 1 片</span>', math: `${fmtValHtml(2, 1, 4)} 個` },
-            { who: 'mei', tone: 'tone-b', life: '打算把其中 1 個完整拆成 <span class="hl-b">4 片</span>', math: `<strong>2</strong> ＝ <strong>1</strong> ＋ ${fracHtml(4, 4)}` },
-            { who: 'mei', tone: 'tone-c', life: '剩下 1 個完整，加上白盤原本和移來的片數', math: `<strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ ？` }
+            { who: 'mei', tone: 'tone-b', life: '打算把中間 1 個完整拆成 <span class="hl-b">4 片</span>', math: `<strong>2</strong> ＝ <strong>1</strong> ＋ ${fracHtml(4, 4)}` },
+            { who: 'mei', tone: 'tone-c', life: '剩下 1 個完整，加上移來的 4 片和白盤原本 1 片', math: `<strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼拆 1 個會多出 4 片（而不是 10 片）？</strong>因為這個披薩 1 整個就是切 4 片（分母是 4），拆 1 個當然掉出 4 片！',
           calcEq: () => `${fmtValHtml(2, 1, 4)} ＝ <strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);font-size:1.12rem;">${fmtValHtml(1, 5, 4)} 個</strong>`,
           calcNote: () => `借 1 是分子加分母 4；計算借位時先暫寫成 ${fmtValHtml(1, 5, 4)} 才夠減！`,
-          back: () => '🎉 看回大圖：圖變了！左邊木板剩 <strong>1 個完整（4 片）</strong>，右邊白盤變成 <strong>5 片</strong>（合起來還是 9 片），現在夠拿 3 片啦！'
+          back: () => '🎉 看回大圖：圖變了！中間木板變空、左邊木板剩 <strong>1 個完整（4 片）</strong>，前面白盤變成 <strong>5 片</strong>（合起來還是 9 片），現在夠拿 3 片啦！'
         },
         {
           img: 'assets/ops-story-2-borrow.jpg',
@@ -1113,18 +1114,18 @@
           step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
           calcPill: '🧮 算一算',
           chats: [
-            { who: 'mei', text: '「太好了！桌上現在準備好 <span class="hl-a">1 個完整披薩和白盤上 5 片</span>囉，小晴可以過來拿啦！」' },
-            { who: 'qing', text: '「來囉～（拿著木托盤從旁邊桌走過來）謝謝小美！等一下我要端走 <span class="hl-b">1 個完整披薩和 3 片</span>，那你白盤上會剩下幾個披薩呀？」' }
+            { who: 'mei', text: '「太好了！現在左邊木板上有 <span class="hl-a">1 個完整披薩</span>、白盤上有 <span class="hl-a">5 片</span>，小晴可以裝進托盤囉！」' },
+            { who: 'qing', text: '「謝謝小美！等一下我把 <span class="hl-b">1 個完整披薩和 3 片</span>放進木托盤端走，那<strong>小美這邊</strong>會剩下幾個披薩呀？」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '桌上準備好：<span class="hl-a">1 個完整和 5 片</span>', math: `${fmtValHtml(1, 5, 4)} 個` },
-            { who: 'qing', tone: 'tone-b', life: '小晴等一下要端走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
-            { who: 'mei', tone: 'tone-c', life: '想知道端走後白盤會剩幾個？', math: `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
+            { who: 'qing', tone: 'tone-b', life: '小晴等一下要裝走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
+            { who: 'mei', tone: 'tone-c', life: '想知道裝走後小美這邊會剩幾個？', math: `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼對齊減這麼好用？</strong>完整減完整、零散減零散，以後就算有 10 個披薩也一秒算對、不會數亂！',
           calcEq: () => `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fracHtml(2, 4)} 個</strong>`,
           calcNote: () => '整數 1 − 1 ＝ 0　｜　分子 5 − 3 ＝ 2，分母 4 不動！',
-          back: () => `🎉 看回大圖：圖變了！小晴端走 <strong>1 個完整和 3 片</strong>，小美面前的圓形白盤清清楚楚剩下 <strong>2 片披薩（剛好半個）</strong>，跟算出來的 <strong>${fracHtml(2, 4)}</strong> 一片都不差！`
+          back: () => `🎉 看回大圖：圖變了！兩個木板都空了，小晴托盤裝好 <strong>1 個完整和 3 片</strong>，小美面前白盤清清楚楚剩下 <strong>2 片（${fracHtml(2, 4)} 個）</strong>！`
         }
       ];
 
