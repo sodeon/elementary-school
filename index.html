@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國小互動學習小天地｜小四下後半總目錄</title>
+  <title>小語的互動學習小天地｜小四下後半總目錄</title>
   <script>
     (function () {
       try {
@@ -67,13 +67,46 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 68% 48% at 8% 10%, rgba(251, 207, 232, 0.42) 0%, transparent 56%),
+        radial-gradient(ellipse 62% 46% at 92% 14%, rgba(196, 181, 253, 0.36) 0%, transparent 54%),
+        radial-gradient(ellipse 58% 44% at 12% 88%, rgba(186, 230, 253, 0.34) 0%, transparent 56%),
+        radial-gradient(ellipse 56% 42% at 90% 90%, rgba(254, 240, 138, 0.34) 0%, transparent 56%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      padding: 24px 16px 64px;
+      padding: 16px 16px 56px;
+      position: relative;
+      min-height: 100vh;
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 64% 46% at 10% 10%, rgba(219, 39, 119, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 44% at 92% 14%, rgba(124, 58, 237, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 42% at 12% 88%, rgba(56, 189, 248, 0.12) 0%, transparent 56%),
+        radial-gradient(ellipse 52% 40% at 90% 90%, rgba(251, 191, 36, 0.10) 0%, transparent 56%),
+        var(--bg);
     }
 
+    /* Portal Lively Non-Distracting Ambient Backdrop (static outer-margin cute paws, vet heart & sparkles) */
+    .portal-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .portal-ambient-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.46;
+    }
+    [data-theme="dark"] .portal-ambient-bg svg { opacity: 0.28; }
+
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 960px;
       margin: 0 auto;
     }
@@ -82,17 +115,46 @@
       background: linear-gradient(135deg, #db2777 0%, #8b5cf6 56%, #4f46e5 100%);
       color: #fff;
       border-radius: 22px;
-      padding: 26px 24px;
+      padding: 16px 22px;
       box-shadow: 0 12px 32px rgba(139, 92, 246, 0.24);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .hero-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .hero-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 18px rgba(35, 25, 66, 0.26);
+      flex-shrink: 0;
+      background: #fdf2f8;
+    }
+    .hero-title-wrap { min-width: 0; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      margin-bottom: 4px;
     }
     .hero-actions {
       display: flex;
@@ -150,7 +212,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .subj-btn {
       border: 1px solid var(--line);
@@ -224,8 +286,8 @@
 
     .unit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
     }
 
     .unit-card {
@@ -236,11 +298,22 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 18px;
+      padding: 15px;
       box-shadow: var(--shadow);
       transition: border-color 0.15s;
     }
     .unit-card:hover { border-color: var(--primary); }
+    .unit-cover {
+      width: 100%;
+      height: 148px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
     .unit-meta {
       display: flex;
       align-items: center;
@@ -255,16 +328,16 @@
       font-size: 1.15rem;
     }
     .unit-desc {
-      margin: 0 0 12px;
-      font-size: 0.88rem;
+      margin: 0 0 10px;
+      font-size: 0.87rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .tier-links {
       display: grid;
@@ -644,21 +717,66 @@
   </style>
 </head>
 <body>
+  <!-- Portal Lively Non-Distracting Backdrop (static outer corners only) -->
+  <div class="portal-ambient-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-left gentle vet stethoscope heart & paw -->
+      <g transform="translate(54, 72) rotate(-10)" fill="none" stroke="#db2777" stroke-width="2.2" opacity="0.34">
+        <path d="M 18 32 C 18 14, 42 14, 42 32 C 42 50, 18 62, 18 62 C 18 62, -6 50, -6 32 C -6 14, 18 14, 18 32 Z" fill="#fbcfe8" fill-opacity="0.35" />
+      </g>
+      <g transform="translate(46, 210) rotate(-14)" fill="#f472b6" opacity="0.28">
+        <ellipse cx="20" cy="24" rx="10" ry="8" />
+        <circle cx="9" cy="12" r="4.5" /><circle cx="19" cy="8" r="4.5" /><circle cx="29" cy="11" r="4.5" /><circle cx="34" cy="20" r="4" />
+      </g>
+      <!-- Bottom-left soft animal paws & star sparkles -->
+      <g transform="translate(42, 680) rotate(12)" fill="#38bdf8" opacity="0.28">
+        <ellipse cx="22" cy="26" rx="11" ry="8.5" />
+        <circle cx="10" cy="13" r="4.5" /><circle cx="21" cy="9" r="4.5" /><circle cx="32" cy="13" r="4.5" /><circle cx="37" cy="22" r="4" />
+      </g>
+      <g transform="translate(96, 792)" fill="#fbbf24" opacity="0.42">
+        <path d="M 14 0 L 17 10 L 28 14 L 17 18 L 14 28 L 11 18 L 0 14 L 11 10 Z" />
+      </g>
+      <!-- Top-right gentle golden Arceus sparkle & pastel bubbles -->
+      <g transform="translate(1334, 88)" fill="none" stroke="#f59e0b" stroke-width="2.2" opacity="0.35">
+        <circle cx="26" cy="26" r="18" stroke-dasharray="5 5" />
+        <path d="M 26 2 L 29 19 L 46 26 L 29 33 L 26 50 L 23 33 L 6 26 L 23 19 Z" fill="#fef08a" fill-opacity="0.4" stroke="none" />
+      </g>
+      <g transform="translate(1352, 236)" fill="#a78bfa" opacity="0.24">
+        <circle cx="18" cy="18" r="14" />
+        <circle cx="42" cy="36" r="8" />
+      </g>
+      <!-- Bottom-right cute paw & pastel star -->
+      <g transform="translate(1332, 668) rotate(-12)" fill="#34d399" opacity="0.28">
+        <ellipse cx="22" cy="26" rx="11" ry="8.5" />
+        <circle cx="10" cy="13" r="4.5" /><circle cx="21" cy="9" r="4.5" /><circle cx="32" cy="13" r="4.5" /><circle cx="37" cy="22" r="4" />
+      </g>
+      <g transform="translate(1296, 796)" fill="#f472b6" opacity="0.34">
+        <path d="M 12 0 L 15 9 L 24 12 L 15 15 L 12 24 L 9 15 L 0 12 L 9 9 Z" />
+      </g>
+    </svg>
+  </div>
+
   <main class="container">
     <header class="hero">
       <div class="hero-top">
-        <h1>✨ 國小互動學習小天地（小四下後半）</h1>
+        <div class="hero-brand">
+          <img class="hero-avatar" src="assets/avatar-xiaomei.jpg" alt="小語的繪本頭像" />
+          <div class="hero-title-wrap">
+            <span class="hero-pill">🐾 專為小語量身打造・小四下後半</span>
+            <h1>✨ 小語的互動學習小天地</h1>
+          </div>
+        </div>
         <div class="hero-actions">
           <button class="theme-btn accent" id="heroMethodologyBtn" type="button" title="閱讀設計方法論與 Markdown 文件">📘 方法論 / MD 閱讀器</button>
           <button class="theme-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 星空深色</button>
         </div>
       </div>
-      <p>每個單元 20～25 分鐘輕鬆玩懂：動手切圖、生活甜點實例、必背 4 句口訣＋期末小測驗，嚴格對齊台灣 108 課綱不超綱！</p>
+      <p>像看繪本卡通一樣，按 → 鍵就能一頁一頁翻故事！和小晴、可愛小動物，還有阿爾宙斯、夢幻、烈空座一起輕鬆看圖學數學，嚴格對齊台灣 108 課綱不超綱！</p>
       <div class="legend">
         <span class="badge badge-must">🔥 段考必考</span>
         <span class="badge badge-imp">⭐ 素養加分</span>
         <span class="badge badge-skip">🚫 五年級才考（先免背）</span>
-        <span class="badge badge-ok">📱 電腦・iPad・手機離線可用</span>
+        <span class="badge badge-ok">⌨️ →／← 鍵盤看繪本・離線可用</span>
       </div>
     </header>
 
@@ -682,21 +800,22 @@
         <div class="unit-grid">
           <article class="unit-card" data-order="4b-fractions">
             <div>
+              <img class="unit-cover" src="assets/frac-story-3-ribbon.jpg" alt="小語與阿爾宙斯對折 1 公尺緞帶繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">四下後半 · 分數單元</span>
-                <span>22 分鐘互動冒險</span>
+                <span class="sem-pill sem-4b">四下後半 · 分數基礎與小數</span>
+                <span>約 18 分鐘沉浸繪本</span>
               </div>
               <h2>分數魔法冒險：等值分數、比大小＆變小數</h2>
-              <p class="unit-desc">4 幕鍵盤步進繪本小劇場（草莓蛋糕／12 顆馬卡龍／阿爾宙斯對折緞帶變小數／大小披薩陷阱）＋生活與數學左右 1:1 對齊＋4 句必背口訣＋預設折疊 8 題實戰闖關。</p>
+              <p class="unit-desc">按 → 鍵一頁頁翻故事！看小語＆小晴切草莓蛋糕、比 12 顆馬卡龍、和阿爾宙斯對折緞帶變小數，再搭配 4 句口訣自測與小小獸醫 8 題實戰！</p>
               <div class="tags">
-                <span class="badge badge-must">🔥 等值分數 &amp; 異分母比大小</span>
-                <span class="badge badge-must">🔥 分數⇄小數 &amp; 數線</span>
-                <span class="badge badge-skip">🚫 複雜異分母加減</span>
+                <span class="badge badge-must">🔥 等值分數 &amp; 簡單異分母比大小</span>
+                <span class="badge badge-must">🔥 分數變小數 &amp; 整體陷阱</span>
+                <span class="badge badge-ok">🐾 阿爾宙斯＆小小獸醫練習</span>
               </div>
             </div>
             <div class="tier-links">
               <a class="tier-btn" href="math-fractions.html" data-unit-key="el_unit_math_fractions_v1">
-                <span class="tier-title">🍰 進入分數互動教材 (22m) →</span>
+                <span class="tier-title">🍰 進入分數沉浸繪本 →</span>
                 <span class="progress-pill" data-progress-slot>尚未開始</span>
               </a>
             </div>
@@ -704,21 +823,22 @@
 
           <article class="unit-card" data-order="4b-fraction-ops">
             <div>
+              <img class="unit-cover" src="assets/ops-story-4-waffle.jpg" alt="小語與烈空座吃格子鬆餅繪本封面" />
               <div class="unit-meta">
                 <span class="sem-pill sem-4b">分數計算專攻 · 減法救星</span>
-                <span>22 分鐘互動冒險</span>
+                <span>約 18 分鐘沉浸繪本</span>
               </div>
               <h2>分數算數大破關：加減規則＆減法借位救星！</h2>
-              <p class="unit-desc">「從零慢慢學會」新架構！3 站由淺入深 5 幕鍵盤繪本（夢幻數披薩 ➔ 烈空座吃鬆餅 ➔ 小語＆小晴分披薩借 1）＋左右對照翻譯＋3 秒停下來想一想＋每站 1 題溫柔暖身。</p>
+              <p class="unit-desc">按 → 鍵看圖變魔法！親眼看夢幻數披薩、烈空座吃格子鬆餅、小語＆小晴分披薩借 1 拆盤，搭配 3 題暖身與小小獸醫 6 題實戰！</p>
               <div class="tags">
                 <span class="badge badge-must">🔥 帶分數減法借 1 &amp; 整數減分數</span>
-                <span class="badge badge-must">🔥 加法進位 &amp; 分數×整數</span>
-                <span class="badge badge-skip">🚫 五年級複雜異分母通分</span>
+                <span class="badge badge-must">🔥 同分母加減 &amp; 進位</span>
+                <span class="badge badge-ok">🐾 夢幻、烈空座＆小小獸醫</span>
               </div>
             </div>
             <div class="tier-links">
               <a class="tier-btn" href="math-fraction-ops.html" data-unit-key="el_unit_math_fraction_ops_v1">
-                <span class="tier-title">🍕 進入分數加減＆借位專攻 (22m) →</span>
+                <span class="tier-title">🍕 進入分數加減沉浸繪本 →</span>
                 <span class="progress-pill" data-progress-slot>尚未開始</span>
               </a>
             </div>
@@ -730,7 +850,7 @@
     <!-- Methodology & Markdown Reader Entry -->
     <section class="docs-card" id="docsDropZone" aria-label="設計方法論與 Markdown 文件閱讀區">
       <div class="docs-info">
-        <h2>📘 設計方法論 ＆ Markdown 閱讀器</h2>
+        <h2>🛠️ 給爸媽看：設計方法論 ＆ Markdown 閱讀器</h2>
         <p>直接閱讀專案的 <code>METHODOLOGY.md</code>（在家接力指南與 108 課綱清單）、<code>AGENTS.md</code>，或開啟／拖放任何本機 <code>.md</code> 筆記檔。</p>
       </div>
       <div class="docs-actions">
@@ -1545,21 +1665,27 @@ elementary/
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
 ├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
 ├── assets/
-│   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼
+│   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼（依惠語神韻繪製之溫暖插畫）
 │   ├── avatar-xiaoqing.jpg          # 小晴圓形大頭貼
+│   ├── avatar-mew.jpg               # 夢幻圓形大頭貼
 │   ├── avatar-rayquaza.jpg          # 烈空座圓形大頭貼
 │   ├── avatar-arceus.jpg            # 阿爾宙斯圓形大頭貼
 │   ├── frac-story-1-cake.jpg        # 分數單元小劇場第 1 幕：小語＆小晴草莓蛋糕 1/2 = 2/4
 │   ├── frac-story-2-macarons.jpg    # 分數單元小劇場第 2 幕：12 格馬卡龍盒 8/12 vs 10/12
 │   ├── frac-story-3-ribbon.jpg      # 分數單元小劇場第 3 幕：阿爾宙斯＆小語對折 1 公尺緞帶 1/2=0.5、1/4=0.25
 │   ├── frac-story-4-trap.jpg        # 分數單元小劇場第 4 幕：大披薩 1/2 vs 迷你披薩 1/2 陷阱
-│   ├── ops-story-1-start.jpg        # 分數加減小劇場第 1 幕：小語看 2又1/4 個披薩不夠分
-│   ├── ops-story-2-borrow.jpg       # 分數加減小劇場第 2 幕：小語移 4 片到圓白盤變 1又5/4
-│   ├── ops-story-3-take.jpg         # 分數加減小劇場第 3 幕：分給小晴 1又3/4，剩 2/4
-│   └── ops-story-4-waffle.jpg       # 分數加減小劇場第 4 幕：烈空座＆小語吃 4 塊格子鬆餅 2 − 3/4 = 1又1/4
+│   ├── ops-story-0-same-den.jpg     # 分數加減小劇場第 1 幕：夢幻＆小語數披薩 1/4 + 2/4 = 3/4
+│   ├── ops-story-1-start.jpg        # 分數加減小劇場第 3 幕：小語看 2又1/4 個披薩不夠分
+│   ├── ops-story-2-borrow.jpg       # 分數加減小劇場第 4 幕：小語移 4 片到圓白盤變 1又5/4
+│   ├── ops-story-3-take.jpg         # 分數加減小劇場第 5 幕：分給小晴 1又3/4，剩 2/4
+│   ├── ops-story-4-waffle-start.jpg # 分數加減小劇場第 2 幕前態：烈空座＆小語看 2 個完整鬆餅
+│   └── ops-story-4-waffle.jpg       # 分數加減小劇場第 2 幕後態：烈空座拿走 3/4 後剩 1又1/4
 └── .agents/plugins/elementary-peer/
-    ├── plugin.json                  # 專案內建副 Agent 設定
-    └── agents/study-buddy.md        # 小四同班好朋友試讀 Agent
+    ├── plugin.json                  # 專案內建三位平行審查團設定
+    └── agents/
+        ├── study-buddy.md           # 小語同班試讀夥伴（唯讀）
+        ├── curriculum-auditor.md    # 108 課綱教研與命題審查官（唯讀）
+        └── visual-ux-auditor.md     # 繪本美術精算師與實機畫面 QA（唯讀）
 ```
 
 ---

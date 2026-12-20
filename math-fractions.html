@@ -3,2268 +3,1127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小四下數學｜分數魔法冒險：等值分數、比大小＆變小數</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍰</text></svg>" />
+  <title>小四數學｜等值分數、比大小＆變小數（小語的繪本小劇場）</title>
   <script>
     (function () {
       try {
-        var raw = localStorage.getItem('el_prefs_v1');
-        var prefs = raw ? JSON.parse(raw) : {};
-        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', t);
+        const raw = localStorage.getItem('el_prefs_v1');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && (p.theme === 'dark' || p.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', p.theme);
+          }
+        }
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
-      --bg: #fdf9fc;
+      --bg: #fff8fc;
+      --rail-bg: #fff2fa;
       --card: #ffffff;
-      --ink: #231942;
-      --muted: #5e548e;
-      --line: #eadcf5;
+      --ink: #271b3d;
+      --muted: #6b5a8a;
+      --line: #eddcf6;
       --primary: #db2777;
       --primary-2: #7c3aed;
       --primary-soft: #fdf2f8;
-      --violet-soft: #f5f3ff;
-      --must: #e11d48;
-      --must-bg: #fff1f2;
-      --must-border: #fecdd3;
-      --imp: #b45309;
-      --imp-bg: #fffbeb;
-      --imp-border: #fde68a;
-      --skip: #475569;
-      --skip-bg: #f1f5f9;
-      --skip-border: #cbd5e1;
-      --mem: #7c3aed;
-      --mem-bg: #f5f3ff;
-      --mem-border: #ddd6fe;
+      --violet-soft: #f3e8ff;
       --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-border: #bbf7d0;
-      --bad: #be123c;
-      --bad-bg: #fff1f2;
-      --pink-a: #ec4899;
-      --pink-a-soft: #fce7f3;
-      --purple-b: #8b5cf6;
-      --purple-b-soft: #ede9fe;
-      --mint: #0d9488;
-      --mint-soft: #f0fdfa;
-      --radius: 18px;
-      --shadow: 0 6px 22px rgba(124, 58, 237, 0.08);
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --warm: #b45309;
+      --warm-bg: #fef3c7;
+      --warm-border: #fcd34d;
+      --shadow: 0 8px 26px rgba(124, 58, 237, 0.08);
+      --img-h: clamp(235px, calc(100dvh - 345px), 420px);
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(254, 240, 199, 0.72) 0%, transparent 40%),
+        radial-gradient(circle at 92% 14%, rgba(252, 231, 243, 0.78) 0%, transparent 42%),
+        radial-gradient(circle at 10% 88%, rgba(224, 242, 254, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(237, 233, 254, 0.74) 0%, transparent 42%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      padding-bottom: 96px;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Clean stacked inline fraction display */
+    /* Unit 1 Signature Ambient Backdrop: Strawberry Cake + Pastel Macarons + Arceus Golden Ring & Ribbons + Cute Animal Paws (Static, Non-Distracting!) */
+    .theme-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .theme-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .theme-backdrop .bg-motif { opacity: 0.34; }
+    .theme-backdrop .bg-soft { opacity: 0.25; }
+    .theme-backdrop .bg-spark { opacity: 0.42; }
+    [data-theme="dark"] .theme-backdrop .bg-motif { opacity: 0.22; }
+    [data-theme="dark"] .theme-backdrop .bg-soft { opacity: 0.16; }
+    [data-theme="dark"] .theme-backdrop .bg-spark { opacity: 0.32; }
+
+    /* Fraction & Mixed Number Typography (100% Taiwan 108 Standard) */
     .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       vertical-align: middle;
-      line-height: 1.05;
-      margin: 0 2px;
-      font-weight: 800;
-      font-size: 0.92em;
+      margin: 0 3px;
+      line-height: 1.04;
+      font-weight: 900;
     }
-    .frac .n {
-      padding: 0 4px 1px;
-      border-bottom: 1.8px solid currentColor;
-    }
-    .frac .d {
-      padding: 1px 4px 0;
-    }
-    .mixed {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      vertical-align: middle;
-      font-weight: 800;
-    }
-    .mixed .w { font-size: 1.06em; }
+    .frac .n { padding: 0 4px 2px; border-bottom: 2px solid currentColor; font-size: 0.92em; }
+    .frac .d { padding: 2px 4px 0; font-size: 0.92em; }
+    .mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-weight: 900; }
+    .mixed .w { font-size: 1.12em; }
 
-    /* Sticky Top Nav */
-    .topbar {
-      background: rgba(253, 249, 252, 0.96);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 16px;
+    /* ============================================================
+       APP SHELL: Left Scenario Sidebar + Full-Viewport Wizard Stage
+       Pressing first ArrowRight enters TRUE IMMERSION MODE!
+       ============================================================ */
+    .app-shell {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .back-link {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 800;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .back-link:hover { border-color: var(--primary); color: var(--primary); }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .filter-btn, .theme-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .filter-btn:hover, .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .filter-btn.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-    .expand-all-btn {
-      border: 1px solid #f9a8d4;
-      background: #fdf2f8;
-      color: #be185d;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .expand-all-btn:hover:not(:disabled) { background: #fce7f3; }
-    .expand-all-btn.expanded { background: #db2777; color: #fff; border-color: #db2777; }
-    .expand-all-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 16px 0;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #db2777 0%, #8b5cf6 56%, #4f46e5 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 26px 24px 22px;
-      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.24);
-      margin-bottom: 20px;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 3.2vw, 2.02rem);
-      line-height: 1.28;
-    }
-    .hero p {
-      margin: 0 0 16px;
-      color: #fdf2f8;
-      font-size: 0.96rem;
-    }
-
-    /* Roadmap */
-    .roadmap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .road-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 14px;
-      padding: 10px 12px;
-      transition: background 0.15s;
-    }
-    .road-item:hover { background: rgba(255, 255, 255, 0.24); }
-    .road-item.done { background: rgba(16, 185, 129, 0.26); border-color: rgba(167, 243, 208, 0.65); }
-    .stage-check {
-      width: 18px;
-      height: 18px;
-      accent-color: #10b981;
-      margin-top: 2px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .road-title { display: block; font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
-    .road-time { display: block; font-size: 0.76rem; color: #fce7f3; margin-top: 2px; }
-
-    .progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      font-weight: 800;
-    }
-    .progress-bar {
-      flex: 1;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #fde047, #34d399);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    /* Sections */
-    .section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .section.hidden-by-filter { display: none; }
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .sec-head h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .time-tag {
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--violet-soft);
-      color: var(--primary-2);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .badge-must { background: var(--must-bg); color: var(--must); border: 1px solid var(--must-border); }
-    .badge-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
-    .badge-skip { background: var(--skip-bg); color: var(--skip); border: 1px solid var(--skip-border); }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .mini-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-      background: #fffbfe;
-    }
-    .mini-card h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .mini-card p { margin: 0 0 8px; font-size: 0.92rem; }
-    .mini-card p:last-child { margin-bottom: 0; }
-    .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
-    .mini-card li { margin: 4px 0; }
-
-    /* Real-World 3 Scenes Showcase */
-    .rw-figure {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #f5eef8;
-      margin-bottom: 12px;
-    }
-    .rw-figure img {
+      height: 100dvh;
       width: 100%;
-      height: auto;
-      display: block;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
     }
-    .rw-overlay-labels {
-      position: absolute;
-      top: 10px;
-      left: 0;
-      right: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 0 10px;
+
+    .side-rail {
+      width: 236px;
+      flex-shrink: 0;
+      height: 100dvh;
+      background: rgba(255, 243, 250, 0.92);
+      border-right: 1.5px solid var(--line);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, padding 0.28s ease, border-color 0.22s ease;
+    }
+    body.immersion .side-rail {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      opacity: 0;
+      border-right-color: transparent;
+      overflow: hidden;
       pointer-events: none;
     }
-    .rw-pill {
-      justify-self: center;
-      background: rgba(35, 25, 66, 0.84);
-      color: #ffffff;
-      font-size: clamp(0.68rem, 1.5vw, 0.82rem);
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(35, 25, 66, 0.25);
-    }
-    .rw-card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
-      background: #fffbfe;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .rw-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
-    .rw-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--pink-a-soft);
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-    .rw-tag.purple { background: var(--purple-b-soft); color: var(--primary-2); }
-    .rw-tag.mint { background: var(--mint-soft); color: var(--mint); }
-    .rw-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
-    .try-lab-btn {
-      align-self: flex-start;
-      border: 1px solid #f472b6;
-      background: var(--card);
-      color: var(--primary);
-      border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.81rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, transform 0.12s;
-    }
-    .try-lab-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
 
-    /* Deep Dive Clickable Expand */
-    details.deep-dive {
-      margin-top: 14px;
-      border: 1px solid #e9d5ff;
-      border-radius: 14px;
-      background: #faf5ff;
-      overflow: hidden;
-    }
-    details.deep-dive[open] {
-      border-color: #c084fc;
-      background: var(--card);
-      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.1);
-    }
-    details.deep-dive summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 11px 14px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #6d28d9;
-      background: #f5f3ff;
+    .rail-top { display: flex; flex-direction: column; gap: 9px; }
+    .rail-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      user-select: none;
+      gap: 6px;
     }
-    details.deep-dive summary::-webkit-details-marker { display: none; }
-    details.deep-dive summary:hover { background: #ede9fe; }
-    details.deep-dive summary::after {
-      content: '點我展開 ▾';
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #7c3aed;
-      background: #ffffff;
-      border: 1px solid #ddd6fe;
-      padding: 2px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    details.deep-dive[open] summary::after {
-      content: '收起來 ▴';
-      background: #7c3aed;
-      color: #ffffff;
-      border-color: #7c3aed;
-    }
-    .deep-body {
-      padding: 14px 16px 16px;
-      border-top: 1px solid var(--line);
-      font-size: 0.92rem;
-      line-height: 1.78;
-    }
-    .deep-body h4 { margin: 12px 0 4px; font-size: 0.96rem; color: var(--ink); }
-    .deep-body h4:first-child { margin-top: 0; }
-    .deep-body p { margin: 0 0 8px; }
-    .deep-body ul, .deep-body ol { margin: 4px 0 10px; padding-left: 20px; }
-    .deep-body li { margin: 4px 0; }
-    .deep-callout {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 0.9rem;
-    }
-
-    /* Interactive Playground A & B */
-    .lab-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .seg-toggle {
+    .back-link {
       display: inline-flex;
-      background: #f3e8ff;
-      padding: 4px;
-      border-radius: 12px;
+      align-items: center;
       gap: 4px;
-      flex-wrap: wrap;
-    }
-    .seg-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
-    }
-    .seg-toggle button.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.28);
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .chip-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.12s;
-    }
-    .chip-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
-
-    .compare-banner {
-      border-radius: 14px;
-      padding: 12px 16px;
-      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
-      border: 1.5px solid #f5d0fe;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .compare-big {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .cmp-sign {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1.2rem;
-      font-weight: 900;
-      padding: 0 8px;
-    }
-    .cmp-sign.eq { background: #10b981; }
-    .compare-sub {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .lab-stage {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fffbfe;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .lab-stage svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .ctrl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .ctrl-panel {
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: var(--card);
-    }
-    .ctrl-panel.panel-a { border-color: #f9a8d4; background: #fff9fc; }
-    .ctrl-panel.panel-b { border-color: #c4b5fd; background: #faf8ff; }
-    .ctrl-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-weight: 900;
-      font-size: 0.95rem;
-    }
-    .ctrl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-    .ctrl-row:last-child { margin-bottom: 0; }
-    .ctrl-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .panel-b .ctrl-row input[type="range"] { accent-color: var(--primary-2); }
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      font-weight: 900;
-      font-size: 0.95rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .step-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .val-pill {
-      min-width: 34px;
-      text-align: center;
-      font-weight: 900;
-      font-size: 0.92rem;
-    }
-
-    .magic-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .action-pill {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .action-pill:hover { border-color: var(--primary); color: var(--primary); }
-    .action-pill.active-on {
-      background: var(--primary-2);
-      color: #fff;
-      border-color: var(--primary-2);
-    }
-    .action-pill.warn-on {
-      background: #e11d48;
-      color: #fff;
-      border-color: #e11d48;
-    }
-
-    /* Trap Box */
-    .trap-box {
-      margin-top: 12px;
-      border: 1.5px dashed #f59e0b;
-      border-radius: 14px;
-      background: #fffbeb;
-      padding: 13px 15px;
-    }
-    .trap-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .trap-box strong { color: #b45309; font-size: 0.94rem; }
-    .trap-stage {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed #fcd34d;
-    }
-    .trap-stage.show { display: block; }
-
-    /* Lab B: Fraction <-> Decimal Machine */
-    .den-picker {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .den-btn {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 5px 12px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.14s;
-    }
-    .den-btn:hover { border-color: var(--primary-2); }
-    .den-btn.active {
-      background: var(--primary-2);
-      color: #fff;
-      border-color: var(--primary-2);
-    }
-    .transform-chain {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
-      border: 1px solid #e9d5ff;
-      margin-bottom: 12px;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .t-step {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 6px 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .t-step.result {
-      background: #db2777;
-      color: #fff;
-      border-color: #db2777;
-      font-size: 1.18rem;
-    }
-    .t-arrow {
-      font-size: 0.84rem;
+      text-decoration: none;
       color: var(--primary-2);
-      font-weight: 900;
-    }
-
-    /* Memory Zone & Cloze */
-    .mem-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .mem-btn {
-      border: 1px solid #c4b5fd;
-      background: var(--mem);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      white-space: nowrap;
     }
-    .mem-btn.secondary {
-      background: var(--card);
-      color: var(--mem);
-    }
-    .mem-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .mem-row {
-      background: var(--mem-bg);
-      border: 1px solid var(--mem-border);
-      border-radius: 13px;
-      padding: 11px 13px;
-    }
-    .mem-slogan {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #4c1d95;
-      margin-bottom: 4px;
-      line-height: 1.65;
-    }
-    .mem-how {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-    .cloze {
-      display: inline-block;
-      min-width: 3.4em;
-      text-align: center;
-      padding: 1px 8px;
-      border-radius: 8px;
-      background: #ede9fe;
-      color: #5b21b6;
-      font-weight: 900;
-      cursor: pointer;
-      border: 1.5px solid #c4b5fd;
-      transition: background 0.15s, color 0.15s;
-      user-select: none;
-    }
-    .cloze.masked {
-      background: #7c3aed;
-      color: transparent;
-      position: relative;
-    }
-    .cloze.masked::after {
-      content: '點我看';
-      color: #ffffff;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-    .nomem-card {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .nomem-card h3 { margin: 0 0 8px; color: var(--ok); font-size: 1rem; }
-    .nomem-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: #166534; }
-    .nomem-card li { margin: 6px 0; }
-
-    /* Skip / Safe-to-ignore cards */
-    .skip-card {
-      border: 1px solid var(--skip-border);
-      background: var(--skip-bg);
-      border-radius: 14px;
-      padding: 13px 15px;
-    }
-    .skip-card h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--ink); }
-    .skip-card p { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
-    .skip-note {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ok);
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      padding: 6px 10px;
-      border-radius: 9px;
-      margin-top: 6px;
-    }
-
-    /* Quiz */
-    .quiz-item {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-      background: #fffbfe;
-      margin-bottom: 12px;
-    }
-    .quiz-q {
-      font-weight: 800;
-      font-size: 0.96rem;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .opt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-    }
-    .opt-btn {
-      text-align: left;
+    .back-link:hover { opacity: 0.88; }
+    .theme-btn {
       border: 1.5px solid var(--line);
       background: var(--card);
       color: var(--ink);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .opt-btn:disabled { cursor: default; }
-    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: var(--ok); }
-    .opt-btn.wrong { background: var(--bad-bg); border-color: #f43f5e; color: var(--bad); }
-    .quiz-fb {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-    .quiz-fb.show { display: block; }
-    .quiz-fb.ok { background: var(--ok-bg); color: #166534; border: 1px solid var(--ok-border); }
-    .quiz-fb.bad { background: var(--bad-bg); color: #9f1239; border: 1px solid var(--must-border); }
-
-    .story-box {
-      background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 100%);
-      border: 1.5px solid #fbcfe8;
-      border-radius: 14px;
-      padding: 15px 16px;
-      margin: 16px 0 12px;
-    }
-    .story-box h3 { margin: 0 0 8px; color: #be185d; font-size: 1.02rem; }
-    .story-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      background: var(--card);
-      border-radius: 10px;
-      overflow: hidden;
-      font-size: 0.88rem;
-    }
-    .story-table th, .story-table td {
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-    .story-table th { background: var(--violet-soft); color: var(--ink); font-weight: 800; }
-
-    .score-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--violet-soft);
-      border: 1px solid #ddd6fe;
-      margin-top: 12px;
-    }
-    .score-text { font-weight: 900; font-size: 1rem; color: var(--ink); }
-
-    /* Save Footer */
-    .save-footer {
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px dashed var(--line);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .clear-save-btn {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .clear-save-btn:hover { border-color: var(--must); color: var(--must); }
-
-    /* Ask Gemini Floating Drawer */
-    .ask-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 90;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(219, 39, 119, 0.36);
-      transition: transform 0.15s;
-    }
-    .ask-fab:hover { transform: translateY(-2px); }
-    .ask-drawer {
-      position: fixed;
-      right: 18px;
-      bottom: 76px;
-      z-index: 95;
-      width: min(400px, calc(100vw - 24px));
-      max-height: min(76vh, 580px);
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: 0 18px 46px rgba(35, 25, 66, 0.24);
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .ask-drawer.open { display: flex; }
-    .ask-head {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ask-head-title { font-weight: 800; font-size: 0.94rem; display: flex; flex-direction: column; gap: 2px; }
-    .ask-head-sub { font-size: 0.72rem; color: #fce7f3; font-weight: 600; }
-    .ask-close {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
-    .ask-ctx-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-    }
-    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ask-quick-btn {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ask-quick-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .ask-input {
-      width: 100%;
-      min-height: 76px;
-      resize: vertical;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.89rem;
-      line-height: 1.5;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ask-send-btn {
-      flex: 1;
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ask-copy-only {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ask-toast {
-      display: none;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .ask-toast.show { display: block; }
-    .ask-fallback-box { display: none; font-size: 0.76rem; }
-    .ask-fallback-box.show { display: block; }
-    .ask-fallback-box textarea {
-      width: 100%;
-      height: 76px;
-      margin-top: 4px;
-      font-size: 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 6px;
-    }
-    .ask-history { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    .ask-hist-title { font-size: 0.74rem; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
-    .ask-hist-item {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ask-hist-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-    .ask-hist-re {
-      border: none;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-radius: 6px;
-      padding: 3px 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Dark Theme (Starry Plum Night) */
-    [data-theme="dark"] {
-      --bg: #100e1c;
-      --card: #1a162b;
-      --ink: #f5f3ff;
-      --muted: #c4b5fd;
-      --line: #2e264a;
-      --primary: #f472b6;
-      --primary-2: #a78bfa;
-      --primary-soft: #31152c;
-      --violet-soft: #241b40;
-      --must: #fb7185;
-      --must-bg: #351520;
-      --must-border: #881337;
-      --imp: #fbbf24;
-      --imp-bg: #2e220d;
-      --imp-border: #78350f;
-      --skip: #cbd5e1;
-      --skip-bg: #1e2438;
-      --skip-border: #334155;
-      --mem: #c084fc;
-      --mem-bg: #241840;
-      --mem-border: #5b21b6;
-      --ok: #4ade80;
-      --ok-bg: #0f291e;
-      --ok-border: #166534;
-      --bad: #fb7185;
-      --bad-bg: #351520;
-      --pink-a: #f472b6;
-      --pink-a-soft: #3d1834;
-      --purple-b: #a78bfa;
-      --purple-b-soft: #2c1e52;
-      --mint: #2dd4bf;
-      --mint-soft: #112d2c;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
-    }
-    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.94); }
-    [data-theme="dark"] .mini-card,
-    [data-theme="dark"] .rw-card,
-    [data-theme="dark"] .lab-stage,
-    [data-theme="dark"] .quiz-item { background: #141124; }
-    [data-theme="dark"] .ctrl-panel.panel-a { background: #261428; border-color: #831843; }
-    [data-theme="dark"] .ctrl-panel.panel-b { background: #1e1736; border-color: #5b21b6; }
-    [data-theme="dark"] .seg-toggle { background: #241b40; }
-    [data-theme="dark"] .compare-banner { background: linear-gradient(135deg, #2a142a 0%, #21183b 100%); border-color: #5b21b6; }
-    [data-theme="dark"] .transform-chain { background: linear-gradient(135deg, #21183b 0%, #2a142a 100%); border-color: #5b21b6; }
-    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
-    [data-theme="dark"] details.deep-dive summary { background: #241b40; color: #ddd6fe; }
-    [data-theme="dark"] details.deep-dive summary:hover { background: #2f2354; }
-    [data-theme="dark"] details.deep-dive summary::after { background: #161229; color: #c4b5fd; border-color: #6d28d9; }
-    [data-theme="dark"] .mem-slogan { color: #e9d5ff; }
-    [data-theme="dark"] .cloze { background: #3b1c69; color: #f3e8ff; border-color: #7c3aed; }
-    [data-theme="dark"] .nomem-card ul { color: #bbf7d0; }
-    [data-theme="dark"] .trap-box { background: #281f0e; border-color: #b45309; }
-    [data-theme="dark"] .trap-box strong { color: #fcd34d; }
-    [data-theme="dark"] .story-box { background: linear-gradient(135deg, #261c14 0%, #2a1427 100%); border-color: #831843; }
-    [data-theme="dark"] .story-box h3 { color: #f9a8d4; }
-    [data-theme="dark"] .quiz-fb.ok { color: #86efac; }
-    [data-theme="dark"] .quiz-fb.bad { color: #fda4af; }
-    /* Interactive 4-Scene Storybook Theater */
-    .story-theater {
-      border: 1.5px solid #fbcfe8;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #fffbfe;
-      margin-bottom: 14px;
-      scroll-margin-top: 12px;
-      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
-    }
-    .st-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 10px 12px;
-      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
-      border-bottom: 1px solid var(--line);
-    }
-    @media (max-width: 640px) { .st-tabs { grid-template-columns: repeat(2, 1fr); } }
-    .st-tab {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      padding: 7px 8px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .st-tab:hover { border-color: var(--primary); color: var(--primary); }
-    .st-tab.active {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
-    }
-    .st-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      padding: 8px 14px;
-      background: #fff7fb;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 10px;
-    }
-    .st-badge {
-      display: inline-flex;
-      align-items: center;
-      background: #231942;
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-    .st-who-legend {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .who-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      color: #231942;
-      padding: 3px 10px 3px 4px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      border: 2px solid #f472b6;
-      box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
-    }
-    .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
-    .who-chip.arceus { border-color: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.16); }
-    .who-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-    .st-stage {
-      position: relative;
-      background: linear-gradient(180deg, #fdf6fa 0%, #f8f4ff 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-    .st-stage img { width: 100%; height: auto; max-height: min(49vh, 450px); object-fit: contain; display: block; }
-    .st-stage img.anim-scene-in {
-      animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .st-caption { padding: 13px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
-    .kbd-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--primary-2);
-      background: var(--violet-soft);
-      border: 1px solid #ddd6fe;
-      padding: 4px 10px;
-      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
     }
-    .kbd-cap {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 5px;
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .unit-badge {
+      padding: 8px 10px;
+      border-radius: 13px;
       background: var(--card);
-      border: 1px solid #c4b5fd;
-      font-size: 0.74rem;
+      border: 1.5px solid var(--line);
+    }
+    .unit-badge h1 {
+      margin: 0;
+      font-size: 0.94rem;
       font-weight: 900;
       color: var(--ink);
-      box-shadow: 0 1px 0 #c4b5fd;
+      line-height: 1.3;
     }
+    .unit-badge p {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rail-group-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--muted);
+      padding: 2px 6px 0;
+      letter-spacing: 0.03em;
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-item {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .rail-item:hover { background: var(--card); border-color: var(--line); }
+    .rail-item.active {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.24);
+    }
+    .rail-item .rail-check { font-size: 0.76rem; opacity: 0.85; }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .rail-util-btn {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rail-util-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .rail-util-btn.reset-rail { color: var(--muted); font-size: 0.74rem; }
+
+    /* Whisper-Quiet Corner Escape Pill (Only visible during Immersion Mode) */
+    .exit-immersion-btn {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 60;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, border-color 0.15s, color 0.15s;
+    }
+    body.immersion .exit-immersion-btn {
+      opacity: 0.72;
+      pointer-events: auto;
+    }
+    body.immersion .exit-immersion-btn:hover,
+    body.immersion .exit-immersion-btn:focus-visible {
+      opacity: 1;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    @media (max-width: 1120px) {
+      body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
+      body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
+      .wiz-footer { padding: 0 168px 0 4px; }
+    }
+
+    .wizard-main {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
+      padding: 12px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .wizard-inner {
+      width: 100%;
+      max-width: 920px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* ---- MODE A: STORYBOOK VIEW (PIXEL-LOCKED IMAGE SLOT!) ---- */
+    .story-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-view.hidden { display: none; }
+
+    .img-stage-slot {
+      height: var(--img-h);
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fdf6fa 0%, #f8f4ff 100%);
+      border: 1.5px solid #fbcfe8;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .st-stage-frame {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .st-stage-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .info-deck {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
     .hl-a { background: #fce7f3; color: #9d174d; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-b { background: #ede9fe; color: #5b21b6; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
     .hl-c { background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
-    .align-board {
+
+    /* Beat 1: Big-Avatar Natural Dialogue */
+    .chat-card {
+      border-radius: 18px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%);
+      border: 2px solid #fbcfe8;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .chat-row { display: flex; align-items: center; gap: 13px; animation: chatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-row.speaker-qing, .chat-row.speaker-arceus { flex-direction: row-reverse; }
+    .chat-avatar-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 68px; }
+    .chat-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; box-shadow: 0 3px 9px rgba(219, 39, 119, 0.18); background: #fff; }
+    .chat-name { font-size: 0.74rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; background: #fce7f3; color: #be185d; white-space: nowrap; }
+    .chat-bubble {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
       border-radius: 16px;
-      padding: 12px 14px;
+      border-top-left-radius: 4px;
+      padding: 11px 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .speaker-qing .chat-avatar { border-color: #14b8a6; }
+    .speaker-qing .chat-name { background: #ccfbf1; color: #0f766e; }
+    .speaker-qing .chat-bubble { border-color: #5eead4; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0fdfa; }
+    .speaker-arceus .chat-avatar { border-color: #f59e0b; }
+    .speaker-arceus .chat-name { background: #fef3c7; color: #b45309; }
+    .speaker-arceus .chat-bubble { border-color: #fcd34d; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #fffbeb; }
+
+    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK (Beat 3 solves Row 3 IN PLACE!) */
+    .unified-box {
+      border-radius: 17px;
+      padding: 10px 13px;
       background: linear-gradient(135deg, #fffafd 0%, #f5f3ff 100%);
       border: 2px solid #d8b4fe;
-      animation: loopCardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .align-cols-head {
-      display: grid;
-      grid-template-columns: 1.35fr 46px 1fr;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-      font-weight: 900;
-    }
-    .align-col-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .align-col-tag.life { background: #fce7f3; color: #be185d; }
-    .align-col-tag.math { background: #ede9fe; color: #6d28d9; }
-    .align-rows { display: flex; flex-direction: column; gap: 8px; }
+    .align-rows { display: flex; flex-direction: column; gap: 6px; }
     .align-row {
       display: grid;
-      grid-template-columns: 1.35fr 46px 1fr;
-      gap: 8px;
+      grid-template-columns: 1.10fr 40px 1.32fr;
+      gap: 6px;
       align-items: center;
+      transition: opacity 0.22s ease;
     }
+    .unified-box.solved-mode .align-row.tone-a,
+    .unified-box.solved-mode .align-row.tone-b { opacity: 0.86; }
     .align-life-cell {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: #ffffff;
-      border: 2px solid #f9a8d4;
-      border-radius: 13px;
-      padding: 8px 11px;
-      font-size: 0.98rem;
+      border: 1.8px solid #f9a8d4;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.36;
       color: var(--ink);
     }
     .align-row.tone-b .align-life-cell { border-color: #c4b5fd; }
     .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
-    .align-mini-av {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 2px solid #ec4899;
-    }
+    .align-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
     .align-mini-av.qing { border-color: #14b8a6; }
-    .align-mini-av.arceus { border-color: #eab308; }
-    .speaker-arceus { flex-direction: row-reverse; }
-    .speaker-arceus .chat-avatar { border-color: #eab308; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28); }
-    .speaker-arceus .chat-name { background: #fef9c3; color: #a16207; }
-    .speaker-arceus .chat-bubble { border-color: #facc15; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #fefce8; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.12); }
-    .speaker-arceus .chat-bubble strong { color: #a16207; }
-
-    /* Collapsible Section Fold (Default Folded for Skip Zone & Quiz to prevent overwhelm) */
-    details.section-fold { border-radius: 16px; }
-    details.section-fold > summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 2px;
-      user-select: none;
-    }
-    details.section-fold > summary::-webkit-details-marker { display: none; }
-    .fold-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .fold-title-wrap h2 { margin: 0; font-size: 1.12rem; font-weight: 900; color: var(--ink); }
-    .fold-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .fold-pill {
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--violet-soft);
-      color: var(--primary-2);
-      border: 1.5px solid #c4b5fd;
-    }
-    .quiz-fold .fold-pill { background: var(--primary-soft); color: var(--primary); border-color: #f9a8d4; }
-    details.section-fold[open] > summary .fold-pill::after { content: ' ▴'; }
-    details.section-fold:not([open]) > summary .fold-pill::after { content: ' ▾'; }
-    .fold-body { margin-top: 14px; }
+    .align-mini-av.arceus { border-color: #f59e0b; }
     .align-conn {
       text-align: center;
-      font-size: 1.15rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: #8b5cf6;
-      animation: alignArrowPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      white-space: nowrap;
+      animation: alignArrowPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: var(--dly, 0ms);
     }
     .align-math-cell {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
       background: #ffffff;
-      border: 2px solid #f472b6;
-      border-radius: 13px;
-      padding: 8px 12px;
-      font-size: 1.08rem;
+      border: 1.8px solid #f472b6;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 1.02rem;
       font-weight: 900;
       color: #9d174d;
-      box-shadow: 0 3px 10px rgba(139, 92, 246, 0.08);
-      animation: alignSlideRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: alignSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-delay: var(--dly, 0ms);
     }
     .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
     .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
-    @keyframes alignSlideRight {
-      from { opacity: 0; transform: translate3d(20px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes alignArrowPop {
-      from { opacity: 0; transform: translate3d(-6px, 0, 0) scale(0.8); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @media (max-width: 640px) {
-      .st-stage img { max-height: none; }
-      .align-cols-head { display: none; }
-      .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
-      .align-conn { font-size: 0.95rem; transform: rotate(90deg); }
-    }
 
-    /* 4-Step Closed Loop Header & Cards */
-    .loop-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .align-row.row-solved .align-life-cell {
+      background: #ecfdf5;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .loop-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .loop-pill {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-    }
-    .loop-pill:hover { border-color: var(--primary); color: var(--primary); }
-    .loop-pill.reached {
-      background: var(--violet-soft);
-      border-color: #c4b5fd;
-      color: var(--primary-2);
-    }
-    .loop-pill.current {
-      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
-    }
-    .loop-stack { display: flex; flex-direction: column; gap: 11px; }
-    .loop-card {
-      border-radius: 16px;
-      padding: 13px 16px;
-      border: 2px solid var(--line);
-      background: var(--card);
-      animation: loopCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .loop-card.step-life { background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%); border-color: #fbcfe8; }
-    .loop-card.step-translate { background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%); border-color: #c4b5fd; }
-    .loop-card.step-calc { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
-    .loop-card.step-back { background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #86efac; }
-    .loop-card-head {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .step-life .loop-card-head { background: #fce7f3; color: #be185d; }
-    .step-translate .loop-card-head { background: #ede9fe; color: #6d28d9; }
-    .step-calc .loop-card-head { background: #fef3c7; color: #b45309; }
-    .step-back .loop-card-head { background: #dcfce7; color: #15803d; }
-
-    /* Big Avatar Chat Bubbles */
-    .chat-list { display: flex; flex-direction: column; gap: 12px; }
-    .chat-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      animation: chatBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .chat-row.speaker-qing { flex-direction: row-reverse; }
-    .chat-avatar-box {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      width: 72px;
-    }
-    .chat-avatar {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3.5px solid #ec4899;
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.22);
-      background: #fff;
-    }
-    .speaker-qing .chat-avatar {
-      border-color: #14b8a6;
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
-    }
-    .chat-name {
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #fce7f3;
-      color: #be185d;
-      white-space: nowrap;
-    }
-    .speaker-qing .chat-name { background: #ccfbf1; color: #0f766e; }
-    .chat-bubble {
-      position: relative;
-      flex: 1;
-      background: #ffffff;
-      border: 2px solid #f9a8d4;
-      border-radius: 18px;
-      border-top-left-radius: 4px;
-      padding: 13px 16px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.72;
+    .align-row.row-solved .align-conn { color: #16a34a; }
+    .align-row.row-solved .align-math-cell {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #22c55e;
       color: var(--ink);
-      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.08);
+      font-size: 1.04rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .speaker-qing .chat-bubble {
-      border-color: #5eead4;
-      border-top-left-radius: 18px;
-      border-top-right-radius: 4px;
-      background: #f0fdfa;
-      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.09);
+    .align-row.row-check .align-life-cell {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .chat-bubble strong { color: #be185d; }
-    .speaker-qing .chat-bubble strong { color: #0f766e; }
-
-    /* Mapping & Result Rows */
-    .map-rows { display: flex; flex-direction: column; gap: 8px; }
-    .map-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .map-life-chip {
-      background: #fff;
-      border: 1.5px solid #f9a8d4;
-      color: #9d174d;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      font-weight: 800;
-    }
-    .map-arrow { color: var(--primary-2); font-weight: 900; font-size: 1.05rem; }
-    .map-math-chip {
-      background: #fff;
-      border: 1.5px solid #a78bfa;
-      color: #5b21b6;
-      padding: 3px 11px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .map-why-box {
-      margin-top: 10px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px dashed #a78bfa;
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.68;
-      color: #3b2667;
-    }
-    .map-why-box strong { color: #6d28d9; }
-    .loop-calc-body {
-      font-size: 1.08rem;
-      font-weight: 900;
-      line-height: 1.75;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .loop-back-body { font-size: 1.06rem; font-weight: 800; line-height: 1.7; color: #14532d; }
-    .loop-next-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 2px;
-    }
-    .loop-next-btn {
-      border: none;
-      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 14px rgba(219, 39, 119, 0.28);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .loop-next-btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .loop-next-btn.done {
-      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
-      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.26);
-    }
-    .st-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-    .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-
-    /* 60fps Compositor-Only Keyframes (transform & opacity ONLY) */
-    @keyframes stFadePop {
-      from { opacity: 0.35; transform: scale(1.018); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes loopCardIn {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes chatBubbleIn {
-      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes svgCutSlice {
-      0% { opacity: 0; transform: scaleY(0.1); }
-      100% { opacity: 1; transform: scaleY(1); }
-    }
-    @keyframes svgCakeCut {
-      0% { opacity: 0; transform: scale(0.2); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes svgMacPop {
-      0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.76); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes nbRowIn {
-      from { opacity: 0; transform: translate3d(-10px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .anim-cut-line {
-      transform-box: fill-box;
-      transform-origin: top center;
-      animation: svgCutSlice 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .anim-cake-cut {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgCakeCut 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .anim-mac-pop {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: svgMacPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--dly, 0ms);
-    }
-    .nb-row.done-row {
-      animation: nbRowIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @media (max-width: 560px) {
-      .chat-avatar-box { width: 58px; }
-      .chat-avatar { width: 54px; height: 54px; }
-      .chat-bubble { font-size: 1rem; padding: 11px 13px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .st-stage img.anim-scene-in, .loop-card, .chat-row,
-      .anim-cut-line, .anim-cake-cut, .anim-mac-pop, .nb-row.done-row {
-        animation: none !important;
-      }
+    .align-row.row-check .align-conn { color: #d97706; }
+    .align-row.row-check .align-math-cell {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #b45309;
+      font-size: 1.02rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Notebook Paper Slow-Motion Calculation Boards */
-    .notebook-board {
-      border: 1.5px solid #c4b5fd;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      background-color: #fffdf7;
-      background-image:
-        linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-    .nb-title {
-      font-size: 0.86rem;
-      font-weight: 900;
-      color: var(--primary-2);
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .nb-lines { display: flex; flex-direction: column; gap: 8px; }
-    .nb-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid var(--line);
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
-    .nb-row.done-row { border-color: #4ade80; background: #f0fdf4; }
-    .nb-tag {
+    .calc-pill {
       font-size: 0.74rem;
       font-weight: 900;
       padding: 2px 8px;
       border-radius: 999px;
-      background: var(--violet-soft);
-      color: var(--primary-2);
-      white-space: nowrap;
-    }
-    .mul-badge {
-      display: inline-block;
-      margin: 0 3px;
-      padding: 1px 6px;
-      border-radius: 7px;
       background: #fef3c7;
       color: #b45309;
-      border: 1px solid #f59e0b;
-      font-size: 0.78em;
-      font-weight: 900;
-    }
-    .lock-den {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--mint-soft);
-      color: var(--mint);
-      border: 1px solid #99f6e4;
-    }
-    .warn-zero {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--must-bg);
-      color: var(--must);
-      border: 1px solid var(--must-border);
+      border: 1px solid #fcd34d;
+      margin-right: 2px;
+      white-space: nowrap;
     }
 
-    /* Guided Interactive Fill-in-the-Blank Coach */
-    .coach-card {
-      border: 2px solid #f9a8d4;
-      border-radius: 18px;
-      padding: 16px 18px;
-      background: linear-gradient(135deg, #fff9fc 0%, #faf5ff 100%);
+    .why-strip {
+      margin-top: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #a78bfa;
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.44;
+      color: #3b2667;
     }
-    .coach-head {
+    .why-strip.solved-strip {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
+    }
+    .why-strip.check-strip {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      color: #92400e;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
+    }
+
+    /* ---- MODE B: WIZARD CARDS VIEW (Warmups, Gate, 1-per-Slide Quiz) ---- */
+    .wizard-card-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+    .wizard-card-view.hidden { display: none; }
+
+    .wiz-panel {
+      width: 100%;
+      max-width: 740px;
+      margin: auto;
+      background: var(--card);
+      border: 2px solid #e9d5ff;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wiz-panel.solved { border-color: #4ade80; background: #f0fdf4; }
+    .wiz-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      margin-bottom: 12px;
+    }
+    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-title {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wiz-prompt {
+      margin: 0 0 15px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+    }
+    .mini-table th, .mini-table td {
+      padding: 7px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .mini-table th { background: var(--violet-soft); color: var(--primary-2); }
+    .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .wiz-opts.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .wiz-opt-btn {
+      border: 2px solid #d8b4fe;
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
+    }
+    .wiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+    .wiz-opt-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .wiz-opt-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .wiz-fb {
+      margin-top: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.6;
+      display: none;
+    }
+    .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
+    .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
+    .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-helper-row {
+      margin-top: 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
     }
-    .coach-streak {
-      font-size: 0.82rem;
-      font-weight: 900;
-      padding: 4px 11px;
+    .ghost-btn {
+      border: 1.5px dashed #c4b5fd;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      padding: 7px 13px;
       border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--ok-border);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .coach-problem {
-      font-size: 1.18rem;
-      font-weight: 900;
-      text-align: center;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--card);
+    .ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .gate-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* ---- BOTTOM WIZARD FOOTER BAR ---- */
+    .wiz-footer {
+      width: 100%;
+      max-width: 920px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 148px 0 4px;
+    }
+    @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
+    .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
+    .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
+    .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #e2d9f3; transition: transform 0.16s, background 0.16s; }
+    .beat-dot.on { background: var(--primary); transform: scale(1.28); }
+    .beat-dot.done { background: #a78bfa; }
+
+    .action-pill {
       border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .action-pill:disabled { opacity: 0.38; cursor: default; }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.24);
+    }
+    .next-btn.done { background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
+    .next-btn.soft-skip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--line);
+      box-shadow: none;
+    }
+    .next-btn.soft-skip:hover { border-color: var(--primary); color: var(--primary); }
+    .kbd-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+    /* ---- MODALS (4 Magic Formulas Cloze & Parent Peace-of-Mind Note) ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 44, 0.52);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(690px, 100%);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 2px solid #d8b4fe;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 22px 60px rgba(20, 12, 42, 0.34);
+      animation: cardIn 0.22s ease both;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .coach-step {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--card);
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+    .modal-close {
       border: 1.5px solid var(--line);
-      margin-bottom: 10px;
-    }
-    .coach-step.locked { opacity: 0.5; pointer-events: none; }
-    .coach-step.passed { border-color: #22c55e; background: var(--ok-bg); }
-    .coach-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-    .coach-input {
-      width: 72px;
-      height: 38px;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 900;
-      border: 2px solid #c4b5fd;
-      border-radius: 10px;
       background: var(--bg);
       color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
     }
-    .coach-input:focus { outline: none; border-color: var(--primary); }
-    .coach-fb {
-      display: none;
-      margin-top: 9px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      line-height: 1.55;
-    }
-    .coach-fb.show { display: block; }
-    .coach-fb.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
-    .coach-fb.hint { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .skip-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #f8fafc; font-size: 0.87rem; }
+    .skip-card h3 { margin: 0 0 5px; font-size: 0.92rem; }
+    .skip-card p { margin: 0 0 7px; color: var(--muted); }
+    .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
 
-    [data-theme="dark"] .expand-all-btn { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
-    [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
-    [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
-    [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
-    [data-theme="dark"] .st-meta-bar { background: #1b1630; border-bottom-color: #3b265e; }
-    [data-theme="dark"] .st-stage { background: #100d1e; border-bottom-color: #2e264a; }
-    [data-theme="dark"] .st-badge { background: #3b265e; color: #f5f3ff; }
-    [data-theme="dark"] .who-chip { background: #141124; color: #f5f3ff; }
-    [data-theme="dark"] .kbd-hint { background: #241b40; border-color: #5b21b6; color: #ddd6fe; }
-    [data-theme="dark"] .kbd-cap { background: #141124; border-color: #7c3aed; color: #f5f3ff; box-shadow: 0 1px 0 #7c3aed; }
+    .formula-list { display: flex; flex-direction: column; gap: 9px; margin: 10px 0 12px; }
+    .formula-item {
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 13px;
+      background: #fffbfe;
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.62;
+    }
+    .cloze {
+      display: inline-block;
+      position: relative;
+      padding: 1px 8px;
+      border-radius: 7px;
+      background: #fce7f3;
+      color: #9d174d;
+      border: 1.5px dashed #f472b6;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .cloze.masked { background: #7c3aed; color: transparent; border-color: #7c3aed; user-select: none; }
+    .cloze.masked::after {
+      content: "？";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.88em;
+    }
+
+    /* Always-Available Bottom-Right Ask Gemini FAB & Drawer */
+    .ask-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 13px;
+      z-index: 95;
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ask-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(219, 39, 119, 0.38); }
+    .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
+    .ask-drawer.open { display: flex; }
+    .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.92rem; }
+    .ask-head-sub { font-size: 0.74rem; opacity: 0.9; font-weight: 700; }
+    .ask-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 900; }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-ctx-pill { font-size: 0.76rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn { border: 1px solid #ddd6fe; background: var(--bg); color: var(--ink); padding: 5px 9px; border-radius: 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .ask-input { width: 100%; min-height: 70px; border: 1.5px solid #c4b5fd; border-radius: 11px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; background: var(--bg); color: var(--ink); resize: vertical; }
+    .ask-actions { display: flex; gap: 8px; }
+    .ask-send-btn { flex: 1; border: none; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; padding: 8px 12px; border-radius: 11px; font-weight: 900; font-size: 0.84rem; cursor: pointer; }
+    .ask-copy-only { border: 1.5px solid #c4b5fd; background: var(--card); color: var(--primary-2); padding: 8px 11px; border-radius: 11px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .ask-toast { display: none; font-size: 0.78rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 6px 10px; border-radius: 9px; }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--muted); }
+    .ask-fallback-box.show { display: flex; }
+    .ask-fallback-box textarea { width: 100%; height: 84px; font-size: 0.76rem; border-radius: 8px; padding: 6px; }
+
+    @keyframes stFadePop { from { opacity: 0.45; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardIn { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes chatIn { from { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.988); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+
+    @media (max-width: 759px), (max-height: 610px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100dvh; flex-direction: column; }
+      .side-rail { width: 100%; height: auto; border-right: none; border-bottom: 1.5px solid var(--line); }
+      body.immersion .side-rail { display: none; }
+      .wizard-main { height: auto; overflow: visible; padding: 10px 12px 16px; }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
+      .img-stage-slot { height: auto; }
+      .st-stage-frame { width: 100%; height: auto; }
+      .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+      .align-conn { transform: rotate(90deg); }
+      .wiz-opts, .wiz-opts.cols-3, .grid-3 { grid-template-columns: 1fr; }
+      .wiz-footer { height: auto; flex-wrap: wrap; padding: 6px 4px 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .side-rail { transition: none !important; }
+      .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .align-conn, .align-math-cell, .wiz-panel { animation: none !important; }
+    }
+
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --bg: #100e1c; --rail-bg: #151126; --card: #1a162b; --ink: #f5f3ff; --muted: #c4b5fd; --line: #2e264a;
+      --primary: #f472b6; --primary-2: #a78bfa; --primary-soft: #31152c; --violet-soft: #241b40;
+      --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
+      --warm: #fcd34d; --warm-bg: #2e220d; --warm-border: #92400e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.44);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(161, 98, 7, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(157, 23, 77, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 10% 88%, rgba(3, 105, 161, 0.30) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(91, 33, 182, 0.36) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .side-rail { background: rgba(21, 17, 38, 0.92); }
+    [data-theme="dark"] .img-stage-slot { background: #141024; border-color: #831843; }
+    [data-theme="dark"] .exit-immersion-btn { background: rgba(26, 22, 43, 0.92); border-color: #4c3b7a; }
+    [data-theme="dark"] body.immersion .exit-immersion-btn { opacity: 0.88; }
     [data-theme="dark"] .hl-a { background: #4a1533; color: #fbcfe8; }
     [data-theme="dark"] .hl-b { background: #2e1d5c; color: #ddd6fe; }
     [data-theme="dark"] .hl-c { background: #452809; color: #fde68a; }
-    [data-theme="dark"] .align-board { background: linear-gradient(135deg, #211329 0%, #191536 100%); border-color: #6d28d9; }
-    [data-theme="dark"] .align-col-tag.life { background: #4a1533; color: #f9a8d4; }
-    [data-theme="dark"] .align-col-tag.math { background: #2e1d5c; color: #ddd6fe; }
-    [data-theme="dark"] .align-life-cell { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
-    [data-theme="dark"] .align-row.tone-b .align-life-cell { border-color: #6d28d9; }
-    [data-theme="dark"] .align-row.tone-c .align-life-cell { border-color: #b45309; }
-    [data-theme="dark"] .align-math-cell { background: #1a162b; border-color: #ec4899; color: #f9a8d4; }
-    [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
-    [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
-    [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
-    [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
-    [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
-    [data-theme="dark"] .loop-card.step-back { background: linear-gradient(135deg, #0d291e 0%, #0f2622 100%); border-color: #166534; }
-    [data-theme="dark"] .step-life .loop-card-head { background: #4a1533; color: #f9a8d4; }
-    [data-theme="dark"] .step-translate .loop-card-head { background: #2e1d5c; color: #ddd6fe; }
-    [data-theme="dark"] .step-calc .loop-card-head { background: #452809; color: #fde68a; }
-    [data-theme="dark"] .step-back .loop-card-head { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .chat-card { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
     [data-theme="dark"] .chat-bubble { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
     [data-theme="dark"] .speaker-qing .chat-bubble { background: #102627; border-color: #0f766e; }
-    [data-theme="dark"] .chat-bubble strong { color: #f9a8d4; }
-    [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
+    [data-theme="dark"] .speaker-arceus .chat-bubble { background: #2b210e; border-color: #b45309; }
     [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
     [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
-    [data-theme="dark"] .speaker-arceus .chat-bubble { background: #2a220c; border-color: #ca8a04; }
-    [data-theme="dark"] .speaker-arceus .chat-bubble strong { color: #fde047; }
-    [data-theme="dark"] .speaker-arceus .chat-name { background: #422e08; color: #fde047; }
-    [data-theme="dark"] .fold-pill { background: #241b40; color: #ddd6fe; border-color: #6d28d9; }
-    [data-theme="dark"] .quiz-fold .fold-pill { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
-    [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
-    [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
-    [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
-    [data-theme="dark"] .map-why-box strong { color: #c4b5fd; }
-    [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
-    [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
-    [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
-    [data-theme="dark"] .nb-row.done-row { background: #0f291e; border-color: #4ade80; }
-    [data-theme="dark"] .mul-badge { background: #2e220d; color: #fcd34d; border-color: #b45309; }
-    [data-theme="dark"] .lock-den { background: #112d2c; color: #2dd4bf; border-color: #0f766e; }
-    [data-theme="dark"] .coach-card { background: linear-gradient(135deg, #241428 0%, #1c1633 100%); border-color: #9d174d; }
+    [data-theme="dark"] .speaker-arceus .chat-name { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .unified-box { background: linear-gradient(135deg, #211329 0%, #191536 100%); border-color: #6d28d9; }
+    [data-theme="dark"] .align-life-cell, [data-theme="dark"] .align-math-cell { background: #1a162b; }
+    [data-theme="dark"] .align-life-cell { border-color: #9d174d; color: #f5f3ff; }
+    [data-theme="dark"] .align-row.tone-b .align-life-cell { border-color: #6d28d9; }
+    [data-theme="dark"] .align-row.tone-c .align-life-cell { border-color: #b45309; }
+    [data-theme="dark"] .align-math-cell { border-color: #ec4899; color: #f9a8d4; }
+    [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
+    [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
+    [data-theme="dark"] .why-strip { background: rgba(26, 22, 43, 0.88); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .why-strip.solved-strip { background: #0f291e; border-color: #16a34a; color: #bbf7d0; }
+    [data-theme="dark"] .why-strip.check-strip { background: #2e220d; border-color: #d97706; color: #fde68a; }
+    [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #f5f3ff; }
+    [data-theme="dark"] .align-row.row-check .align-life-cell,
+    [data-theme="dark"] .align-row.row-check .align-math-cell { background: #2e220d; border-color: #f59e0b; color: #fde68a; }
+    [data-theme="dark"] .calc-pill { background: #452809; color: #fde68a; border-color: #b45309; }
+    [data-theme="dark"] .beat-dot { background: #3b265e; }
+    [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note { color: #bbf7d0; background: #0f291e; }
+    [data-theme="dark"] .wiz-fb.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .skip-card, [data-theme="dark"] .formula-item { background: #141124; }
+    [data-theme="dark"] .cloze { background: #4a1533; color: #fbcfe8; border-color: #f472b6; }
+    [data-theme="dark"] .cloze.masked { background: #8b5cf6; color: transparent; border-color: #8b5cf6; }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="back-link" href="index.html">← 回國小學習總目錄</a>
-      <div class="filter-group" role="group" aria-label="考點篩選">
-        <button class="filter-btn active" data-filter="all">全部顯示</button>
-        <button class="filter-btn" data-filter="must">🔥 只看段考必考</button>
-        <button class="filter-btn" data-filter="core">🔥+⭐ 期末必讀</button>
-        <button class="filter-btn" data-filter="skip">🚫 不用硬背</button>
-        <button class="expand-all-btn" id="expandAllBtn" title="一次展開所有白話小教室說明">📖 全部展開詳解</button>
-        <button class="theme-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 星空深色</button>
+  <!-- Unit 1 Signature Thematic Backdrop: Arceus Golden Halo & Craft Ribbons + Strawberry Cake + Pastel Macarons + Cute Animal Paws -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Arceus-Inspired Golden Ring Halo + Flowing Craft Ribbon -->
+      <g class="bg-motif">
+        <circle cx="88" cy="148" r="34" fill="none" stroke="#f59e0b" stroke-width="3.4"/>
+        <circle cx="88" cy="148" r="20" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="88" cy="114" r="5" fill="#10b981"/>
+        <circle cx="122" cy="148" r="5" fill="#10b981"/>
+        <circle cx="88" cy="182" r="5" fill="#10b981"/>
+        <circle cx="54" cy="148" r="5" fill="#10b981"/>
+        <!-- Flowing Ribbon Strip with Fold Ticks (Left Margin) -->
+        <path d="M18,246 Q82,226 146,248" fill="none" stroke="#f472b6" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+        <line x1="82" y1="230" x2="82" y2="246" stroke="#be185d" stroke-width="2.4"/>
+        <path d="M18,274 Q82,254 146,276" fill="none" stroke="#a78bfa" stroke-width="11" stroke-linecap="round" opacity="0.55"/>
+        <line x1="50" y1="259" x2="50" y2="275" stroke="#5b21b6" stroke-width="2.2"/>
+        <line x1="82" y1="258" x2="82" y2="274" stroke="#5b21b6" stroke-width="2.2"/>
+        <line x1="114" y1="261" x2="114" y2="277" stroke="#5b21b6" stroke-width="2.2"/>
+      </g>
+
+      <!-- Top-Right: Strawberry Shortcake Doodle + Pastel Macaron -->
+      <g class="bg-motif">
+        <g transform="translate(1352 132) rotate(10)">
+          <path d="M-32,18 L32,18 L24,-18 L-24,-18 Z" fill="#fef3c7" stroke="#db2777" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-26,-18 Q0,-30 26,-18" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+          <path d="M0,-36 C8,-36 10,-24 0,-18 C-10,-24 -8,-36 0,-36 Z" fill="#ef4444"/>
+          <line x1="-29" y1="0" x2="29" y2="0" stroke="#f472b6" stroke-width="4" opacity="0.65"/>
+        </g>
+        <!-- Pastel Macaron 1 (Mint & Cream) -->
+        <g transform="translate(1366 286) rotate(-14)">
+          <rect x="-28" y="-16" width="56" height="12" rx="6" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+          <rect x="-26" y="-4" width="52" height="7" rx="3" fill="#fef3c7"/>
+          <rect x="-28" y="3" width="56" height="12" rx="6" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Left Margin Middle & Bottom: Cute Animal Paw + Lavender Macaron + Bubbles -->
+      <g class="bg-motif">
+        <g transform="translate(70 436) rotate(-14)" fill="#a78bfa">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/>
+          <circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/>
+          <circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+        <!-- Pastel Macaron 2 (Pink) -->
+        <g transform="translate(86 626) rotate(12)">
+          <rect x="-28" y="-16" width="56" height="12" rx="6" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+          <rect x="-26" y="-4" width="52" height="7" rx="3" fill="#ffffff"/>
+          <rect x="-28" y="3" width="56" height="12" rx="6" fill="#f9a8d4" stroke="#db2777" stroke-width="2"/>
+        </g>
+      </g>
+      <g class="bg-soft">
+        <circle cx="72" cy="774" r="36" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <circle cx="136" cy="824" r="20" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+      </g>
+
+      <!-- Right Margin Middle & Bottom: Cute Puppy/Kitten Paw + Vet Heart + Ribbon Bow -->
+      <g class="bg-motif">
+        <g transform="translate(1368 474) rotate(16)" fill="#f472b6">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/>
+          <circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/>
+          <circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+        <g transform="translate(1344 636) rotate(-10)">
+          <path d="M0,12 C-18,-2 -20,-18 -8,-20 C-2,-21 0,-14 0,-14 C0,-14 2,-21 8,-20 C20,-18 18,-2 0,12 Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+        </g>
+        <!-- Soft Golden Arceus Spark Ring -->
+        <circle cx="1362" cy="700" r="24" fill="none" stroke="#f59e0b" stroke-width="2.6"/>
+      </g>
+
+      <!-- Gentle Sparkles (Outer Margins Only!) -->
+      <g class="bg-spark">
+        <path d="M126,184 L130,194 L140,198 L130,202 L126,212 L122,202 L112,198 L122,194 Z" fill="#f59e0b"/>
+        <path d="M1292,374 L1296,383 L1305,387 L1296,391 L1292,400 L1288,391 L1279,387 L1288,383 Z" fill="#ec4899"/>
+        <path d="M104,540 L107,548 L115,551 L107,554 L104,562 L101,554 L93,551 L101,548 Z" fill="#38bdf8"/>
+        <path d="M1394,564 L1397,571 L1404,574 L1397,577 L1394,584 L1391,577 L1384,574 L1391,571 Z" fill="#a78bfa"/>
+        <circle cx="48" cy="340" r="5" fill="#f472b6"/>
+        <circle cx="1312" cy="212" r="5" fill="#fbbf24"/>
+        <circle cx="1398" cy="396" r="4.5" fill="#34d399"/>
+        <circle cx="1296" cy="712" r="5" fill="#f472b6"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Whisper-Quiet Corner Escape Pill (Only shown in Immersion Mode) -->
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" title="回到選單 (Esc)">☰ 選單</button>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO RAIL (Auto-hides when first ArrowRight enters Immersion Mode!) -->
+    <aside class="side-rail" id="sideRail" aria-label="故事與練習選單">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回總目錄</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 深色</button>
+        </div>
+
+        <div class="unit-badge">
+          <h1>🍰 等值分數＆變小數</h1>
+          <p>按 → / 空白鍵 專心看故事</p>
+        </div>
+
+        <div class="rail-group-label">故事小劇場（共 4 幕）</div>
+        <nav class="rail-nav" id="railNav" aria-label="選擇劇幕或練習">
+          <button type="button" class="rail-item active" data-step="story-0"><span>🍰 1. 草莓蛋糕一樣大？</span></button>
+          <button type="button" class="rail-item" data-step="story-1"><span>🧁 2. 12 顆馬卡龍 PK</span></button>
+          <button type="button" class="rail-item" data-step="story-2"><span>✨ 3. 阿爾宙斯折緞帶</span></button>
+          <button type="button" class="rail-item" data-step="story-3"><span>🍕 4. 大小披薩防騙陷阱</span></button>
+          <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
+          <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 生活小練習（8 題）</span><span class="rail-check" id="railQuizStatus">0/8</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="openFormulaModalBtn">🧠 4 句魔法口訣（遮字自測）</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">👪 安心筆記（四年級範圍）</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
+      </div>
+    </aside>
+
+    <!-- [備註] 互動魔法台暫時移走，目前聚焦全螢幕零捲動繪本精靈與沉浸體驗；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="sync" alt="等值分數與小數繪本故事圖" />
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 翻譯成數學 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true">
+            <span class="beat-dot on"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: 4 Magic Formulas with Click-to-Mask Self-Test -->
+  <div class="modal-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="只要記這 4 句魔法口訣">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🧠 只要記這 4 句魔法口訣（點粉紅框可以遮住／顯示自測！）</h2>
+        <button type="button" class="modal-close" data-close-modal="formulaModal" aria-label="關閉">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" class="ghost-btn" id="maskAllBtn">🙈 全部遮起來考自己</button>
+        <button type="button" class="action-pill" id="revealAllBtn">👀 全部顯示</button>
+      </div>
+      <div class="formula-list">
+        <div class="formula-item">1️⃣ <strong>等值分數</strong>：分子和分母 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">同時乘以或除以同一個數（不能是 0）</span>，蛋糕大小完全不變！</div>
+        <div class="formula-item">2️⃣ <strong>比大小</strong>：分母不一樣時，先換成 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">相同的分母</span>，再直接比分子誰大！</div>
+        <div class="formula-item">3️⃣ <strong>分數變小數</strong>：把分母湊成 10 或 100（<span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">2 配 5 湊 10，4 配 25 湊 100</span>），分母 100 少一位記得補 0（<span class="frac"><span class="n">7</span><span class="d">100</span></span> ＝ <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">0.07</span>）！</div>
+        <div class="formula-item">4️⃣ <strong>防騙陷阱</strong>：比兩個人吃得多不多，先看 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">原本的 1 整個一不一樣大</span>！</div>
+      </div>
+      <p style="margin:0;font-size:0.86rem;font-weight:800;color:var(--muted);">😌 不用死背對照表：只要會「2 配 5、4 配 25」，3 秒就能自己推出來！</p>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Parent & Student Peace-of-Mind Note -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="給家長和小孩的安心筆記">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>👪 給家長和小孩的安心筆記：哪些四年級先不用學？</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>先不用學：複雜異分母加減</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">1</span><span class="d">4</span></span> 先通分再加減，是<strong>五年級</strong>才會教的進度。</p>
+          <div class="skip-note">✅ 四下只要會：找等值分數、把簡單異分母換同分母「比大小」！</div>
+        </div>
+        <div class="skip-card">
+          <h3>先不用學：除不盡循環小數</h3>
+          <p>像 <span class="frac"><span class="n">1</span><span class="d">3</span></span> ＝ 0.333… 這種無窮循環小數，國中才需要深入學。</p>
+          <div class="skip-note">✅ 四下只要會：分母是 2、4、5、10、20、25、50、100 換成小數！</div>
+        </div>
+        <div class="skip-card">
+          <h3>先不用學：短除法與強制約分</h3>
+          <p>找最小公倍數的短除法是高年級（五、六年級）進度，四年級也沒規定答案一定要約到最簡。</p>
+          <div class="skip-note">✅ 透過畫圖或乘 2、乘 4 找等值分數，真正理解大小不變最重要！</div>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <!-- Hero & 22-min Roadmap -->
-    <section class="hero">
-      <div class="hero-meta">
-        <span class="pill">🔢 小四下學期後半・數學</span>
-        <span class="pill">⏱ 輕鬆玩完 18 分鐘</span>
-        <span class="pill">⌨️ 支援 → / 空白鍵 互動繪本小劇場</span>
-      </div>
-      <h1>分數魔法冒險：等值分數、比大小＆變小數</h1>
-      <p>其實分數一點都不可怕！只要記得一件事：<strong>刀子切下去，全部跟你拿的那塊會一起被切到，所以整份蛋糕大小完全沒變！</strong>按 <strong>→</strong> 或 <strong>空白鍵</strong>，跟著小語和小晴一步步對照看懂吧！</p>
-
-      <div class="roadmap" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="road-item" id="roadItem1">
-          <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
-          <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">1. 小語繪本小劇場</span>
-            <span class="road-time">8 分鐘・按 → 對照生活與數學</span>
-          </a>
-        </div>
-        <div class="road-item" id="roadItem2">
-          <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2關完成" />
-          <a href="#memZone" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">2. 必背 4 句口訣＆避雷</span>
-            <span class="road-time">4 分鐘・5 秒遮字自測</span>
-          </a>
-        </div>
-        <div class="road-item" id="roadItem3">
-          <input type="checkbox" class="stage-check" data-stage="3" aria-label="標記第3關完成" />
-          <a href="#stage4" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">3. 期末小測驗闖關</span>
-            <span class="road-time">5 分鐘・8 題拿滿星</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <span>冒險進度</span>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <span id="progressText">0 / 3 完成</span>
-      </div>
-    </section>
-
-    <!-- STAGE 1: 4-Scene Illustrated Storybook Theater + Core Concept -->
-    <section class="section" id="stage1" data-level="must">
-      <div class="sec-head">
-        <h2>1. 🎬 小語與小晴的分數小劇場：4 幕故事一次看懂等值、比大小與變小數！ <span class="time-tag">5 分鐘</span></h2>
-        <span class="badge badge-must">🔥 段考必考</span>
-      </div>
-
-      <div class="story-theater" id="storyTheater">
-        <div class="st-tabs" role="tablist" aria-label="選擇故事劇幕">
-          <button type="button" class="st-tab active" data-scene="0">第 1 幕：蛋糕 1/2 ＝ 2/4</button>
-          <button type="button" class="st-tab" data-scene="1">第 2 幕：12 顆馬卡龍 PK</button>
-          <button type="button" class="st-tab" data-scene="2">第 3 幕：阿爾宙斯對折緞帶！</button>
-          <button type="button" class="st-tab" data-scene="3">第 4 幕：大小披薩陷阱！</button>
-        </div>
-        <div class="st-meta-bar">
-          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
-          <div class="st-who-legend" id="storyWhoLegend" aria-label="本幕登場角色"></div>
-        </div>
-        <div class="st-stage">
-          <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="async" alt="小語與小晴的分數繪本故事圖" />
-        </div>
-        <div class="st-caption">
-          <div class="loop-bar">
-            <div class="loop-pills" role="tablist" aria-label="四步閉環學習">
-              <button type="button" class="loop-pill current" data-loop-step="1">① 💬 生活對話</button>
-              <button type="button" class="loop-pill" data-loop-step="2">② 🔄 左右對照翻譯</button>
-              <button type="button" class="loop-pill" data-loop-step="3">③ 🧮 數學算一算</button>
-              <button type="button" class="loop-pill" data-loop-step="4">④ 🎉 回到生活看答案</button>
-            </div>
-            <span class="kbd-hint">⌨️ <span class="kbd-cap">→</span> / <span class="kbd-cap">空白鍵</span> 下一步 ｜ <span class="kbd-cap">←</span> 上一步</span>
-          </div>
-          <div class="loop-stack" id="storyLoopStack"></div>
-          <div class="loop-next-row">
-            <div class="st-nav-group">
-              <button type="button" class="action-pill" id="loopPrevBtn">◀ 上一步 (←)</button>
-              <button type="button" class="loop-next-btn" id="loopNextBtn">② 左右對照翻譯成數學 (→) ▶</button>
-            </div>
-            <div class="st-nav-group">
-              <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
-              <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
-              <button type="button" class="action-pill" id="storyJumpImgBtn">🖼️ 對齊大圖</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>✨ 什麼是「等值分數」？ <span class="badge badge-must">🔥 必考</span></h3>
-          <p>兩個分數<strong>長得不一樣，但代表的大小完全相同</strong>，就叫等值分數！</p>
-          <ul>
-            <li>往細切（<strong>上下同乘</strong>）：<span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">1×2</span><span class="d">2×2</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">4</span><span class="d">8</span></span></li>
-            <li>合併起來（<strong>上下同除</strong>）：<span class="frac"><span class="n">6</span><span class="d">9</span></span> ＝ <span class="frac"><span class="n">6÷3</span><span class="d">9÷3</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">3</span></span></li>
-          </ul>
-        </div>
-        <div class="mini-card">
-          <h3>🎁 小四最愛考：一盒有 12 顆怎麼算？ <span class="badge badge-must">🔥 必考</span></h3>
-          <p>看到「1 盒有 12 顆，吃了 <span class="frac"><span class="n">2</span><span class="d">3</span></span> 盒」，別被字數嚇到，只要兩步驟：</p>
-          <ul>
-            <li><strong>先看分母 3</strong>：把 12 顆平分成 3 組 → 每組 <strong>12 ÷ 3 ＝ 4 顆</strong>。</li>
-            <li><strong>再看分子 2</strong>：拿走 2 組 → <strong>4 × 2 ＝ 8 顆</strong>（也就是 <span class="frac"><span class="n">8</span><span class="d">12</span></span> 盒！）。</li>
-          </ul>
-        </div>
-      </div>
-
-      <details class="deep-dive">
-        <summary>📖 還有一點點不懂？點我展開白話小教室：為什麼分子分母要「一起乘」不能只乘一個？</summary>
-        <div class="deep-body">
-          <h4>1. 把蛋糕每一塊都再切一半，會發生什麼事？</h4>
-          <p>想像你原本把 1 個蛋糕分成 <strong>2 大塊</strong>，你拿了 <strong>1 大塊</strong>（<span class="frac"><span class="n">1</span><span class="d">2</span></span>）。現在媽媽拿刀子把「每一大塊」都再對切成 2 小塊：</p>
-          <ul>
-            <li>全部的蛋糕從 2 塊變成 <strong>2 × 2 ＝ 4 小塊</strong>（分母變 2 倍）。</li>
-            <li>你手上那塊蛋糕也跟著被切成 <strong>1 × 2 ＝ 2 小塊</strong>（分子也變 2 倍！）。</li>
-          </ul>
-          <p>蛋糕有變多嗎？沒有！只是變小塊了，所以 <span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span>。<strong>如果你只把分母乘 2、分子沒乘，變成 <span class="frac"><span class="n">1</span><span class="d">4</span></span>，那你的蛋糕就被偷吃掉一半啦！</strong></p>
-          <h4>2. 小陷阱：分子分母可以「一起加」嗎？</h4>
-          <p><strong>絕對不行！</strong> 舉個例子：<span class="frac"><span class="n">1</span><span class="d">2</span></span> 如果上下都加 1 會變成 <span class="frac"><span class="n">2</span><span class="d">3</span></span>。<span class="frac"><span class="n">1</span><span class="d">2</span></span> 是一半，<span class="frac"><span class="n">2</span><span class="d">3</span></span> 已經超過一半了，完全不一樣大喔！</p>
-          <div class="deep-callout">💡 <strong>一句話記住</strong>：找等值分數只能「上下<strong>同乘</strong>」或「上下<strong>同除</strong>」（不能乘 0 或除 0），<strong>千萬不能同加或同減</strong>！</div>
-        </div>
-      </details>
-    </section>
-
-    <!-- [備註] 互動魔法台（#stage2 切切比大小魔法台、#stage3 分數變小數魔法台、#coachZone 填空教練）暫時移走，目前聚焦把「繪本小劇場」打磨到最直覺；原始魔法台程式碼完整保留於 Git 歷史（commit dd3aadd），隨時可加回。 -->
-
-    <!-- Memory Zone (Must Remember vs No Need to Memorize) -->
-    <section class="section" id="memZone" data-level="must">
-      <div class="sec-head">
-        <h2>🧠 考前 1 分鐘必背口訣 vs 不用死背區</h2>
-        <span class="badge badge-must">🔥 段考必考</span>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <div class="mem-toolbar">
-            <span style="font-weight:900;color:var(--mem);">只要記這 4 句魔法口訣（點膠囊自測！）</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="mem-btn" id="maskAllBtn">🙈 全部遮起來自測</button>
-              <button type="button" class="mem-btn secondary" id="revealAllBtn">👁️ 全部揭曉</button>
-            </div>
-          </div>
-          <div class="mem-list">
-            <div class="mem-row">
-              <div class="mem-slogan">1️⃣ 等值分數：分子分母 <span class="cloze">同乘同除</span>，總量不變只是切細或合併！</div>
-              <div class="mem-how">💭 聯想：切蛋糕公平不偏心，千萬不能上下同加同減。</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">2️⃣ 比大小：分母不同先 <span class="cloze">變一樣</span>；分子一樣看分母，<span class="cloze">切越少塊越大</span>！</div>
-              <div class="mem-how">💭 聯想：3 個人分蛋糕一定比 8 個人分到的那塊大！</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">3️⃣ 分數變小數：找好朋友——<span class="cloze">2 配 5 湊 10</span>，<span class="cloze">4 配 25 湊 100</span>！</div>
-              <div class="mem-how">💭 聯想：20 配 5、50 配 2 也都是湊 100 的好朋友！</div>
-            </div>
-            <div class="mem-row">
-              <div class="mem-slogan">4️⃣ 防粗心補零：分母 10 是 <span class="cloze">一位小數</span>，分母 100 是 <span class="cloze">二位小數</span>，少一位要 <span class="cloze">補 0</span>！</div>
-              <div class="mem-how">💭 例子：7/10 ＝ 0.7，但 7/100 ＝ 0.07！</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="nomem-card">
-          <h3>😌 這些不用死背！（幫大腦省空間）</h3>
-          <ul>
-            <li><strong>不用硬背整張「分數小數對照表」</strong>：只要會「2 配 5、4 配 25」，3 秒自己推出 1/4=0.25、3/4=0.75、4/5=0.8！</li>
-            <li><strong>不用死背「假分數變帶分數口訣」</strong>：看分母是幾，就是「幾塊湊成 1 個完整蛋糕」，拿除法看能湊幾個完整蛋糕、剩幾塊就好。</li>
-            <li><strong>不用現在就背五年級「最大公因數／最小公倍數」</strong>：小四的異分母比大小都是簡單倍數或能跟 1/2 比較，先用畫圖跟等值分數穩穩理解最重要！</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skip / Out of Scope for Grade 4B (Default Folded) -->
-    <section class="section" id="skipZone" data-level="skip">
-      <details class="section-fold" id="skipFold">
-        <summary>
-          <div class="fold-title-wrap">
-            <h2>🚫 安心避雷區：這些四下段考不會考（五年級才學！）</h2>
-            <span class="badge badge-skip">🚫 段考不會考</span>
-          </div>
-          <div class="fold-right">
-            <span class="fold-pill">點我展開偷看</span>
-          </div>
-        </summary>
-        <div class="fold-body">
-          <div class="grid-3">
-            <div class="skip-card">
-              <h3>❌ 複雜異分母加減法</h3>
-              <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">3</span><span class="d">7</span></span> 這種要找最小公倍數通分再加減的題目，是<strong>五年級上學期</strong>才會教的。</p>
-              <div class="skip-note">✅ 四下真正會考：同分母加減，以及用等值分數做「簡單異分母比大小」。</div>
-            </div>
-            <div class="skip-card">
-              <h3>❌ 分數 × 分數、除以分數</h3>
-              <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">4</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>的進度，現在先不用怕！</p>
-              <div class="skip-note">✅ 四下真正會考：分數的整數倍（例如 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ 2<span class="frac"><span class="n">1</span><span class="d">4</span></span>）。</div>
-            </div>
-            <div class="skip-card">
-              <h3>❌ 除不盡的循環小數</h3>
-              <p>例如把 <span class="frac"><span class="n">1</span><span class="d">3</span></span> 或 <span class="frac"><span class="n">2</span><span class="d">7</span></span> 換成 0.3333… 這種無窮小數，國小四年級不會考。</p>
-              <div class="skip-note">✅ 四下真正會考：分母能湊成 10 或 100 的（2, 4, 5, 10, 20, 25, 50, 100）。</div>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- STAGE 4: Final Exam Quiz (Default Folded so kids aren't startled by a wall of questions) -->
-    <section class="section" id="stage4" data-level="imp">
-      <details class="section-fold quiz-fold" id="quizFold">
-        <summary>
-          <div class="fold-title-wrap">
-            <h2>3. 🎮 期末小測驗闖關：6 題精選 ＋ 甜點派對素養題組 <span class="time-tag">5 分鐘</span></h2>
-            <span class="badge badge-imp">⭐ 素養加分</span>
-          </div>
-          <div class="fold-right">
-            <span class="fold-pill" id="quizFoldBadge">準備好再點我展開挑戰（0 / 8 題）</span>
-          </div>
-        </summary>
-        <div class="fold-body">
-          <div id="quizContainer"></div>
-
-          <div class="story-box">
-            <h3>🍓 期末素養挑戰題組：四年三班的園遊會甜點攤（第 7～8 題）</h3>
-            <p style="margin:0 0 8px;font-size:0.9rem;">
-              園遊會開張了！小語負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
-            </p>
-            <table class="story-table" aria-label="甜點攤賣出數量表">
-              <thead>
-                <tr>
-                  <th>口味</th>
-                  <th>🍓 草莓塔</th>
-                  <th>🫐 藍莓塔</th>
-                  <th>🍋 檸檬塔</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>賣出盒數</strong></td>
-                  <td><span class="frac"><span class="n">3</span><span class="d">4</span></span> 盒</td>
-                  <td><strong>0.8</strong> 盒</td>
-                  <td><span class="frac"><span class="n">7</span><span class="d">10</span></span> 盒</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div id="storyQuizContainer"></div>
-
-          <div class="score-bar">
-            <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="back-link" href="math-fraction-ops.html">🍕 下一單元：分數加減＆減法借位 →</a>
-              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <div class="save-footer">
-      <span>💾 你的冒險進度、深淺色主題、互動設定與測驗分數都會自動存在這台裝置裡。</span>
-      <button type="button" class="clear-save-btn" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
-    </div>
-  </main>
-
-  <!-- Floating Ask Gemini Button & Drawer -->
+  <!-- Always-Available Bottom-Right Ask Gemini FAB & Drawer -->
   <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
-  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師提問區">
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
         <span>👩‍🏫 問 Gemini 國小數學老師</span>
-        <span class="ask-head-sub">自動帶入你的單元與互動數字・免 API Key</span>
+        <span class="ask-head-sub">一步一步慢慢講・免 API Key</span>
       </div>
       <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
     </div>
     <div class="ask-body">
       <div class="ask-ctx-box">
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前小劇場劇幕</label>
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的題目</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
       </div>
       <div class="ask-quick">
-        <button type="button" class="ask-quick-btn" data-quick="為什麼 1/2 和 2/4 一樣大？可以用別的生活例子講給我聽嗎？">🍰 換個例子講等值分數</button>
-        <button type="button" class="ask-quick-btn" data-quick="我常常搞混 7/10 和 7/100 變小數，有什麼好方法才不會粗心？">⚠️ 0.7 跟 0.07 防粗心</button>
-        <button type="button" class="ask-quick-btn" data-quick="一盒有 12 顆糖果，3/4 盒是幾顆？可以一步步帶我算嗎？">🍬 一盒的幾分之幾</button>
-        <button type="button" class="ask-quick-btn" data-quick="可以再出 2 題小四下分數期末考常考題讓我練習嗎？">📝 再出 2 題小練習</button>
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點不懂為什麼 1/2 和 2/4 一樣大，可以用草莓蛋糕再慢慢講一次嗎？">🍰 為什麼 1/2 ＝ 2/4</button>
+        <button type="button" class="ask-quick-btn" data-quick="為什麼 7/100 是 0.07 而不是 0.7？可以用生活例子幫我分清楚嗎？">✨ 0.07 vs 0.7</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用可愛小動物或阿爾宙斯出 1 題簡單的小四等值分數或分數變小數讓我試試看，先別公布答案！">🐾 出 1 題讓我試試看</button>
       </div>
-      <textarea class="ask-input" id="askInput" placeholder="哪一題或哪個觀念卡住了？打在這裡，老師用最簡單的話講給你聽～"></textarea>
+      <textarea class="ask-input" id="askInput" placeholder="哪一步還有點模糊？直接打進來，老師陪小語一步步想～"></textarea>
       <div class="ask-actions">
         <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
         <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
@@ -2273,13 +1132,6 @@
       <div class="ask-fallback-box" id="askFallbackBox">
         <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
         <textarea id="askFallbackText" readonly></textarea>
-      </div>
-      <div class="ask-history" id="askHistoryWrap" style="display:none;">
-        <div class="ask-hist-title">
-          <span>最近提問紀錄</span>
-          <button type="button" class="ask-hist-re" id="askClearHistBtn">清除</button>
-        </div>
-        <div id="askHistoryList"></div>
       </div>
     </div>
   </aside>
@@ -2301,281 +1153,337 @@
         try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
       }
 
-      const prefs = loadJSON(PREFS_KEY, {
-        theme: document.documentElement.getAttribute('data-theme') || 'light',
-        examFilter: 'all',
-        viewMode: '2d'
-      });
-
+      const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
       const defaultUnit = {
         stages: [false, false, false],
         stagesDone: 0,
         stagesTotal: 3,
-        deepOpen: false,
-        masked: false,
-        numA: 1,
-        denA: 2,
-        mulA: 1,
-        numB: 2,
-        denB: 4,
-        alignDen: false,
-        dessertKind: 'cake',
-        decNum: 3,
-        decDen: 4,
         quizPicks: {},
         quizAnswered: 0,
         quizScore: 0,
-        quizTotal: 8,
-        coachSolved: 0,
-        askHistory: []
+        quizTotal: 8
       };
       let state = loadJSON(UNIT_KEY, defaultUnit);
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
       if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
-      if (!Array.isArray(state.askHistory)) state.askHistory = [];
 
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
         state.stagesTotal = 3;
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
         saveJSON(UNIT_KEY, state);
+        updateRailBadges();
       }
 
-      function gcd(a, b) {
-        a = Math.abs(a); b = Math.abs(b);
-        while (b) { const t = a % b; a = b; b = t; }
-        return a || 1;
-      }
-      function lcm(a, b) {
-        return Math.abs(a * b) / gcd(a, b);
-      }
       function fracHtml(n, d) {
         return `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;
       }
-      function mixedHtml(n, d) {
-        if (n < d) return fracHtml(n, d);
-        const w = Math.floor(n / d);
-        const r = n % d;
-        if (r === 0) return `<strong>${w}</strong>`;
-        return `<span class="mixed"><span class="w">${w}</span>${fracHtml(r, d)}</span>`;
+      function fmtValHtml(w, n, d) {
+        if (n === 0) return `<strong>${w}</strong>`;
+        if (w === 0) return fracHtml(n, d);
+        return `<span class="mixed"><span class="w">${w}</span>${fracHtml(n, d)}</span>`;
       }
-      function mixedTag(n, d, sep) {
-        if (n < d) return '';
-        const w = Math.floor(n / d);
-        const r = n % d;
-        const inner = r === 0 ? `${w}` : `${w}又${r}/${d}`;
-        return sep === '=' ? ` = ${inner}` : ` (${inner})`;
+      function richFrac(str) {
+        return String(str)
+          .replace(/(\d+)又(\d+)\/(\d+)/g, (_, w, n, d) => fmtValHtml(w, n, d))
+          .replace(/(\d+)\/(\d+)/g, (_, n, d) => fracHtml(n, d));
       }
-      function fracText(n, d) {
-        if (n >= d && n % d === 0) return `${n}/${d}（${n / d}）`;
-        if (n >= d) return `${n}/${d}（${Math.floor(n / d)}又${n % d}/${d}）`;
-        return `${n}/${d}`;
-      }
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
 
       // 1. Theme Sync
       const themeBtn = document.getElementById('themeToggleBtn');
       function applyTheme(t, persist) {
         document.documentElement.setAttribute('data-theme', t);
-        themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+        themeBtn.textContent = t === 'dark' ? '☀️ 淺色' : '🌙 深色';
         if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
       }
-      themeBtn.addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark', true));
+      themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
 
-      // 2. Exam Filter & Expand All
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const sections = document.querySelectorAll('section.section[data-level]');
-      const expandAllBtn = document.getElementById('expandAllBtn');
-
-      function getVisibleDetails() {
-        const list = [];
-        sections.forEach(sec => {
-          if (!sec.classList.contains('hidden-by-filter')) {
-            sec.querySelectorAll('details.deep-dive').forEach(d => list.push(d));
-          }
-        });
-        return list;
-      }
-      function syncExpandBtn() {
-        const list = getVisibleDetails();
-        if (list.length === 0) {
-          expandAllBtn.disabled = true;
-          expandAllBtn.classList.remove('expanded');
-          expandAllBtn.textContent = '📖 全部展開詳解';
-          return;
-        }
-        expandAllBtn.disabled = false;
-        const allOpen = list.every(d => d.open);
-        expandAllBtn.classList.toggle('expanded', allOpen);
-        expandAllBtn.textContent = allOpen ? '⚡ 全部收合精簡' : '📖 全部展開詳解';
-      }
-      function applyFilter(f, persist) {
-        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
-        sections.forEach(sec => {
-          const lv = sec.dataset.level;
-          let show = true;
-          if (f === 'must') show = lv === 'must';
-          else if (f === 'core') show = lv === 'must' || lv === 'imp';
-          else if (f === 'skip') show = lv === 'skip';
-          sec.classList.toggle('hidden-by-filter', !show);
-        });
-        if (f === 'skip') {
-          const sf = document.getElementById('skipFold');
-          if (sf) sf.open = true;
-        }
-        if (persist) { prefs.examFilter = f; saveJSON(PREFS_KEY, prefs); }
-        syncExpandBtn();
-      }
-      filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter, true)));
-      expandAllBtn.addEventListener('click', () => {
-        const list = getVisibleDetails();
-        const shouldOpen = !list.every(d => d.open);
-        list.forEach(d => { d.open = shouldOpen; });
-        state.deepOpen = shouldOpen;
-        persistUnit();
-        syncExpandBtn();
-      });
-      document.querySelectorAll('details.deep-dive').forEach(d => {
-        if (state.deepOpen) d.open = true;
-        d.addEventListener('toggle', syncExpandBtn);
-      });
-
-      // 3. Roadmap Checkboxes (3 Focused Stages)
-      const stageChecks = document.querySelectorAll('.stage-check');
-      const progressFill = document.getElementById('progressFill');
-      const progressText = document.getElementById('progressText');
-      function updateProgressUI() {
-        let done = 0;
-        const total = stageChecks.length;
-        stageChecks.forEach((chk, idx) => {
-          const checked = Boolean(state.stages[idx]);
-          chk.checked = checked;
-          if (checked) done++;
-          const card = document.getElementById('roadItem' + (idx + 1));
-          if (card) card.classList.toggle('done', checked);
-        });
-        progressFill.style.width = Math.round((done / Math.max(1, total)) * 100) + '%';
-        progressText.textContent = done === total ? `🎉 ${total} / ${total} 全部破關！` : `${done} / ${total} 完成`;
-      }
-      stageChecks.forEach((chk, idx) => {
-        chk.addEventListener('change', () => { state.stages[idx] = chk.checked; persistUnit(); updateProgressUI(); });
-      });
-
-      // 4. Focused Storybook Theater (Keyboard → / Space / ← + Side-by-Side Life <-> Math Alignment)
-      // [備註] 互動魔法台暫時移走，目前聚焦把繪本小劇場的直覺體驗做到極致。
+      // 2. Unit 1 Story Data (4 Static Comparison Scenes x 3 Ultra-Clean Beats — ZERO Spoilers!)
       const AVATARS = {
         mei: { name: '💜 小語', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
         qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
         arceus: { name: '✨ 阿爾宙斯', img: 'assets/avatar-arceus.jpg', cls: 'speaker-arceus', miniCls: 'arceus' }
       };
+
       const STORY_SCENES = [
         {
           img: 'assets/frac-story-1-cake.jpg',
-          badge: '第 1 幕 / 共 4 幕・等值分數！',
-          cast: ['mei', 'qing'],
+          title: '第 1 幕：草莓蛋糕一樣大？（等值分數）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
           chats: [
-            { who: 'mei', text: '「欸小晴！你切 4 塊吃 <span class="hl-b">2 塊</span>，我切 2 大塊只吃 <span class="hl-a">1 塊</span>，你是不是吃比較多啊？」' },
-            { who: 'qing', text: '「才沒有咧～我只是多切一刀，把我的 2 塊併起來，跟你的半個蛋糕一模一樣大啦！」' }
+            { who: 'mei', text: '「欸小晴！我們等一下一人吃一半——你那盤切 4 塊可以拿 <span class="hl-b">2 塊</span>，我這盤切 2 大塊只能拿 <span class="hl-a">1 塊</span>，你是不是拿比較多啊？」' },
+            { who: 'qing', text: '「哈哈你猜猜看！兩個草莓蛋糕原本一樣大，我只是多切了一刀——你覺得我們等一下誰拿的比較多呢？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小語：切 2 大塊拿 <span class="hl-a">1 塊</span>', math: `${fracHtml(1, 2)} 個蛋糕` },
-            { who: 'qing', tone: 'tone-b', life: '小晴：切 4 小塊拿 <span class="hl-b">2 塊</span>', math: `${fracHtml(2, 4)} 個蛋糕` }
+            { who: 'mei', tone: 'tone-a', life: '小語：1 個蛋糕切 2 大塊，準備拿 <span class="hl-a">1 塊</span>', math: `${fracHtml(1, 2)} 個` },
+            { who: 'qing', tone: 'tone-b', life: '小晴：同大小蛋糕切 4 小塊，準備拿 <span class="hl-b">2 塊</span>', math: `${fracHtml(2, 4)} 個` },
+            { who: 'mei', tone: 'tone-c', life: '想知道兩盤等一下誰拿比較多？', math: `${fracHtml(1, 2)}　？　${fracHtml(2, 4)}` }
           ],
-          why: '💡 <strong>為什麼要這樣翻譯？</strong>光聽「2 塊 vs 1 塊」容易被騙；同時寫出分母（切幾塊）和分子（拿幾塊），才知道每塊大小不同！',
-          calc: () => `
-            <div>刀子切下去，全部跟你那塊<strong>一起被切到</strong>（分子分母同乘 2）：</div>
-            <div>${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fracHtml(2, 4)}</strong>（一樣大，叫<strong>等值分數</strong>！）</div>`,
-          back: () => '抬頭對圖看兩個一樣大的草莓蛋糕：左邊 <strong>1 大塊</strong>和右邊 <strong>2 小塊</strong>合起來完全一樣大，誰都沒吃虧！'
+          why: () => '💡 <strong>為什麼這樣寫？</strong>光聽「2 塊比 1 塊多」容易被騙；把「切幾塊（分母）」和「拿幾塊（分子）」寫在一起才公平！',
+          solvedLife: () => '🎉 看回大圖：左盤 <strong>1 大塊</strong>＝右盤 <strong>2 小塊</strong>，一樣大！',
+          calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 4)}</strong>`,
+          solvedStrip: () => '💡 <strong>記住這句就好：</strong>刀子切下去，全部跟你那塊一起被切到（分子分母同乘 2），大小完全一樣，叫做<strong>等值分數</strong>！'
         },
         {
           img: 'assets/frac-story-2-macarons.jpg',
-          badge: '第 2 幕 / 共 4 幕・12 顆馬卡龍 PK！',
-          cast: ['mei', 'qing'],
+          title: '第 2 幕：12 顆馬卡龍 PK（異分母比大小）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
           chats: [
             { who: 'mei', text: '「我們兩盒裝滿都是 12 顆！我這盒橫著看有 3 排，吃掉 1 排還剩 <span class="hl-a">滿滿 2 排</span>！」' },
-            { who: 'qing', text: '「我這盒是 2 顆一份、原本 6 份，只吃 1 份還剩 <span class="hl-b">5 份</span>！你猜我們誰剩比較多呀？」' }
+            { who: 'qing', text: '「我這盒是 2 顆配成 1 小份、原本有 6 份，只吃掉 1 份還剩 <span class="hl-b">5 份</span>！你猜我們誰剩比較多呀？」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '小語：3 排裡剩 <span class="hl-a">2 排</span>', math: `${fracHtml(2, 3)} 盒` },
-            { who: 'qing', tone: 'tone-b', life: '小晴：6 份裡剩 <span class="hl-b">5 份</span>', math: `${fracHtml(5, 6)} 盒` }
+            { who: 'qing', tone: 'tone-b', life: '小晴：6 份裡剩 <span class="hl-b">5 份</span>', math: `${fracHtml(5, 6)} 盒` },
+            { who: 'mei', tone: 'tone-c', life: '想知道哪一盒剩下比較多？', math: `${fracHtml(2, 3)}　？　${fracHtml(5, 6)}` }
           ],
-          why: '💡 <strong>為什麼要翻譯成分數再換成同分母 12？</strong>一人用「排」、一人用「份」數標準不同，換成同一把「12 格尺」才公平！',
-          calc: () => `
-            <div>全部換成分母 12（一盒 12 顆）來比：</div>
-            <div>${fracHtml(2, 3)} ＝ ${fracHtml('2×4', '3×4')} ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} ＝ ${fracHtml('5×2', '6×2')} ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
-          back: () => '抬頭數圖裡的 12 格盒子：小語剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！'
+          why: () => '💡 <strong>為什麼先換成同一把尺？</strong>一人用「排」、一人用「份」沒辦法直接比，全部換成 12 格（分母 12）就一秒分勝負！',
+          solvedLife: () => '🎉 看回大圖：小語剩 <strong>8 顆</strong>、小晴 <strong>10 顆</strong>，小晴多 2 顆！',
+          calcEq: () => `${fracHtml(8, 12)} ＜ ${fracHtml(10, 12)} ➔ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong>`,
+          solvedStrip: () => `💡 <strong>記住這句就好：</strong>${fracHtml(2, 3)} 上下同乘 4 是 ${fracHtml(8, 12)}，${fracHtml(5, 6)} 上下同乘 2 是 ${fracHtml(10, 12)}，分母一樣就能直接比分子！`
         },
         {
           img: 'assets/frac-story-3-ribbon.jpg',
-          badge: '第 3 幕 / 共 4 幕・阿爾宙斯對折緞帶變小數！',
-          cast: ['mei', 'arceus'],
+          title: '第 3 幕：阿爾宙斯折緞帶（分數變小數）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
           chats: [
-            { who: 'mei', text: '「美勞課包裝禮物！我拿了兩條一樣的 <span class="hl-a">1 公尺長緞帶</span>，上面對折成 2 段塗 <span class="hl-a">1 段粉紅</span>，下面對折成 4 段塗 <span class="hl-b">1 段紫色</span>！」' },
-            { who: 'arceus', text: '「我幫你把兩條緞帶拉直對齊！在文具店標籤上，上面這半條寫成 <strong>0.5 公尺</strong>，下面這 1 小段寫成 <strong>0.25 公尺</strong>喔！」' }
+            { who: 'mei', text: '「阿爾宙斯你看！這兩條都是 <span class="hl-a">1 公尺長緞帶</span>，上面對折 2 段塗 <span class="hl-a">1 段粉紅</span>，下面對折 4 段塗 <span class="hl-b">1 段紫色</span>！」' },
+            { who: 'arceus', text: '「我幫你把兩條緞帶拉直對齊囉！如果要印在文具店的小數標籤上，這兩段各要寫成多少公尺呢？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '上緞帶：1 公尺對折 2 段，粉紅佔 <span class="hl-a">1 段</span>', math: `${fracHtml(1, 2)} 公尺` },
-            { who: 'mei', tone: 'tone-b', life: '下緞帶：1 公尺對折 4 段，紫色佔 <span class="hl-b">1 段</span>', math: `${fracHtml(1, 4)} 公尺` }
+            { who: 'mei', tone: 'tone-a', life: '上緞帶：1 公尺平分 2 段，粉紅佔 <span class="hl-a">1 段</span>', math: `${fracHtml(1, 2)} 公尺` },
+            { who: 'mei', tone: 'tone-b', life: '下緞帶：1 公尺平分 4 段，紫色佔 <span class="hl-b">1 段</span>', math: `${fracHtml(1, 4)} 公尺` },
+            { who: 'arceus', tone: 'tone-c', life: '想知道換成小數各是多少公尺？', math: `${fracHtml(1, 2)} ＝ ？　｜　${fracHtml(1, 4)} ＝ ？` }
           ],
-          why: '💡 <strong>為什麼要再翻譯成小數？</strong>直尺、身高體重和文具店標籤沒辦法印上下兩層分數線，換成小數就能一眼看懂長度！',
-          calc: () => `
-            <div>把分母湊成 10 或 100（2 配 5 湊 10、4 配 25 湊 100）：</div>
-            <div>粉紅：${fracHtml(1, 2)} ＝ ${fracHtml('1×5', '2×5')} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　紫色：${fracHtml(1, 4)} ＝ ${fracHtml('1×25', '4×25')} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
-          back: () => '抬頭看兩條對齊的緞帶：上面粉紅半條就是 <strong>0.5 公尺</strong>，下面紫色 1 小段剛好是它的一半（<strong>0.25 公尺</strong>），分數和小數只是換件衣服寫！'
+          why: () => '💡 <strong>為什麼要換成小數？</strong>直尺、體重計和文具標籤沒辦法印上下分數線，把分母湊成 10 或 100 就能寫成小數！',
+          solvedLife: () => '🎉 看回大圖：粉紅 <strong>0.5 公尺</strong>，紫色一半 <strong>0.25 公尺</strong>！',
+          calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　${fracHtml(1, 4)} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong>`,
+          solvedStrip: () => `💡 <strong>記住這句就好：</strong>2 配 5 湊 10（${fracHtml(1, 2)} ＝ 0.5），4 配 25 湊 100（${fracHtml(1, 4)} ＝ 0.25）；分母 100 寫兩位小數，分子少一位要補 0！`
         },
         {
           img: 'assets/frac-story-4-trap.jpg',
-          badge: '第 4 幕 / 共 4 幕・防騙陷阱大破案！',
-          cast: ['mei', 'qing'],
+          title: '第 4 幕：大小披薩防騙陷阱（整體不同不能比！）',
+          step3Btn: '③ 檢查看看一樣多嗎 (→) ▶',
+          calcPill: '🔍 先檢查',
+          isCheckBeat: true,
           chats: [
-            { who: 'mei', text: '「哈哈！我們都說吃了半個披薩，結果我的是 <span class="hl-a">派對大披薩</span>，你的竟然是 <span class="hl-b">掌心迷你披薩</span>耶！」' },
-            { who: 'qing', text: '「笑死！大披薩的一半比小披薩大超多，根本不能只聽『一半』就說吃一樣多！」' }
+            { who: 'mei', text: '「哈哈！剛剛我們都說好各點 <span class="hl-a">半個披薩</span>，結果端上來，我的是 <span class="hl-a">派對大披薩</span>，你的竟然是 <span class="hl-b">掌心迷你披薩</span>耶！」' },
+            { who: 'qing', text: '「咦～可是我們兩個等一下明明都只吃半個披薩，這樣算吃得一樣多嗎？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小語：<span class="hl-a">派對大披薩</span>的一半', math: `大披薩的 ${fracHtml(1, 2)}` },
-            { who: 'qing', tone: 'tone-b', life: '小晴：<span class="hl-b">掌心迷你披薩</span>的一半', math: `小披薩的 ${fracHtml(1, 2)}` }
+            { who: 'mei', tone: 'tone-a', life: '小語：<span class="hl-a">派對大披薩</span>切 2 半準備吃 1 半', math: `${fracHtml(1, 2)} 個（大披薩）` },
+            { who: 'qing', tone: 'tone-b', life: '小晴：<span class="hl-b">掌心迷你披薩</span>切 2 半準備吃 1 半', math: `${fracHtml(1, 2)} 個（迷你披薩）` },
+            { who: 'mei', tone: 'tone-c', life: '兩個人吃得一樣多嗎？', math: `基準不同，能直接比 ${fracHtml(1, 2)} 嗎？` }
           ],
-          why: '💡 <strong>為什麼一定要連「大／小披薩」一起寫？</strong>數字 1/2 只記「佔一半」、沒記原本有多大，不寫清楚就會被一樣的數字騙到！',
-          calc: () => `
-            <div>比大小前先確認<strong>「原本的 1 整個」一不一樣大</strong>！</div>
-            <div>大披薩的 ${fracHtml(1, 2)} <strong style="color:var(--must);font-size:1.15rem;">≠</strong> 迷你披薩的 ${fracHtml(1, 2)}（整體不同，不能直接比！）</div>`,
-          back: () => '抬頭看圖裡的兩塊披薩：段考看到「兩人都吃 1/2 個披薩，一樣多嗎？」先問自己：<strong>原本 1 整個一不一樣大？</strong>'
+          why: () => `💡 <strong>為什麼要寫明「大／迷你披薩」？</strong>${fracHtml(1, 2)} 只記「佔一半」、沒記原本有多大，不寫清楚就會被段考題騙到！`,
+          solvedLife: () => '🔍 看回大圖：大披薩的一半比迷你披薩大超多！',
+          calcEq: () => `<span style="font-size:0.98rem;">都是 ${fracHtml(1, 2)}，原本大小不同 ➔ <strong>大披薩較多！</strong></span>`,
+          solvedStrip: () => '💡 <strong>記住這句就好：</strong>比分數大小前，先確認「<strong>原本的 1 整個</strong>」一不一樣大，不一樣就不能只比數字！'
         }
       ];
 
-      let curScene = 0;
-      let loopStep = 1;
-      const stTabs = document.querySelectorAll('.st-tab');
-      const loopPills = document.querySelectorAll('.loop-pill');
+      // 3. Quiz Data (8 verified progressive questions — evenly balanced A/B/C/D = 2/2/2/2 + Xiaoyu's little-vet themes!)
+      const QUIZ = [
+        {
+          id: 'q1',
+          q: '1. 【馬卡龍篇】一盒馬卡龍有 12 顆，小語吃了 3/4 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
+          opts: ['吃了 6 顆（6/12 盒）', '吃了 8 顆（8/12 盒）', '吃了 9 顆（9/12 盒）', '吃了 4 顆（4/12 盒）'],
+          ans: 2,
+          exp: '上下同乘 3：3/4 ＝ 9/12 盒！或是把 12 顆分成 4 份，每份 3 顆，吃 3 份就是 3 × 3 ＝ 9 顆喔！'
+        },
+        {
+          id: 'q2',
+          q: '2. 【阿爾宙斯緞帶篇】粉紅緞帶長 3/4 公尺，紫色緞帶長 5/8 公尺，哪一條緞帶比較長？',
+          opts: ['粉紅緞帶（3/4 公尺）比較長', '紫色緞帶（5/8 公尺）比較長', '兩條一樣長', '沒辦法比較'],
+          ans: 0,
+          exp: '分母不同先變一樣：把 3/4 上下同乘 2 變成 6/8。因為 6/8 ＞ 5/8，所以粉紅緞帶比較長！'
+        },
+        {
+          id: 'q3',
+          q: '3. 【🐾 小小獸醫・防粗心】動物醫院幫迷你小倉鼠量身長，量出來剛好是 7/100 公尺（7 公分），換成小數是多少公尺？',
+          opts: ['0.7 公尺', '0.007 公尺', '7.1 公尺', '0.07 公尺'],
+          ans: 3,
+          exp: '分母 100 是二位小數，十分位沒有要補 0！7/100 只有 7 小格，所以是 0.07 公尺（0.7 是 7/10 ＝ 70/100 喔！）。'
+        },
+        {
+          id: 'q4',
+          q: '4. 【阿爾宙斯緞帶篇】美勞課需要一條 3/4 公尺長的包裝緞帶，如果在標籤上改用小數寫，會是多少公尺？',
+          opts: ['0.34 公尺', '0.75 公尺', '0.6 公尺', '0.85 公尺'],
+          ans: 1,
+          exp: '4 配 25 湊 100：3/4 上下同乘 25 是 75/100，寫成小數就是 0.75 公尺！千萬別直接把 3 和 4 寫成 0.34 喔！'
+        },
+        {
+          id: 'q5',
+          q: '5. 【⭐ 數線小挑戰】在數線上，每 1 大格（0 到 1、1 到 2）都平分成 5 小格（提示：每 1 小格代表 1/5 喔！）。從 0 往右數第 7 小格的位置，代表下面哪一個數？',
+          opts: ['1.2', '1.7', '1.4', '0.7'],
+          ans: 2,
+          exp: '每 1 小格是 1/5（＝ 0.2），往右數 7 格是 7/5 ＝ 1又2/5；把 2/5 上下同乘 2 變成 4/10 ＝ 0.4，合起來就是 1.4！'
+        },
+        {
+          id: 'q6',
+          q: '6. 【披薩防騙陷阱】小語喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
+          opts: ['小語喝得比較多', '兩個人都喝 1/2，所以一樣多', '小晴喝得比較多', '題目沒寫幾毫升，沒辦法比較'],
+          ans: 0,
+          exp: '跟大披薩 vs 迷你披薩一樣！兩瓶鮮奶原本的「1 整瓶」不一樣大，所以家庭號大瓶的一半當然比小瓶的一半多！'
+        },
+        {
+          id: 'q7',
+          hasTable: true,
+          q: '7. 【🐾 小小獸醫義賣 (1)】愛心園遊會賣迷你寵物造型餅乾盒（每盒 20 片）。看下表，哪一種口味賣出最多？',
+          opts: ['🐶 狗狗骨頭餅乾', '🐰 兔兔胡蘿蔔餅乾', '狗狗和貓咪一樣多', '🐱 貓咪魚魚餅乾'],
+          ans: 3,
+          exp: '全部換成小數比超快：狗狗 3/4 盒 ＝ 0.75 盒、貓咪 0.8 盒（＝ 0.80 盒）、兔兔 7/10 盒 ＝ 0.7 盒（＝ 0.70 盒）。0.80 ＞ 0.75 ＞ 0.70，所以貓咪魚魚餅乾賣最多！'
+        },
+        {
+          id: 'q8',
+          hasTable: true,
+          q: '8. 【🐾 小小獸醫義賣 (2)】承上題，狗狗骨頭餅乾 1 盒有 20 片，已經賣出 3/4 盒，請問盒裡還「剩下」幾片？（小心看題目問什麼！）',
+          opts: ['剩下 15 片', '剩下 5 片', '剩下 4 片', '剩下 12 片'],
+          ans: 1,
+          exp: '先算賣出：20 ÷ 4 ＝ 5 片（1 份），賣出 3 份是 15 片。題目問的是「還剩下幾片」，所以 20 − 15 ＝ 5 片（或直接算剩下 1/4 盒就是 5 片）！'
+        }
+      ];
+
+      // ============================================================
+      // WIZARD STATE MACHINE (Steps 0..24)
+      //  0..11 : Story Scenes (4 scenes x 3 beats)
+      //  12..14: Warmup 1, Warmup 2, Warmup 3 (Shuffled answer slots!)
+      //  15    : Quiz Gate
+      //  16..23: Quiz Q1..Q8 (1 question per slide!)
+      //  24    : Summary
+      // ============================================================
+      const TOTAL_STORY_BEATS = STORY_SCENES.length * 3; // 12
+      const WARMUP_START = TOTAL_STORY_BEATS; // 12..14
+      const QUIZ_GATE_STEP = WARMUP_START + 3; // 15
+      const QUIZ_START_STEP = QUIZ_GATE_STEP + 1; // 16..23
+      const QUIZ_END_STEP = QUIZ_START_STEP + QUIZ.length; // 24
+
+      let wizStep = 0;
+      let immersion = false;
+      let renderedStoryScene = -1;
+      let renderedUnifiedScene = -1;
+      let sceneAnimRaf1 = 0;
+      let sceneAnimRaf2 = 0;
+      let warmupLastTry = { 0: null, 1: null, 2: null };
+
+      const storyView = document.getElementById('storyView');
+      const wizardCardView = document.getElementById('wizardCardView');
+      const storyStageFrame = document.getElementById('storyStageFrame');
       const storyImg = document.getElementById('storyImg');
-      const storyBadge = document.getElementById('storyBadge');
-      const storyWhoLegend = document.getElementById('storyWhoLegend');
-      const storyLoopStack = document.getElementById('storyLoopStack');
-      const loopPrevBtn = document.getElementById('loopPrevBtn');
-      const loopNextBtn = document.getElementById('loopNextBtn');
-      const storyTheaterEl = document.getElementById('storyTheater');
-      const storyMetaEl = document.querySelector('#storyTheater .st-meta-bar');
+      const storyStageBox = document.getElementById('storyStageBox');
+      const wizPrevBtn = document.getElementById('wizPrevBtn');
+      const wizNextBtn = document.getElementById('wizNextBtn');
+      const beatDotsEl = document.getElementById('beatDots');
+      const kbdHint = document.getElementById('kbdHint');
+      const railItems = document.querySelectorAll('.rail-item');
+      const exitImmersionBtn = document.getElementById('exitImmersionBtn');
 
-      const LOOP_NEXT_LABELS = {
-        1: '② 按 → 左右對照「翻譯成數學」 ▶',
-        2: '③ 按 → 用數學算一算 ▶',
-        3: '④ 按 → 答案回到生活對圖 ▶'
-      };
-
-      function scrollToStoryImage() {
-        if (!storyMetaEl) return;
-        requestAnimationFrame(() => {
-          const top = Math.max(0, storyMetaEl.getBoundingClientRect().top + window.scrollY - 10);
-          window.scrollTo({ top, behavior: 'smooth' });
-        });
+      function setImmersion(on) {
+        immersion = Boolean(on);
+        document.body.classList.toggle('immersion', immersion);
+        if (immersion) document.getElementById('askDrawer').classList.remove('open');
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Esc 回選單' : '⌨️ 按 → 專心看故事';
       }
 
-      function renderLoopCards() {
-        const sc = STORY_SCENES[curScene];
-        let html = '';
+      function updateRailBadges() {
+        const wDone = state.stages.filter(Boolean).length;
+        const wEl = document.getElementById('railWarmupStatus');
+        if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
+        let qAns = 0, qOk = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
+        });
+        const qEl = document.getElementById('railQuizStatus');
+        if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
+      }
 
-        if (loopStep === 1) {
+      function syncRailActive() {
+        let activeKey = 'story-0';
+        if (wizStep < TOTAL_STORY_BEATS) activeKey = `story-${Math.floor(wizStep / 3)}`;
+        else if (wizStep < QUIZ_GATE_STEP) activeKey = 'warmup-0';
+        else activeKey = 'quiz-gate';
+        railItems.forEach(btn => btn.classList.toggle('active', btn.dataset.step === activeKey));
+      }
+
+      function renderDots(count, currentIndex) {
+        beatDotsEl.innerHTML = Array.from({ length: count }, (_, i) => {
+          const cls = i === currentIndex ? 'beat-dot on' : (i < currentIndex ? 'beat-dot done' : 'beat-dot');
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+
+      function updateRow3AndStrip(unifiedEl, sc, isSolved) {
+        const rows = sc.alignRows();
+        const r3 = rows[2];
+        const av = AVATARS[r3.who];
+        const row3El = unifiedEl.querySelector('#alignRow3');
+        const stripEl = unifiedEl.querySelector('#unifiedStrip');
+        const modeCls = sc.isCheckBeat ? 'row-check' : 'row-solved';
+        const stripCls = sc.isCheckBeat ? 'check-strip' : 'solved-strip';
+
+        unifiedEl.classList.toggle('solved-mode', isSolved);
+        if (row3El) {
+          row3El.className = `align-row ${r3.tone}${isSolved ? ' ' + modeCls : ''}`;
+          if (isSolved) {
+            row3El.innerHTML = `
+              <div class="align-life-cell"><span>${sc.solvedLife()}</span></div>
+              <div class="align-conn">━━➔</div>
+              <div class="align-math-cell"><span class="calc-pill">${sc.calcPill}</span><span>${sc.calcEq()}</span></div>
+            `;
+          } else {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                <span>${r3.life}</span>
+              </div>
+              <div class="align-conn">—➔</div>
+              <div class="align-math-cell">${r3.math}</div>
+            `;
+          }
+        }
+        if (stripEl) {
+          stripEl.className = `why-strip${isSolved ? ' ' + stripCls : ''}`;
+          stripEl.innerHTML = isSolved ? sc.solvedStrip() : sc.why();
+        }
+      }
+
+      function renderStoryStep(sceneIdx, beat) {
+        storyView.classList.remove('hidden');
+        wizardCardView.classList.add('hidden');
+
+        const sc = STORY_SCENES[sceneIdx];
+        if (renderedStoryScene !== sceneIdx) {
+          const prevScene = renderedStoryScene;
+          renderedStoryScene = sceneIdx;
+          renderedUnifiedScene = -1;
+          if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
+          if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
+          storyStageFrame.classList.remove('anim-scene-in');
+          storyImg.src = sc.img;
+          if (prevScene !== -1) {
+            sceneAnimRaf1 = requestAnimationFrame(() => {
+              sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
+            });
+          }
+        }
+
+        if (beat === 1) {
+          renderedUnifiedScene = -1;
           const chatsHtml = sc.chats.map((c, idx) => {
             const av = AVATARS[c.who];
-            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 80}ms;">
+            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 70}ms;">
               <div class="chat-avatar-box">
                 <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
                 <span class="chat-name">${av.name}</span>
@@ -2583,106 +1491,299 @@
               <div class="chat-bubble">${c.text}</div>
             </div>`;
           }).join('');
-          html += `<div class="loop-card step-life">
-            <div class="loop-card-head">① 💬 生活對話（先看大圖，聽她們怎麼說）</div>
-            <div class="chat-list">${chatsHtml}</div>
+          storyStageBox.innerHTML = `<div class="chat-card"><div class="chat-list">${chatsHtml}</div></div>`;
+        } else {
+          const existingUnified = renderedUnifiedScene === sceneIdx ? storyStageBox.querySelector('.unified-box') : null;
+          if (!existingUnified) {
+            const rowsHtml = sc.alignRows().map((r, idx) => {
+              const av = AVATARS[r.who];
+              const rowId = idx === 2 ? ' id="alignRow3"' : '';
+              return `<div class="align-row ${r.tone}"${rowId}>
+                <div class="align-life-cell">
+                  <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                  <span>${r.life}</span>
+                </div>
+                <div class="align-conn" style="--dly:${idx * 55}ms;">—➔</div>
+                <div class="align-math-cell" style="--dly:${idx * 55 + 30}ms;">${r.math}</div>
+              </div>`;
+            }).join('');
+            storyStageBox.innerHTML = `<div class="unified-box">
+              <div class="align-rows">${rowsHtml}</div>
+              <div class="why-strip" id="unifiedStrip">${sc.why()}</div>
+            </div>`;
+            renderedUnifiedScene = sceneIdx;
+            if (beat >= 3) updateRow3AndStrip(storyStageBox.querySelector('.unified-box'), sc, true);
+          } else {
+            updateRow3AndStrip(existingUnified, sc, beat >= 3);
+          }
+        }
+
+        wizPrevBtn.disabled = (wizStep === 0 && !immersion);
+        wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+        renderDots(3, beat - 1);
+        wizNextBtn.classList.remove('soft-skip');
+
+        if (beat === 1) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = '② 翻譯成數學 (→) ▶';
+        } else if (beat === 2) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = sc.step3Btn || '③ 算一算＋看回大圖 (→) ▶';
+        } else {
+          wizNextBtn.classList.add('done');
+          wizNextBtn.textContent = sceneIdx < STORY_SCENES.length - 1
+            ? '✅ 懂了！按 → 去下一幕 ▶'
+            : '✅ 4 幕都懂了！按 → 玩小暖身 ▶';
+        }
+      }
+
+      function renderWarmupSlide(wIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const solved = state.stages[wIdx];
+        let html = '';
+
+        if (wIdx === 0) {
+          const t = warmupLastTry[0];
+          const tryMsg = t ? richFrac('💭 小提醒：把 1/3 的分母 3 乘 3 變成 9，分子 1 也要一起乘 3 喔！再試一次～') : '';
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🍰 小暖身 1 / 3：等值分數（不計分）</span>
+            <p class="wiz-prompt">一個草莓蛋糕原本切 3 塊拿了 ${fracHtml(1, 3)} 個；如果每塊再切成 3 小塊（總共變 9 小塊），跟 ${fracHtml(1, 3)} 一樣大的是幾分之幾？</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'a' ? 'try' : ''}" data-w="0" data-ans="a" ${solved ? 'disabled' : ''}>${fracHtml(1, 9)} 個</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>${fracHtml(3, 9)} 個</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'c' ? 'try' : ''}" data-w="0" data-ans="c" ${solved ? 'disabled' : ''}>${fracHtml(4, 9)} 個</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? richFrac('🎉 答對了！上下同時乘 3，1/3 ＝ 3/9，大小一模一樣！按 → 繼續下一題～') : tryMsg}
+            </div>
+          </div>`;
+        } else if (wIdx === 1) {
+          const t = warmupLastTry[1];
+          const tryMsg = t ? richFrac('💭 小提醒：把 1/2 上下同乘 4 變成 4/8，再跟 3/8 比分子誰比較大喔！') : '';
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🐾 小暖身 2 / 3：分母不同先變一樣（不計分）</span>
+            <p class="wiz-prompt">動物醫院幫兩隻小狗準備一樣大的肉乾餅：小白吃了 ${fracHtml(1, 2)} 塊，小黑吃了 ${fracHtml(3, 8)} 塊。哪一隻小狗吃得比較多？</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'b' ? 'try' : ''}" data-w="1" data-ans="b" ${solved ? 'disabled' : ''}>小黑（${fracHtml(3, 8)} 塊）</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'c' ? 'try' : ''}" data-w="1" data-ans="c" ${solved ? 'disabled' : ''}>兩隻一樣多</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>小白（${fracHtml(1, 2)} 塊）</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? richFrac('🎉 太棒了！1/2 ＝ 4/8，因為 4/8 ＞ 3/8，所以小白吃得比較多喔！按 → 繼續～') : tryMsg}
+            </div>
           </div>`;
         } else {
-          const rowsHtml = sc.alignRows().map((r, idx) => {
-            const av = AVATARS[r.who];
-            return `<div class="align-row ${r.tone}">
-              <div class="align-life-cell">
-                <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
-                <span>${r.life}</span>
-              </div>
-              <div class="align-conn" style="--dly:${idx * 70}ms;">—➔</div>
-              <div class="align-math-cell" style="--dly:${idx * 70 + 40}ms;">${r.math}</div>
-            </div>`;
-          }).join('');
-          html += `<div class="align-board">
-            <div class="align-cols-head">
-              <span class="align-col-tag life">💬 生活裡說的話</span>
-              <span></span>
-              <span class="align-col-tag math">🔢 翻譯成數學</span>
+          const t = warmupLastTry[2];
+          const tryMsg = t === 'a'
+            ? richFrac('💭 小心陷阱！0.3 是 3/10（＝ 30/100），分母 100 只有 3 格要寫二位小數喔！')
+            : (t ? richFrac('💭 差一點點！分母 100 是二位小數，分子只有 3，十分位（小數點後第一位）沒有，要補 0 喔！') : '');
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">✨ 小暖身 3 / 3：分數變小數防粗心（不計分）</span>
+            <p class="wiz-prompt">阿爾宙斯考考你：一條 1 公尺緞帶平分成 100 小段，取其中 3 小段（${fracHtml(3, 100)} 公尺），寫成小數是多少公尺？（提示：分母 100 代表二位小數喔！）</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="2" data-ans="ok" ${solved ? 'disabled' : ''}>0.03 公尺</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'a' ? 'try' : ''}" data-w="2" data-ans="a" ${solved ? 'disabled' : ''}>0.3 公尺</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'c' ? 'try' : ''}" data-w="2" data-ans="c" ${solved ? 'disabled' : ''}>0.003 公尺</button>
             </div>
-            <div class="align-rows">${rowsHtml}</div>
-            <div class="map-why-box">${sc.why}</div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? richFrac('🏆 大成功！分母 100 是二位小數，十分位沒有要補 0，所以 3/100 ＝ 0.03 公尺！') : tryMsg}
+            </div>
+            <div class="wiz-helper-row">
+              <button type="button" class="ghost-btn" data-open-modal="formulaModal">🧠 點我看「4 句魔法口訣」遮字自測</button>
+            </div>
           </div>`;
         }
 
-        if (loopStep >= 3) {
-          html += `<div class="loop-card step-calc">
-            <div class="loop-card-head">③ 🧮 用數學算一算</div>
-            <div class="loop-calc-body">${sc.calc()}</div>
-          </div>`;
-        }
-        if (loopStep >= 4) {
-          html += `<div class="loop-card step-back">
-            <div class="loop-card-head">④ 🎉 答案回到生活！（抬頭對圖驗證）</div>
-            <div class="loop-back-body">${sc.back()}</div>
-          </div>`;
-        }
+        wizardCardView.innerHTML = html;
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 上一步';
+        renderDots(3, wIdx);
+        wizNextBtn.classList.toggle('done', solved);
+        wizNextBtn.classList.toggle('soft-skip', !solved);
+        wizNextBtn.textContent = solved
+          ? (wIdx < 2 ? '🎉 下一題小暖身 (→) ▶' : '🎉 完成小暖身 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
 
-        storyLoopStack.innerHTML = html;
+      function renderQuizGate() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
 
-        loopPills.forEach(p => {
-          const s = Number(p.dataset.loopStep);
-          p.classList.toggle('current', s === loopStep);
-          p.classList.toggle('reached', s < loopStep);
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
         });
 
-        loopPrevBtn.disabled = (curScene === 0 && loopStep === 1);
-        if (loopStep < 4) {
-          loopNextBtn.classList.remove('done');
-          loopNextBtn.textContent = LOOP_NEXT_LABELS[loopStep];
+        wizardCardView.innerHTML = `<div class="wiz-panel">
+          <span class="wiz-kicker">🎉 故事與暖身大破關！</span>
+          <h2 class="wiz-title">太棒了！等值分數、比大小跟變小數都看懂囉！</h2>
+          <p class="wiz-prompt" style="margin-bottom:8px;">
+            接下來有 <strong>8 題生活小練習</strong>（一次只出現 1 題、慢慢想不用急）。準備好了嗎？
+            ${ansCount > 0 ? `<br /><span style="color:var(--primary-2);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
+          </p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 8 題小練習 (→) ▶</button>
+            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／看 4 句口訣</button>
+            <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回小暖身';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('done', 'soft-skip');
+        wizNextBtn.textContent = '開始 8 題小練習 (→) ▶';
+      }
+
+      function renderQuizSlide(qIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const item = QUIZ[qIdx];
+        const picked = state.quizPicks[item.id];
+        const answered = typeof picked === 'number';
+        const isCorrect = answered && picked === item.ans;
+
+        const tableHtml = item.hasTable ? `<table class="mini-table" aria-label="愛心園遊會餅乾盒賣出紀錄">
+          <thead><tr><th>餅乾口味（每盒 20 片）</th><th>🐶 狗狗骨頭</th><th>🐱 貓咪魚魚</th><th>🐰 兔兔胡蘿蔔</th></tr></thead>
+          <tbody><tr><td>已賣出數量</td><td>${fracHtml(3, 4)} 盒</td><td>0.8 盒</td><td>${fracHtml(7, 10)} 盒</td></tr></tbody>
+        </table>` : '';
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
+          <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+          <p class="wiz-prompt">${richFrac(item.q)}</p>
+          ${tableHtml}
+          <div class="wiz-opts">
+            ${item.opts.map((opt, idx) => {
+              let cls = 'wiz-opt-btn';
+              if (answered) {
+                if (idx === item.ans) cls += ' ok';
+                else if (idx === picked) cls += ' try';
+              }
+              return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${richFrac(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
+            ${answered ? richFrac((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = qIdx === 0 ? '◀ 回準備頁' : '◀ 上一題';
+        renderDots(QUIZ.length, qIdx);
+        wizNextBtn.classList.toggle('done', answered);
+        wizNextBtn.classList.toggle('soft-skip', !answered);
+        wizNextBtn.textContent = answered
+          ? (qIdx < QUIZ.length - 1 ? '🎉 下一題 (→) ▶' : '🏆 看本次成績 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizSummary() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        const headline = score === QUIZ.length
+          ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
+          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
+          <span class="wiz-kicker">🎊 本單元練習完成</span>
+          <h2 class="wiz-title">${headline}</h2>
+          <p class="wiz-prompt">太棒了小語！只要記得「上下同乘大小不變、2 配 5 湊 10、4 配 25 湊 100」，接下來挑戰分數加減借位就超輕鬆囉！</p>
+          <div class="gate-actions">
+            <a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🍕 前往下一單元：分數加減與借位 →</a>
+            <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
+            <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回第 8 題';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('soft-skip');
+        wizNextBtn.classList.add('done');
+        wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 幕 ▶';
+      }
+
+      function renderWizard() {
+        syncRailActive();
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const sceneIdx = Math.floor(wizStep / 3);
+          const beat = (wizStep % 3) + 1;
+          renderStoryStep(sceneIdx, beat);
+        } else if (wizStep < QUIZ_GATE_STEP) {
+          renderWarmupSlide(wizStep - WARMUP_START);
+        } else if (wizStep === QUIZ_GATE_STEP) {
+          renderQuizGate();
+        } else if (wizStep < QUIZ_END_STEP) {
+          renderQuizSlide(wizStep - QUIZ_START_STEP);
         } else {
-          loopNextBtn.classList.add('done');
-          loopNextBtn.textContent = curScene < STORY_SCENES.length - 1
-            ? '✅ 看懂了！按 → 前往下一幕 ▶'
-            : '✅ 4 幕全看懂！按 → 重看第 1 幕 ↺';
+          renderQuizSummary();
         }
       }
 
-      function renderStoryScene(idx, shouldScroll, initStep) {
-        curScene = (idx + STORY_SCENES.length) % STORY_SCENES.length;
-        loopStep = initStep || 1;
-        const sc = STORY_SCENES[curScene];
-        storyImg.classList.remove('anim-scene-in');
-        storyImg.src = sc.img;
-        requestAnimationFrame(() => requestAnimationFrame(() => storyImg.classList.add('anim-scene-in')));
-        storyBadge.textContent = sc.badge;
-        const isPair = sc.cast && sc.cast.length > 1;
-        storyWhoLegend.innerHTML = (sc.cast || ['mei']).map(who => {
-          if (who === 'mei') {
-            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小語" />💜 小語（${isPair ? '左・' : ''}星星髮夾）</span>`;
-          }
-          if (who === 'arceus') {
-            return `<span class="who-chip arceus"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" />✨ 阿爾宙斯（右・創世神）</span>`;
-          }
-          return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
-        }).join('');
-        stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
-        renderLoopCards();
-        if (shouldScroll) scrollToStoryImage();
+      function isUnansweredQuestionStep() {
+        if (wizStep >= WARMUP_START && wizStep < QUIZ_GATE_STEP) {
+          return !state.stages[wizStep - WARMUP_START];
+        }
+        if (wizStep >= QUIZ_START_STEP && wizStep < QUIZ_END_STEP) {
+          const q = QUIZ[wizStep - QUIZ_START_STEP];
+          return typeof state.quizPicks[q.id] !== 'number';
+        }
+        return false;
       }
 
-      function stepTheaterForward() {
-        if (loopStep < 4) {
-          loopStep += 1;
-          renderLoopCards();
+      function stepForward(opts) {
+        const fromKeyboard = Boolean(opts && opts.fromKeyboard);
+        if (fromKeyboard && isUnansweredQuestionStep()) {
+          const fb = wizardCardView.querySelector('.wiz-fb');
+          if (fb && !fb.classList.contains('show')) {
+            fb.className = 'wiz-fb show try';
+            fb.textContent = '💡 先選一個答案試試看，或直接用滑鼠點右下角「先跳過這題」喔！';
+          }
+          return;
+        }
+        if (!immersion && wizStep < QUIZ_END_STEP) setImmersion(true);
+        if (wizStep < QUIZ_END_STEP) {
+          wizStep += 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
         } else {
-          renderStoryScene(curScene + 1, true, 1);
-        }
-      }
-      function stepTheaterBackward() {
-        if (loopStep > 1) {
-          loopStep -= 1;
-          renderLoopCards();
-        } else if (curScene > 0) {
-          renderStoryScene(curScene - 1, true, 4);
+          wizStep = 0;
+          renderWizard();
         }
       }
 
+      function stepBackward() {
+        if (wizStep > 0) {
+          wizStep -= 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        }
+      }
+
+      // Preload all 4 story illustrations
       (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
         STORY_SCENES.forEach(s => {
           const im = new Image();
@@ -2692,236 +1793,133 @@
         });
       });
 
-      stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene), true, 1)));
-      document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1, true, 1));
-      document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1, true, 1));
-      document.getElementById('storyJumpImgBtn').addEventListener('click', scrollToStoryImage);
-      loopPrevBtn.addEventListener('click', stepTheaterBackward);
-      loopNextBtn.addEventListener('click', stepTheaterForward);
-      loopPills.forEach(p => p.addEventListener('click', () => {
-        loopStep = Number(p.dataset.loopStep);
-        renderLoopCards();
-      }));
+      wizNextBtn.addEventListener('click', () => { stepForward(); wizNextBtn.blur(); });
+      wizPrevBtn.addEventListener('click', () => { stepBackward(); wizPrevBtn.blur(); });
+      exitImmersionBtn.addEventListener('click', () => { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
 
-      // Keyboard navigation: Right Arrow / Space -> Next beat (and next scene); Left Arrow -> Prev beat
+      railItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.step;
+          if (key.startsWith('story-')) wizStep = Number(key.replace('story-', '')) * 3;
+          else if (key === 'warmup-0') wizStep = WARMUP_START;
+          else if (key === 'quiz-gate') wizStep = QUIZ_GATE_STEP;
+          renderWizard();
+          btn.blur();
+        });
+      });
+
+      wizardCardView.addEventListener('click', (e) => {
+        const wBtn = e.target.closest('.wiz-opt-btn[data-w]');
+        if (wBtn && !wBtn.disabled) {
+          const w = Number(wBtn.dataset.w);
+          const ans = wBtn.dataset.ans;
+          if (ans === 'ok') { state.stages[w] = true; warmupLastTry[w] = null; persistUnit(); }
+          else warmupLastTry[w] = ans;
+          renderWarmupSlide(w);
+          wBtn.blur();
+          return;
+        }
+        const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
+        if (qBtn && !qBtn.disabled) {
+          state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          persistUnit();
+          renderWizard();
+          qBtn.blur();
+          return;
+        }
+        if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
+        if (e.target.closest('#gateShowMenuBtn')) { setImmersion(false); renderWizard(); return; }
+        if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
+          document.getElementById('askDrawer').classList.add('open');
+          document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryResetQuizBtn')) {
+          state.quizPicks = {};
+          persistUnit();
+          wizStep = QUIZ_START_STEP;
+          renderWizard();
+          return;
+        }
+        const modalTrig = e.target.closest('[data-open-modal]');
+        if (modalTrig) { openModal(modalTrig.dataset.openModal); modalTrig.blur(); }
+      });
+
+      // Modals & Formula Cloze
+      function openModal(id) {
+        const drawer = document.getElementById('askDrawer');
+        if (drawer) drawer.classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      }
+      document.getElementById('openFormulaModalBtn').addEventListener('click', (e) => { openModal('formulaModal'); e.currentTarget.blur(); });
+      document.getElementById('openSkipModalBtn').addEventListener('click', (e) => { openModal('skipModal'); e.currentTarget.blur(); });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
+      document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }));
+
+      const clozes = document.querySelectorAll('.cloze');
+      function toggleCloze(c, forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !c.classList.contains('masked');
+        c.classList.toggle('masked', next);
+        c.setAttribute('aria-pressed', String(next));
+      }
+      clozes.forEach(c => {
+        c.addEventListener('click', () => toggleCloze(c));
+        c.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCloze(c); }
+        });
+      });
+      document.getElementById('maskAllBtn').addEventListener('click', (e) => { clozes.forEach(c => toggleCloze(c, true)); e.currentTarget.blur(); });
+      document.getElementById('revealAllBtn').addEventListener('click', (e) => { clozes.forEach(c => toggleCloze(c, false)); e.currentTarget.blur(); });
+
+      // Keyboard Navigation
       document.addEventListener('keydown', (e) => {
+        const drawer = document.getElementById('askDrawer');
+        const hasModal = Boolean(document.querySelector('.modal-backdrop.open'));
+
+        if (e.key === 'Escape') {
+          if (hasModal) { closeAllModals(); return; }
+          if (drawer && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+            return;
+          }
+          if (immersion) { setImmersion(false); renderWizard(); return; }
+          return;
+        }
+        if (hasModal) return;
+        if (drawer && drawer.classList.contains('open')) return;
         const tag = (e.target && e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
-        const drawer = document.getElementById('askDrawer');
-        if (drawer && drawer.classList.contains('open')) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-        if (e.key === 'ArrowRight') {
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepForward({ fromKeyboard: true }); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBackward(); }
+        else if (e.key === ' ' || e.code === 'Space') {
+          if (tag === 'button' || tag === 'a') return;
           e.preventDefault();
-          stepTheaterForward();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stepTheaterBackward();
-        } else if (e.key === ' ' || e.code === 'Space') {
-          if (storyTheaterEl) {
-            const rect = storyTheaterEl.getBoundingClientRect();
-            if (rect.bottom > 100 && rect.top < window.innerHeight - 60) {
-              e.preventDefault();
-              stepTheaterForward();
-            }
-          }
+          stepForward({ fromKeyboard: true });
         }
       });
 
-      // 6. Cloze Self-Test
-      const clozes = document.querySelectorAll('.cloze');
-      function applyMasked(m, persist) {
-        state.masked = m;
-        clozes.forEach(c => c.classList.toggle('masked', m));
-        if (persist) persistUnit();
-      }
-      clozes.forEach(c => c.addEventListener('click', () => c.classList.toggle('masked')));
-      document.getElementById('maskAllBtn').addEventListener('click', () => applyMasked(true, true));
-      document.getElementById('revealAllBtn').addEventListener('click', () => applyMasked(false, true));
-
-      // 7. Quiz (6 Single + 2 Story)
-      const QUIZ = [
-        {
-          id: 'q1',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '1. 一盒馬卡龍有 12 顆，小語吃了 2/3 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
-          opts: ['吃了 6 顆（6/12 盒）', '吃了 8 顆（8/12 盒）', '吃了 9 顆（9/12 盒）', '吃了 4 顆（4/12 盒）'],
-          ans: 1,
-          exp: '口訣「上下同乘」：2/3 上下同乘 4 ＝ 8/12 盒！或是把 12 顆分成 3 份，每份 4 顆，拿 2 份就是 4 × 2 ＝ 8 顆喔！'
-        },
-        {
-          id: 'q2',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '2. 粉紅緞帶長 3/4 公尺，紫色緞帶長 5/8 公尺，哪一條緞帶比較長？',
-          opts: ['粉紅緞帶（3/4 公尺）比較長', '紫色緞帶（5/8 公尺）比較長', '兩條一樣長', '沒辦法比較'],
-          ans: 0,
-          exp: '口訣「分母不同先變一樣」：把 3/4 上下同乘 2 變成 6/8。因為 6/8 ＞ 5/8，所以粉紅緞帶比較長！'
-        },
-        {
-          id: 'q3',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '3. 【防粗心大考驗】把 7/100 公尺換成小數，是多少公尺？',
-          opts: ['0.7 公尺', '0.07 公尺', '0.007 公尺', '7.1 公尺'],
-          ans: 1,
-          exp: '口訣「分母 100 是二位小數，少一位要補 0」！7/100 只有 7 小格，所以是 0.07（0.7 是 7/10 ＝ 70/100 喔！）。'
-        },
-        {
-          id: 'q4',
-          group: 'single',
-          badge: '🔥 段考必考',
-          badgeClass: 'badge-must',
-          q: '4. 美勞課需要一條 3/4 公尺長的包裝緞帶，如果在標籤上改用小數寫，會是多少公尺？',
-          opts: ['0.34 公尺', '0.6 公尺', '0.75 公尺', '0.85 公尺'],
-          ans: 2,
-          exp: '口訣「4 配 25 湊 100」：3/4 上下同乘 25 ＝ 75/100 ＝ 0.75 公尺！千萬別直接把 3 和 4 寫成 0.34 喔！'
-        },
-        {
-          id: 'q5',
-          group: 'single',
-          badge: '⭐ 素養加分',
-          badgeClass: 'badge-imp',
-          q: '5. 在數線上，0 到 1 之間平分成 5 小格。從 0 往右數第 7 小格的位置，代表下面哪一個數？',
-          opts: ['1.2', '1.4（也就是 1又2/5）', '1.7', '0.7'],
-          ans: 1,
-          exp: '每 1 小格是 1/5（＝0.2），往右數 7 格就是 7/5 ＝ 1又2/5！把 2/5 上下同乘 2 變成 4/10 ＝ 0.4，合起來就是 1.4！'
-        },
-        {
-          id: 'q6',
-          group: 'single',
-          badge: '⭐ 素養加分',
-          badgeClass: 'badge-imp',
-          q: '6. 小語喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
-          opts: ['兩個人都喝 1/2，所以一樣多', '小語喝得比較多', '小晴喝得比較多', '一定是小晴喝完比較多'],
-          ans: 1,
-          exp: '還記得大蛋糕 vs 小蛋糕陷阱實驗嗎？兩瓶鮮奶原本的「1 整瓶」不一樣大，所以大瓶的一半當然比小瓶的一半多！'
-        },
-        {
-          id: 'q7',
-          group: 'story',
-          badge: '🌟 素養題組 (1)',
-          badgeClass: 'badge-imp',
-          q: '7. 根據上面的園遊會表格，草莓塔（3/4 盒）、藍莓塔（0.8 盒）、檸檬塔（7/10 盒），哪一種口味賣出最多？',
-          opts: ['🍓 草莓塔', '🫐 藍莓塔', '🍋 檸檬塔', '草莓塔和藍莓塔一樣多'],
-          ans: 1,
-          exp: '全部換成小數比超快：草莓塔 3/4 ＝ 0.75 盒、藍莓塔 0.8 盒（＝0.80）、檸檬塔 7/10 ＝ 0.7 盒（＝0.70）。0.80 ＞ 0.75 ＞ 0.70，所以藍莓塔賣最多！'
-        },
-        {
-          id: 'q8',
-          group: 'story',
-          badge: '🌟 素養題組 (2)',
-          badgeClass: 'badge-imp',
-          q: '8. 草莓塔 1 盒有 20 個，已經賣出 3/4 盒，請問盒裡還「剩下」幾個草莓塔？（小心看題目問什麼！）',
-          opts: ['剩下 15 個', '剩下 5 個', '剩下 4 個', '剩下 12 個'],
-          ans: 1,
-          exp: '先算賣出：20 ÷ 4 ＝ 5 個（1 份），賣出 3 份 ＝ 15 個。題目問的是「還剩下幾個」，所以 20 − 15 ＝ 5 個（或直接算剩下 1/4 盒 ＝ 5 個）！'
-        }
-      ];
-
-      function renderQuiz() {
-        const singleBox = document.getElementById('quizContainer');
-        const storyBox = document.getElementById('storyQuizContainer');
-        singleBox.innerHTML = '';
-        storyBox.innerHTML = '';
-
-        QUIZ.forEach(item => {
-          const picked = state.quizPicks[item.id];
-          const answered = typeof picked === 'number';
-          const wrap = document.createElement('div');
-          wrap.className = 'quiz-item';
-          wrap.innerHTML = `
-            <div class="quiz-q">
-              <span class="badge ${item.badgeClass}">${item.badge}</span>
-              <span>${item.q}</span>
-            </div>
-            <div class="opt-grid">
-              ${item.opts.map((opt, idx) => {
-                let cls = 'opt-btn';
-                if (answered) {
-                  if (idx === item.ans) cls += ' correct';
-                  else if (idx === picked) cls += ' wrong';
-                }
-                return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
-              }).join('')}
-            </div>
-            <div class="quiz-fb ${answered ? ('show ' + (picked === item.ans ? 'ok' : 'bad')) : ''}">
-              ${answered ? ((picked === item.ans ? '🎉 答對了！' : '💡 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
-            </div>
-          `;
-          if (item.group === 'single') singleBox.appendChild(wrap);
-          else storyBox.appendChild(wrap);
-        });
-
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') {
-            ansCount++;
-            if (p === q.ans) score++;
-          }
-        });
-        state.quizAnswered = ansCount;
-        state.quizScore = score;
-        state.quizTotal = QUIZ.length;
-        persistUnit();
-
-        const quizFoldBadge = document.getElementById('quizFoldBadge');
-        if (quizFoldBadge) {
-          quizFoldBadge.textContent = ansCount === 0
-            ? `準備好再點我展開挑戰（0 / ${QUIZ.length} 題）`
-            : (score === QUIZ.length ? `🏆 滿分 ${score} / ${QUIZ.length} 題！` : `已答 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
-        }
-        const scoreText = document.getElementById('scoreText');
-        if (ansCount === 0) {
-          scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
-        } else if (ansCount < QUIZ.length) {
-          scoreText.textContent = `目前答對：${score} / ${ansCount} 題（總共 ${QUIZ.length} 題，繼續加油！）`;
-        } else if (score === QUIZ.length) {
-          scoreText.textContent = `🏆 太厲害了！${score} / ${QUIZ.length} 題全對滿分！分數小達人就是你！`;
-        } else if (score >= 6) {
-          scoreText.textContent = `🌟 超棒的！答對 ${score} / ${QUIZ.length} 題！把答錯的那幾題再看一眼就滿分囉！`;
-        } else {
-          scoreText.textContent = `💪 答對 ${score} / ${QUIZ.length} 題！回去魔法台再玩一次，很快就會全部打通！`;
-        }
-      }
-
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.opt-btn[data-qid]');
-        if (!btn || btn.disabled) return;
-        const qid = btn.dataset.qid;
-        const idx = Number(btn.dataset.idx);
-        state.quizPicks[qid] = idx;
-        renderQuiz();
-      });
-
-      document.querySelectorAll('a[href="#stage4"]').forEach(a => {
-        a.addEventListener('click', () => { const qf = document.getElementById('quizFold'); if (qf) qf.open = true; });
-      });
-      document.getElementById('resetQuizBtn').addEventListener('click', () => {
-        state.quizPicks = {};
-        renderQuiz();
-      });
-
-      // 8. Clear Save Button
-      document.getElementById('clearSaveBtn').addEventListener('click', () => {
-        if (!confirm('確定要重設這一頁的關卡勾選和測驗分數嗎？（不會影響深淺色主題）')) return;
-        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+      // Clear Save
+      document.getElementById('clearSaveBtn').addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        if (!confirm('確定要重設這一頁的學習紀錄和小練習嗎？（不會影響深淺色主題）')) return;
+        try { localStorage.removeItem(UNIT_KEY); } catch (err) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
-        document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
-        applyMasked(false, false);
-        renderStoryScene(0, false, 1);
-        updateProgressUI();
-        renderQuiz();
-        renderAskHistory();
-        syncExpandBtn();
+        warmupLastTry = { 0: null, 1: null, 2: null };
+        wizStep = 0;
+        setImmersion(false);
+        updateRailBadges();
+        renderWizard();
       });
 
-      // 9. Floating Ask Gemini Drawer
+      // Ask Gemini Drawer
       const askFab = document.getElementById('askFab');
       const askDrawer = document.getElementById('askDrawer');
       const askCloseBtn = document.getElementById('askCloseBtn');
@@ -2930,45 +1928,44 @@
       const askFallbackBox = document.getElementById('askFallbackBox');
       const askFallbackText = document.getElementById('askFallbackText');
 
-      askFab.addEventListener('click', () => {
-        askDrawer.classList.toggle('open');
-        if (askDrawer.classList.contains('open')) askInput.focus();
-      });
-      askCloseBtn.addEventListener('click', () => askDrawer.classList.remove('open'));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && askDrawer.classList.contains('open')) askDrawer.classList.remove('open');
+      askFab.addEventListener('click', () => { askDrawer.classList.toggle('open'); if (askDrawer.classList.contains('open')) askInput.focus(); else askFab.blur(); });
+      askCloseBtn.addEventListener('click', () => { askDrawer.classList.remove('open'); askCloseBtn.blur(); });
+      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => { askInput.value = btn.dataset.quick; askInput.focus(); });
       });
 
-      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          askInput.value = btn.dataset.quick;
-          askInput.focus();
-        });
-      });
+      function describeCurrentStep() {
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const s = Math.floor(wizStep / 3);
+          const b = (wizStep % 3) + 1;
+          return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
+        }
+        if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 8 題小練習';
+        if (wizStep < QUIZ_END_STEP) return `生活小練習 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 題`;
+        return '生活小練習完成頁';
+      }
 
       function buildPrompt(userQ) {
         const lines = [
-          '請扮演親切、有耐心的台灣國小四年級數學老師，正在教一位小四下學期的女生「分數」單元（108 課綱：等值分數、簡單異分母比較、分數與小數互換、數線）。',
-          '請用台灣繁體中文、貼近日常生活的比喻和簡單步驟一步步解釋，語氣溫暖鼓勵、不要太長、絕對不要用五年級以上或國中超綱公式。',
+          '請扮演非常溫柔、有耐心的台灣國小四年級家教老師，正在陪「小語」（小四女生，超喜歡真實小動物、夢想以後當獸醫，也愛烈空座、阿爾宙斯、夢幻等寶可夢）從零慢慢學會等值分數、異分母比大小與分數變小數（108 課綱國小四年級，不用背公式、不用高中理化感的量杯，也不用五年級複雜異分母加減）。',
+          '請用她喜歡的生活例子（草莓蛋糕、馬卡龍盒、對折緞帶、可愛小動物／小小獸醫照護、阿爾宙斯或寶可夢一起玩），每次只講一小步，確認她懂了再往下。',
           ''
         ];
         if (document.getElementById('askIncLab').checked) {
-          const sc = STORY_SCENES[curScene];
-          lines.push('【我目前正在看的小劇場劇幕】');
-          lines.push(`- ${sc.badge}（目前在第 ${loopStep} 步）`);
+          lines.push('【我目前正在看的故事畫面】');
+          lines.push(`- ${describeCurrentStep()}`);
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
           const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
           if (wrongs.length > 0) {
-            lines.push('【我剛剛測驗答錯的題目】');
-            wrongs.forEach(w => {
-              lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}；正確是：${w.opts[w.ans]}）`);
-            });
+            lines.push('【我剛才小練習想錯的題目】');
+            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });
             lines.push('');
           }
         }
-        lines.push(`【我想問的問題】\n${userQ || '請用生活例子幫我複習今天的分數重點！'}`);
+        lines.push(`【我想問老師的問題】\n${userQ || '請用草莓蛋糕或緞帶，一步一步再慢慢帶我理解一次等值分數與分數變小數！'}`);
         return lines.join('\n');
       }
 
@@ -2976,86 +1973,40 @@
         return new Promise((resolve) => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
-          } else {
-            resolve(fallbackCopy(text));
-          }
+          } else { resolve(fallbackCopy(text)); }
         });
       }
       function fallbackCopy(text) {
         try {
           const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
           const ok = document.execCommand('copy');
           document.body.removeChild(ta);
           return ok;
-        } catch (e) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
-
-      function renderAskHistory() {
-        const wrap = document.getElementById('askHistoryWrap');
-        const list = document.getElementById('askHistoryList');
-        if (!state.askHistory.length) { wrap.style.display = 'none'; return; }
-        wrap.style.display = 'flex';
-        list.innerHTML = state.askHistory.slice(0, 6).map((q, i) => `
-          <div class="ask-hist-item">
-            <span class="ask-hist-q">${q.replace(/</g, '&lt;')}</span>
-            <button type="button" class="ask-hist-re" data-reask="${i}">填入</button>
-          </div>
-        `).join('');
-      }
-      document.getElementById('askHistoryList').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-reask]');
-        if (!b) return;
-        askInput.value = state.askHistory[Number(b.dataset.reask)] || '';
-        askInput.focus();
-      });
-      document.getElementById('askClearHistBtn').addEventListener('click', () => {
-        state.askHistory = [];
-        persistUnit();
-        renderAskHistory();
-      });
 
       async function handleAsk(openGemini) {
         const q = askInput.value.trim();
         const prompt = buildPrompt(q);
-        if (q) {
-          state.askHistory = [q, ...state.askHistory.filter(x => x !== q)].slice(0, 6);
-          persistUnit();
-          renderAskHistory();
-        }
         const ok = await copyPromptSafe(prompt);
         askFallbackText.value = prompt;
         askFallbackBox.classList.toggle('show', !ok);
         askToast.textContent = ok
-          ? (openGemini ? '✅ 已複製完整提問！已開啟 Gemini，直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          ? (openGemini ? '✅ 已複製！打開 Gemini 後直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
           : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
         askToast.classList.add('show');
-        if (openGemini) {
-          window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
-        }
+        if (openGemini) window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
       }
-
       document.getElementById('askSendBtn').addEventListener('click', () => handleAsk(true));
       document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
-      askInput.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true);
-      });
+      askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
 
-      // Initialize all modules
-      renderStoryScene(0, false, 1);
+      // Init
       applyTheme(prefs.theme || 'light', false);
-      applyFilter(prefs.examFilter || 'all', false);
-      applyMasked(Boolean(state.masked), false);
-      updateProgressUI();
-      renderQuiz();
-      renderAskHistory();
-      syncExpandBtn();
+      updateRailBadges();
+      renderWizard();
     })();
   </script>
 </body>

@@ -100,21 +100,27 @@ elementary/
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
 ├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
 ├── assets/
-│   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼
+│   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼（依惠語神韻繪製之溫暖插畫）
 │   ├── avatar-xiaoqing.jpg          # 小晴圓形大頭貼
+│   ├── avatar-mew.jpg               # 夢幻圓形大頭貼
 │   ├── avatar-rayquaza.jpg          # 烈空座圓形大頭貼
 │   ├── avatar-arceus.jpg            # 阿爾宙斯圓形大頭貼
 │   ├── frac-story-1-cake.jpg        # 分數單元小劇場第 1 幕：小語＆小晴草莓蛋糕 1/2 = 2/4
 │   ├── frac-story-2-macarons.jpg    # 分數單元小劇場第 2 幕：12 格馬卡龍盒 8/12 vs 10/12
 │   ├── frac-story-3-ribbon.jpg      # 分數單元小劇場第 3 幕：阿爾宙斯＆小語對折 1 公尺緞帶 1/2=0.5、1/4=0.25
 │   ├── frac-story-4-trap.jpg        # 分數單元小劇場第 4 幕：大披薩 1/2 vs 迷你披薩 1/2 陷阱
-│   ├── ops-story-1-start.jpg        # 分數加減小劇場第 1 幕：小語看 2又1/4 個披薩不夠分
-│   ├── ops-story-2-borrow.jpg       # 分數加減小劇場第 2 幕：小語移 4 片到圓白盤變 1又5/4
-│   ├── ops-story-3-take.jpg         # 分數加減小劇場第 3 幕：分給小晴 1又3/4，剩 2/4
-│   └── ops-story-4-waffle.jpg       # 分數加減小劇場第 4 幕：烈空座＆小語吃 4 塊格子鬆餅 2 − 3/4 = 1又1/4
+│   ├── ops-story-0-same-den.jpg     # 分數加減小劇場第 1 幕：夢幻＆小語數披薩 1/4 + 2/4 = 3/4
+│   ├── ops-story-1-start.jpg        # 分數加減小劇場第 3 幕：小語看 2又1/4 個披薩不夠分
+│   ├── ops-story-2-borrow.jpg       # 分數加減小劇場第 4 幕：小語移 4 片到圓白盤變 1又5/4
+│   ├── ops-story-3-take.jpg         # 分數加減小劇場第 5 幕：分給小晴 1又3/4，剩 2/4
+│   ├── ops-story-4-waffle-start.jpg # 分數加減小劇場第 2 幕前態：烈空座＆小語看 2 個完整鬆餅
+│   └── ops-story-4-waffle.jpg       # 分數加減小劇場第 2 幕後態：烈空座拿走 3/4 後剩 1又1/4
 └── .agents/plugins/elementary-peer/
-    ├── plugin.json                  # 專案內建副 Agent 設定
-    └── agents/study-buddy.md        # 小四同班好朋友試讀 Agent
+    ├── plugin.json                  # 專案內建三位平行審查團設定
+    └── agents/
+        ├── study-buddy.md           # 小語同班試讀夥伴（唯讀）
+        ├── curriculum-auditor.md    # 108 課綱教研與命題審查官（唯讀）
+        └── visual-ux-auditor.md     # 繪本美術精算師與實機畫面 QA（唯讀）
 ```
 
 ---
