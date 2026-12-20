@@ -942,23 +942,50 @@
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
 
-    // 3. Auto-read each unit's saved progress & quiz score
-    document.querySelectorAll('[data-unit-key]').forEach(el => {
-      const key = el.dataset.unitKey;
-      const slot = el.querySelector('[data-progress-slot]');
-      if (!key || !slot) return;
-      const u = loadJSON(key, null);
-      if (!u) return;
-      const parts = [];
-      const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
-      const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 4);
-      if (done > 0) parts.push(done >= total ? '✅ 看完囉' : `玩到 ${done}/${total}`);
-      if (u.quizAnswered > 0) parts.push(`答對 ${u.quizScore}/${u.quizTotal || 8}`);
-      if (parts.length > 0) {
-        slot.textContent = parts.join(' · ');
-        if (done >= total && u.quizScore === (u.quizTotal || 8)) slot.classList.add('done');
-      }
-    });
+    // 3. Auto-read each unit's saved progress (story flipping + warmups + quiz; refreshes on Back/bfcache too!)
+    function refreshUnitProgress() {
+      document.querySelectorAll('[data-unit-key]').forEach(el => {
+        const key = el.dataset.unitKey;
+        const slot = el.querySelector('[data-progress-slot]');
+        if (!key || !slot) return;
+        let u = null;
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) u = JSON.parse(raw);
+        } catch (e) {}
+        slot.classList.remove('done');
+        if (!u) {
+          slot.textContent = '還沒翻過';
+          return;
+        }
+        const parts = [];
+        const seen = typeof u.storyScenesSeen === 'number' ? u.storyScenesSeen : 0;
+        const sTotal = u.storyTotal || 4;
+        const storyDone = Boolean(u.storyFinished) || (seen >= sTotal && sTotal > 0);
+        const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
+        const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 3);
+
+        if (storyDone || done >= total) {
+          parts.push('✅ 故事看完囉');
+        } else if (seen > 0) {
+          parts.push(`📖 翻到第 ${seen}/${sTotal} 幕`);
+        } else if (done > 0) {
+          parts.push(`✨ 玩到 ${done}/${total}`);
+        }
+        if (u.quizAnswered > 0) parts.push(`答對 ${u.quizScore}/${u.quizTotal || 8}`);
+
+        if (parts.length > 0) {
+          slot.textContent = parts.join(' · ');
+          if (storyDone || (done >= total && u.quizScore === (u.quizTotal || 8))) slot.classList.add('done');
+        } else {
+          slot.textContent = '還沒翻過';
+        }
+      });
+    }
+    refreshUnitProgress();
+    window.addEventListener('pageshow', refreshUnitProgress);
+    window.addEventListener('focus', refreshUnitProgress);
+    window.addEventListener('storage', refreshUnitProgress);
 
     // 4. Built-in Markdown Parser & Reader (supports METHODOLOGY.md, AGENTS.md, and any local .md file)
     (function initMarkdownReader() {

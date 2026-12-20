@@ -984,7 +984,7 @@
   </div>
 
   <!-- Whisper-Quiet Corner Escape Pill (Only shown in Immersion Mode) -->
-  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" title="回到選單 (Esc)">☰ 選單</button>
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" title="回到選單 (Tab / Esc)">☰ 選單</button>
 
   <div class="app-shell">
     <!-- LEFT SCENARIO RAIL (Auto-hides completely when first ArrowRight enters Immersion Mode!) -->
@@ -1154,6 +1154,9 @@
 
       const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
       const defaultUnit = {
+        storyScenesSeen: 0,
+        storyTotal: 5,
+        storyFinished: false,
         stages: [false, false, false],
         stagesDone: 0,
         stagesTotal: 3,
@@ -1407,7 +1410,7 @@
         if (immersion) {
           document.getElementById('askDrawer').classList.remove('open');
         }
-        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Esc 回選單' : '⌨️ 按 → 專心看故事';
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab / Esc 選單' : '⌨️ 按 → 看故事・Tab 收選單';
       }
 
       function updateRailBadges() {
@@ -1779,7 +1782,19 @@
         wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 幕 ▶';
       }
 
+      function recordStoryProgress() {
+        if (wizStep <= 0) return;
+        const seen = wizStep < TOTAL_STORY_BEATS ? (Math.floor(wizStep / 3) + 1) : STORY_SCENES.length;
+        const finished = wizStep >= TOTAL_STORY_BEATS - 1;
+        let changed = false;
+        if (seen > (state.storyScenesSeen || 0)) { state.storyScenesSeen = seen; changed = true; }
+        if (state.storyTotal !== STORY_SCENES.length) { state.storyTotal = STORY_SCENES.length; changed = true; }
+        if (finished && !state.storyFinished) { state.storyFinished = true; changed = true; }
+        if (changed) persistUnit();
+      }
+
       function renderWizard() {
+        recordStoryProgress();
         syncRailActive();
         if (wizStep < TOTAL_STORY_BEATS) {
           const sceneIdx = Math.floor(wizStep / 3);
@@ -1945,6 +1960,13 @@
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          setImmersion(!immersion);
+          if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+          renderWizard();
+          return;
+        }
         if (e.key === 'ArrowRight') {
           e.preventDefault();
           stepForward();
