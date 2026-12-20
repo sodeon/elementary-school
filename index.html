@@ -282,7 +282,7 @@
 
     .unit-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 16px;
     }
 
@@ -706,6 +706,12 @@
     .md-empty-state p { margin: 0 0 16px; }
 
     @media (max-width: 768px) {
+      body { padding: 12px 10px 44px; }
+      .hero { padding: 14px 16px; border-radius: 18px; }
+      .hero-avatar { width: 48px; height: 48px; }
+      .hero h1 { font-size: 1.24rem; }
+      .hero p { font-size: 0.88rem; }
+      .unit-cover { height: auto; aspect-ratio: 16 / 9; }
       .md-modal { padding: 0; }
       .md-dialog { height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
       .md-layout { flex-direction: column; }

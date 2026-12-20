@@ -275,7 +275,7 @@
       color: var(--primary);
     }
 
-    @media (max-width: 1120px) {
+    @media (min-width: 760px) and (max-width: 1120px) {
       body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
       body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
       .wiz-footer { padding: 0 168px 0 4px; }
@@ -827,19 +827,67 @@
     @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
     @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
 
-    @media (max-width: 759px), (max-height: 610px) {
-      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+    @media (max-width: 759px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
       .app-shell { height: auto; min-height: 100dvh; flex-direction: column; }
-      .side-rail { width: 100%; height: auto; border-right: none; border-bottom: 1.5px solid var(--line); }
-      body.immersion .side-rail { display: none; }
-      .wizard-main { height: auto; overflow: visible; padding: 10px 12px 16px; }
-      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
-      .img-stage-slot { height: auto; }
-      .st-stage-frame { width: 100%; height: auto; }
-      .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
-      .align-conn { transform: rotate(90deg); }
+      .side-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 84vw);
+        height: 100dvh;
+        z-index: 108;
+        background: var(--rail-bg);
+        border-right: 1.5px solid var(--line);
+        box-shadow: 12px 0 38px rgba(24, 16, 44, 0.34);
+        transform: translateX(0);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      }
+      body.immersion .side-rail {
+        width: min(300px, 84vw);
+        padding: 12px 12px 14px;
+        border-right: 1.5px solid var(--line);
+        transform: translateX(-108%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .exit-immersion-btn { top: 8px; left: 8px; padding: 5px 11px; font-size: 0.78rem; }
+      body.immersion .exit-immersion-btn { opacity: 0.94; }
+      .wizard-main,
+      body.immersion .wizard-main {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        padding: 44px 6px 76px;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; gap: 8px; }
+      .img-stage-slot { height: auto; width: 100%; border-radius: 14px; }
+      .st-stage-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      .st-stage-frame img { width: 100%; height: 100%; object-fit: cover; }
+      .chat-card { padding: 10px; border-radius: 14px; }
+      .chat-avatar { width: 42px; height: 42px; }
+      .chat-bubble { font-size: 0.94rem; padding: 8px 11px; }
+      .unified-box { padding: 9px; border-radius: 14px; }
+      .align-row { grid-template-columns: 1fr; gap: 3px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+      .align-row:last-child { border-bottom: none; padding-bottom: 0; }
+      .align-conn { animation: none; transform: rotate(90deg); font-size: 0.86rem; line-height: 1; }
+      .align-life-cell { font-size: 0.88rem; padding: 6px 9px; }
+      .align-math-cell { font-size: 0.96rem; padding: 6px 9px; }
+      .aha-wrap { align-items: flex-start; }
       .wiz-opts, .wiz-opts.cols-3, .grid-3 { grid-template-columns: 1fr; }
-      .wiz-footer { height: auto; flex-wrap: wrap; padding: 6px 4px 56px; }
+      .wiz-footer { height: auto; flex-wrap: wrap; padding: 2px 2px 8px; }
+      .kbd-mini { display: none; }
+      .ask-fab { right: 10px; bottom: 12px; padding: 8px 13px; font-size: 0.8rem; }
+    }
+    @media (min-width: 760px) and (max-height: 610px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .wizard-main { height: auto; overflow: visible; }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
     }
     @media (prefers-reduced-motion: reduce) {
       .side-rail { transition: none !important; }
@@ -1826,9 +1874,13 @@
           if (key.startsWith('story-')) wizStep = Number(key.replace('story-', '')) * 3;
           else if (key === 'warmup-0') wizStep = WARMUP_START;
           else if (key === 'quiz-gate') wizStep = QUIZ_GATE_STEP;
+          if (window.innerWidth <= 759) setImmersion(true);
           renderWizard();
           btn.blur();
         });
+      });
+      document.querySelector('.wizard-main').addEventListener('click', () => {
+        if (window.innerWidth <= 759 && !immersion) setImmersion(true);
       });
 
       wizardCardView.addEventListener('click', (e) => {
@@ -2020,6 +2072,7 @@
 
       // Init
       applyTheme(prefs.theme || 'light', false);
+      if (window.innerWidth <= 759) setImmersion(true);
       updateRailBadges();
       renderWizard();
     })();
