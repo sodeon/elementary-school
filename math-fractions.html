@@ -1471,6 +1471,18 @@
       align-items: center;
       gap: 4px;
     }
+    .map-why-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed #a78bfa;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.68;
+      color: #3b2667;
+    }
+    .map-why-box strong { color: #6d28d9; }
     .loop-calc-body {
       font-size: 1.08rem;
       font-weight: 900;
@@ -1753,6 +1765,8 @@
     [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
     [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
     [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
+    [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .map-why-box strong { color: #c4b5fd; }
     [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
     [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
     [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
@@ -2880,7 +2894,8 @@
             <div class="map-rows">
               <div class="map-row"><span class="map-life-chip">小美：切 2 大塊拿 1 塊</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(1, 2)} 個蛋糕</span></div>
               <div class="map-row"><span class="map-life-chip">小晴：切 4 小塊拿 2 塊</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 4)} 個蛋糕</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要這樣翻譯？</strong>如果只講「你拿 2 塊、我拿 1 塊」，很容易被「2 比 1 大」騙到！翻譯成分數，把<strong>「總共切幾塊（分母）」和「拿幾塊（分子）」同時記下來</strong>，才看得出來誰拿的塊比較大、有沒有真的吃一樣多！</div>`,
           calc: () => `
             <div>把每 1 大塊再對切一半（分子分母同乘 2）：</div>
             <div>${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fracHtml(2, 4)}</strong>（長得不一樣但一樣大，叫<strong>等值分數</strong>！）</div>`,
@@ -2904,9 +2919,10 @@
           ],
           translate: () => `
             <div class="map-rows">
-              <div class="map-row"><span class="map-life-chip">小美：3 排裡剩 2 排（8 顆）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 3)} 盒（＝ ${fracHtml(8, 12)} 盒）</span></div>
-              <div class="map-row"><span class="map-life-chip">小晴：6 組裡剩 5 組（10 顆）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(5, 6)} 盒（＝ ${fracHtml(10, 12)} 盒）</span></div>
-            </div>`,
+              <div class="map-row"><span class="map-life-chip">小美：3 排裡剩 2 排</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 3)} 盒</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴：6 份裡剩 5 份</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(5, 6)} 盒</span></div>
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要翻譯成分數，再一起換成「分母 12」？</strong>因為小美用「排」數、小晴用「2 顆一份」數，<strong>兩人標準不一樣，光靠猜根本不公平</strong>！翻譯成分數就能幫兩人換上同一把「12 格尺」，馬上算出誰多、多幾顆！</div>`,
           calc: () => `
             <div>分母不同不好比，全部換成「分母 12」來比：</div>
             <div>${fracHtml(2, 3)} ＝ ${fracHtml('2×4', '3×4')} ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} ＝ ${fracHtml('5×2', '6×2')} ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
@@ -2931,7 +2947,8 @@
             <div class="map-rows">
               <div class="map-row"><span class="map-life-chip">左杯：4 格裡倒了 2 格（剛好半杯）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 4)} ＝ ${fracHtml(1, 2)} 杯</span></div>
               <div class="map-row"><span class="map-life-chip">右杯：4 格裡倒了 1 格</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(1, 4)} 杯</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼已經有分數了，還要翻譯成小數？</strong>因為電子秤、烘焙食譜、飲料標示和體重計都只能顯示<strong>小數（像 0.5、0.25）</strong>，沒辦法印出上下兩層的分數線！先翻譯成分數再換成小數，以後看懂食譜跟量杯就能自由切換！</div>`,
           calc: () => `
             <div>把分母湊成 10 或 100，分數就變小數：</div>
             <div>左杯：${fracHtml(1, 2)} ＝ ${fracHtml('1×5', '2×5')} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　右杯：${fracHtml(1, 4)} ＝ ${fracHtml('1×25', '4×25')} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
@@ -2954,7 +2971,8 @@
             <div class="map-rows">
               <div class="map-row"><span class="map-life-chip">小美：大披薩的一半</span><span class="map-arrow">➔</span><span class="map-math-chip">大披薩的 ${fracHtml(1, 2)}</span></div>
               <div class="map-row"><span class="map-life-chip">小晴：迷你披薩的一半</span><span class="map-arrow">➔</span><span class="map-math-chip">小披薩的 ${fracHtml(1, 2)}</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼翻譯時一定要連「大披薩／小披薩」一起寫？</strong>因為分數 ${fracHtml(1, 2)} 只記了「佔原本的一半」，<strong>沒有記錄原本有多大</strong>！如果不把「誰的 1 整個」標清楚，就會被一樣的數字 ${fracHtml(1, 2)} 騙到，以為兩人吃一樣多！</div>`,
           calc: () => `
             <div>比大小前先確認<strong>「原本的 1 整個」一不一樣大</strong>！</div>
             <div>大披薩的 ${fracHtml(1, 2)} <strong style="color:var(--must);font-size:1.15rem;">≠</strong> 迷你披薩的 ${fracHtml(1, 2)}（整體不同，不能直接比！）</div>`,

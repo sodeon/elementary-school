@@ -809,6 +809,18 @@
       align-items: center;
       gap: 4px;
     }
+    .map-why-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed #a78bfa;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.68;
+      color: #3b2667;
+    }
+    .map-why-box strong { color: #6d28d9; }
     .loop-calc-body {
       font-size: 1.08rem;
       font-weight: 900;
@@ -1172,6 +1184,8 @@
     [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
     [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
     [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
+    [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .map-why-box strong { color: #c4b5fd; }
     [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
     [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
     [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
@@ -2487,7 +2501,8 @@
               <div class="map-row"><span class="map-life-chip">桌上全部：2 個完整和 1 片（每個切 4 片）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} 個</span></div>
               <div class="map-row"><span class="map-life-chip">小晴要拿走：1 個完整和 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
               <div class="map-row"><span class="map-life-chip">「拿走後還剩多少」寫成減法</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要這樣翻譯？</strong>把披薩分成「<strong>整數（完整幾個）</strong>」和「<strong>分數（零散幾片）</strong>」記下來，一眼就能揪出「1 片不夠拿 3 片」哪裡卡住，不用真的把披薩搬來搬去試，就能先在紙上想好怎麼分！</div>`,
           calc: () => `
             <div>先檢查零散片（分子）：<strong>1 ＜ 3</strong>，不夠減！</div>
             <div style="font-size:0.95rem;color:var(--must);">🚨 千萬不能偷懶算成「3 − 1」喔！準備跟旁邊的整數<strong>借 1 整個</strong>來拆開！</div>`,
@@ -2507,7 +2522,8 @@
               <div class="map-row"><span class="map-life-chip">2 個完整拆掉 1 個，剩 1 個完整</span><span class="map-arrow">➔</span><span class="map-math-chip">整數 2 變 1</span></div>
               <div class="map-row"><span class="map-life-chip">白盤原本 1 片和新移來的 4 片，合起來 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">分子 1 ＋ 4 ＝ 5（分母 4 不動）</span></div>
               <div class="map-row"><span class="map-life-chip">現在桌上 1 個完整和 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要故意翻譯成「${fmtValHtml(1, 5, 4)}」？</strong>平常滿 4 片會記成 1 整個，但這裡<strong>為了讓零散片夠減</strong>，先把拆開的 4 片暫時寫進分子裡——這樣紙上清清楚楚留著「已經拆掉 1 個、現在有 5 片可以拿」，才不會算到一半忘記整數變少了！</div>`,
           calc: () => `
             <div>借 1 拆開：${fmtValHtml(2, 1, 4)} ＝ 1 ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong></div>
             <div style="font-size:0.95rem;color:var(--muted);">💡 因為 1 個披薩切 4 片，所以借 1 是把 1 拆成 4/4（分子<strong>加分母 4</strong>，不是加 10）！</div>`,
@@ -2527,7 +2543,8 @@
             <div class="map-rows">
               <div class="map-row"><span class="map-life-chip">剛剛借好位桌上全部：1 個完整和 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
               <div class="map-row"><span class="map-life-chip">小晴端走木托盤：1 個完整和 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要這樣翻譯？</strong>兩邊都寫成「完整對完整、零散對零散」後，就能<strong>大的減大的、小的減小的</strong>，比從第 1 片數到第 9 片再倒扣快超多——以後就算有 10 個披薩也一秒算對、不會數亂！</div>`,
           calc: () => `
             <div>整數減整數：<strong>1 − 1 ＝ 0</strong>　｜　分子減分子：<strong>5 − 3 ＝ 2</strong>（分母 4 鎖住不動！）</div>
             <div>完整算式：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.18rem;">${fracHtml(2, 4)}</strong></div>`,
@@ -2547,7 +2564,8 @@
               <div class="map-row"><span class="map-life-chip">原本 2 整杯鮮奶（每杯 4 格）</span><span class="map-arrow">➔</span><span class="map-math-chip"><strong>2</strong> 杯</span></div>
               <div class="map-row"><span class="map-life-chip">倒進粉紅碗的 3 格</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(3, 4)} 杯</span></div>
               <div class="map-row"><span class="map-life-chip">把右邊那 1 整杯看成 4 格</span><span class="map-arrow">➔</span><span class="map-math-chip">2 ＝ ${fmtValHtml(1, 4, 4)}</span></div>
-            </div>`,
+            </div>
+            <div class="map-why-box">💡 <strong>為什麼要把好好的「2」翻譯成「${fmtValHtml(1, 4, 4)}」？</strong>就像拿 100 元買 30 元飲料要「先換零錢」一樣，整數 2 沒有零散格可以直接減，把其中 1 杯改寫成 ${fracHtml(4, 4)}，<strong>鮮奶總量一滴都沒變</strong>，卻馬上就能輕鬆減掉 ${fracHtml(3, 4)}！</div>`,
           calc: () => `
             <div>整數借 1 拆開：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.18rem;">${fmtValHtml(1, 1, 4)} 杯</strong></div>
             <div style="font-size:0.95rem;color:var(--muted);">💡 整數 1 不動，分子 4 − 3 ＝ 1，分母 4 鎖住不動！</div>`,
