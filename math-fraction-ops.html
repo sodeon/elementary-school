@@ -37,7 +37,7 @@
       --warm-bg: #fef3c7;
       --warm-border: #fcd34d;
       --shadow: 0 8px 26px rgba(124, 58, 237, 0.08);
-      --img-h: clamp(235px, calc(100dvh - 412px), 420px);
+      --img-h: clamp(235px, calc(100dvh - 345px), 420px);
     }
 
     * { box-sizing: border-box; }
@@ -383,21 +383,26 @@
     .speaker-rayquaza .chat-name { background: #dcfce7; color: #15803d; }
     .speaker-rayquaza .chat-bubble { border-color: #4ade80; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0fdf4; }
 
-    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK */
+    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK (Beat 3 solves Row 3 IN PLACE — zero duplicate equation, ultra-compact!) */
     .unified-box {
       border-radius: 17px;
-      padding: 8px 12px;
+      padding: 10px 13px;
       background: linear-gradient(135deg, #fffafd 0%, #f5f3ff 100%);
       border: 2px solid #d8b4fe;
       box-shadow: var(--shadow);
       animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .align-rows { display: flex; flex-direction: column; gap: 4px; }
+    .align-rows { display: flex; flex-direction: column; gap: 6px; }
     .align-row {
       display: grid;
-      grid-template-columns: 1.38fr 38px 1fr;
+      grid-template-columns: 1.08fr 36px 1.28fr;
       gap: 6px;
       align-items: center;
+      transition: opacity 0.22s ease;
+    }
+    .unified-box.solved-mode .align-row.tone-a,
+    .unified-box.solved-mode .align-row.tone-b {
+      opacity: 0.86;
     }
     .align-life-cell {
       display: flex;
@@ -405,21 +410,21 @@
       gap: 8px;
       background: #ffffff;
       border: 1.8px solid #f9a8d4;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 0.91rem;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
       font-weight: 800;
-      line-height: 1.32;
+      line-height: 1.36;
       color: var(--ink);
     }
     .align-row.tone-b .align-life-cell { border-color: #c4b5fd; }
     .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
-    .align-mini-av { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
+    .align-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
     .align-mini-av.qing { border-color: #14b8a6; }
     .align-mini-av.rayquaza { border-color: #16a34a; }
     .align-conn {
       text-align: center;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: #8b5cf6;
       white-space: nowrap;
@@ -430,12 +435,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 5px;
       background: #ffffff;
       border: 1.8px solid #f472b6;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 1rem;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 1.02rem;
       font-weight: 900;
       color: #9d174d;
       animation: alignSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -444,52 +450,72 @@
     .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
     .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
 
-    .why-strip {
-      margin-top: 5px;
-      padding: 4px 10px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px dashed #a78bfa;
-      font-size: 0.84rem;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #3b2667;
+    /* Beat 3 In-Place Solved Highlight on Row 3! */
+    .align-row.row-solved .align-life-cell {
+      background: #ecfdf5;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-row.row-solved .align-conn { color: #16a34a; }
+    .align-row.row-solved .align-math-cell {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #22c55e;
+      color: var(--ink);
+      font-size: 1.06rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-row.row-check .align-life-cell {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-row.row-check .align-conn { color: #d97706; }
+    .align-row.row-check .align-math-cell {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #b45309;
+      font-size: 1.02rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .calc-inline {
-      margin-top: 5px;
-      padding: 6px 11px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
-      border: 2px solid #4ade80;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .calc-eq-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: var(--ink);
-    }
     .calc-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 900;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #fef3c7;
       color: #b45309;
       border: 1px solid #fcd34d;
+      margin-right: 2px;
+      white-space: nowrap;
     }
-    .calc-back-row {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #14532d;
+
+    .why-strip {
+      margin-top: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #a78bfa;
+      font-size: 0.87rem;
+      font-weight: 700;
       line-height: 1.44;
+      color: #3b2667;
+    }
+    .why-strip.solved-strip {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
+    }
+    .why-strip.check-strip {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      color: #92400e;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
     }
 
     /* ---- MODE B: WIZARD CARDS VIEW (Warmups, Completion Gate, 1-per-Slide Quiz) ---- */
@@ -801,10 +827,14 @@
     [data-theme="dark"] .align-math-cell { border-color: #ec4899; color: #f9a8d4; }
     [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
     [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
-    [data-theme="dark"] .why-strip { background: rgba(26, 22, 43, 0.85); border-color: #7c3aed; color: #e9d5ff; }
-    [data-theme="dark"] .calc-inline { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #16a34a; }
+    [data-theme="dark"] .why-strip { background: rgba(26, 22, 43, 0.88); border-color: #7c3aed; color: #e9d5ff; }
+    [data-theme="dark"] .why-strip.solved-strip { background: #0f291e; border-color: #16a34a; color: #bbf7d0; }
+    [data-theme="dark"] .why-strip.check-strip { background: #2e220d; border-color: #d97706; color: #fde68a; }
+    [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #f5f3ff; }
+    [data-theme="dark"] .align-row.row-check .align-life-cell,
+    [data-theme="dark"] .align-row.row-check .align-math-cell { background: #2e220d; border-color: #f59e0b; color: #fde68a; }
     [data-theme="dark"] .calc-pill { background: #452809; color: #fde68a; border-color: #b45309; }
-    [data-theme="dark"] .calc-back-row { color: #bbf7d0; }
     [data-theme="dark"] .beat-dot { background: #3b265e; }
     [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
     [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
@@ -1063,9 +1093,9 @@
             { who: 'mei', tone: 'tone-c', life: '想知道兩盤合起來有幾個？', math: `${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼這樣寫？</strong>分母 4 記錄「每片有多大」，分子記錄「有幾片」，寫清楚就不會數錯！',
+          solvedLife: () => '🎉 看回大圖：左盤 <strong>1 片</strong>和右盤 <strong>2 片</strong>，合起來剛好 <strong>3 片</strong>',
           calcEq: () => `${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(3, 4)} 個</strong>`,
-          calcNote: () => '每片大小完全沒變，所以分母 4 不動，只要把分子 1 ＋ 2 ＝ 3！',
-          back: () => `🎉 看回大圖：左盤 <strong>1 片</strong>和右盤 <strong>2 片</strong>一樣大，合起來剛好是 <strong>3 片（${fracHtml(3, 4)} 個）</strong>！`
+          solvedStrip: () => '💡 <strong>算理重點：</strong>每片大小完全沒變，所以<strong>分母 4 不動</strong>，只要把分子 1 ＋ 2 ＝ 3！'
         },
         {
           img: 'assets/ops-story-4-waffle-start.jpg',
@@ -1082,16 +1112,17 @@
             { who: 'rayquaza', tone: 'tone-b', life: '烈空座等一下要拿：<span class="hl-b">3 塊</span>', math: `${fracHtml(3, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道小美這邊會剩幾個？', math: `<strong>2</strong> − ${fracHtml(3, 4)} ＝ ？` }
           ],
-          why: () => `💡 <strong>為什麼要先拆 1 個？</strong>你看大圖，兩個鬆餅都完完整整、沒有零散塊能直接拿 3 塊；把中間那個看成 4 塊（2 ＝ ${fmtValHtml(1, 4, 4)}），就能馬上拿走 3 塊！`,
+          why: () => `💡 <strong>為什麼要先拆 1 個？</strong>兩個鬆餅都完完整整、沒有零散塊能減，先把中間那個看成 4 塊（2 ＝ ${fmtValHtml(1, 4, 4)}）就能拿 3 塊！`,
+          solvedLife: () => '🎉 圖變了！小美左盤 <strong>1 整個完整</strong>、中盤剛好剩 <strong>1 塊</strong>',
           calcEq: () => `<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fmtValHtml(1, 1, 4)} 個</strong>`,
-          calcNote: () => '整數 1 不動，分子 4 − 3 ＝ 1，分母 4 不動！',
-          back: () => `🎉 看回大圖：圖變了！烈空座盤上拿到 <strong>3 塊</strong>，小美這邊左盤 <strong>1 整個完整</strong>、中間盤剛好剩 <strong>1 塊（${fmtValHtml(1, 1, 4)} 個）</strong>！`
+          solvedStrip: () => `💡 <strong>算理重點：</strong>先把 2 拆成 ${fmtValHtml(1, 4, 4)}，整數 1 不動，分子 4 − 3 ＝ 1（加上烈空座盤上 3 塊剛好是原本 2 個！）`
         },
         {
           img: 'assets/ops-story-1-start.jpg',
           title: '第 3 幕：披薩不夠拿？（遇到問題！）',
           step3Btn: '③ 檢查看看夠不夠減 (→) ▶',
           calcPill: '🔍 先檢查',
+          isCheckBeat: true,
           chats: [
             { who: 'qing', text: '「小美，我們那桌要拿 <span class="hl-b">1 個完整披薩再加 3 片</span>，我的空木托盤準備好囉！」' },
             { who: 'mei', text: '「桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和白盤上 1 片</span>——可是白盤上只有 1 片，怎麼拿得出 3 片給你啊？」' }
@@ -1102,9 +1133,9 @@
             { who: 'mei', tone: 'tone-c', life: '想知道分出去後剩幾個？', math: `${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼要寫成帶分數？</strong>平常夠拿時，只要「完整減完整、零散減零散」就好；分開對齊後，馬上就能檢查夠不夠拿！',
-          calcEq: () => `零散片數 <strong>1 ＜ 3</strong>（不夠拿！） ➔ 先從旁邊 2 個完整披薩裡借 1 個拆開！`,
-          calcNote: () => '不能反過來拿 3 − 1，因為盤上真的只有 1 片喔',
-          back: () => '🎉 看回大圖：白盤真的只有 <strong>1 片</strong>，按 <strong>→</strong> 下一幕一起來幫小美把中間那 1 個完整披薩拆開！'
+          solvedLife: () => '🔍 看回大圖：白盤真的只有 <strong>1 片</strong>，不夠拿 3 片！',
+          calcEq: () => `零散片數 <strong>1 ＜ 3</strong> ➔ 要借 1 個拆開`,
+          solvedStrip: () => '💡 <strong>別倒著算 3 − 1 喔！</strong>按 <strong>→</strong> 下一幕一起來幫小美把中間 1 個完整披薩拆開！'
         },
         {
           img: 'assets/ops-story-1-start.jpg',
@@ -1121,9 +1152,9 @@
             { who: 'mei', tone: 'tone-c', life: '剩下 1 個完整，加上移來的 4 片和白盤原本 1 片', math: `<strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼拆 1 個會多出 4 片（而不是 10 片）？</strong>因為這個披薩 1 整個就是切 4 片（分母是 4），拆 1 個當然掉出 4 片！',
+          solvedLife: () => '🎉 圖變了！左木板剩 <strong>1 整個</strong>、白盤變 <strong>5 片</strong>（共 9 片）',
           calcEq: () => `${fmtValHtml(2, 1, 4)} ＝ <strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);font-size:1.12rem;">${fmtValHtml(1, 5, 4)} 個</strong>`,
-          calcNote: () => `借 1 是分子加分母 4；計算借位時先暫寫成 ${fmtValHtml(1, 5, 4)} 才夠減！`,
-          back: () => '🎉 看回大圖：圖變了！中間木板變空、左邊木板剩 <strong>1 個完整（4 片）</strong>，前面白盤變成 <strong>5 片</strong>（合起來還是 9 片），現在夠拿 3 片啦！'
+          solvedStrip: () => `💡 <strong>借位秘訣：</strong>借 1 是分子加分母 4；計算借位時先暫寫成 ${fmtValHtml(1, 5, 4)}，現在夠拿 3 片啦！`
         },
         {
           img: 'assets/ops-story-2-borrow.jpg',
@@ -1141,9 +1172,9 @@
             { who: 'mei', tone: 'tone-c', life: '想知道裝走後小美這邊會剩幾個？', math: `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼對齊減這麼好用？</strong>完整減完整、零散減零散，以後就算有 10 個披薩也一秒算對、不會數亂！',
-          calcEq: () => `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fracHtml(2, 4)} 個</strong>`,
-          calcNote: () => '整數 1 − 1 ＝ 0　｜　分子 5 − 3 ＝ 2，分母 4 不動！',
-          back: () => `🎉 看回大圖：圖變了！兩個木板都空了，小晴托盤裝好 <strong>1 個完整和 3 片</strong>，小美面前白盤清清楚楚剩下 <strong>2 片（${fracHtml(2, 4)} 個）</strong>！`
+          solvedLife: () => '🎉 圖變了！兩木板全空，小美白盤清清楚楚剩 <strong>2 片</strong>',
+          calcEq: () => `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.14rem;">${fracHtml(2, 4)} 個</strong>`,
+          solvedStrip: () => '💡 <strong>算理重點：</strong>整數 1 − 1 ＝ 0，分子 5 − 3 ＝ 2（分母 4 不動！小晴托盤裝好 1 完整和 3 片，一片都不差！）'
         }
       ];
 
@@ -1261,15 +1292,41 @@
         railItems.forEach(btn => btn.classList.toggle('active', btn.dataset.step === activeKey));
       }
 
-      function buildCalcInlineHtml(sc) {
-        return `<div class="calc-inline" id="calcInlineBox">
-          <div class="calc-eq-row">
-            <span class="calc-pill">${sc.calcPill}</span>
-            <span>${sc.calcEq()}</span>
-            <span style="font-size:0.83rem;font-weight:700;color:var(--muted);">（${sc.calcNote()}）</span>
-          </div>
-          <div class="calc-back-row">${sc.back()}</div>
-        </div>`;
+      function updateRow3AndStrip(unifiedEl, sc, isSolved) {
+        const rows = sc.alignRows();
+        const r3 = rows[2];
+        const av = AVATARS[r3.who];
+        const row3El = unifiedEl.querySelector('#alignRow3');
+        const stripEl = unifiedEl.querySelector('#unifiedStrip');
+        const modeCls = sc.isCheckBeat ? 'row-check' : 'row-solved';
+        const stripCls = sc.isCheckBeat ? 'check-strip' : 'solved-strip';
+
+        unifiedEl.classList.toggle('solved-mode', isSolved);
+        if (row3El) {
+          row3El.className = `align-row ${r3.tone}${isSolved ? ' ' + modeCls : ''}`;
+          if (isSolved) {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <span>${sc.solvedLife()}</span>
+              </div>
+              <div class="align-conn">━━➔</div>
+              <div class="align-math-cell"><span class="calc-pill">${sc.calcPill}</span><span>${sc.calcEq()}</span></div>
+            `;
+          } else {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                <span>${r3.life}</span>
+              </div>
+              <div class="align-conn">—➔</div>
+              <div class="align-math-cell">${r3.math}</div>
+            `;
+          }
+        }
+        if (stripEl) {
+          stripEl.className = `why-strip${isSolved ? ' ' + stripCls : ''}`;
+          stripEl.innerHTML = isSolved ? sc.solvedStrip() : sc.why();
+        }
       }
 
       function renderDots(count, currentIndex) {
@@ -1340,7 +1397,8 @@
           if (!existingUnified) {
             const rowsHtml = sc.alignRows().map((r, idx) => {
               const av = AVATARS[r.who];
-              return `<div class="align-row ${r.tone}">
+              const rowId = idx === 2 ? ' id="alignRow3"' : '';
+              return `<div class="align-row ${r.tone}"${rowId}>
                 <div class="align-life-cell">
                   <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
                   <span>${r.life}</span>
@@ -1351,14 +1409,13 @@
             }).join('');
             storyStageBox.innerHTML = `<div class="unified-box">
               <div class="align-rows">${rowsHtml}</div>
-              <div class="why-strip">${sc.why()}</div>
-              ${beat >= 3 ? buildCalcInlineHtml(sc) : ''}
+              <div class="why-strip" id="unifiedStrip">${sc.why()}</div>
             </div>`;
             renderedUnifiedScene = sceneIdx;
+            if (beat >= 3) updateRow3AndStrip(storyStageBox.querySelector('.unified-box'), sc, true);
           } else {
-            const existingCalc = existingUnified.querySelector('#calcInlineBox');
-            if (beat >= 3 && !existingCalc) existingUnified.insertAdjacentHTML('beforeend', buildCalcInlineHtml(sc));
-            else if (beat === 2 && existingCalc) existingCalc.remove();
+            // Beat 2 <-> Beat 3: Row 1 & Row 2 stay ROCK SOLID, Row 3 solves IN PLACE (zero vertical bloat!)
+            updateRow3AndStrip(existingUnified, sc, beat >= 3);
           }
         }
 
