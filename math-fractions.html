@@ -522,6 +522,9 @@
       font-weight: 800;
       animation: cardIn 0.24s ease both;
     }
+    .aha-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .aha-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.8px solid #f472b6; flex-shrink: 0; }
+    .aha-who { color: var(--primary); }
 
     /* ---- MODE B: WIZARD CARDS VIEW (Warmups, Gate, 1-per-Slide Quiz) ---- */
     .wizard-card-view {
@@ -1208,6 +1211,9 @@
         qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
         arceus: { name: '✨ 阿爾宙斯', img: 'assets/avatar-arceus.jpg', cls: 'speaker-arceus', miniCls: 'arceus' }
       };
+      function xiaoyuAha(quote) {
+        return `<span class="aha-wrap"><img class="aha-av" src="assets/avatar-xiaomei.jpg" alt="小語" /><span><strong class="aha-who">小語：</strong>${quote}</span></span>`;
+      }
 
       const STORY_SCENES = [
         {
@@ -1227,7 +1233,7 @@
           why: () => '💡 <strong>為什麼這樣寫？</strong>光聽「2 塊比 1 塊多」容易被騙；把「切幾塊（分母）」和「拿幾塊（分子）」寫在一起才公平！',
           solvedLife: () => '🎉 看回大圖：左盤 <strong>1 大塊</strong>＝右盤 <strong>2 小塊</strong>，一樣大！',
           calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 4)}</strong>`,
-          solvedStrip: () => '✨ <strong>原來如此！</strong>小晴只是把蛋糕多切了一刀，蛋糕沒變多也沒變少——寫法不同、大小一樣，就叫「<strong>等值分數</strong>」！'
+          solvedStrip: () => xiaoyuAha('「喔～原來小晴只是把蛋糕多切了一刀，我們拿的一模一樣大耶！寫法不同、大小一樣，就叫<strong>等值分數</strong>！」')
         },
         {
           img: 'assets/frac-story-2-macarons.jpg',
@@ -1246,7 +1252,7 @@
           why: () => '💡 <strong>為什麼先換成同一把尺？</strong>一人用「排」、一人用「份」沒辦法直接比，全部換成 12 格（分母 12）就一秒分勝負！',
           solvedLife: () => '🎉 看回大圖：小語剩 <strong>8 顆</strong>、小晴 <strong>10 顆</strong>，小晴多 2 顆！',
           calcEq: () => `${fracHtml(8, 12)} ＜ ${fracHtml(10, 12)} ➔ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong>`,
-          solvedStrip: () => '✨ <strong>原來如此！</strong>因為兩盒裝滿都是 12 顆，都換成「一顆一顆數」就超公平，一眼就能看出小晴多 2 顆！'
+          solvedStrip: () => xiaoyuAha('「原來如此！兩盒裝滿都是 12 顆，都換成『一顆一顆數』就超公平，一眼看出小晴多 2 顆！」')
         },
         {
           img: 'assets/frac-story-3-ribbon.jpg',
@@ -1265,7 +1271,7 @@
           why: () => '💡 <strong>為什麼要換成小數？</strong>直尺、體重計和文具標籤沒辦法印上下分數線，把分母湊成 10 或 100 就能寫成小數！',
           solvedLife: () => '🎉 看回大圖：粉紅 <strong>0.5 公尺</strong>，紫色一半 <strong>0.25 公尺</strong>！',
           calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　${fracHtml(1, 4)} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong>`,
-          solvedStrip: () => '✨ <strong>原來如此！</strong>把 1 公尺細分成 10 格或 100 格，粉紅佔 5 格（0.5）、紫色佔 25 格（0.25），其實是同一段長度換個寫法！'
+          solvedStrip: () => xiaoyuAha('「懂了！把 1 公尺細分成 10 格或 100 格，粉紅佔 5 格（0.5）、紫色佔 25 格（0.25），其實是同一段長度耶！」')
         },
         {
           img: 'assets/frac-story-4-trap.jpg',
@@ -1285,7 +1291,7 @@
           why: () => `💡 <strong>為什麼要寫明「大／迷你披薩」？</strong>${fracHtml(1, 2)} 只記「佔一半」、沒記原本有多大，不寫清楚就會被題目騙到！`,
           solvedLife: () => '🔍 看回大圖：大披薩的一半比迷你披薩大超多！',
           calcEq: () => `<span style="font-size:0.98rem;">都是 ${fracHtml(1, 2)}，原本大小不同 ➔ <strong>大披薩較多！</strong></span>`,
-          solvedStrip: () => '✨ <strong>原來如此！</strong>大披薩的一半跟迷你披薩的一半差超多，所以看到分數時，眼睛要先看看「<strong>原本的 1 整個</strong>」一不一樣大！'
+          solvedStrip: () => xiaoyuAha('「哈哈差點被騙！大披薩的一半比迷你披薩大超多，看分數前要先看原本的『<strong>1 整個</strong>』一不一樣大！」')
         }
       ];
 
