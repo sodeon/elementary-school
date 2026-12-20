@@ -96,7 +96,10 @@ elementary/
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
 ├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
 ├── assets/
-│   ├── fractions-realworld.jpg      # 分數單元三大生活場景寫實圖（草莓蛋糕／手搖量杯／馬卡龍盒）
+│   ├── frac-story-1-cake.jpg        # 分數單元小劇場第 1 幕：小美＆小晴草莓蛋糕 1/2 = 2/4
+│   ├── frac-story-2-macarons.jpg    # 分數單元小劇場第 2 幕：12 格馬卡龍盒 8/12 vs 10/12
+│   ├── frac-story-3-milk.jpg        # 分數單元小劇場第 3 幕：4 格量杯 1/2=0.5 與 1/4=0.25
+│   ├── frac-story-4-trap.jpg        # 分數單元小劇場第 4 幕：大披薩 1/2 vs 迷你披薩 1/2 陷阱
 │   ├── ops-story-1-start.jpg        # 分數加減小劇場第 1 幕：小美看 2又1/4 個披薩不夠分
 │   ├── ops-story-2-borrow.jpg       # 分數加減小劇場第 2 幕：小美拆開 1 個披薩變 1又5/4
 │   ├── ops-story-3-take.jpg         # 分數加減小劇場第 3 幕：分給小晴 1又3/4，剩 2/4
