@@ -1256,6 +1256,53 @@
       border-color: transparent;
       box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
     }
+    .st-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 8px 14px;
+      background: #fff7fb;
+      border-bottom: 1px solid var(--line);
+    }
+    .st-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #231942;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .st-who-legend {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .who-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #231942;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      border: 2px solid #f472b6;
+      box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
+    }
+    .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
+    .who-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
     .st-stage {
       position: relative;
       background: #fdf2f8;
@@ -1265,48 +1312,6 @@
     .st-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .st-stage img.anim-scene-in {
       animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .st-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(35, 25, 66, 0.86);
-      color: #fff;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-    }
-    .st-who-legend {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .who-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.93);
-      color: #231942;
-      padding: 3px 10px 3px 4px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      border: 2px solid #f472b6;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-    }
-    .who-chip.qing { border-color: #14b8a6; }
-    .who-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
     }
     .st-caption { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
 
@@ -1729,7 +1734,9 @@
     [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
     [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
     [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
-    [data-theme="dark"] .who-chip { background: rgba(26, 22, 43, 0.92); color: #f5f3ff; }
+    [data-theme="dark"] .st-meta-bar { background: #1b1630; border-bottom-color: #3b265e; }
+    [data-theme="dark"] .st-badge { background: #3b265e; color: #f5f3ff; }
+    [data-theme="dark"] .who-chip { background: #141124; color: #f5f3ff; }
     [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
     [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
     [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
@@ -1835,13 +1842,12 @@
           <button type="button" class="st-tab" data-scene="2">第 3 幕：量杯變小數！</button>
           <button type="button" class="st-tab" data-scene="3">第 4 幕：大小披薩陷阱！</button>
         </div>
+        <div class="st-meta-bar">
+          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
+          <div class="st-who-legend" id="storyWhoLegend" aria-label="本幕登場角色"></div>
+        </div>
         <div class="st-stage">
           <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="async" alt="小美與小晴的分數繪本故事圖" />
-          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
-          <div class="st-who-legend" aria-label="角色對照">
-            <span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（星星髮夾）</span>
-            <span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（薄荷綠衣）</span>
-          </div>
         </div>
         <div class="st-caption">
           <div class="loop-bar">
@@ -2865,6 +2871,7 @@
         {
           img: 'assets/frac-story-1-cake.jpg',
           badge: '第 1 幕 / 共 4 幕・等值分數！',
+          cast: ['mei', 'qing'],
           chats: [
             { who: 'mei', text: '「欸小晴！你的蛋糕切了 4 塊、你要吃 2 塊，我的只切 2 大塊、我只吃 1 塊，這樣你是不是吃得比我多啊？」' },
             { who: 'qing', text: '「才沒有咧～你看我這盤！我們兩個蛋糕本來就一樣大，我只是多切了一刀而已，把我的 2 塊併起來，跟你的半個蛋糕一模一樣大啦！」' }
@@ -2890,6 +2897,7 @@
         {
           img: 'assets/frac-story-2-macarons.jpg',
           badge: '第 2 幕 / 共 4 幕・12 顆馬卡龍 PK！',
+          cast: ['mei', 'qing'],
           chats: [
             { who: 'mei', text: '「你看！我們兩盒馬卡龍裝滿都是 12 顆！我這盒橫著看有 3 排，我吃掉了 1 排，現在還剩滿滿 <strong>2 排</strong>！」' },
             { who: 'qing', text: '「我這盒是每次 2 顆 2 顆分著吃，原本分成 6 份，我只吃了 1 份，現在還剩 <strong>5 份</strong>（只空 2 格）！你猜我們誰剩比較多呀？」' }
@@ -2915,6 +2923,7 @@
         {
           img: 'assets/frac-story-3-milk.jpg',
           badge: '第 3 幕 / 共 4 幕・量杯分數變小數！',
+          cast: ['mei'],
           chats: [
             { who: 'mei', text: '「做珍珠鮮奶茶要照量杯倒鮮奶！你看左邊量杯剛好倒到正中間第 2 格（就是<strong>半杯</strong>），右邊這杯只倒到第 1 格。可是食譜上寫的是『0.5 杯』和『0.25 杯』，原來它們講的是同一件事喔？」' }
           ],
@@ -2936,6 +2945,7 @@
         {
           img: 'assets/frac-story-4-trap.jpg',
           badge: '第 4 幕 / 共 4 幕・防騙陷阱大破案！',
+          cast: ['mei', 'qing'],
           chats: [
             { who: 'mei', text: '「哈哈！剛剛你說你吃了半個披薩，我也說我吃了半個披薩——結果拿出來一看，我的是派對大披薩，你的竟然是掌心迷你小披薩耶！」' },
             { who: 'qing', text: '「對耶笑死！大披薩的一半比小披薩的一半大超多，根本不能只聽到『都吃一半』就說我們吃一樣多啦！」' }
@@ -2965,6 +2975,7 @@
       const loopPills = document.querySelectorAll('.loop-pill');
       const storyImg = document.getElementById('storyImg');
       const storyBadge = document.getElementById('storyBadge');
+      const storyWhoLegend = document.getElementById('storyWhoLegend');
       const storyLoopStack = document.getElementById('storyLoopStack');
       const loopNextBtn = document.getElementById('loopNextBtn');
       const loopModeBtn = document.getElementById('loopModeBtn');
@@ -3043,6 +3054,13 @@
         storyImg.src = sc.img;
         requestAnimationFrame(() => requestAnimationFrame(() => storyImg.classList.add('anim-scene-in')));
         storyBadge.textContent = sc.badge;
+        const isPair = sc.cast && sc.cast.length > 1;
+        storyWhoLegend.innerHTML = (sc.cast || ['mei']).map(who => {
+          if (who === 'mei') {
+            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
+          }
+          return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
+        }).join('');
         storyTryBtn.textContent = sc.btnText;
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
         renderLoopCards();

@@ -549,6 +549,53 @@
       border-color: transparent;
       box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
     }
+    .st-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 8px 14px;
+      background: #fff7fb;
+      border-bottom: 1px solid var(--line);
+    }
+    .st-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #231942;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .st-who-legend {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .who-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #231942;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      border: 2px solid #f472b6;
+      box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
+    }
+    .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
+    .who-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
     .st-stage {
       position: relative;
       background: #fdf2f8;
@@ -563,48 +610,6 @@
     }
     .st-stage img.anim-scene-in {
       animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .st-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(35, 25, 66, 0.86);
-      color: #fff;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-    }
-    .st-who-legend {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .who-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.93);
-      color: #231942;
-      padding: 3px 10px 3px 4px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      border: 2px solid #f472b6;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-    }
-    .who-chip.qing { border-color: #14b8a6; }
-    .who-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
     }
     .st-caption {
       padding: 16px 18px;
@@ -1148,7 +1153,9 @@
     [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
     [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
     [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
-    [data-theme="dark"] .who-chip { background: rgba(26, 22, 43, 0.92); color: #f5f3ff; }
+    [data-theme="dark"] .st-meta-bar { background: #1b1630; border-bottom-color: #3b265e; }
+    [data-theme="dark"] .st-badge { background: #3b265e; color: #f5f3ff; }
+    [data-theme="dark"] .who-chip { background: #141124; color: #f5f3ff; }
     [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
     [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
     [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
@@ -1255,13 +1262,12 @@
           <button type="button" class="st-tab" data-scene="2">第 3 幕：開心分完！</button>
           <button type="button" class="st-tab" data-scene="3">第 4 幕：量杯倒鮮奶！</button>
         </div>
+        <div class="st-meta-bar">
+          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
+          <div class="st-who-legend" id="storyWhoLegend" aria-label="本幕登場角色"></div>
+        </div>
         <div class="st-stage">
           <img id="storyImg" src="assets/ops-story-1-start.jpg" decoding="async" alt="小美的分數故事繪本圖" />
-          <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
-          <div class="st-who-legend" aria-label="角色對照">
-            <span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（星星髮夾）</span>
-            <span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（薄荷綠衣）</span>
-          </div>
         </div>
         <div class="st-caption">
           <div class="loop-bar">
@@ -2472,6 +2478,7 @@
         {
           img: 'assets/ops-story-1-start.jpg',
           badge: '第 1 幕 / 共 4 幕・發現問題！',
+          cast: ['mei'],
           chats: [
             { who: 'mei', text: '「糟糕！派對桌上有 <strong>2 個完整的披薩</strong>（每個都切 4 片），旁邊白盤子上還多了 <strong>1 片</strong>。可是小晴那一桌需要 <strong>1 個完整披薩再加 3 片</strong>，我盤子上只有 1 片，怎麼拿得出 3 片啦？」' }
           ],
@@ -2491,6 +2498,7 @@
         {
           img: 'assets/ops-story-2-borrow.jpg',
           badge: '第 2 幕 / 共 4 幕・借 1 拆開！',
+          cast: ['mei'],
           chats: [
             { who: 'mei', text: '「啊哈！想到辦法了！我把其中 <strong>1 個完整披薩</strong>的 <strong>4 片</strong>全部移到我的白盤子上！這樣旁邊木板剩 <strong>1 個完整披薩</strong>，白盤子上原本 1 片加這 4 片，數數看——變成 <strong>5 片</strong>囉！」' }
           ],
@@ -2510,6 +2518,7 @@
         {
           img: 'assets/ops-story-3-take.jpg',
           badge: '第 3 幕 / 共 4 幕・開心分完！',
+          cast: ['mei', 'qing'],
           chats: [
             { who: 'qing', text: '「耶～謝謝小美！我把這 <strong>1 個完整披薩</strong>跟 <strong>3 片披薩</strong>端去我們那一桌囉！」' },
             { who: 'mei', text: '「不客氣！哇，你看我面前白盤子上，原本 5 片分走 3 片，剛好還剩下 <strong>2 片</strong>耶！」' }
@@ -2529,6 +2538,7 @@
         {
           img: 'assets/ops-story-4-milk.jpg',
           badge: '第 4 幕 / 共 4 幕・烘焙量杯（整數減分數）！',
+          cast: ['mei'],
           chats: [
             { who: 'mei', text: '「換來做草莓鬆餅囉！桌上本來準備了 <strong>2 整杯鮮奶</strong>（每杯都分成 4 大格），食譜說要倒 <strong>3/4 杯</strong>（也就是這杯裡的 <strong>3 大格</strong>）進粉紅碗裡。左邊那整杯我先不動，只把右邊這杯倒出 3 格，右邊量杯剛好還剩 <strong>1 格</strong>！」' }
           ],
@@ -2553,6 +2563,7 @@
       const loopPills = document.querySelectorAll('.loop-pill');
       const storyImg = document.getElementById('storyImg');
       const storyBadge = document.getElementById('storyBadge');
+      const storyWhoLegend = document.getElementById('storyWhoLegend');
       const storyLoopStack = document.getElementById('storyLoopStack');
       const loopNextBtn = document.getElementById('loopNextBtn');
       const loopModeBtn = document.getElementById('loopModeBtn');
@@ -2632,6 +2643,13 @@
         storyImg.src = sc.img;
         requestAnimationFrame(() => requestAnimationFrame(() => storyImg.classList.add('anim-scene-in')));
         storyBadge.textContent = sc.badge;
+        const isPair = sc.cast && sc.cast.length > 1;
+        storyWhoLegend.innerHTML = (sc.cast || ['mei']).map(who => {
+          if (who === 'mei') {
+            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
+          }
+          return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
+        }).join('');
         storyTryBtn.textContent = sc.btnText;
         storyTryBtn.dataset.preset = sc.preset;
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
