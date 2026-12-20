@@ -519,6 +519,7 @@
       overflow: hidden;
       background: #fffbfe;
       margin-bottom: 14px;
+      scroll-margin-top: 66px;
       box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
     }
     .st-tabs {
@@ -558,6 +559,7 @@
       padding: 8px 14px;
       background: #fff7fb;
       border-bottom: 1px solid var(--line);
+      scroll-margin-top: 62px;
     }
     .st-badge {
       display: inline-flex;
@@ -1302,8 +1304,9 @@
             <div class="st-nav-group">
               <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
               <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
+              <button type="button" class="action-pill" id="storyJumpImgBtn">🖼️ 跳回看圖</button>
             </div>
-            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">💡 自己照著「生活 ➔ 數學 ➔ 計算 ➔ 回生活」一步步點，圖裡的披薩和刻度都能一格格數喔！</span>
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">💡 換幕會自動捲回大圖！圖裡的披薩和刻度都能一格格數喔！</span>
           </div>
         </div>
       </div>
@@ -2653,7 +2656,16 @@
         }
       }
 
-      function renderStoryScene(idx) {
+      const storyMetaEl = document.querySelector('#storyTheater .st-meta-bar');
+      function scrollToStoryImage() {
+        if (!storyMetaEl) return;
+        requestAnimationFrame(() => {
+          const top = Math.max(0, storyMetaEl.getBoundingClientRect().top + window.scrollY - 64);
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      }
+
+      function renderStoryScene(idx, shouldScroll) {
         curScene = (idx + STORY_SCENES.length) % STORY_SCENES.length;
         loopStep = loopShowAll ? 4 : 1;
         const sc = STORY_SCENES[curScene];
@@ -2672,6 +2684,7 @@
         storyTryBtn.dataset.preset = sc.preset;
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
         renderLoopCards();
+        if (shouldScroll) scrollToStoryImage();
       }
 
       // Idle pre-decode of the 4 story illustrations so scene switches never stall at 60fps
@@ -2684,9 +2697,10 @@
         });
       });
 
-      stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene))));
-      document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1));
-      document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1));
+      stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene), true)));
+      document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1, true));
+      document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1, true));
+      document.getElementById('storyJumpImgBtn').addEventListener('click', scrollToStoryImage);
       loopPills.forEach(p => p.addEventListener('click', () => {
         loopShowAll = false;
         loopStep = Number(p.dataset.loopStep);
@@ -2697,7 +2711,7 @@
           loopStep += 1;
           renderLoopCards();
         } else {
-          renderStoryScene(curScene + 1);
+          renderStoryScene(curScene + 1, true);
         }
       });
       loopModeBtn.addEventListener('click', () => {
