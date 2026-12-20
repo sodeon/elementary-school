@@ -993,8 +993,8 @@
     <aside class="side-rail" id="sideRail" aria-label="故事與練習選單">
       <div class="rail-top">
         <div class="rail-head">
-          <a class="back-link" href="index.html">← 回總目錄</a>
-          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 深色</button>
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
         </div>
 
         <div class="unit-badge">
@@ -1015,9 +1015,9 @@
       </div>
 
       <div class="rail-bottom">
-        <button type="button" class="rail-util-btn" id="openFormulaModalBtn">🧠 4 句魔法口訣（遮字自測）</button>
-        <button type="button" class="rail-util-btn" id="openSkipModalBtn">👪 安心筆記（四年級範圍）</button>
-        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
+        <button type="button" class="rail-util-btn" id="openFormulaModalBtn">💡 4 個一看就懂的小發現</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
       </div>
     </aside>
 
@@ -1055,49 +1055,45 @@
     </main>
   </div>
 
-  <!-- MODAL 1: 4 Magic Formulas with Click-to-Mask Self-Test -->
-  <div class="modal-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="只要記這 4 句魔法口訣">
+  <!-- MODAL 1: 4 Understanding Discoveries (NO rote memorization!) -->
+  <div class="modal-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="4 個一看就懂的小發現">
     <div class="modal-card">
       <div class="modal-head">
-        <h2>🧠 只要記這 4 句魔法口訣（點粉紅框可以遮住／顯示自測！）</h2>
+        <h2>💡 4 個一看就懂的小發現（想通就好，完全不用背！）</h2>
         <button type="button" class="modal-close" data-close-modal="formulaModal" aria-label="關閉">✕</button>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <button type="button" class="ghost-btn" id="maskAllBtn">🙈 全部遮起來考自己</button>
-        <button type="button" class="action-pill" id="revealAllBtn">👀 全部顯示</button>
-      </div>
       <div class="formula-list">
-        <div class="formula-item">1️⃣ <strong>等值分數</strong>：分子和分母 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">同時乘以或除以同一個數（不能是 0）</span>，蛋糕大小完全不變！</div>
-        <div class="formula-item">2️⃣ <strong>比大小</strong>：分母不一樣時，先換成 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">相同的分母</span>，再直接比分子誰大！</div>
-        <div class="formula-item">3️⃣ <strong>分數變小數</strong>：把分母湊成 10 或 100（<span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">2 配 5 湊 10，4 配 25 湊 100</span>），分母 100 少一位記得補 0（<span class="frac"><span class="n">7</span><span class="d">100</span></span> ＝ <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">0.07</span>）！</div>
-        <div class="formula-item">4️⃣ <strong>防騙陷阱</strong>：比兩個人吃得多不多，先看 <span class="cloze" role="button" tabindex="0" aria-pressed="false" title="點我遮住或顯示">原本的 1 整個一不一樣大</span>！</div>
+        <div class="formula-item">🍰 <strong>1. 多切幾刀不會變多</strong>：把草莓蛋糕切細，全部的塊數跟你拿的塊數會一起變多倍，但蛋糕大小完全一樣，就叫「等值分數」！</div>
+        <div class="formula-item">🧁 <strong>2. 用同一把尺最公平</strong>：比兩盒 12 顆馬卡龍時，先換成一樣的分法（同分母），直接數誰多幾顆就一清二楚！</div>
+        <div class="formula-item">✨ <strong>3. 分數和小數只是換件衣服</strong>：1 公尺緞帶細分成 10 格就是一位小數（<span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">5</span><span class="d">10</span></span> ＝ 0.5）；細分成 100 格就是二位小數（<span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">25</span><span class="d">100</span></span> ＝ 0.25，只拿 7 格是 0.07）！</div>
+        <div class="formula-item">🍕 <strong>4. 比之前先看原本有多大</strong>：大披薩的一半比迷你披薩大很多，看到分數時先確認原本的「1 整個」是不是一樣大！</div>
       </div>
-      <p style="margin:0;font-size:0.86rem;font-weight:800;color:var(--muted);">😌 不用死背對照表：只要會「2 配 5、4 配 25」，3 秒就能自己推出來！</p>
+      <p style="margin:0;font-size:0.86rem;font-weight:800;color:var(--muted);">🐾 想不起來時不用硬背，在腦中把蛋糕、馬卡龍或緞帶畫出來就秒懂囉！</p>
     </div>
   </div>
 
-  <!-- MODAL 2: Parent & Student Peace-of-Mind Note -->
-  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="給家長和小孩的安心筆記">
+  <!-- MODAL 2: Relaxed Scope Note (Spoken directly to Xiaoyu!) -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著學">
     <div class="modal-card">
       <div class="modal-head">
-        <h2>👪 給家長和小孩的安心筆記：哪些四年級先不用學？</h2>
+        <h2>😌 放輕鬆！這 3 種現在還不用急著學</h2>
         <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
       </div>
       <div class="grid-3">
         <div class="skip-card">
-          <h3>先不用學：複雜異分母加減</h3>
-          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">1</span><span class="d">4</span></span> 先通分再加減，是<strong>五年級</strong>才會教的進度。</p>
-          <div class="skip-note">✅ 四下只要會：找等值分數、把簡單異分母換同分母「比大小」！</div>
+          <h3>以後再學：複雜異分母加減</h3>
+          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種要先通分再加減的，等<strong>五年級</strong>再慢慢玩就好。</p>
+          <div class="skip-note">✅ 現在看懂：等值分數、把簡單不同分母換成一樣來比大小！</div>
         </div>
         <div class="skip-card">
-          <h3>先不用學：除不盡循環小數</h3>
-          <p>像 <span class="frac"><span class="n">1</span><span class="d">3</span></span> ＝ 0.333… 這種無窮循環小數，國中才需要深入學。</p>
-          <div class="skip-note">✅ 四下只要會：分母是 2、4、5、10、20、25、50、100 換成小數！</div>
+          <h3>以後再學：除不盡的小數</h3>
+          <p>像 <span class="frac"><span class="n">1</span><span class="d">3</span></span> ＝ 0.333… 一直寫不完的小數，以後長大再學就好。</p>
+          <div class="skip-note">✅ 現在看懂：像 2、4、5、10、25、100 這種好湊 10 或 100 的！</div>
         </div>
         <div class="skip-card">
-          <h3>先不用學：短除法與強制約分</h3>
-          <p>找最小公倍數的短除法是高年級（五、六年級）進度，四年級也沒規定答案一定要約到最簡。</p>
-          <div class="skip-note">✅ 透過畫圖或乘 2、乘 4 找等值分數，真正理解大小不變最重要！</div>
+          <h3>以後再學：短除法與強制約分</h3>
+          <p>短除法是高年級才會教的工具，現在也不用硬要把每個分數約到最簡。</p>
+          <div class="skip-note">✅ 看懂「切細大小不變」才是最厲害的地方！</div>
         </div>
       </div>
     </div>
@@ -1108,8 +1104,8 @@
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
-        <span>👩‍🏫 問 Gemini 國小數學老師</span>
-        <span class="ask-head-sub">一步一步慢慢講・免 API Key</span>
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
       </div>
       <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
     </div>
@@ -1201,7 +1197,7 @@
       const themeBtn = document.getElementById('themeToggleBtn');
       function applyTheme(t, persist) {
         document.documentElement.setAttribute('data-theme', t);
-        themeBtn.textContent = t === 'dark' ? '☀️ 淺色' : '🌙 深色';
+        themeBtn.textContent = t === 'dark' ? '☀️ 晴天' : '🌙 星空';
         if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
       }
       themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
@@ -1231,7 +1227,7 @@
           why: () => '💡 <strong>為什麼這樣寫？</strong>光聽「2 塊比 1 塊多」容易被騙；把「切幾塊（分母）」和「拿幾塊（分子）」寫在一起才公平！',
           solvedLife: () => '🎉 看回大圖：左盤 <strong>1 大塊</strong>＝右盤 <strong>2 小塊</strong>，一樣大！',
           calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 4)}</strong>`,
-          solvedStrip: () => '💡 <strong>記住這句就好：</strong>刀子切下去，全部跟你那塊一起被切到（分子分母同乘 2），大小完全一樣，叫做<strong>等值分數</strong>！'
+          solvedStrip: () => '✨ <strong>原來如此！</strong>小晴只是把蛋糕多切了一刀，蛋糕沒變多也沒變少——寫法不同、大小一樣，就叫「<strong>等值分數</strong>」！'
         },
         {
           img: 'assets/frac-story-2-macarons.jpg',
@@ -1250,7 +1246,7 @@
           why: () => '💡 <strong>為什麼先換成同一把尺？</strong>一人用「排」、一人用「份」沒辦法直接比，全部換成 12 格（分母 12）就一秒分勝負！',
           solvedLife: () => '🎉 看回大圖：小語剩 <strong>8 顆</strong>、小晴 <strong>10 顆</strong>，小晴多 2 顆！',
           calcEq: () => `${fracHtml(8, 12)} ＜ ${fracHtml(10, 12)} ➔ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong>`,
-          solvedStrip: () => `💡 <strong>記住這句就好：</strong>${fracHtml(2, 3)} 上下同乘 4 是 ${fracHtml(8, 12)}，${fracHtml(5, 6)} 上下同乘 2 是 ${fracHtml(10, 12)}，分母一樣就能直接比分子！`
+          solvedStrip: () => '✨ <strong>原來如此！</strong>因為兩盒裝滿都是 12 顆，都換成「一顆一顆數」就超公平，一眼就能看出小晴多 2 顆！'
         },
         {
           img: 'assets/frac-story-3-ribbon.jpg',
@@ -1269,7 +1265,7 @@
           why: () => '💡 <strong>為什麼要換成小數？</strong>直尺、體重計和文具標籤沒辦法印上下分數線，把分母湊成 10 或 100 就能寫成小數！',
           solvedLife: () => '🎉 看回大圖：粉紅 <strong>0.5 公尺</strong>，紫色一半 <strong>0.25 公尺</strong>！',
           calcEq: () => `${fracHtml(1, 2)} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　${fracHtml(1, 4)} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong>`,
-          solvedStrip: () => `💡 <strong>記住這句就好：</strong>2 配 5 湊 10（${fracHtml(1, 2)} ＝ 0.5），4 配 25 湊 100（${fracHtml(1, 4)} ＝ 0.25）；分母 100 寫兩位小數，分子少一位要補 0！`
+          solvedStrip: () => '✨ <strong>原來如此！</strong>把 1 公尺細分成 10 格或 100 格，粉紅佔 5 格（0.5）、紫色佔 25 格（0.25），其實是同一段長度換個寫法！'
         },
         {
           img: 'assets/frac-story-4-trap.jpg',
@@ -1286,10 +1282,10 @@
             { who: 'qing', tone: 'tone-b', life: '小晴：<span class="hl-b">掌心迷你披薩</span>切 2 半準備吃 1 半', math: `${fracHtml(1, 2)} 個（迷你披薩）` },
             { who: 'mei', tone: 'tone-c', life: '兩個人吃得一樣多嗎？', math: `基準不同，能直接比 ${fracHtml(1, 2)} 嗎？` }
           ],
-          why: () => `💡 <strong>為什麼要寫明「大／迷你披薩」？</strong>${fracHtml(1, 2)} 只記「佔一半」、沒記原本有多大，不寫清楚就會被段考題騙到！`,
+          why: () => `💡 <strong>為什麼要寫明「大／迷你披薩」？</strong>${fracHtml(1, 2)} 只記「佔一半」、沒記原本有多大，不寫清楚就會被題目騙到！`,
           solvedLife: () => '🔍 看回大圖：大披薩的一半比迷你披薩大超多！',
           calcEq: () => `<span style="font-size:0.98rem;">都是 ${fracHtml(1, 2)}，原本大小不同 ➔ <strong>大披薩較多！</strong></span>`,
-          solvedStrip: () => '💡 <strong>記住這句就好：</strong>比分數大小前，先確認「<strong>原本的 1 整個</strong>」一不一樣大，不一樣就不能只比數字！'
+          solvedStrip: () => '✨ <strong>原來如此！</strong>大披薩的一半跟迷你披薩的一半差超多，所以看到分數時，眼睛要先看看「<strong>原本的 1 整個</strong>」一不一樣大！'
         }
       ];
 
@@ -1593,7 +1589,7 @@
               ${solved ? richFrac('🏆 大成功！分母 100 是二位小數，十分位沒有要補 0，所以 3/100 ＝ 0.03 公尺！') : tryMsg}
             </div>
             <div class="wiz-helper-row">
-              <button type="button" class="ghost-btn" data-open-modal="formulaModal">🧠 點我看「4 句魔法口訣」遮字自測</button>
+              <button type="button" class="ghost-btn" data-open-modal="formulaModal">💡 翻開「4 個一看就懂的小發現」</button>
             </div>
           </div>`;
         }
@@ -1630,7 +1626,7 @@
           </p>
           <div class="gate-actions">
             <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 8 題小練習 (→) ▶</button>
-            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／看 4 句口訣</button>
+            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／重看小發現</button>
             <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
           </div>
         </div>`;
@@ -1706,9 +1702,9 @@
         wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
           <span class="wiz-kicker">🎊 本單元練習完成</span>
           <h2 class="wiz-title">${headline}</h2>
-          <p class="wiz-prompt">太棒了小語！只要記得「上下同乘大小不變、2 配 5 湊 10、4 配 25 湊 100」，接下來挑戰分數加減借位就超輕鬆囉！</p>
+          <p class="wiz-prompt">太棒了小語！你已經看懂蛋糕多切幾刀大小不變、馬卡龍怎麼換成同分母比大小，連阿爾宙斯的緞帶小數也完全看懂囉！</p>
           <div class="gate-actions">
-            <a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🍕 前往下一單元：分數加減與借位 →</a>
+            <a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🍕 翻開下一本：夢幻、烈空座與披薩借 1 →</a>
             <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
             <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
           </div>
@@ -1845,7 +1841,7 @@
         if (modalTrig) { openModal(modalTrig.dataset.openModal); modalTrig.blur(); }
       });
 
-      // Modals & Formula Cloze
+      // Modals
       function openModal(id) {
         const drawer = document.getElementById('askDrawer');
         if (drawer) drawer.classList.remove('open');
@@ -1860,21 +1856,6 @@
       document.getElementById('openSkipModalBtn').addEventListener('click', (e) => { openModal('skipModal'); e.currentTarget.blur(); });
       document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
       document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }));
-
-      const clozes = document.querySelectorAll('.cloze');
-      function toggleCloze(c, forceState) {
-        const next = typeof forceState === 'boolean' ? forceState : !c.classList.contains('masked');
-        c.classList.toggle('masked', next);
-        c.setAttribute('aria-pressed', String(next));
-      }
-      clozes.forEach(c => {
-        c.addEventListener('click', () => toggleCloze(c));
-        c.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCloze(c); }
-        });
-      });
-      document.getElementById('maskAllBtn').addEventListener('click', (e) => { clozes.forEach(c => toggleCloze(c, true)); e.currentTarget.blur(); });
-      document.getElementById('revealAllBtn').addEventListener('click', (e) => { clozes.forEach(c => toggleCloze(c, false)); e.currentTarget.blur(); });
 
       // Keyboard Navigation
       document.addEventListener('keydown', (e) => {

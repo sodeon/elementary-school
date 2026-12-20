@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小語的互動學習小天地｜小四下後半總目錄</title>
+  <title>小語的故事屋</title>
   <script>
     (function () {
       try {
@@ -134,8 +134,8 @@
       min-width: 0;
     }
     .hero-avatar {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid rgba(255, 255, 255, 0.88);
@@ -144,17 +144,11 @@
       background: #fdf2f8;
     }
     .hero-title-wrap { min-width: 0; }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-      margin-bottom: 4px;
+    .hero p {
+      margin: 4px 0 0;
+      color: #fdf2f8;
+      font-size: 0.96rem;
+      font-weight: 600;
     }
     .hero-actions {
       display: flex;
@@ -183,11 +177,7 @@
       border-color: rgba(255, 255, 255, 0.48);
     }
     .theme-btn.accent:hover { background: rgba(255, 255, 255, 0.32); }
-    .hero p {
-      margin: 0 0 14px;
-      color: #fdf2f8;
-      font-size: 0.96rem;
-    }
+    .hero-sub-clean { margin: 4px 0 0; }
 
     .legend {
       display: flex;
@@ -305,12 +295,12 @@
     .unit-card:hover { border-color: var(--primary); }
     .unit-cover {
       width: 100%;
-      height: 148px;
+      height: 180px;
       border-radius: 12px;
       object-fit: cover;
-      object-position: center 28%;
+      object-position: center 26%;
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
       border: 1px solid var(--line);
       background: var(--bg);
     }
@@ -384,51 +374,53 @@
       font-size: 0.9rem;
     }
 
-    /* Methodology & Markdown Reader Entry Card */
-    .docs-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .topic-chip.alt { background: var(--sem-5a-bg); color: var(--sem-5a-ink); }
+    .topic-chip.mint { background: var(--ok-bg); color: var(--ok); }
+
+    /* Quiet Parent Footer (whisper-quiet below the fold, zero distraction for Xiaoyu) */
+    .parent-footer {
+      margin-top: 30px;
+      padding: 12px 16px;
+      border-top: 1px dashed var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.15s, background 0.15s;
+      justify-content: center;
+      gap: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.78;
+      border-radius: 12px;
+      transition: opacity 0.15s, background 0.15s, border-color 0.15s;
     }
-    .docs-card.drag-over {
+    .parent-footer:hover { opacity: 1; }
+    .parent-footer.drag-over {
+      opacity: 1;
       border-color: var(--primary);
-      border-style: dashed;
       background: var(--primary-soft);
     }
-    .docs-info { flex: 1 1 320px; min-width: 0; }
-    .docs-info h2 { margin: 0 0 4px; font-size: 1.05rem; }
-    .docs-info p { margin: 0; font-size: 0.86rem; color: var(--muted); }
-    .docs-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .doc-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
+    .parent-link-btn {
       border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 800;
+      background: var(--card);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
     }
-    .doc-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .doc-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .doc-btn.primary:hover { opacity: 0.92; }
+    .parent-link-btn:hover { border-color: var(--primary); color: var(--primary); }
 
     /* Markdown Reader Modal */
     .md-modal {
@@ -758,65 +750,54 @@
 
   <main class="container">
     <header class="hero">
-      <div class="hero-top">
+      <div class="hero-top" style="margin-bottom:0;">
         <div class="hero-brand">
           <img class="hero-avatar" src="assets/avatar-xiaomei.jpg" alt="小語的繪本頭像" />
           <div class="hero-title-wrap">
-            <span class="hero-pill">🐾 專為小語量身打造・小四下後半</span>
-            <h1>✨ 小語的互動學習小天地</h1>
+            <h1>✨ 嗨，小語！今天想翻哪一本故事？</h1>
+            <p>小晴、阿爾宙斯、烈空座和夢幻都準備好了——挑一本翻開，按 → 就能開始玩！</p>
           </div>
         </div>
         <div class="hero-actions">
-          <button class="theme-btn accent" id="heroMethodologyBtn" type="button" title="閱讀設計方法論與 Markdown 文件">📘 方法論 / MD 閱讀器</button>
-          <button class="theme-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 星空深色</button>
+          <button class="theme-btn" id="themeToggleBtn" aria-label="切換晴天或星空主題">🌙 星空模式</button>
         </div>
-      </div>
-      <p>像看繪本卡通一樣，按 → 鍵就能一頁一頁翻故事！和小晴、可愛小動物，還有阿爾宙斯、夢幻、烈空座一起輕鬆看圖學數學，嚴格對齊台灣 108 課綱不超綱！</p>
-      <div class="legend">
-        <span class="badge badge-must">🔥 段考必考</span>
-        <span class="badge badge-imp">⭐ 素養加分</span>
-        <span class="badge badge-skip">🚫 五年級才考（先免背）</span>
-        <span class="badge badge-ok">⌨️ →／← 鍵盤看繪本・離線可用</span>
       </div>
     </header>
 
-    <nav class="filter-bar" aria-label="科目篩選">
-      <button class="subj-btn active" data-subj="all">全部科目</button>
-      <button class="subj-btn" data-subj="math">🔢 數學 (2)</button>
-      <button class="subj-btn" data-subj="science">🌿 自然 (即將推出)</button>
-      <button class="subj-btn" data-subj="chinese">📖 國語 (即將推出)</button>
-      <button class="subj-btn" data-subj="social">🌏 社會 / 英語 (即將推出)</button>
+    <nav class="filter-bar" aria-label="挑選故事分類">
+      <button class="subj-btn active" data-subj="all">✨ 全部故事</button>
+      <button class="subj-btn" data-subj="math">🔢 數學故事 (2)</button>
+      <button class="subj-btn" data-subj="science">🌿 自然（準備中）</button>
+      <button class="subj-btn" data-subj="chinese">📖 國語（準備中）</button>
     </nav>
 
     <!-- Math -->
     <section class="subject-block" data-subj="math">
       <div class="subject-title">
-        <span>🔢 數學科（2 個單元）</span>
-        <span class="curriculum-hint">📋 依台灣 108 課綱順序：四下後半 → 五上</span>
+        <span>📚 數學繪本故事</span>
       </div>
 
       <div class="grade-group" data-grade="4b">
-        <h3 class="grade-head">四年級下學期（四下後半・期末核心） <span class="grade-sub">康軒・翰林・南一共通必考</span></h3>
         <div class="unit-grid">
           <article class="unit-card" data-order="4b-fractions">
             <div>
               <img class="unit-cover" src="assets/frac-story-3-ribbon.jpg" alt="小語與阿爾宙斯對折 1 公尺緞帶繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">四下後半 · 分數基礎與小數</span>
-                <span>約 18 分鐘沉浸繪本</span>
+                <span class="sem-pill sem-4b">✨ 故事 1</span>
+                <span>🍰 甜點・緞帶・小小獸醫</span>
               </div>
-              <h2>分數魔法冒險：等值分數、比大小＆變小數</h2>
-              <p class="unit-desc">按 → 鍵一頁頁翻故事！看小語＆小晴切草莓蛋糕、比 12 顆馬卡龍、和阿爾宙斯對折緞帶變小數，再搭配 4 句口訣自測與小小獸醫 8 題實戰！</p>
+              <h2>草莓蛋糕、馬卡龍與阿爾宙斯</h2>
+              <p class="unit-desc">切 4 塊拿 2 塊真的比切 2 塊拿 1 塊多嗎？來和小晴比 12 顆馬卡龍、幫阿爾宙斯量 1 公尺緞帶，再一起去動物醫院幫忙！</p>
               <div class="tags">
-                <span class="badge badge-must">🔥 等值分數 &amp; 簡單異分母比大小</span>
-                <span class="badge badge-must">🔥 分數變小數 &amp; 整體陷阱</span>
-                <span class="badge badge-ok">🐾 阿爾宙斯＆小小獸醫練習</span>
+                <span class="topic-chip">🍰 等值分數</span>
+                <span class="topic-chip alt">🧁 比大小</span>
+                <span class="topic-chip mint">✨ 分數變小數</span>
               </div>
             </div>
             <div class="tier-links">
               <a class="tier-btn" href="math-fractions.html" data-unit-key="el_unit_math_fractions_v1">
-                <span class="tier-title">🍰 進入分數沉浸繪本 →</span>
-                <span class="progress-pill" data-progress-slot>尚未開始</span>
+                <span class="tier-title">🍰 翻開這本故事 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </a>
             </div>
           </article>
@@ -825,21 +806,21 @@
             <div>
               <img class="unit-cover" src="assets/ops-story-4-waffle.jpg" alt="小語與烈空座吃格子鬆餅繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">分數計算專攻 · 減法救星</span>
-                <span>約 18 分鐘沉浸繪本</span>
+                <span class="sem-pill sem-4b">🐉 故事 2</span>
+                <span>🍕 披薩・鬆餅・小小獸醫</span>
               </div>
-              <h2>分數算數大破關：加減規則＆減法借位救星！</h2>
-              <p class="unit-desc">按 → 鍵看圖變魔法！親眼看夢幻數披薩、烈空座吃格子鬆餅、小語＆小晴分披薩借 1 拆盤，搭配 3 題暖身與小小獸醫 6 題實戰！</p>
+              <h2>夢幻、烈空座與披薩借 1 大作戰</h2>
+              <p class="unit-desc">白盤上只有 1 片披薩，怎麼分 3 片給小晴？快跟夢幻數披薩、看烈空座吃鬆餅，親眼看懂分數怎麼拆開來減！</p>
               <div class="tags">
-                <span class="badge badge-must">🔥 帶分數減法借 1 &amp; 整數減分數</span>
-                <span class="badge badge-must">🔥 同分母加減 &amp; 進位</span>
-                <span class="badge badge-ok">🐾 夢幻、烈空座＆小小獸醫</span>
+                <span class="topic-chip">🩷 同分母加減</span>
+                <span class="topic-chip alt">🐉 整數減分數</span>
+                <span class="topic-chip mint">🍕 借 1 拆盤</span>
               </div>
             </div>
             <div class="tier-links">
               <a class="tier-btn" href="math-fraction-ops.html" data-unit-key="el_unit_math_fraction_ops_v1">
-                <span class="tier-title">🍕 進入分數加減沉浸繪本 →</span>
-                <span class="progress-pill" data-progress-slot>尚未開始</span>
+                <span class="tier-title">🍕 翻開這本故事 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </a>
             </div>
           </article>
@@ -847,26 +828,21 @@
       </div>
     </section>
 
-    <!-- Methodology & Markdown Reader Entry -->
-    <section class="docs-card" id="docsDropZone" aria-label="設計方法論與 Markdown 文件閱讀區">
-      <div class="docs-info">
-        <h2>🛠️ 給爸媽看：設計方法論 ＆ Markdown 閱讀器</h2>
-        <p>直接閱讀專案的 <code>METHODOLOGY.md</code>（在家接力指南與 108 課綱清單）、<code>AGENTS.md</code>，或開啟／拖放任何本機 <code>.md</code> 筆記檔。</p>
-      </div>
-      <div class="docs-actions">
-        <button class="doc-btn primary" type="button" id="openMethodologyBtn">📖 閱讀 METHODOLOGY.md</button>
-        <button class="doc-btn" type="button" id="openAgentsBtn">⚙️ AGENTS.md</button>
-        <button class="doc-btn" type="button" id="openLocalMdBtn">📂 開啟 .md 檔</button>
-      </div>
-      <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
-    </section>
-
     <!-- Other subjects placeholder -->
     <section class="subject-block" data-subj="other">
       <div class="empty-hint">
-        🌈 更多四下後半單元（小數乘以整數、周長與面積、時間計算、昆蟲的一生、奇妙電路…）會隨著學習進度陸續加入這裡！
+        🌈 更多新故事（昆蟲的一生、奇妙電路、時間大冒險、動物醫院小日記…）正在畫圖準備中，之後會一本一本放上來喔！
       </div>
     </section>
+
+    <!-- Quiet Parent Tool Footer (keeps Markdown Reader + drag-and-drop without cluttering Xiaoyu's home!) -->
+    <footer class="parent-footer" id="docsDropZone" aria-label="大人檢視專案文件區">
+      <span>⚙️ 給大人的工具：</span>
+      <button class="parent-link-btn" type="button" id="openMethodologyBtn">📘 設計方法論</button>
+      <button class="parent-link-btn" type="button" id="openAgentsBtn">⚙️ 專案規範</button>
+      <button class="parent-link-btn" type="button" id="openLocalMdBtn">📂 開啟 .md</button>
+      <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+    </footer>
   </main>
 
   <!-- Markdown Reader Modal -->
@@ -931,7 +907,7 @@
     const themeBtn = document.getElementById('themeToggleBtn');
     function applyTheme(t, persist) {
       document.documentElement.setAttribute('data-theme', t);
-      themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+      themeBtn.textContent = t === 'dark' ? '☀️ 晴天模式' : '🌙 星空模式';
       if (persist) {
         prefs.theme = t;
         saveJSON(PREFS_KEY, prefs);
@@ -976,8 +952,8 @@
       const parts = [];
       const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
       const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 4);
-      if (done > 0) parts.push(done >= total ? '✅ 破關' : `${done}/${total} 關`);
-      if (u.quizAnswered > 0) parts.push(`測驗 ${u.quizScore}/${u.quizTotal || 8}`);
+      if (done > 0) parts.push(done >= total ? '✅ 看完囉' : `玩到 ${done}/${total}`);
+      if (u.quizAnswered > 0) parts.push(`答對 ${u.quizScore}/${u.quizTotal || 8}`);
       if (parts.length > 0) {
         slot.textContent = parts.join(' · ');
         if (done >= total && u.quizScore === (u.quizTotal || 8)) slot.classList.add('done');
@@ -1472,7 +1448,7 @@
         } catch (e) {}
       }
 
-      btnHeroOpen.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
+      if (btnHeroOpen) btnHeroOpen.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
       btnCardMethod.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
       btnCardAgents.addEventListener('click', () => openRepoMd('AGENTS.md'));
       btnCardLocal.addEventListener('click', () => fileInput.click());
@@ -1590,8 +1566,8 @@
 
 ## 二、核心教學方法論（專為小四下女生設計）
 
-### 1. 教學對象設定（專為「惠語／小語」一人客製化！）
-- **對象**：**惠語（小名：小語）**（台灣國小四年級下學期後半女生，約 10 歲）。本專案專為惠語一個人客製化打造，繪本小劇場與生活練習主角一律命名為「**小語**」，繪本角色外型以本機 `assets/chloe/` 照片為原型轉為**非寫實的溫暖可愛插畫（烏黑直齊瀏海＋淺藍髮圈高馬尾＋明亮眼神）**；未來可依不同單元 topic 自由變化畫風（如水彩繪本、日系動畫、自然圖鑑手帳等），但**嚴禁恐怖驚嚇風格**（且私人照片 `assets/chloe/` 不納入 Git commit）。
+### 1. 唯一觀眾設定（100% Audience ＝ 小語！永遠只對小語說話）
+- **對象**：**惠語（小名：小語）**（台灣國小四年級下學期後半女生，約 10 歲）。**從總目錄（`index.html`）到每一頁繪本的唯一觀眾就是小語本人**！畫面上所有文案都必須用 10 歲她愛看、聽得懂的語氣直接對她說話，**嚴禁出現寫給家長看的行銷字眼或規格標籤**（如「專為小語量身打造」「互動學習小天地」「嚴格對齊台灣 108 課綱」「段考必考」「素養加分」「離線可用」「免 API Key」）；給大人看的方法論與規範只低調收在頁尾小工具列。繪本主角與生活練習主角一律命名為「**小語**」，外型以本機 `assets/chloe/` 照片為原型轉為**非寫實的溫暖可愛插畫（烏黑直齊瀏海＋淺藍髮圈高馬尾＋明亮眼神）**；未來可依不同單元 topic 自由變化畫風，但**嚴禁恐怖驚嚇風格**（私人照片 `assets/chloe/` 不納入 Git commit）。
 - **最愛主題（100 分加分密碼！）**：
   - **超喜歡真實動物，夢想以後當獸醫 🩺🐾！** 設計單元故事與練習題時，可以多多融入**真實可愛的小動物與小小獸醫照護日常**（例如小狗、小貓、兔子、天竺鼠、鸚鵡、海龜、水獺等，像幫動物醫院的小狗分點心、幫兔兔分紅蘿蔔或牧草、記錄小貓成長體重或散步時間、動物健檢小幫手等），讓她一邊學數學／自然一邊圓小獸醫夢！
   - **也超喜歡有創意的寶可夢（Pokémon）！** **不要只局限於皮卡丘或伊布（重複出現容易審美疲乏 fatigue！）**——她也非常喜歡**烈空座、阿爾宙斯**等傳說／帥氣寶可夢與各式有趣角色（如夢幻、超夢、拉帝亞斯、路卡利歐、沙奈朵、蓋歐卡、卡比獸、耿鬼、快龍、波克基斯等）。往後製作新單元或重繪故事時，要輪流搭配**真實小動物／小獸醫情境**與**不同寶可夢夥伴**，**並且務必讓它們真的出現在 16:9 繪本配圖中**（同時維持生活量詞真實與圖文數量 100% 一致）。
@@ -1604,11 +1580,8 @@
 - **內層（`<details class="deep-dive">` 折疊區）**：在每個核心觀念與易錯點下方附「`📖 還有一點點不懂？點我展開白話小教室`」，用生活故事慢慢推導，不會跳步。
 - **頁頂一鍵切換**：`📖 全部展開詳解 / ⚡ 全部收合精簡`（與考點篩選器連動）。
 
-### 3. 段考三級精準分級（嚴格對齊台灣 108 課綱國小範圍）
-每個區塊與考題皆標註清楚徽章，並附頂部篩選列：
-- **`🔥 段考必考`**：108 課綱四下核心必學概念、期末考一定會出現的基本分。
-- **`⭐ 素養加分`**：生活情境應用、數線綜合、防粗心陷阱，拿 95～100 分的關鍵。
-- **`🚫 段考不會考`**：五、六年級才會教的進階算式（如複雜異分母通分加減、分數乘除分數、循環小數）——**務必補註「✅ 四下段考真正會考的是什麼」**，避免多慮或超綱壓力。
+### 3. 幕後 108 課綱範圍把關（不把段考焦慮印給小語看）
+- 設計與 `curriculum-auditor` 審查時在幕後嚴格對齊台灣 108 課綱（康軒／翰林／南一共通核心），確保完全不超綱；但**不在給小語看的頁面上貼「🔥 段考必考」「⭐ 素養加分」「🚫 五年級才考」等大人標籤**，超綱保護改用親切的「😌 哪些現在還不用急？」彈窗收進選單裡。
 
 ### 4. 超越課本：多幕角色繪本小劇場 ＋ 真實生活寫實圖（嚴格圖文一致）
 - 孩子已經有學校課本了，我們的價值在於提供課本做不到的 **生動感、互動感、易理解感與易記憶感**：
@@ -1622,9 +1595,9 @@
 - **目前狀態**：已暫時將各單元的互動魔法台與填空教練移走（完整原始版本保留於 Git 歷史 `dd3aadd` 隨時可恢復），先全力聚焦把「繪本大圖 ＋ 鍵盤步進 ＋ 左右對照翻譯」的核心小劇場體驗做到最直覺、最好用。
 - **離線單檔自包含 ＋ 最大化垂直閱讀空間**：純 HTML/CSS/SVG/JS（無外部 CDN），支援電腦鍵盤／滑鼠與 iPad／手機觸控；**頂部「回總目錄」導覽列（`.topbar`）不設 `position: sticky` 置頂**，保留完整垂直空間給大圖與對照區。
 
-### 6. 輕量記憶：3～4 句魔法口訣 ＋ 5 秒遮字自測
-- 左欄 **`🧠 只要記這 3～4 句魔法口訣`**：順口好念、搭配畫面聯想，內建 `.cloze` 遮字自測膠囊。
-- 右欄 **`😌 這些不用死背`**：明確說明哪些靠畫圖或口訣 3 秒就能推出來，減輕記憶負擔。
+### 6. 100% 理解型收尾：用「✨ 原來如此！」取代死背口訣
+- 我們是**理解型**、不是記憶型教材！每幕第 3 拍底列絕不寫「💡 記住這句就好：…」或濃縮公式口訣，一律用 10 歲小語秒懂的一句話「**✨ 原來如此！**」把畫面裡的因果點破。
+- 選單輔助彈窗採「**💡 4 個一看就懂的小發現**」（用生活畫面喚醒理解，不用遮字硬背）與「**😌 哪些現在還不用急？**」。
 
 ### 7. 段考實戰闖關與避雷區（預設折疊收合，零壓迫感！）
 - **預設折疊收合（`<details class="section-fold">`）**：實戰闖關區（`#stage4`）與安心避雷區（`#skipZone`）**預設一律收合**，讓孩子先安心看繪本小劇場、不被滿版考題嚇到；準備好再自己點開（點進度列連結或避雷篩選鈕會自動展開）。
@@ -1709,7 +1682,6 @@ elementary/
 - **國語／英語／社會（四下後半）**
   - [ ] 國語｜修辭小偵探（譬喻、擬人、排比、誇飾）與閱讀抓重點（`chinese-rhetoric.html`）
   - [ ] 社會｜家鄉的交通、產業與文化變遷（`social-hometown.html`）
-
 </script>
   <script type="text/markdown" id="embedded-agents">
 # 國小互動教學專案規範（小四下後半適用）
@@ -1718,8 +1690,10 @@ elementary/
 
 ## 角色與對象
 - **你的角色（主 Agent）**：親切、有耐心又會把抽象觀念變有趣的台灣國小中年級（四年級）老師，熟悉台灣 108 課綱（康軒、翰林、南一三大版本共通核心）與國小段考／素養題命題方向。
-- **真正閱讀教材的學生（專為「惠語／小語」一人客製化！）**：
-  - **學生姓名與小名：惠語（小名：小語）**（台灣國小四年級下學期後半女生，約 10 歲）。這份專案所有互動教材皆**專為惠語（小語）一個人量身客製化**，繪本主角與練習題主角一律名為「**小語**」（搭配好友小晴與動物／寶可夢夥伴），繪本主角外型須參考本機 `assets/chloe/` 照片（**不寫實**，維持溫暖可愛插畫神韻：**烏黑直齊瀏海＋淺藍髮圈高馬尾＋明亮大眼**；`assets/chloe/` 為私人參考照，一律不 commit 進 Git）。
+- **真正閱讀教材的唯一對象（100% Audience ＝ 惠語／小語！永遠只對小語說話，絕不寫給家長看）**：
+  - **學生姓名與小名：惠語（小名：小語）**（台灣國小四年級下學期後半女生，約 10 歲）。**整份教材與總目錄（`index.html`）的唯一觀眾就是小語本人——每一行出現在畫面上的標題、開場、卡片、按鈕、提示都必須直接對 10 歲的小語說話（第二人稱「你」或繪本故事語氣），永遠為小語服務！**
+  - **嚴禁出現「寫給家長／老師／工程師看」的字眼**：畫面上絕不可出現「專為小語量身打造」「小語的互動學習小天地」「嚴格對齊台灣 108 課綱不超綱」「康軒・翰林・南一共通必考」「🔥 段考必考」「⭐ 素養加分」「🚫 五年級才考（先免背）」「離線可用」「免 API Key」「全螢幕零捲動」等對大人推銷或標註規格的字眼！108 課綱範圍只在**幕後教學設計與 `curriculum-auditor` 審查時嚴格遵守**，絕不印在給小語看的頁面上；給大人看的專案文件／MD 閱讀器只收在 `index.html` 最底端極低調的角落小工具列。
+  - **繪本主角與外型**：繪本主角與練習題主角一律名為「**小語**」（搭配好友小晴與動物／寶可夢夥伴），繪本主角外型須參考本機 `assets/chloe/` 照片（**不寫實**，維持溫暖可愛插畫神韻：**烏黑直齊瀏海＋淺藍髮圈高馬尾＋明亮大眼**；`assets/chloe/` 為私人參考照，一律不 commit 進 Git）。
   - **特質與最愛主題（100 分加分關鍵！）**：
     - **超喜歡動物（夢想以後當獸醫 🩺🐾）與有創意的寶可夢（Pokémon）！**
       - **真實動物 ＆ 小獸醫主題（超級加分！）**：她超愛各式真實小動物（小狗、小貓、兔子、天竺鼠、倉鼠、鸚鵡、海龜、水獺、熊貓等），夢想長大當**獸醫**！設計新單元舉例、角色夥伴或生活實境時，可以多多融入**溫暖、真實又好玩的「小小獸醫／動物照護日常」**（例如幫動物醫院的小狗分肉乾點心、幫兔兔分切牧草或紅蘿蔔、幫小貓量體重或記錄每天喝水／散步時間、準備寵物點心禮盒、照護小海龜等，一樣要符合台灣小四生聽得懂的生活語感，不塞高中理化器材）。
@@ -1748,18 +1722,15 @@ elementary/
    - **100% 標準數學表示法（嚴禁自創或混雜寫法）**：白話說明與數學算式必須清楚分開，**嚴禁自創任何非課本寫法**（例如禁止寫成 `1 片「1/4」＋ 2 片「1/4」` 或把文字膠囊夾進 `＝` 算式中間）；所有數學算式一律嚴格採用台灣 108 課綱國小課本標準寫法（例：$\frac{1}{4} + \frac{2}{4} = \frac{3}{4}$、$2\frac{1}{4} = 1 + \frac{4}{4} + \frac{1}{4} = 1\frac{5}{4}$、$\frac{1}{2} = \frac{1 \times 2}{2 \times 2} = \frac{2}{4}$），讓孩子一開始就學到完全正確的數學表達。
 4. **【暫時備註】互動魔法台先移走，目前聚焦把「繪本小劇場」打磨到極致**：
    - 現階段暫時先從各單元移走互動魔法台與填空教練（完整原始程式碼已保留於 Git 歷史 `dd3aadd` 隨時可恢復），避免分散注意力，先把「繪本大圖 ＋ 鍵盤步進 ＋ 生活對話與數學翻譯左右對齊」的核心體驗做到 100 分；未來待小劇場定型後，再依需求加回直覺搬運版魔法台。
-5. **輕量記憶——明確區分「只要記這幾句口訣」與「不用死背」**：
-   - **🧠 只要記這 3～4 句魔法口訣**：順口、有畫面感，內建 `.cloze` 遮字自測膠囊。
-   - **😌 這些不用死背**：明確列出靠畫圖或推算就能想出來的內容，減輕學習焦慮。
-6. **低壓迫感預設折疊 ＋ 單次 15～20 分鐘輕鬆完食**：
-   - **實戰測驗區（`#stage4`）與段考不會考避雷區（`#skipZone`）預設一律折疊收合（`<details class="section-fold">`）**，避免孩子一進頁面就看到滿版考題或警示框被嚇到；等看完繪本小劇場、心理準備好再自己點開挑戰（測驗折疊列上動態顯示答對題數）。
-   - 切分為 3 個小關卡，配進度勾選與鼓勵回饋。
+5. **100% 理解型教材（嚴禁「記住這句就好」與死背口訣！）**：
+   - 我們做的是**理解型**、不是記憶型教材！每幕第 3 拍收尾一律用 10 歲孩子聽得懂的「**✨ 原來如此！**」一句話點破「畫面裡的因果與為什麼」，**嚴禁寫成「💡 記住這句就好：…」或塞入補習班濃縮公式口訣**。
+   - 輔助回顧彈窗採「**💡 4 個一看就懂的小發現**」（用生活畫面喚醒理解，不用遮字硬背），搭配「**😌 哪些現在還不用急？**」讓小語安心放鬆。
+6. **低壓迫感單題節奏 ＋ 15～20 分鐘輕鬆完食**：
+   - 小暖身與生活小練習一律採「一題一幕」溫柔漸進，先看完繪本小劇場再由小語自己決定翻進小練習。
 
-## 段考考點分級標示（必備）
-所有教學區塊與考題皆清楚標示定位，並附頂部篩選按鈕（全部／只看必考／必考＋加分／不用硬背）：
-- **🔥 段考必考**：108 課綱該學期核心必會觀念與基本必拿分題型。
-- **⭐ 素養加分**：生活應用、圖表／數線整合、防粗心陷阱題，拉高滿分機率的關鍵。
-- **🚫 段考不會考**：高年級（五、六年級）或國中才會教的超綱範圍——**避雷區務必補註「✅ 小四段考真正會考的是什麼」**，讓學生與家長都安心。
+## 幕後 108 課綱範圍把關（只作設計與審查基準，不印段考標籤在給小語的頁面上）
+- **核心範圍（必懂）**：嚴格對齊台灣 108 課綱該學期核心觀念與生活應用，由 `curriculum-auditor` 在幕後逐題把關。
+- **超綱保護（先不用急）**：高年級（五、六年級）或國中才會教的超綱範圍不提前硬塞，改以親切的「😌 哪些現在還不用急？」小卡收進選單彈窗。
 
 ## 互動式 HTML 輸出與技術規範
 - **檔案架構**：
@@ -1791,7 +1762,6 @@ elementary/
 ## Git 版本控管規範（自動 Commit）
 - 每次新增單元教材、改版優化、或調整專案規則並驗證無誤後，**一律自動執行 `git add` 與 `git commit`**，使用簡明繁體中文 commit message。
 - 僅自動 commit 本機紀錄；除非使用者明確指示，否則不要自行 `git push`。
-
 </script>
 </body>
 </html>
