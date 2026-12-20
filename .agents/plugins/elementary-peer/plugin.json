@@ -1,0 +1,6 @@
+{
+  "name": "elementary-peer",
+  "displayName": "小四同班試讀夥伴 Agent",
+  "version": "1.0.0",
+  "description": "專案內建的台灣國小四年級同班同學視角副 Agent，協助試讀互動教材、檢查語氣親切度、字數負擔、超綱名詞與互動小 bug。"
+}

@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小四下數學｜分數魔法冒險：等值分數、比大小＆變小數</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var prefs = raw ? JSON.parse(raw) : {};
+        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fdf9fc;
+      --card: #ffffff;
+      --ink: #231942;
+      --muted: #5e548e;
+      --line: #eadcf5;
+      --primary: #db2777;
+      --primary-2: #7c3aed;
+      --primary-soft: #fdf2f8;
+      --violet-soft: #f5f3ff;
+      --must: #e11d48;
+      --must-bg: #fff1f2;
+      --must-border: #fecdd3;
+      --imp: #b45309;
+      --imp-bg: #fffbeb;
+      --imp-border: #fde68a;
+      --skip: #475569;
+      --skip-bg: #f1f5f9;
+      --skip-border: #cbd5e1;
+      --mem: #7c3aed;
+      --mem-bg: #f5f3ff;
+      --mem-border: #ddd6fe;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --bad: #be123c;
+      --bad-bg: #fff1f2;
+      --pink-a: #ec4899;
+      --pink-a-soft: #fce7f3;
+      --purple-b: #8b5cf6;
+      --purple-b-soft: #ede9fe;
+      --mint: #0d9488;
+      --mint-soft: #f0fdfa;
+      --radius: 18px;
+      --shadow: 0 6px 22px rgba(124, 58, 237, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+
+    /* Clean stacked inline fraction display */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-weight: 800;
+      font-size: 0.92em;
+    }
+    .frac .n {
+      padding: 0 4px 1px;
+      border-bottom: 1.8px solid currentColor;
+    }
+    .frac .d {
+      padding: 1px 4px 0;
+    }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      font-weight: 800;
+    }
+    .mixed .w { font-size: 1.06em; }
+
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 249, 252, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .back-link:hover { border-color: var(--primary); color: var(--primary); }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .filter-btn, .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .filter-btn:hover, .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .expand-all-btn {
+      border: 1px solid #f9a8d4;
+      background: #fdf2f8;
+      color: #be185d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .expand-all-btn:hover:not(:disabled) { background: #fce7f3; }
+    .expand-all-btn.expanded { background: #db2777; color: #fff; border-color: #db2777; }
+    .expand-all-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #db2777 0%, #8b5cf6 56%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.24);
+      margin-bottom: 20px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.2vw, 2.02rem);
+      line-height: 1.28;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: #fdf2f8;
+      font-size: 0.96rem;
+    }
+
+    /* Roadmap */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .road-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+      transition: background 0.15s;
+    }
+    .road-item:hover { background: rgba(255, 255, 255, 0.24); }
+    .road-item.done { background: rgba(16, 185, 129, 0.26); border-color: rgba(167, 243, 208, 0.65); }
+    .stage-check {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .road-title { display: block; font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
+    .road-time { display: block; font-size: 0.76rem; color: #fce7f3; margin-top: 2px; }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section.hidden-by-filter { display: none; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .time-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-must { background: var(--must-bg); color: var(--must); border: 1px solid var(--must-border); }
+    .badge-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-border); }
+    .badge-skip { background: var(--skip-bg); color: var(--skip); border: 1px solid var(--skip-border); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .mini-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fffbfe;
+    }
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-card p { margin: 0 0 8px; font-size: 0.92rem; }
+    .mini-card p:last-child { margin-bottom: 0; }
+    .mini-card ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; }
+    .mini-card li { margin: 4px 0; }
+
+    /* Real-World 3 Scenes Showcase */
+    .rw-figure {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f5eef8;
+      margin-bottom: 12px;
+    }
+    .rw-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .rw-overlay-labels {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+    .rw-pill {
+      justify-self: center;
+      background: rgba(35, 25, 66, 0.84);
+      color: #ffffff;
+      font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(35, 25, 66, 0.25);
+    }
+    .rw-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fffbfe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rw-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
+    .rw-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--pink-a-soft);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .rw-tag.purple { background: var(--purple-b-soft); color: var(--primary-2); }
+    .rw-tag.mint { background: var(--mint-soft); color: var(--mint); }
+    .rw-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+    .try-lab-btn {
+      align-self: flex-start;
+      border: 1px solid #f472b6;
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.12s;
+    }
+    .try-lab-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Deep Dive Clickable Expand */
+    details.deep-dive {
+      margin-top: 14px;
+      border: 1px solid #e9d5ff;
+      border-radius: 14px;
+      background: #faf5ff;
+      overflow: hidden;
+    }
+    details.deep-dive[open] {
+      border-color: #c084fc;
+      background: var(--card);
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.1);
+    }
+    details.deep-dive summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #6d28d9;
+      background: #f5f3ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive summary:hover { background: #ede9fe; }
+    details.deep-dive summary::after {
+      content: '點我展開 ▾';
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7c3aed;
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.deep-dive[open] summary::after {
+      content: '收起來 ▴';
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+    }
+    .deep-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      line-height: 1.78;
+    }
+    .deep-body h4 { margin: 12px 0 4px; font-size: 0.96rem; color: var(--ink); }
+    .deep-body h4:first-child { margin-top: 0; }
+    .deep-body p { margin: 0 0 8px; }
+    .deep-body ul, .deep-body ol { margin: 4px 0 10px; padding-left: 20px; }
+    .deep-body li { margin: 4px 0; }
+    .deep-callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* Interactive Playground A & B */
+    .lab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      background: #f3e8ff;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .seg-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-toggle button.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.28);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .compare-banner {
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+      border: 1.5px solid #f5d0fe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .compare-big {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cmp-sign {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      padding: 0 8px;
+    }
+    .cmp-sign.eq { background: #10b981; }
+    .compare-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lab-stage {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffbfe;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .lab-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ctrl-panel {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--card);
+    }
+    .ctrl-panel.panel-a { border-color: #f9a8d4; background: #fff9fc; }
+    .ctrl-panel.panel-b { border-color: #c4b5fd; background: #faf8ff; }
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .panel-b .ctrl-row input[type="range"] { accent-color: var(--primary-2); }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .val-pill {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .magic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .action-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .action-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .action-pill.active-on {
+      background: var(--primary-2);
+      color: #fff;
+      border-color: var(--primary-2);
+    }
+    .action-pill.warn-on {
+      background: #e11d48;
+      color: #fff;
+      border-color: #e11d48;
+    }
+
+    /* Trap Box */
+    .trap-box {
+      margin-top: 12px;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 14px;
+      background: #fffbeb;
+      padding: 13px 15px;
+    }
+    .trap-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .trap-box strong { color: #b45309; font-size: 0.94rem; }
+    .trap-stage {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #fcd34d;
+    }
+    .trap-stage.show { display: block; }
+
+    /* Lab B: Fraction <-> Decimal Machine */
+    .den-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .den-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .den-btn:hover { border-color: var(--primary-2); }
+    .den-btn.active {
+      background: var(--primary-2);
+      color: #fff;
+      border-color: var(--primary-2);
+    }
+    .transform-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+      border: 1px solid #e9d5ff;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .t-step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-step.result {
+      background: #db2777;
+      color: #fff;
+      border-color: #db2777;
+      font-size: 1.18rem;
+    }
+    .t-arrow {
+      font-size: 0.84rem;
+      color: var(--primary-2);
+      font-weight: 900;
+    }
+
+    /* Memory Zone & Cloze */
+    .mem-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mem-btn {
+      border: 1px solid #c4b5fd;
+      background: var(--mem);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mem-btn.secondary {
+      background: var(--card);
+      color: var(--mem);
+    }
+    .mem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .mem-row {
+      background: var(--mem-bg);
+      border: 1px solid var(--mem-border);
+      border-radius: 13px;
+      padding: 11px 13px;
+    }
+    .mem-slogan {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #4c1d95;
+      margin-bottom: 4px;
+      line-height: 1.65;
+    }
+    .mem-how {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .cloze {
+      display: inline-block;
+      min-width: 3.4em;
+      text-align: center;
+      padding: 1px 8px;
+      border-radius: 8px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1.5px solid #c4b5fd;
+      transition: background 0.15s, color 0.15s;
+      user-select: none;
+    }
+    .cloze.masked {
+      background: #7c3aed;
+      color: transparent;
+      position: relative;
+    }
+    .cloze.masked::after {
+      content: '點我看';
+      color: #ffffff;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .nomem-card {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .nomem-card h3 { margin: 0 0 8px; color: var(--ok); font-size: 1rem; }
+    .nomem-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: #166534; }
+    .nomem-card li { margin: 6px 0; }
+
+    /* Skip / Safe-to-ignore cards */
+    .skip-card {
+      border: 1px solid var(--skip-border);
+      background: var(--skip-bg);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .skip-card h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--ink); }
+    .skip-card p { margin: 0 0 6px; font-size: 0.86rem; color: var(--muted); }
+    .skip-note {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 6px 10px;
+      border-radius: 9px;
+      margin-top: 6px;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fffbfe;
+      margin-bottom: 12px;
+    }
+    .quiz-q {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: #22c55e; color: var(--ok); }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: #f43f5e; color: var(--bad); }
+    .quiz-fb {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--ok-bg); color: #166534; border: 1px solid var(--ok-border); }
+    .quiz-fb.bad { background: var(--bad-bg); color: #9f1239; border: 1px solid var(--must-border); }
+
+    .story-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 100%);
+      border: 1.5px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin: 16px 0 12px;
+    }
+    .story-box h3 { margin: 0 0 8px; color: #be185d; font-size: 1.02rem; }
+    .story-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.88rem;
+    }
+    .story-table th, .story-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .story-table th { background: var(--violet-soft); color: var(--ink); font-weight: 800; }
+
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--violet-soft);
+      border: 1px solid #ddd6fe;
+      margin-top: 12px;
+    }
+    .score-text { font-weight: 900; font-size: 1rem; color: var(--ink); }
+
+    /* Save Footer */
+    .save-footer {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .clear-save-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .clear-save-btn:hover { border-color: var(--must); color: var(--must); }
+
+    /* Ask Gemini Floating Drawer */
+    .ask-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(219, 39, 119, 0.36);
+      transition: transform 0.15s;
+    }
+    .ask-fab:hover { transform: translateY(-2px); }
+    .ask-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      z-index: 95;
+      width: min(400px, calc(100vw - 24px));
+      max-height: min(76vh, 580px);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 18px 46px rgba(35, 25, 66, 0.24);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ask-drawer.open { display: flex; }
+    .ask-head {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ask-head-title { font-weight: 800; font-size: 0.94rem; display: flex; flex-direction: column; gap: 2px; }
+    .ask-head-sub { font-size: 0.72rem; color: #fce7f3; font-weight: 600; }
+    .ask-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
+    .ask-ctx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ask-quick-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ask-input {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ask-send-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ask-copy-only {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ask-toast {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; font-size: 0.76rem; }
+    .ask-fallback-box.show { display: block; }
+    .ask-fallback-box textarea {
+      width: 100%;
+      height: 76px;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px;
+    }
+    .ask-history { border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .ask-hist-title { font-size: 0.74rem; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
+    .ask-hist-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ask-hist-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .ask-hist-re {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Dark Theme (Starry Plum Night) */
+    [data-theme="dark"] {
+      --bg: #100e1c;
+      --card: #1a162b;
+      --ink: #f5f3ff;
+      --muted: #c4b5fd;
+      --line: #2e264a;
+      --primary: #f472b6;
+      --primary-2: #a78bfa;
+      --primary-soft: #31152c;
+      --violet-soft: #241b40;
+      --must: #fb7185;
+      --must-bg: #351520;
+      --must-border: #881337;
+      --imp: #fbbf24;
+      --imp-bg: #2e220d;
+      --imp-border: #78350f;
+      --skip: #cbd5e1;
+      --skip-bg: #1e2438;
+      --skip-border: #334155;
+      --mem: #c084fc;
+      --mem-bg: #241840;
+      --mem-border: #5b21b6;
+      --ok: #4ade80;
+      --ok-bg: #0f291e;
+      --ok-border: #166534;
+      --bad: #fb7185;
+      --bad-bg: #351520;
+      --pink-a: #f472b6;
+      --pink-a-soft: #3d1834;
+      --purple-b: #a78bfa;
+      --purple-b-soft: #2c1e52;
+      --mint: #2dd4bf;
+      --mint-soft: #112d2c;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+    }
+    [data-theme="dark"] .topbar { background: rgba(16, 14, 28, 0.94); }
+    [data-theme="dark"] .mini-card,
+    [data-theme="dark"] .rw-card,
+    [data-theme="dark"] .lab-stage,
+    [data-theme="dark"] .quiz-item { background: #141124; }
+    [data-theme="dark"] .ctrl-panel.panel-a { background: #261428; border-color: #831843; }
+    [data-theme="dark"] .ctrl-panel.panel-b { background: #1e1736; border-color: #5b21b6; }
+    [data-theme="dark"] .seg-toggle { background: #241b40; }
+    [data-theme="dark"] .compare-banner { background: linear-gradient(135deg, #2a142a 0%, #21183b 100%); border-color: #5b21b6; }
+    [data-theme="dark"] .transform-chain { background: linear-gradient(135deg, #21183b 0%, #2a142a 100%); border-color: #5b21b6; }
+    [data-theme="dark"] details.deep-dive { background: #161229; border-color: #4c1d95; }
+    [data-theme="dark"] details.deep-dive summary { background: #241b40; color: #ddd6fe; }
+    [data-theme="dark"] details.deep-dive summary:hover { background: #2f2354; }
+    [data-theme="dark"] details.deep-dive summary::after { background: #161229; color: #c4b5fd; border-color: #6d28d9; }
+    [data-theme="dark"] .mem-slogan { color: #e9d5ff; }
+    [data-theme="dark"] .cloze { background: #3b1c69; color: #f3e8ff; border-color: #7c3aed; }
+    [data-theme="dark"] .nomem-card ul { color: #bbf7d0; }
+    [data-theme="dark"] .trap-box { background: #281f0e; border-color: #b45309; }
+    [data-theme="dark"] .trap-box strong { color: #fcd34d; }
+    [data-theme="dark"] .story-box { background: linear-gradient(135deg, #261c14 0%, #2a1427 100%); border-color: #831843; }
+    [data-theme="dark"] .story-box h3 { color: #f9a8d4; }
+    [data-theme="dark"] .quiz-fb.ok { color: #86efac; }
+    [data-theme="dark"] .quiz-fb.bad { color: #fda4af; }
+    [data-theme="dark"] .expand-all-btn { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
+    [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">← 回國小學習總目錄</a>
+      <div class="filter-group" role="group" aria-label="考點篩選">
+        <button class="filter-btn active" data-filter="all">全部顯示</button>
+        <button class="filter-btn" data-filter="must">🔥 只看段考必考</button>
+        <button class="filter-btn" data-filter="core">🔥+⭐ 期末必讀</button>
+        <button class="filter-btn" data-filter="skip">🚫 不用硬背</button>
+        <button class="expand-all-btn" id="expandAllBtn" title="一次展開所有白話小教室說明">📖 全部展開詳解</button>
+        <button class="theme-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 星空深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & 22-min Roadmap -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill">🔢 小四下學期後半・數學</span>
+        <span class="pill">⏱ 輕鬆玩完 22 分鐘</span>
+        <span class="pill">📐 考題圖 ／ 🍰 甜點盒 ／ 📏 數線 一鍵切換</span>
+      </div>
+      <h1>分數魔法冒險：等值分數、比大小＆變小數</h1>
+      <p>其實分數一點都不可怕！只要記得一件事：<strong>切越細、塊數變多，但整塊蛋糕還是一樣大</strong>。動手切切看，5 分鐘就會比大小、換小數！</p>
+
+      <div class="roadmap">
+        <div class="road-item" id="roadItem1">
+          <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
+          <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">1. 等值分數大揭密</span>
+            <span class="road-time">5 分鐘・蛋糕＆馬卡龍</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem2">
+          <input type="checkbox" class="stage-check" data-stage="2" aria-label="標記第2關完成" />
+          <a href="#stage2" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">2. 切切比大小魔法台</span>
+            <span class="road-time">7 分鐘・異分母 PK</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem3">
+          <input type="checkbox" class="stage-check" data-stage="3" aria-label="標記第3關完成" />
+          <a href="#stage3" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">3. 變身小數＆必背口訣</span>
+            <span class="road-time">5 分鐘・湊10湊100</span>
+          </a>
+        </div>
+        <div class="road-item" id="roadItem4">
+          <input type="checkbox" class="stage-check" data-stage="4" aria-label="標記第4關完成" />
+          <a href="#stage4" style="color:inherit;text-decoration:none;flex:1;">
+            <span class="road-title">4. 期末小測驗闖關</span>
+            <span class="road-time">5 分鐘・8 題拿滿星</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <span>冒險進度</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0 / 4 完成</span>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Real-world 3 scenes & Core Concept -->
+    <section class="section" id="stage1" data-level="must">
+      <div class="sec-head">
+        <h2>1. 先從生活看懂：分數其實就藏在甜點店裡 <span class="time-tag">5 分鐘</span></h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="rw-figure">
+        <img src="assets/fractions-realworld.jpg" alt="草莓蛋糕切分、手搖飲與烘焙量杯、12顆馬卡龍禮盒三格實景圖" />
+        <div class="rw-overlay-labels" aria-hidden="true">
+          <span class="rw-pill">🍰 草莓蛋糕：等值分數</span>
+          <span class="rw-pill">🧋 手搖量杯：分數變小數</span>
+          <span class="rw-pill">🍬 12 顆馬卡龍：一盒幾分之幾</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag">🍰 等值分數</span>
+            <h3>草莓鮮奶油蛋糕</h3>
+            <p>1 個蛋糕平分 2 大塊拿 1 塊（<span class="frac"><span class="n">1</span><span class="d">2</span></span>），再多切兩刀變 4 塊拿 2 塊（<span class="frac"><span class="n">2</span><span class="d">4</span></span>）——<strong>吃到的蛋糕其實一模一樣多！</strong></p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset="cake">▶ 去魔法台試切 1/2 = 2/4</button>
+        </div>
+
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag mint">🧋 分數 ⇄ 小數</span>
+            <h3>半糖手搖飲＆烘焙量杯</h3>
+            <p>飲料的「半糖」就是 <span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <strong>0.5</strong>，「微糖（四分之一）」就是 <span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <strong>0.25</strong>，分數和小數只是換件衣服！</p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset-dec="1,4">▶ 去變身機試 1/4 = 0.25</button>
+        </div>
+
+        <div class="rw-card">
+          <div>
+            <span class="rw-tag purple">🍬 一盒的幾分之幾</span>
+            <h3>12 顆裝馬卡龍禮盒</h3>
+            <p>1 盒有 12 顆馬卡龍：<span class="frac"><span class="n">2</span><span class="d">3</span></span> 盒是 8 顆（<span class="frac"><span class="n">8</span><span class="d">12</span></span> 盒），<span class="frac"><span class="n">5</span><span class="d">6</span></span> 盒是 10 顆（<span class="frac"><span class="n">10</span><span class="d">12</span></span> 盒），排整齊一眼看出誰多！</p>
+          </div>
+          <button class="try-lab-btn" type="button" data-preset="macaron">▶ 去魔法台比 2/3 vs 5/6</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>✨ 什麼是「等值分數」？ <span class="badge badge-must">🔥 必考</span></h3>
+          <p>兩個分數<strong>長得不一樣，但代表的大小完全相同</strong>，就叫等值分數！</p>
+          <ul>
+            <li>往細切（<strong>上下同乘</strong>）：<span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">1×2</span><span class="d">2×2</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">4</span><span class="d">8</span></span></li>
+            <li>合併起來（<strong>上下同除</strong>）：<span class="frac"><span class="n">6</span><span class="d">9</span></span> ＝ <span class="frac"><span class="n">6÷3</span><span class="d">9÷3</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">3</span></span></li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>🎁 小四最愛考：一盒有 12 顆怎麼算？ <span class="badge badge-must">🔥 必考</span></h3>
+          <p>看到「1 盒有 12 顆，吃了 <span class="frac"><span class="n">2</span><span class="d">3</span></span> 盒」，別被字數嚇到，只要兩步驟：</p>
+          <ul>
+            <li><strong>先看分母 3</strong>：把 12 顆平分成 3 組 → 每組 <strong>12 ÷ 3 ＝ 4 顆</strong>。</li>
+            <li><strong>再看分子 2</strong>：拿走 2 組 → <strong>4 × 2 ＝ 8 顆</strong>（也就是 <span class="frac"><span class="n">8</span><span class="d">12</span></span> 盒！）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 還有一點點不懂？點我展開白話小教室：為什麼分子分母要「一起乘」不能只乘一個？</summary>
+        <div class="deep-body">
+          <h4>1. 把蛋糕每一塊都再切一半，會發生什麼事？</h4>
+          <p>想像你原本把 1 個蛋糕分成 <strong>2 大塊</strong>，你拿了 <strong>1 大塊</strong>（<span class="frac"><span class="n">1</span><span class="d">2</span></span>）。現在媽媽拿刀子把「每一大塊」都再對切成 2 小塊：</p>
+          <ul>
+            <li>全部的蛋糕從 2 塊變成 <strong>2 × 2 ＝ 4 小塊</strong>（分母變 2 倍）。</li>
+            <li>你手上那塊蛋糕也跟著被切成 <strong>1 × 2 ＝ 2 小塊</strong>（分子也變 2 倍！）。</li>
+          </ul>
+          <p>蛋糕有變多嗎？沒有！只是變小塊了，所以 <span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span>。<strong>如果你只把分母乘 2、分子沒乘，變成 <span class="frac"><span class="n">1</span><span class="d">4</span></span>，那你的蛋糕就被偷吃掉一半啦！</strong></p>
+          <h4>2. 小陷阱：分子分母可以「一起加」嗎？</h4>
+          <p><strong>絕對不行！</strong> 舉個例子：<span class="frac"><span class="n">1</span><span class="d">2</span></span> 如果上下都加 1 會變成 <span class="frac"><span class="n">2</span><span class="d">3</span></span>。<span class="frac"><span class="n">1</span><span class="d">2</span></span> 是一半，<span class="frac"><span class="n">2</span><span class="d">3</span></span> 已經超過一半了，完全不一樣大喔！</p>
+          <div class="deep-callout">💡 <strong>一句話記住</strong>：找等值分數只能「上下<strong>同乘</strong>」或「上下<strong>同除</strong>」（不能乘 0 或除 0），<strong>千萬不能同加或同減</strong>！</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- STAGE 2: Interactive Playground A -->
+    <section class="section" id="stage2" data-level="must">
+      <div class="sec-head">
+        <h2>2. 切切比大小魔法台：等值分數＆異分母 PK <span class="time-tag">7 分鐘</span></h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="lab-toolbar">
+        <div class="seg-toggle" role="group" aria-label="切換顯示模式">
+          <button type="button" class="active" data-view="2d">📐 2D 考題圖</button>
+          <button type="button" data-view="dessert">🍰 生活甜點盒</button>
+          <button type="button" data-view="line">📏 數線對照</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="action-pill" id="dessertKindBtn" style="display:none;">🍬 切換成 12 顆馬卡龍盒</button>
+          <button type="button" class="action-pill" id="alignDenBtn">🔧 幫我切成一樣大塊（同分母）</button>
+        </div>
+      </div>
+
+      <div class="preset-row" aria-label="快速套用題目">
+        <button type="button" class="chip-btn" data-preset="cake">🍰 蛋糕等值：1/2 vs 2/4</button>
+        <button type="button" class="chip-btn" data-preset="macaron">🍬 馬卡龍：2/3 vs 5/6</button>
+        <button type="button" class="chip-btn" data-preset="sameNum">🍕 同分子：3/5 vs 3/8</button>
+        <button type="button" class="chip-btn" data-preset="mixed">🎀 帶分數：5/4 vs 1又1/2</button>
+        <button type="button" class="chip-btn" data-preset="halfBench">🌟 跟一半比：4/7 vs 3/8</button>
+      </div>
+
+      <div class="compare-banner" id="compareBanner">
+        <div class="compare-big" id="compareBig"></div>
+        <div class="compare-sub" id="compareSub"></div>
+      </div>
+
+      <div class="lab-stage" id="labAStage">
+        <svg id="labASvg" viewBox="0 0 820 265" role="img" aria-label="分數視覺比較圖"></svg>
+      </div>
+
+      <div class="ctrl-grid">
+        <div class="ctrl-panel panel-a">
+          <div class="ctrl-head">
+            <span style="color:var(--pink-a);">💗 小美的分數</span>
+            <span id="labelAVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span>分子（拿幾塊）</span>
+            <input type="range" id="numASlider" min="1" max="12" value="1" aria-label="小美的分子" />
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="numA,-1">−</button>
+              <span class="val-pill" id="numADisp">1</span>
+              <button type="button" class="step-btn" data-step="numA,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>分母（1個切幾塊）</span>
+            <input type="range" id="denASlider" min="2" max="12" value="2" aria-label="小美的分母" />
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="denA,-1">−</button>
+              <span class="val-pill" id="denADisp">2</span>
+              <button type="button" class="step-btn" data-step="denA,1">+</button>
+            </div>
+          </div>
+          <div class="magic-actions">
+            <span style="font-size:0.8rem;font-weight:800;color:var(--muted);">✨ 魔法細切：</span>
+            <button type="button" class="action-pill active-on" data-mul="1">原樣 ×1</button>
+            <button type="button" class="action-pill" data-mul="2">再細切 ×2</button>
+            <button type="button" class="action-pill" data-mul="3">更細切 ×3</button>
+          </div>
+        </div>
+
+        <div class="ctrl-panel panel-b">
+          <div class="ctrl-head">
+            <span style="color:var(--purple-b);">💜 小晴的分數</span>
+            <span id="labelBVal"></span>
+          </div>
+          <div class="ctrl-row">
+            <span>分子（拿幾塊）</span>
+            <input type="range" id="numBSlider" min="1" max="12" value="2" aria-label="小晴的分子" />
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="numB,-1">−</button>
+              <span class="val-pill" id="numBDisp">2</span>
+              <button type="button" class="step-btn" data-step="numB,1">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <span>分母（1個切幾塊）</span>
+            <input type="range" id="denBSlider" min="2" max="12" value="4" aria-label="小晴的分母" />
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="denB,-1">−</button>
+              <span class="val-pill" id="denBDisp">4</span>
+              <button type="button" class="step-btn" data-step="denB,1">+</button>
+            </div>
+          </div>
+          <div class="magic-actions">
+            <span style="font-size:0.8rem;color:var(--muted);" id="boxHintText"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti-intuitive Trap Mini-Experiment -->
+      <div class="trap-box">
+        <div class="trap-head">
+          <strong>🤯 防騙陷阱小實驗：大蛋糕的 1/2 和 小蛋糕的 1/2，真的「一樣大」嗎？</strong>
+          <button type="button" class="action-pill" id="toggleTrapBtn">👀 點我看真相！</button>
+        </div>
+        <div class="trap-stage" id="trapStage">
+          <svg viewBox="0 0 760 155" role="img" aria-label="大蛋糕的一半和小蛋糕的一半比較圖" style="width:100%;max-width:680px;display:block;margin:0 auto 10px;">
+            <!-- Big cake -->
+            <circle cx="195" cy="78" r="62" fill="#fce7f3" stroke="#db2777" stroke-width="3" />
+            <path d="M 195 16 A 62 62 0 0 1 195 140 Z" fill="#f472b6" opacity="0.88" />
+            <line x1="195" y1="16" x2="195" y2="140" stroke="#9d174d" stroke-width="2.5" stroke-dasharray="5 4" />
+            <text x="195" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">10 吋大蛋糕的 1/2（超大塊！）</text>
+            <!-- Not equal sign -->
+            <text x="380" y="88" text-anchor="middle" font-size="36" font-weight="900" fill="#e11d48">≠</text>
+            <!-- Small cake -->
+            <circle cx="565" cy="78" r="30" fill="#ede9fe" stroke="#7c3aed" stroke-width="3" />
+            <path d="M 565 48 A 30 30 0 0 1 565 108 Z" fill="#a78bfa" opacity="0.9" />
+            <line x1="565" y1="48" x2="565" y2="108" stroke="#5b21b6" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="565" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">小杯子蛋糕的 1/2（一口就沒了）</text>
+          </svg>
+          <p style="margin:0;font-size:0.9rem;text-align:center;">
+            <strong>破案關鍵：</strong>只有當「原本的 1 整個」<strong>一樣大</strong>時，才能直接比兩個分數！如果題目說「大披薩的 <span class="frac"><span class="n">1</span><span class="d">2</span></span>」跟「小披薩的 <span class="frac"><span class="n">1</span><span class="d">2</span></span>」，<strong>大的那一半還是比較大喔！</strong>
+          </p>
+        </div>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 異分母比大小的 3 招超好用撇步（白話小教室）</summary>
+        <div class="deep-body">
+          <h4>第一招：分母有倍數關係 → 變一樣（小四最常考！）</h4>
+          <p>例如比較 <span class="frac"><span class="n">2</span><span class="d">3</span></span> 和 <span class="frac"><span class="n">5</span><span class="d">6</span></span>：發現 6 是 3 的 2 倍！把 <span class="frac"><span class="n">2</span><span class="d">3</span></span> 上下同乘 2 變成 <span class="frac"><span class="n">4</span><span class="d">6</span></span>，就能直接比 4 塊 ＜ 5 塊，所以 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＜ <span class="frac"><span class="n">5</span><span class="d">6</span></span>！</p>
+          <h4>第二招：分子一樣 → 看誰「切得比較少塊」</h4>
+          <p>例如比較 <span class="frac"><span class="n">3</span><span class="d">5</span></span> 和 <span class="frac"><span class="n">3</span><span class="d">8</span></span>：兩個人都拿 3 塊，但切 5 塊的那個蛋糕<strong>每一塊比較大</strong>，切 8 塊的每一塊比較小，所以 <span class="frac"><span class="n">3</span><span class="d">5</span></span> ＞ <span class="frac"><span class="n">3</span><span class="d">8</span></span>！</p>
+          <h4>第三招：請出「一半（<span class="frac"><span class="n">1</span><span class="d">2</span></span>）」當裁判！</h4>
+          <p>例如比較 <span class="frac"><span class="n">4</span><span class="d">7</span></span> 和 <span class="frac"><span class="n">3</span><span class="d">8</span></span>：7 的一半是 3.5，所以 <span class="frac"><span class="n">4</span><span class="d">7</span></span> <strong>超過一半</strong>；8 的一半是 4，所以 <span class="frac"><span class="n">3</span><span class="d">8</span></span> <strong>不到一半</strong>！連算都不用算，立刻秒殺 <span class="frac"><span class="n">4</span><span class="d">7</span></span> ＞ <span class="frac"><span class="n">3</span><span class="d">8</span></span>！</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- STAGE 3: Fraction <-> Decimal + Number Line + Memory Chants -->
+    <section class="section" id="stage3" data-level="must">
+      <div class="sec-head">
+        <h2>3. 分數 ⇄ 小數 ＆ 數線變身機 <span class="time-tag">5 分鐘</span></h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="den-picker" role="group" aria-label="選擇友善分母">
+        <span style="font-size:0.86rem;font-weight:800;color:var(--muted);">選一個四下常考分母：</span>
+        <button type="button" class="den-btn" data-dec-den="2">分母 2</button>
+        <button type="button" class="den-btn active" data-dec-den="4">分母 4</button>
+        <button type="button" class="den-btn" data-dec-den="5">分母 5</button>
+        <button type="button" class="den-btn" data-dec-den="10">分母 10</button>
+        <button type="button" class="den-btn" data-dec-den="20">分母 20</button>
+        <button type="button" class="den-btn" data-dec-den="25">分母 25</button>
+        <button type="button" class="den-btn" data-dec-den="50">分母 50</button>
+        <button type="button" class="den-btn" data-dec-den="100">分母 100</button>
+      </div>
+
+      <div class="ctrl-panel" style="margin-bottom:12px;">
+        <div class="ctrl-row">
+          <span>調整分子（可拉超過 1 變帶分數喔！）</span>
+          <input type="range" id="decNumSlider" min="1" max="8" value="3" aria-label="變身機分子" />
+          <div class="stepper">
+            <button type="button" class="step-btn" id="decNumMinus">−</button>
+            <span class="val-pill" id="decNumDisp">3</span>
+            <button type="button" class="step-btn" id="decNumPlus">+</button>
+          </div>
+        </div>
+        <div class="magic-actions">
+          <button type="button" class="action-pill" id="alarm07Btn">⚠️ 0.7 vs 0.07 防粗心警報器</button>
+          <button type="button" class="action-pill" data-preset-dec="5,4">🌟 看帶分數：5/4 ＝ 1又1/4 ＝ 1.25</button>
+          <button type="button" class="action-pill" data-preset-dec="3,5">🧋 試試 3/5 ＝ 0.6</button>
+        </div>
+      </div>
+
+      <div class="transform-chain" id="transformChain"></div>
+
+      <!-- 0.7 vs 0.07 Alarm Panel -->
+      <div class="trap-box" id="alarm07Box" style="display:none;margin-top:0;margin-bottom:12px;">
+        <div class="trap-head">
+          <strong>🚨 期末考頭號扣分怪獸：7/10 ＝ 0.7，但是 7/100 ＝ 0.07（不是 0.7！）</strong>
+          <button type="button" class="action-pill" id="closeAlarm07Btn">知道了，收起來 ✓</button>
+        </div>
+        <svg id="alarm07Svg" viewBox="0 0 760 190" role="img" aria-label="0.7與0.07百格板對比圖" style="width:100%;max-width:680px;display:block;margin:10px auto 6px;"></svg>
+        <p style="margin:0;font-size:0.88rem;text-align:center;">
+          看百格板超清楚：<span class="frac"><span class="n">7</span><span class="d">10</span></span> 是 <strong>7 整條＝70 小格（0.7）</strong>；<span class="frac"><span class="n">7</span><span class="d">100</span></span> 只有 <strong>7 小格（0.07）</strong>，差了整整 10 倍！分母 100 一定要有<strong>兩位小數</strong>，少一位就要補 0！
+        </p>
+      </div>
+
+      <div class="lab-stage">
+        <svg id="labBSvg" viewBox="0 0 820 280" role="img" aria-label="百格板與分數小數數線互動圖"></svg>
+      </div>
+
+      <details class="deep-dive">
+        <summary>📖 還有一點點不懂？點我展開白話小教室：分數變小數＆小數變分數完整步驟</summary>
+        <div class="deep-body">
+          <h4>1. 分數 → 小數：想辦法把分母變成 10 或 100！</h4>
+          <p>小數點後面第 1 位是「十分位（<span class="frac"><span class="n">1</span><span class="d">10</span></span>）」，第 2 位是「百分位（<span class="frac"><span class="n">1</span><span class="d">100</span></span>）」。所以只要用<strong>等值分數</strong>把分母湊成 10 或 100，答案就直接出來了：</p>
+          <ul>
+            <li>好朋友 <strong>2 × 5 ＝ 10</strong>：例 <span class="frac"><span class="n">1</span><span class="d">2</span></span> ＝ <span class="frac"><span class="n">5</span><span class="d">10</span></span> ＝ <strong>0.5</strong>；<span class="frac"><span class="n">3</span><span class="d">5</span></span> ＝ <span class="frac"><span class="n">6</span><span class="d">10</span></span> ＝ <strong>0.6</strong>。</li>
+            <li>好朋友 <strong>4 × 25 ＝ 100</strong>：例 <span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">25</span><span class="d">100</span></span> ＝ <strong>0.25</strong>；<span class="frac"><span class="n">3</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">75</span><span class="d">100</span></span> ＝ <strong>0.75</strong>。</li>
+            <li>遇到帶分數（如 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>）：整數 <strong>1</strong> 放著不動，把後面的 <span class="frac"><span class="n">1</span><span class="d">4</span></span> 變成 0.25，合起來就是 <strong>1.25</strong>！</li>
+          </ul>
+          <h4>2. 小數 → 分數：看小數點後面有幾位！</h4>
+          <ul>
+            <li>小數點後 <strong>1 位</strong> → 分母寫 <strong>10</strong>（例：0.3 ＝ <span class="frac"><span class="n">3</span><span class="d">10</span></span>，2.4 ＝ 2<span class="frac"><span class="n">4</span><span class="d">10</span></span>）。</li>
+            <li>小數點後 <strong>2 位</strong> → 分母寫 <strong>100</strong>（例：0.09 ＝ <span class="frac"><span class="n">9</span><span class="d">100</span></span>，1.25 ＝ 1<span class="frac"><span class="n">25</span><span class="d">100</span></span> ＝ 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>）。</li>
+          </ul>
+          <h4>3. 數線怎麼看？</h4>
+          <p>先數 <strong>0 到 1 之間平分成幾格</strong>：分成 4 格，每 1 小格就是 <span class="frac"><span class="n">1</span><span class="d">4</span></span>（也就是 0.25）。往右走 5 格就是 <span class="frac"><span class="n">5</span><span class="d">4</span></span>，它跟 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>、1.25 全部住在<strong>數線上的同一個點</strong>！</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Memory Zone (Must Remember vs No Need to Memorize) -->
+    <section class="section" id="memZone" data-level="must">
+      <div class="sec-head">
+        <h2>🧠 考前 1 分鐘必背口訣 vs 不用死背區</h2>
+        <span class="badge badge-must">🔥 段考必考</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="mem-toolbar">
+            <span style="font-weight:900;color:var(--mem);">只要記這 4 句魔法口訣（點膠囊自測！）</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="mem-btn" id="maskAllBtn">🙈 全部遮起來自測</button>
+              <button type="button" class="mem-btn secondary" id="revealAllBtn">👁️ 全部揭曉</button>
+            </div>
+          </div>
+          <div class="mem-list">
+            <div class="mem-row">
+              <div class="mem-slogan">1️⃣ 等值分數：分子分母 <span class="cloze">同乘同除</span>，總量不變只是切細或合併！</div>
+              <div class="mem-how">💭 聯想：切蛋糕公平不偏心，千萬不能上下同加同減。</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">2️⃣ 比大小：分母不同先 <span class="cloze">變一樣</span>；分子一樣看分母，<span class="cloze">切越少塊越大</span>！</div>
+              <div class="mem-how">💭 聯想：3 個人分蛋糕一定比 8 個人分到的那塊大！</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">3️⃣ 分數變小數：找好朋友——<span class="cloze">2 配 5 湊 10</span>，<span class="cloze">4 配 25 湊 100</span>！</div>
+              <div class="mem-how">💭 聯想：20 配 5、50 配 2 也都是湊 100 的好朋友！</div>
+            </div>
+            <div class="mem-row">
+              <div class="mem-slogan">4️⃣ 防粗心補零：分母 10 是 <span class="cloze">一位小數</span>，分母 100 是 <span class="cloze">二位小數</span>，少一位要 <span class="cloze">補 0</span>！</div>
+              <div class="mem-how">💭 例子：7/10 ＝ 0.7，但 7/100 ＝ 0.07！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nomem-card">
+          <h3>😌 這些不用死背！（幫大腦省空間）</h3>
+          <ul>
+            <li><strong>不用硬背整張「分數小數對照表」</strong>：只要會「2 配 5、4 配 25」，3 秒自己推出 1/4=0.25、3/4=0.75、4/5=0.8！</li>
+            <li><strong>不用死背「假分數變帶分數口訣」</strong>：看分母是幾，就是「幾塊湊成 1 個完整蛋糕」，拿除法看能湊幾個完整蛋糕、剩幾塊就好。</li>
+            <li><strong>不用現在就背五年級「最大公因數／最小公倍數」</strong>：小四的異分母比大小都是簡單倍數或能跟 1/2 比較，先用畫圖跟等值分數穩穩理解最重要！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skip / Out of Scope for Grade 4B -->
+    <section class="section" id="skipZone" data-level="skip">
+      <div class="sec-head">
+        <h2>🚫 安心避雷區：這些四下段考不會考（五年級才學！）</h2>
+        <span class="badge badge-skip">🚫 段考不會考</span>
+      </div>
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>❌ 複雜異分母加減法</h3>
+          <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">3</span><span class="d">7</span></span> 這種要找最小公倍數通分再加減的題目，是<strong>五年級上學期</strong>才會教的。</p>
+          <div class="skip-note">✅ 四下真正會考：同分母加減，以及用等值分數做「簡單異分母比大小」。</div>
+        </div>
+        <div class="skip-card">
+          <h3>❌ 分數 × 分數、除以分數</h3>
+          <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">4</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>的進度，現在先不用怕！</p>
+          <div class="skip-note">✅ 四下真正會考：分數的整數倍（例如 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ 2<span class="frac"><span class="n">1</span><span class="d">4</span></span>）。</div>
+        </div>
+        <div class="skip-card">
+          <h3>❌ 除不盡的循環小數</h3>
+          <p>例如把 <span class="frac"><span class="n">1</span><span class="d">3</span></span> 或 <span class="frac"><span class="n">2</span><span class="d">7</span></span> 換成 0.3333… 這種無窮小數，國小四年級不會考。</p>
+          <div class="skip-note">✅ 四下真正會考：分母能湊成 10 或 100 的（2, 4, 5, 10, 20, 25, 50, 100）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Final Exam Quiz (6 Single + 1 Story Set x 2) -->
+    <section class="section" id="stage4" data-level="imp">
+      <div class="sec-head">
+        <h2>4. 期末小測驗闖關：6 題精選 ＋ 甜點派對素養題組 <span class="time-tag">5 分鐘</span></h2>
+        <span class="badge badge-imp">⭐ 素養加分</span>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="story-box">
+        <h3>🍓 期末素養挑戰題組：四年三班的園遊會甜點攤（第 7～8 題）</h3>
+        <p style="margin:0 0 8px;font-size:0.9rem;">
+          園遊會開張了！小美負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
+        </p>
+        <table class="story-table" aria-label="甜點攤賣出數量表">
+          <thead>
+            <tr>
+              <th>口味</th>
+              <th>🍓 草莓塔</th>
+              <th>🫐 藍莓塔</th>
+              <th>🍋 檸檬塔</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>賣出盒數</strong></td>
+              <td><span class="frac"><span class="n">3</span><span class="d">4</span></span> 盒</td>
+              <td><strong>0.8</strong> 盒</td>
+              <td><span class="frac"><span class="n">7</span><span class="d">10</span></span> 盒</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="storyQuizContainer"></div>
+
+      <div class="score-bar">
+        <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
+        <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+      </div>
+    </section>
+
+    <div class="save-footer">
+      <span>💾 你的冒險進度、深淺色主題、互動設定與測驗分數都會自動存在這台裝置裡。</span>
+      <button type="button" class="clear-save-btn" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
+    </div>
+  </main>
+
+  <!-- Floating Ask Gemini Button & Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師提問區">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 國小數學老師</span>
+        <span class="ask-head-sub">自動帶入你的單元與互動數字・免 API Key</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前魔法台數字</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的題目</label>
+      </div>
+      <div class="ask-quick">
+        <button type="button" class="ask-quick-btn" data-quick="為什麼 1/2 和 2/4 一樣大？可以用別的生活例子講給我聽嗎？">🍰 換個例子講等值分數</button>
+        <button type="button" class="ask-quick-btn" data-quick="我常常搞混 7/10 和 7/100 變小數，有什麼好方法才不會粗心？">⚠️ 0.7 跟 0.07 防粗心</button>
+        <button type="button" class="ask-quick-btn" data-quick="一盒有 12 顆糖果，3/4 盒是幾顆？可以一步步帶我算嗎？">🍬 一盒的幾分之幾</button>
+        <button type="button" class="ask-quick-btn" data-quick="可以再出 2 題小四下分數期末考常考題讓我練習嗎？">📝 再出 2 題小練習</button>
+      </div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一題或哪個觀念卡住了？打在這裡，老師用最簡單的話講給你聽～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+      <div class="ask-history" id="askHistoryWrap" style="display:none;">
+        <div class="ask-hist-title">
+          <span>最近提問紀錄</span>
+          <button type="button" class="ask-hist-re" id="askClearHistBtn">清除</button>
+        </div>
+        <div id="askHistoryList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'el_prefs_v1';
+      const UNIT_KEY = 'el_unit_math_fractions_v1';
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+        } catch (e) {
+          return Object.assign({}, fallback);
+        }
+      }
+      function saveJSON(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      const prefs = loadJSON(PREFS_KEY, {
+        theme: document.documentElement.getAttribute('data-theme') || 'light',
+        examFilter: 'all',
+        viewMode: '2d'
+      });
+
+      const defaultUnit = {
+        stages: [false, false, false, false],
+        stagesDone: 0,
+        stagesTotal: 4,
+        deepOpen: false,
+        masked: false,
+        numA: 1,
+        denA: 2,
+        mulA: 1,
+        numB: 2,
+        denB: 4,
+        alignDen: false,
+        dessertKind: 'cake',
+        decNum: 3,
+        decDen: 4,
+        quizPicks: {},
+        quizAnswered: 0,
+        quizScore: 0,
+        quizTotal: 8,
+        askHistory: []
+      };
+      let state = loadJSON(UNIT_KEY, defaultUnit);
+      if (!Array.isArray(state.stages) || state.stages.length !== 4) state.stages = [false, false, false, false];
+      if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+      if (!Array.isArray(state.askHistory)) state.askHistory = [];
+
+      function persistUnit() {
+        state.stagesDone = state.stages.filter(Boolean).length;
+        state.stagesTotal = 4;
+        saveJSON(UNIT_KEY, state);
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(a); b = Math.abs(b);
+        while (b) { const t = a % b; a = b; b = t; }
+        return a || 1;
+      }
+      function lcm(a, b) {
+        return Math.abs(a * b) / gcd(a, b);
+      }
+      function fracHtml(n, d) {
+        return `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+      }
+      function mixedHtml(n, d) {
+        if (n < d) return fracHtml(n, d);
+        const w = Math.floor(n / d);
+        const r = n % d;
+        if (r === 0) return `<strong>${w}</strong>`;
+        return `<span class="mixed"><span class="w">${w}</span>${fracHtml(r, d)}</span>`;
+      }
+      function mixedTag(n, d, sep) {
+        if (n < d) return '';
+        const w = Math.floor(n / d);
+        const r = n % d;
+        const inner = r === 0 ? `${w}` : `${w}又${r}/${d}`;
+        return sep === '=' ? ` = ${inner}` : ` (${inner})`;
+      }
+      function fracText(n, d) {
+        if (n >= d && n % d === 0) return `${n}/${d}（${n / d}）`;
+        if (n >= d) return `${n}/${d}（${Math.floor(n / d)}又${n % d}/${d}）`;
+        return `${n}/${d}`;
+      }
+
+      // 1. Theme Sync
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+        if (persist) {
+          prefs.theme = t;
+          saveJSON(PREFS_KEY, prefs);
+        }
+        renderLabA();
+        renderLabB();
+        if (alarm07Open) renderAlarm07Svg();
+      }
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+
+      // 2. Exam Filter & Expand-All Deep Dives
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sections = document.querySelectorAll('section.section[data-level]');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+
+      function getVisibleDetails() {
+        const list = [];
+        sections.forEach(sec => {
+          if (!sec.classList.contains('hidden-by-filter')) {
+            sec.querySelectorAll('details.deep-dive').forEach(d => list.push(d));
+          }
+        });
+        return list;
+      }
+
+      function syncExpandBtn() {
+        const list = getVisibleDetails();
+        if (list.length === 0) {
+          expandAllBtn.disabled = true;
+          expandAllBtn.classList.remove('expanded');
+          expandAllBtn.textContent = '📖 全部展開詳解';
+          return;
+        }
+        expandAllBtn.disabled = false;
+        const allOpen = list.every(d => d.open);
+        expandAllBtn.classList.toggle('expanded', allOpen);
+        expandAllBtn.textContent = allOpen ? '⚡ 全部收合精簡' : '📖 全部展開詳解';
+      }
+
+      function applyFilter(f, persist) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+        sections.forEach(sec => {
+          const lv = sec.dataset.level;
+          let show = true;
+          if (f === 'must') show = lv === 'must';
+          else if (f === 'core') show = lv === 'must' || lv === 'imp';
+          else if (f === 'skip') show = lv === 'skip';
+          sec.classList.toggle('hidden-by-filter', !show);
+        });
+        if (persist) {
+          prefs.examFilter = f;
+          saveJSON(PREFS_KEY, prefs);
+        }
+        syncExpandBtn();
+      }
+      filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter, true)));
+
+      expandAllBtn.addEventListener('click', () => {
+        const list = getVisibleDetails();
+        const shouldOpen = !list.every(d => d.open);
+        list.forEach(d => { d.open = shouldOpen; });
+        state.deepOpen = shouldOpen;
+        persistUnit();
+        syncExpandBtn();
+      });
+      document.querySelectorAll('details.deep-dive').forEach(d => {
+        if (state.deepOpen) d.open = true;
+        d.addEventListener('toggle', syncExpandBtn);
+      });
+
+      // 3. Roadmap Progress Checkboxes
+      const stageChecks = document.querySelectorAll('.stage-check');
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+
+      function updateProgressUI() {
+        let done = 0;
+        stageChecks.forEach((chk, idx) => {
+          const checked = Boolean(state.stages[idx]);
+          chk.checked = checked;
+          if (checked) done++;
+          const card = document.getElementById('roadItem' + (idx + 1));
+          if (card) card.classList.toggle('done', checked);
+        });
+        const pct = Math.round((done / 4) * 100);
+        progressFill.style.width = pct + '%';
+        progressText.textContent = done === 4 ? '🎉 4 / 4 全部破關！' : `${done} / 4 完成`;
+      }
+      stageChecks.forEach((chk, idx) => {
+        chk.addEventListener('change', () => {
+          state.stages[idx] = chk.checked;
+          persistUnit();
+          updateProgressUI();
+        });
+      });
+
+      // 4. Lab A: Equivalent Fractions & Unlike-Denominator Comparison
+      const viewBtns = document.querySelectorAll('.seg-toggle button[data-view]');
+      const alignDenBtn = document.getElementById('alignDenBtn');
+      const dessertKindBtn = document.getElementById('dessertKindBtn');
+      const numASlider = document.getElementById('numASlider');
+      const denASlider = document.getElementById('denASlider');
+      const numBSlider = document.getElementById('numBSlider');
+      const denBSlider = document.getElementById('denBSlider');
+      const mulBtns = document.querySelectorAll('[data-mul]');
+      const labASvg = document.getElementById('labASvg');
+
+      function isDark() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      function setViewMode(mode, persist) {
+        if (!['2d', 'dessert', 'line'].includes(mode)) mode = '2d';
+        prefs.viewMode = mode;
+        viewBtns.forEach(b => b.classList.toggle('active', b.dataset.view === mode));
+        if (persist) saveJSON(PREFS_KEY, prefs);
+        renderLabA();
+      }
+      viewBtns.forEach(b => b.addEventListener('click', () => setViewMode(b.dataset.view, true)));
+
+      function clampLabA() {
+        state.denA = Math.max(2, Math.min(12, Number(state.denA) || 2));
+        state.denB = Math.max(2, Math.min(12, Number(state.denB) || 4));
+        const maxNA = Math.min(16, state.denA * 2);
+        const maxNB = Math.min(16, state.denB * 2);
+        numASlider.max = String(maxNA);
+        numBSlider.max = String(maxNB);
+        state.numA = Math.max(1, Math.min(maxNA, Number(state.numA) || 1));
+        state.numB = Math.max(1, Math.min(maxNB, Number(state.numB) || 1));
+        state.mulA = [1, 2, 3].includes(Number(state.mulA)) ? Number(state.mulA) : 1;
+      }
+
+      function renderLabA() {
+        clampLabA();
+        numASlider.value = String(state.numA);
+        denASlider.value = String(state.denA);
+        numBSlider.value = String(state.numB);
+        denBSlider.value = String(state.denB);
+        document.getElementById('numADisp').textContent = state.numA;
+        document.getElementById('denADisp').textContent = state.denA;
+        document.getElementById('numBDisp').textContent = state.numB;
+        document.getElementById('denBDisp').textContent = state.denB;
+
+        const effNumA = state.numA * state.mulA;
+        const effDenA = state.denA * state.mulA;
+        document.getElementById('labelAVal').innerHTML =
+          state.mulA > 1
+            ? `${fracHtml(state.numA, state.denA)} ＝ ${fracHtml(effNumA, effDenA)}`
+            : (state.numA > state.denA ? `${fracHtml(state.numA, state.denA)} ＝ ${mixedHtml(state.numA, state.denA)}` : fracHtml(state.numA, state.denA));
+        document.getElementById('labelBVal').innerHTML =
+          state.numB > state.denB
+            ? `${fracHtml(state.numB, state.denB)} ＝ ${mixedHtml(state.numB, state.denB)}`
+            : fracHtml(state.numB, state.denB);
+
+        mulBtns.forEach(b => b.classList.toggle('active-on', Number(b.dataset.mul) === state.mulA));
+        alignDenBtn.classList.toggle('active-on', Boolean(state.alignDen));
+
+        // Comparison logic
+        const valA = state.numA / state.denA;
+        const valB = state.numB / state.denB;
+        const commonD = lcm(state.denA, state.denB);
+        const eqA = state.numA * (commonD / state.denA);
+        const eqB = state.numB * (commonD / state.denB);
+        let sign = '＝', cls = 'eq', msg = '🎉 太棒了！這是「等值分數」，兩邊一模一樣大！';
+        if (eqA > eqB) {
+          sign = '＞'; cls = '';
+          msg = `💗 小美比較多！轉成同分母 ${commonD} 後，小美 ${eqA} 塊 ＞ 小晴 ${eqB} 塊（多 ${eqA - eqB}/${commonD}）`;
+        } else if (eqA < eqB) {
+          sign = '＜'; cls = '';
+          msg = `💜 小晴比較多！轉成同分母 ${commonD} 後，小美 ${eqA} 塊 ＜ 小晴 ${eqB} 塊（小晴多 ${eqB - eqA}/${commonD}）`;
+        }
+
+        const extraA = state.alignDen && commonD !== state.denA ? ` <small style="color:var(--muted);">(＝${eqA}/${commonD})</small>` : '';
+        const extraB = state.alignDen && commonD !== state.denB ? ` <small style="color:var(--muted);">(＝${eqB}/${commonD})</small>` : '';
+        document.getElementById('compareBig').innerHTML =
+          `<span style="color:var(--pink-a);">小美 ${fracHtml(effNumA, effDenA)}${extraA}</span>` +
+          `<span class="cmp-sign ${cls}">${sign}</span>` +
+          `<span style="color:var(--purple-b);">小晴 ${fracHtml(state.numB, state.denB)}${extraB}</span>`;
+        document.getElementById('compareSub').textContent = msg;
+
+        // 12-macaron box helper text if denominators divide 12
+        const hintEl = document.getElementById('boxHintText');
+        if (12 % state.denA === 0 && 12 % state.denB === 0 && state.numA <= state.denA && state.numB <= state.denB) {
+          const mA = (12 / state.denA) * state.numA;
+          const mB = (12 / state.denB) * state.numB;
+          hintEl.textContent = `🍬 若換成「1 盒 12 顆馬卡龍」：小美 ${mA} 顆 vs 小晴 ${mB} 顆！`;
+        } else {
+          hintEl.textContent = `💡 提示：把分母調成 2、3、4、6、12，就能剛好排進 12 顆馬卡龍禮盒喔！`;
+        }
+
+        const dark = isDark();
+        const ink = dark ? '#f5f3ff' : '#231942';
+        const muted = dark ? '#c4b5fd' : '#5e548e';
+        const emptyFill = dark ? '#241b40' : '#f8f0fb';
+        const gridStroke = dark ? '#4c3a7a' : '#d8b4fe';
+        const pinkFill = dark ? '#f472b6' : '#ec4899';
+        const pinkLight = dark ? '#50183a' : '#fce7f3';
+        const purpFill = dark ? '#a78bfa' : '#8b5cf6';
+        const purpLight = dark ? '#2e1e59' : '#ede9fe';
+
+        const mode = prefs.viewMode || '2d';
+        let svg = '';
+
+        if (mode === '2d') {
+          dessertKindBtn.style.display = 'none';
+          const maxWhole = Math.max(1, Math.ceil(Math.max(valA, valB)));
+          const totalW = 630;
+          const unitW = totalW / maxWhole;
+          const x0 = 135;
+
+          const drawBar = (y, label, n, d, mul, fillCol, lightCol, eqN, showCommon) => {
+            const dispN = n * mul;
+            const dispD = d * mul;
+            let s = `<text x="16" y="${y + 28}" font-size="15" font-weight="900" fill="${fillCol}">${label}</text>`;
+            s += `<text x="16" y="${y + 50}" font-size="13" font-weight="800" fill="${muted}">${dispN}/${dispD}${mixedTag(n, d)}</text>`;
+            // Whole background frames
+            for (let w = 0; w < maxWhole; w++) {
+              const bx = x0 + w * unitW;
+              s += `<rect x="${bx}" y="${y}" width="${unitW}" height="58" rx="8" fill="${emptyFill}" stroke="${gridStroke}" stroke-width="2" />`;
+            }
+            // Filled proportion
+            const fillW = Math.min(totalW, (n / d) * unitW);
+            s += `<rect x="${x0}" y="${y}" width="${fillW}" height="58" rx="8" fill="${fillCol}" opacity="0.86" />`;
+            // Original division lines
+            for (let w = 0; w < maxWhole; w++) {
+              const bx = x0 + w * unitW;
+              for (let k = 1; k < d; k++) {
+                const lx = bx + (k / d) * unitW;
+                s += `<line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + 58}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="2.2" />`;
+              }
+              // Fine cut lines from magic multiplier
+              if (mul > 1) {
+                for (let k = 1; k < dispD; k++) {
+                  if (k % mul === 0) continue;
+                  const lx = bx + (k / dispD) * unitW;
+                  s += `<line x1="${lx}" y1="${y + 2}" x2="${lx}" y2="${y + 56}" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3" />`;
+                }
+              }
+              // Common denominator overlay
+              if (showCommon && commonD <= 36) {
+                for (let k = 1; k < commonD; k++) {
+                  const lx = bx + (k / commonD) * unitW;
+                  s += `<line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + 58}" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 3" />`;
+                }
+              }
+              // Outer crisp border per whole
+              s += `<rect x="${bx}" y="${y}" width="${unitW}" height="58" rx="8" fill="none" stroke="${ink}" stroke-width="2" opacity="0.45" />`;
+            }
+            // Right readout badge
+            if (showCommon) {
+              s += `<text x="${x0 + totalW + 10}" y="${y + 35}" font-size="13" font-weight="900" fill="#10b981">＝${eqN}/${commonD}</text>`;
+            }
+            return s;
+          };
+
+          svg += drawBar(30, '💗 小美', state.numA, state.denA, state.mulA, pinkFill, pinkLight, eqA, state.alignDen);
+          svg += drawBar(132, '💜 小晴', state.numB, state.denB, 1, purpFill, purpLight, eqB, state.alignDen);
+
+          // Whole markers at bottom
+          for (let w = 0; w <= maxWhole; w++) {
+            const tx = x0 + w * unitW;
+            svg += `<line x1="${tx}" y1="204" x2="${tx}" y2="218" stroke="${muted}" stroke-width="2" />`;
+            svg += `<text x="${tx}" y="236" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">${w} 個完整</text>`;
+          }
+          // Vertical guide line at end of A
+          const endAX = x0 + Math.min(totalW, valA * unitW);
+          svg += `<line x1="${endAX}" y1="22" x2="${endAX}" y2="200" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4" opacity="0.7" />`;
+          svg += `<text x="410" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="${muted}">👆 虛線幫你垂直對齊比較長度！${state.mulA > 1 ? '黃色虛線＝把小美的每一塊再細切 ' + state.mulA + ' 等分（總長度完全沒變！）' : ''}</text>`;
+
+        } else if (mode === 'dessert') {
+          const canMacaron = (12 % state.denA === 0 && 12 % state.denB === 0 && state.numA <= state.denA && state.numB <= state.denB);
+          // Show cake when magic fine-cutting (mulA > 1) or when dessertKind is 'cake'
+          const useMacaron = canMacaron && state.dessertKind === 'macaron' && state.mulA === 1;
+          if (canMacaron) {
+            dessertKindBtn.style.display = '';
+            dessertKindBtn.textContent = useMacaron ? '🍰 換看草莓蛋糕切法' : '🍬 換看 12 顆馬卡龍盒';
+          } else {
+            dessertKindBtn.style.display = 'none';
+          }
+
+          if (useMacaron) {
+            const drawBox = (ox, title, n, d, fillCol, tagCol) => {
+              const count = (12 / d) * n;
+              let s = `<text x="${ox + 165}" y="28" text-anchor="middle" font-size="15.5" font-weight="900" fill="${tagCol}">${title}：${n}/${d} 盒（共 ${count} 顆馬卡龍）</text>`;
+              s += `<rect x="${ox}" y="42" width="330" height="186" rx="18" fill="${emptyFill}" stroke="${tagCol}" stroke-width="2.5" />`;
+              const cols = 4, rows = 3;
+              const macColors = ['#f472b6', '#fb7185', '#a78bfa', '#34d399'];
+              for (let idx = 0; idx < 12; idx++) {
+                const c = idx % cols;
+                const r = Math.floor(idx / cols);
+                const cx = ox + 48 + c * 78;
+                const cy = 76 + r * 58;
+                const active = idx < count;
+                if (active) {
+                  const mc = macColors[c % macColors.length];
+                  s += `<ellipse cx="${cx}" cy="${cy + 6}" rx="24" ry="12" fill="${mc}" opacity="0.85" />`;
+                  s += `<rect x="${cx - 23}" y="${cy - 2}" width="46" height="8" rx="4" fill="#fff7ed" />`;
+                  s += `<ellipse cx="${cx}" cy="${cy - 6}" rx="24" ry="12" fill="${mc}" />`;
+                  s += `<ellipse cx="${cx - 7}" cy="${cy - 9}" rx="7" ry="3" fill="#ffffff" opacity="0.45" />`;
+                } else {
+                  s += `<ellipse cx="${cx}" cy="${cy}" rx="22" ry="14" fill="none" stroke="${gridStroke}" stroke-width="2" stroke-dasharray="4 3" />`;
+                }
+              }
+              return s;
+            };
+            svg += drawBox(48, '💗 小美', state.numA, state.denA, pinkFill, pinkFill);
+            svg += drawBox(442, '💜 小晴', state.numB, state.denB, purpFill, purpFill);
+            svg += `<text x="410" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">🍬 一盒固定 12 顆馬卡龍！數數看誰盒裡的馬卡龍比較多～（點上方按鈕可換草莓蛋糕）</text>`;
+          } else {
+            // Cute strawberry shortcake circle pies (supports up to 2 cakes per side!)
+            const drawCakeSide = (cxBase, title, n, d, mul, fillCol, crustCol) => {
+              const dispD = d * mul;
+              const dispN = n * mul;
+              const cakes = Math.max(1, Math.ceil(n / d));
+              const r = cakes > 1 ? 56 : 78;
+              let s = `<text x="${cxBase}" y="28" text-anchor="middle" font-size="15.5" font-weight="900" fill="${fillCol}">${title}：${dispN}/${dispD} 個草莓蛋糕${mixedTag(n, d)}</text>`;
+              for (let c = 0; c < cakes; c++) {
+                const cx = cakes === 1 ? cxBase : (cxBase + (c === 0 ? -74 : 74));
+                const cy = 135;
+                // Plate
+                s += `<circle cx="${cx}" cy="${cy}" r="${r + 10}" fill="${emptyFill}" stroke="${gridStroke}" stroke-width="2" />`;
+                // Cake base (empty)
+                s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${dark ? '#2b2242' : '#fff5f7'}" stroke="${crustCol}" stroke-width="2.5" />`;
+                const slicesFilled = Math.max(0, Math.min(dispD, dispN - c * dispD));
+                for (let k = 0; k < dispD; k++) {
+                  const a1 = -Math.PI / 2 + (k / dispD) * Math.PI * 2;
+                  const a2 = -Math.PI / 2 + ((k + 1) / dispD) * Math.PI * 2;
+                  const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+                  const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+                  const large = (a2 - a1) > Math.PI ? 1 : 0;
+                  if (k < slicesFilled) {
+                    s += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${fillCol}" opacity="0.86" />`;
+                    // Cute strawberry dot on slice
+                    const mid = (a1 + a2) / 2;
+                    const sx = cx + r * 0.62 * Math.cos(mid);
+                    const sy = cy + r * 0.62 * Math.sin(mid);
+                    if (dispD <= 16) {
+                      s += `<circle cx="${sx}" cy="${sy}" r="${cakes > 1 ? 4.5 : 6}" fill="#e11d48" />`;
+                      s += `<circle cx="${sx - 1.5}" cy="${sy - 1.5}" r="1.5" fill="#fecdd3" />`;
+                    }
+                  }
+                  const isOrigCut = (k % mul === 0);
+                  s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${isOrigCut ? (dark ? '#141124' : '#ffffff') : '#fde047'}" stroke-width="${isOrigCut ? 2.2 : 1.5}" ${isOrigCut ? '' : 'stroke-dasharray="4 3"'} />`;
+                }
+                s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${crustCol}" stroke-width="2.5" />`;
+              }
+              return s;
+            };
+            svg += drawCakeSide(210, '💗 小美', state.numA, state.denA, state.mulA, pinkFill, '#be185d');
+            svg += drawCakeSide(610, '💜 小晴', state.numB, state.denB, 1, purpFill, '#6d28d9');
+            svg += `<text x="410" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">🍰 兩邊原本的蛋糕尺寸一樣大！試試按「魔法細切 ×2」看草莓蛋糕有沒有變多～</text>`;
+          }
+
+        } else {
+          dessertKindBtn.style.display = 'none';
+          // Number Line Mode (0 -> 2 aligned dual rail)
+          const maxWhole = Math.max(1, Math.ceil(Math.max(valA, valB)));
+          const x0 = 90, xEnd = 755, span = xEnd - x0;
+          const toX = (v) => x0 + (v / maxWhole) * span;
+
+          const drawRail = (y, label, n, d, mul, col) => {
+            const dispD = d * mul;
+            const dispN = n * mul;
+            let s = `<text x="16" y="${y + 5}" font-size="14.5" font-weight="900" fill="${col}">${label}</text>`;
+            s += `<line x1="${x0}" y1="${y}" x2="${xEnd}" y2="${y}" stroke="${gridStroke}" stroke-width="4" stroke-linecap="round" />`;
+            const px = toX(n / d);
+            s += `<line x1="${x0}" y1="${y}" x2="${px}" y2="${y}" stroke="${col}" stroke-width="6" stroke-linecap="round" />`;
+            // Optional common denominator ticks
+            if (state.alignDen && commonD <= 24) {
+              const cTicks = commonD * maxWhole;
+              for (let t = 0; t <= cTicks; t++) {
+                const tx = x0 + (t / cTicks) * span;
+                s += `<line x1="${tx}" y1="${y - 10}" x2="${tx}" y2="${y + 10}" stroke="#10b981" stroke-width="1.4" opacity="0.65" />`;
+              }
+            }
+            // Ticks
+            const totalTicks = dispD * maxWhole;
+            for (let t = 0; t <= totalTicks; t++) {
+              const tx = x0 + (t / totalTicks) * span;
+              const isWhole = (t % dispD === 0);
+              const h = isWhole ? 14 : 7;
+              s += `<line x1="${tx}" y1="${y - h}" x2="${tx}" y2="${y + h}" stroke="${isWhole ? ink : muted}" stroke-width="${isWhole ? 2.5 : 1.4}" />`;
+              if (isWhole) {
+                s += `<text x="${tx}" y="${y + 30}" text-anchor="middle" font-size="13.5" font-weight="900" fill="${ink}">${t / dispD}</text>`;
+              }
+            }
+            // Marker dot & clamped pill
+            s += `<circle cx="${px}" cy="${y}" r="9" fill="${col}" stroke="#ffffff" stroke-width="3" />`;
+            const pillTxt = `${dispN}/${dispD}${mixedTag(n, d)}`;
+            const pillW = pillTxt.length > 7 ? 112 : 84;
+            const pillCx = Math.max(x0 + pillW / 2 - 12, Math.min(812 - pillW / 2, px));
+            s += `<rect x="${pillCx - pillW / 2}" y="${y - 42}" width="${pillW}" height="24" rx="12" fill="${col}" />`;
+            s += `<text x="${pillCx}" y="${y - 26}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">${pillTxt}</text>`;
+            return s;
+          };
+
+          svg += drawRail(84, '💗 小美', state.numA, state.denA, state.mulA, pinkFill);
+          svg += drawRail(186, '💜 小晴', state.numB, state.denB, 1, purpFill);
+          // Connecting vertical comparison guide
+          const xA = toX(valA), xB = toX(valB);
+          svg += `<line x1="${xA}" y1="94" x2="${xA}" y2="176" stroke="${pinkFill}" stroke-width="2" stroke-dasharray="4 4" opacity="0.65" />`;
+          svg += `<line x1="${xB}" y1="94" x2="${xB}" y2="176" stroke="${purpFill}" stroke-width="2" stroke-dasharray="4 4" opacity="0.65" />`;
+          svg += `<text x="410" y="252" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">📏 數線小祕訣：越往「右邊」數字越大！兩顆點上下對齊就是等值分數喔！</text>`;
+        }
+
+        labASvg.innerHTML = svg;
+      }
+
+      numASlider.addEventListener('input', () => { state.numA = Number(numASlider.value); persistUnit(); renderLabA(); });
+      denASlider.addEventListener('input', () => { state.denA = Number(denASlider.value); persistUnit(); renderLabA(); });
+      numBSlider.addEventListener('input', () => { state.numB = Number(numBSlider.value); persistUnit(); renderLabA(); });
+      denBSlider.addEventListener('input', () => { state.denB = Number(denBSlider.value); persistUnit(); renderLabA(); });
+
+      document.querySelectorAll('[data-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [key, deltaStr] = btn.dataset.step.split(',');
+          state[key] = Number(state[key]) + Number(deltaStr);
+          persistUnit();
+          renderLabA();
+        });
+      });
+
+      mulBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mulA = Number(btn.dataset.mul);
+          if (state.mulA > 1) state.dessertKind = 'cake';
+          persistUnit();
+          renderLabA();
+        });
+      });
+
+      dessertKindBtn.addEventListener('click', () => {
+        const nextKind = (state.dessertKind === 'macaron' && state.mulA === 1) ? 'cake' : 'macaron';
+        state.dessertKind = nextKind;
+        if (nextKind === 'macaron') state.mulA = 1;
+        persistUnit();
+        renderLabA();
+      });
+
+      alignDenBtn.addEventListener('click', () => {
+        state.alignDen = !state.alignDen;
+        persistUnit();
+        if (state.alignDen && prefs.viewMode === 'dessert') {
+          setViewMode('2d', true);
+        } else {
+          renderLabA();
+        }
+      });
+
+      // Presets for Lab A
+      const PRESETS = {
+        cake: { numA: 1, denA: 2, mulA: 2, numB: 2, denB: 4, alignDen: false, view: 'dessert', dessertKind: 'cake' },
+        macaron: { numA: 2, denA: 3, mulA: 1, numB: 5, denB: 6, alignDen: false, view: 'dessert', dessertKind: 'macaron' },
+        sameNum: { numA: 3, denA: 5, mulA: 1, numB: 3, denB: 8, alignDen: false, view: '2d', dessertKind: 'cake' },
+        mixed: { numA: 5, denA: 4, mulA: 1, numB: 3, denB: 2, alignDen: true, view: 'line', dessertKind: 'cake' },
+        halfBench: { numA: 4, denA: 7, mulA: 1, numB: 3, denB: 8, alignDen: false, view: '2d', dessertKind: 'cake' }
+      };
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.numA = p.numA; state.denA = p.denA; state.mulA = p.mulA;
+          state.numB = p.numB; state.denB = p.denB; state.alignDen = p.alignDen;
+          state.dessertKind = p.dessertKind || 'cake';
+          persistUnit();
+          setViewMode(p.view, true);
+          if (btn.classList.contains('try-lab-btn')) {
+            document.getElementById('stage2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Trap toggle
+      const toggleTrapBtn = document.getElementById('toggleTrapBtn');
+      const trapStage = document.getElementById('trapStage');
+      toggleTrapBtn.addEventListener('click', () => {
+        const open = trapStage.classList.toggle('show');
+        toggleTrapBtn.textContent = open ? '收起陷阱實驗 ▴' : '👀 點我看真相！';
+      });
+
+      // 5. Lab B: Fraction <-> Decimal & Number Line Machine
+      const FRIENDLY_MAP = {
+        2: { target: 10, mul: 5 },
+        4: { target: 100, mul: 25 },
+        5: { target: 10, mul: 2 },
+        10: { target: 10, mul: 1 },
+        20: { target: 100, mul: 5 },
+        25: { target: 100, mul: 4 },
+        50: { target: 100, mul: 2 },
+        100: { target: 100, mul: 1 }
+      };
+      const denBtns = document.querySelectorAll('[data-dec-den]');
+      const decNumSlider = document.getElementById('decNumSlider');
+      const decNumDisp = document.getElementById('decNumDisp');
+      const transformChain = document.getElementById('transformChain');
+      const labBSvg = document.getElementById('labBSvg');
+
+      function formatDecClean(num, den) {
+        const val = num / den;
+        const info = FRIENDLY_MAP[den];
+        const digits = info && info.target === 10 ? 1 : 2;
+        return Number(val.toFixed(digits)).toString();
+      }
+
+      function renderLabB() {
+        if (!FRIENDLY_MAP[state.decDen]) state.decDen = 4;
+        const maxN = state.decDen <= 10 ? state.decDen * 2 : Math.min(state.decDen * 2, state.decDen + Math.floor(state.decDen / 2));
+        decNumSlider.max = String(maxN);
+        state.decNum = Math.max(1, Math.min(maxN, Number(state.decNum) || 1));
+        decNumSlider.value = String(state.decNum);
+        decNumDisp.textContent = state.decNum;
+        denBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.decDen) === state.decDen));
+
+        const info = FRIENDLY_MAP[state.decDen];
+        const n = state.decNum, d = state.decDen;
+        const w = Math.floor(n / d);
+        const rem = n % d;
+        const scaledN = rem * info.mul;
+        const totalScaled = n * info.mul;
+        const decStr = formatDecClean(n, d);
+
+        let chainHtml = `<span class="t-step">${fracHtml(n, d)}${n > d ? ` ＝ ${mixedHtml(n, d)}` : ''}</span>`;
+        if (info.mul > 1 && rem !== 0) {
+          chainHtml += `<span class="t-arrow">上下 ×${info.mul} 湊 ${info.target} ➔</span>`;
+          chainHtml += `<span class="t-step">${w > 0 ? `<span class="mixed"><span class="w">${w}</span>${fracHtml(scaledN, info.target)}</span>` : fracHtml(totalScaled, info.target)}</span>`;
+        } else if (rem === 0) {
+          chainHtml += `<span class="t-arrow">剛好湊成整數 ➔</span>`;
+        } else {
+          chainHtml += `<span class="t-arrow">分母已經是 ${info.target} ➔</span>`;
+        }
+        chainHtml += `<span class="t-arrow">變身小數 ➔</span>`;
+        chainHtml += `<span class="t-step result">${decStr}</span>`;
+        transformChain.innerHTML = chainHtml;
+
+        // Draw SVG: Left = 10x10 Grid (up to 2 grids if >1), Right = Number line 0..2
+        const dark = isDark();
+        const ink = dark ? '#f5f3ff' : '#231942';
+        const muted = dark ? '#c4b5fd' : '#5e548e';
+        const emptyFill = dark ? '#241b40' : '#faf5ff';
+        const strokeCol = dark ? '#4c3a7a' : '#d8b4fe';
+        const fillCol = dark ? '#f472b6' : '#ec4899';
+        const purpCol = dark ? '#a78bfa' : '#7c3aed';
+
+        const hundredths = Math.round((n / d) * 100);
+        const needTwo = hundredths > 100;
+        let svg = '';
+
+        // Helper to draw a 10x10 grid
+        const drawGrid = (gx, gy, size, filledCells, title) => {
+          const cell = size / 10;
+          let s = `<text x="${gx + size / 2}" y="${gy - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">${title}</text>`;
+          for (let col = 0; col < 10; col++) {
+            for (let row = 0; row < 10; row++) {
+              const idx = col * 10 + row; // fill column by column (each column = 0.1 = 1/10!)
+              const active = idx < filledCells;
+              s += `<rect x="${gx + col * cell}" y="${gy + row * cell}" width="${cell}" height="${cell}" fill="${active ? fillCol : emptyFill}" stroke="${strokeCol}" stroke-width="0.9" />`;
+            }
+          }
+          s += `<rect x="${gx}" y="${gy}" width="${size}" height="${size}" fill="none" stroke="${ink}" stroke-width="2" rx="4" />`;
+          return s;
+        };
+
+        if (needTwo) {
+          const remH = Math.min(100, hundredths - 100);
+          const secondLabel = remH === 100 ? '第 2 張（＋1.0 整張）' : `第 2 張（＋0.${String(remH).padStart(2, '0')}）`;
+          svg += drawGrid(26, 34, 150, 100, '第 1 張（1 整張＝1.0）');
+          svg += drawGrid(194, 34, 150, remH, secondLabel);
+        } else {
+          svg += drawGrid(86, 30, 190, hundredths, `百格板：亮了 ${hundredths} 小格 ＝ ${decStr}`);
+        }
+
+        // Right side: Number Line 0 -> 1 (or 0 -> 2 if > 1)
+        const maxNL = needTwo ? 2 : 1;
+        const lx0 = 385, lx1 = 785, lSpan = lx1 - lx0;
+        const ly = 148;
+        svg += `<text x="${(lx0 + lx1) / 2}" y="38" text-anchor="middle" font-size="14.5" font-weight="900" fill="${ink}">📏 分數＆小數住在數線上的同一個點！</text>`;
+        svg += `<line x1="${lx0}" y1="${ly}" x2="${lx1}" y2="${ly}" stroke="${strokeCol}" stroke-width="4" stroke-linecap="round" />`;
+        const curX = lx0 + ((n / d) / maxNL) * lSpan;
+        svg += `<line x1="${lx0}" y1="${ly}" x2="${curX}" y2="${ly}" stroke="${purpCol}" stroke-width="6" stroke-linecap="round" />`;
+
+        // 10-step ticks per whole (0.1 increments)
+        const totalSub = maxNL * 10;
+        for (let t = 0; t <= totalSub; t++) {
+          const tx = lx0 + (t / totalSub) * lSpan;
+          const isW = t % 10 === 0;
+          const isH = t % 5 === 0 && !isW;
+          const h = isW ? 15 : (isH ? 10 : 6);
+          svg += `<line x1="${tx}" y1="${ly - h}" x2="${tx}" y2="${ly + h}" stroke="${isW ? ink : muted}" stroke-width="${isW ? 2.5 : 1.4}" />`;
+          if (isW) {
+            svg += `<text x="${tx}" y="${ly + 32}" text-anchor="middle" font-size="14" font-weight="900" fill="${ink}">${t / 10}</text>`;
+          } else if (maxNL === 1 || isH) {
+            svg += `<text x="${tx}" y="${ly + 28}" text-anchor="middle" font-size="11" font-weight="700" fill="${muted}">${(t / 10).toFixed(1)}</text>`;
+          }
+        }
+
+        // Marker dot
+        svg += `<circle cx="${curX}" cy="${ly}" r="10" fill="${fillCol}" stroke="#ffffff" stroke-width="3" />`;
+        // Top fraction bubble (clamped so it never clips SVG right/left edge)
+        const topLabel = `${n}/${d}${mixedTag(n, d, '=')}`;
+        const topW = topLabel.length > 8 ? 116 : 86;
+        const topCx = Math.max(lx0 + topW / 2 - 10, Math.min(812 - topW / 2, curX));
+        svg += `<rect x="${topCx - topW / 2}" y="${ly - 54}" width="${topW}" height="28" rx="14" fill="${purpCol}" />`;
+        svg += `<text x="${topCx}" y="${ly - 35}" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">${topLabel}</text>`;
+        // Bottom decimal bubble (clamped)
+        const botCx = Math.max(lx0 + 36 - 10, Math.min(812 - 36, curX));
+        svg += `<rect x="${botCx - 36}" y="${ly + 42}" width="72" height="26" rx="13" fill="${fillCol}" />`;
+        svg += `<text x="${botCx}" y="${ly + 59}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ffffff">${decStr}</text>`;
+
+        svg += `<text x="410" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="${muted}">💡 每 1 整條（10 小格）就是 0.1（1/10），每 1 小格就是 0.01（1/100）！</text>`;
+        labBSvg.innerHTML = svg;
+      }
+
+      denBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.decDen = Number(btn.dataset.decDen);
+          if (state.decNum > state.decDen) state.decNum = Math.max(1, Math.floor(state.decDen / 2));
+          persistUnit();
+          renderLabB();
+        });
+      });
+      decNumSlider.addEventListener('input', () => { state.decNum = Number(decNumSlider.value); persistUnit(); renderLabB(); });
+      document.getElementById('decNumMinus').addEventListener('click', () => { state.decNum = Math.max(1, state.decNum - 1); persistUnit(); renderLabB(); });
+      document.getElementById('decNumPlus').addEventListener('click', () => { state.decNum = state.decNum + 1; persistUnit(); renderLabB(); });
+
+      document.querySelectorAll('[data-preset-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [n, d] = btn.dataset.presetDec.split(',').map(Number);
+          state.decNum = n; state.decDen = d;
+          persistUnit();
+          renderLabB();
+          if (btn.classList.contains('try-lab-btn')) {
+            document.getElementById('stage3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 0.7 vs 0.07 Alarm
+      let alarm07Open = false;
+      const alarm07Btn = document.getElementById('alarm07Btn');
+      const alarm07Box = document.getElementById('alarm07Box');
+      function renderAlarm07Svg() {
+        const dark = isDark();
+        const emptyFill = dark ? '#241b40' : '#ffffff';
+        const strokeCol = dark ? '#4c3a7a' : '#d8b4fe';
+        const drawMiniGrid = (gx, filled, fillCol, title) => {
+          const size = 140, cell = 14;
+          let s = `<text x="${gx + 70}" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="${fillCol}">${title}</text>`;
+          for (let col = 0; col < 10; col++) {
+            for (let row = 0; row < 10; row++) {
+              const idx = col * 10 + row;
+              s += `<rect x="${gx + col * cell}" y="${32 + row * cell}" width="${cell}" height="${cell}" fill="${idx < filled ? fillCol : emptyFill}" stroke="${strokeCol}" stroke-width="0.8" />`;
+            }
+          }
+          s += `<rect x="${gx}" y="32" width="${size}" height="${size}" fill="none" stroke="${fillCol}" stroke-width="2.2" rx="3" />`;
+          return s;
+        };
+        document.getElementById('alarm07Svg').innerHTML =
+          drawMiniGrid(110, 70, '#ec4899', '7/10 ＝ 0.7（70 小格）') +
+          `<text x="380" y="114" text-anchor="middle" font-size="34" font-weight="900" fill="#e11d48">≠</text>` +
+          drawMiniGrid(510, 7, '#7c3aed', '7/100 ＝ 0.07（只有 7 小格！）');
+      }
+      alarm07Btn.addEventListener('click', () => {
+        alarm07Open = !alarm07Open;
+        alarm07Box.style.display = alarm07Open ? 'block' : 'none';
+        alarm07Btn.classList.toggle('warn-on', alarm07Open);
+        if (alarm07Open) renderAlarm07Svg();
+      });
+      document.getElementById('closeAlarm07Btn').addEventListener('click', () => {
+        alarm07Open = false;
+        alarm07Box.style.display = 'none';
+        alarm07Btn.classList.remove('warn-on');
+      });
+
+      // 6. Cloze Self-Test
+      const clozes = document.querySelectorAll('.cloze');
+      function applyMasked(m, persist) {
+        state.masked = m;
+        clozes.forEach(c => c.classList.toggle('masked', m));
+        if (persist) persistUnit();
+      }
+      clozes.forEach(c => c.addEventListener('click', () => c.classList.toggle('masked')));
+      document.getElementById('maskAllBtn').addEventListener('click', () => applyMasked(true, true));
+      document.getElementById('revealAllBtn').addEventListener('click', () => applyMasked(false, true));
+
+      // 7. Quiz (6 Single + 2 Story)
+      const QUIZ = [
+        {
+          id: 'q1',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '1. 一盒馬卡龍有 12 顆，小美吃了 2/3 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
+          opts: ['吃了 6 顆（6/12 盒）', '吃了 8 顆（8/12 盒）', '吃了 9 顆（9/12 盒）', '吃了 4 顆（4/12 盒）'],
+          ans: 1,
+          exp: '口訣「上下同乘」：2/3 上下同乘 4 ＝ 8/12 盒！或是把 12 顆分成 3 份，每份 4 顆，拿 2 份就是 4 × 2 ＝ 8 顆喔！'
+        },
+        {
+          id: 'q2',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '2. 粉紅緞帶長 3/4 公尺，紫色緞帶長 5/8 公尺，哪一條緞帶比較長？',
+          opts: ['粉紅緞帶（3/4 公尺）比較長', '紫色緞帶（5/8 公尺）比較長', '兩條一樣長', '沒辦法比較'],
+          ans: 0,
+          exp: '口訣「分母不同先變一樣」：把 3/4 上下同乘 2 變成 6/8。因為 6/8 ＞ 5/8，所以粉紅緞帶比較長！'
+        },
+        {
+          id: 'q3',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '3. 【防粗心大考驗】把 7/100 公尺換成小數，是多少公尺？',
+          opts: ['0.7 公尺', '0.07 公尺', '0.007 公尺', '7.1 公尺'],
+          ans: 1,
+          exp: '口訣「分母 100 是二位小數，少一位要補 0」！7/100 只有 7 小格，所以是 0.07（0.7 是 7/10 ＝ 70/100 喔！）。'
+        },
+        {
+          id: 'q4',
+          group: 'single',
+          badge: '🔥 段考必考',
+          badgeClass: 'badge-must',
+          q: '4. 食譜寫需要 3/4 杯鮮奶，如果量杯上標的是小數刻度，應該倒到哪裡？',
+          opts: ['0.34 杯', '0.6 杯', '0.75 杯', '0.85 杯'],
+          ans: 2,
+          exp: '口訣「4 配 25 湊 100」：3/4 上下同乘 25 ＝ 75/100 ＝ 0.75 杯！千萬別直接把 3 和 4 寫成 0.34 喔！'
+        },
+        {
+          id: 'q5',
+          group: 'single',
+          badge: '⭐ 素養加分',
+          badgeClass: 'badge-imp',
+          q: '5. 在數線上，0 到 1 之間平分成 5 小格。從 0 往右數第 7 小格的位置，代表下面哪一個數？',
+          opts: ['1.2', '1.4（也就是 1又2/5）', '1.7', '0.7'],
+          ans: 1,
+          exp: '每 1 小格是 1/5（＝0.2），往右數 7 格就是 7/5 ＝ 1又2/5！把 2/5 上下同乘 2 變成 4/10 ＝ 0.4，合起來就是 1.4！'
+        },
+        {
+          id: 'q6',
+          group: 'single',
+          badge: '⭐ 素養加分',
+          badgeClass: 'badge-imp',
+          q: '6. 小美喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
+          opts: ['兩個人都喝 1/2，所以一樣多', '小美喝得比較多', '小晴喝得比較多', '一定是小晴喝完比較多'],
+          ans: 1,
+          exp: '還記得大蛋糕 vs 小蛋糕陷阱實驗嗎？兩瓶鮮奶原本的「1 整瓶」不一樣大，所以大瓶的一半當然比小瓶的一半多！'
+        },
+        {
+          id: 'q7',
+          group: 'story',
+          badge: '🌟 素養題組 (1)',
+          badgeClass: 'badge-imp',
+          q: '7. 根據上面的園遊會表格，草莓塔（3/4 盒）、藍莓塔（0.8 盒）、檸檬塔（7/10 盒），哪一種口味賣出最多？',
+          opts: ['🍓 草莓塔', '🫐 藍莓塔', '🍋 檸檬塔', '草莓塔和藍莓塔一樣多'],
+          ans: 1,
+          exp: '全部換成小數比超快：草莓塔 3/4 ＝ 0.75 盒、藍莓塔 0.8 盒（＝0.80）、檸檬塔 7/10 ＝ 0.7 盒（＝0.70）。0.80 ＞ 0.75 ＞ 0.70，所以藍莓塔賣最多！'
+        },
+        {
+          id: 'q8',
+          group: 'story',
+          badge: '🌟 素養題組 (2)',
+          badgeClass: 'badge-imp',
+          q: '8. 草莓塔 1 盒有 20 個，已經賣出 3/4 盒，請問盒裡還「剩下」幾個草莓塔？（小心看題目問什麼！）',
+          opts: ['剩下 15 個', '剩下 5 個', '剩下 4 個', '剩下 12 個'],
+          ans: 1,
+          exp: '先算賣出：20 ÷ 4 ＝ 5 個（1 份），賣出 3 份 ＝ 15 個。題目問的是「還剩下幾個」，所以 20 − 15 ＝ 5 個（或直接算剩下 1/4 盒 ＝ 5 個）！'
+        }
+      ];
+
+      function renderQuiz() {
+        const singleBox = document.getElementById('quizContainer');
+        const storyBox = document.getElementById('storyQuizContainer');
+        singleBox.innerHTML = '';
+        storyBox.innerHTML = '';
+
+        QUIZ.forEach(item => {
+          const picked = state.quizPicks[item.id];
+          const answered = typeof picked === 'number';
+          const wrap = document.createElement('div');
+          wrap.className = 'quiz-item';
+          wrap.innerHTML = `
+            <div class="quiz-q">
+              <span class="badge ${item.badgeClass}">${item.badge}</span>
+              <span>${item.q}</span>
+            </div>
+            <div class="opt-grid">
+              ${item.opts.map((opt, idx) => {
+                let cls = 'opt-btn';
+                if (answered) {
+                  if (idx === item.ans) cls += ' correct';
+                  else if (idx === picked) cls += ' wrong';
+                }
+                return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="quiz-fb ${answered ? ('show ' + (picked === item.ans ? 'ok' : 'bad')) : ''}">
+              ${answered ? ((picked === item.ans ? '🎉 答對了！' : '💡 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+            </div>
+          `;
+          if (item.group === 'single') singleBox.appendChild(wrap);
+          else storyBox.appendChild(wrap);
+        });
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') {
+            ansCount++;
+            if (p === q.ans) score++;
+          }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
+        persistUnit();
+
+        const scoreText = document.getElementById('scoreText');
+        if (ansCount === 0) {
+          scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
+        } else if (ansCount < QUIZ.length) {
+          scoreText.textContent = `目前答對：${score} / ${ansCount} 題（總共 ${QUIZ.length} 題，繼續加油！）`;
+        } else if (score === QUIZ.length) {
+          scoreText.textContent = `🏆 太厲害了！${score} / ${QUIZ.length} 題全對滿分！分數小達人就是你！`;
+        } else if (score >= 6) {
+          scoreText.textContent = `🌟 超棒的！答對 ${score} / ${QUIZ.length} 題！把答錯的那幾題再看一眼就滿分囉！`;
+        } else {
+          scoreText.textContent = `💪 答對 ${score} / ${QUIZ.length} 題！回去魔法台再玩一次，很快就會全部打通！`;
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn[data-qid]');
+        if (!btn || btn.disabled) return;
+        const qid = btn.dataset.qid;
+        const idx = Number(btn.dataset.idx);
+        state.quizPicks[qid] = idx;
+        renderQuiz();
+      });
+
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        state.quizPicks = {};
+        renderQuiz();
+      });
+
+      // 8. Clear Save Button
+      document.getElementById('clearSaveBtn').addEventListener('click', () => {
+        if (!confirm('確定要重設這一頁的關卡勾選、互動數字和測驗分數嗎？（不會影響深淺色主題）')) return;
+        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultUnit));
+        document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
+        applyMasked(false, false);
+        updateProgressUI();
+        renderLabA();
+        renderLabB();
+        renderQuiz();
+        renderAskHistory();
+        syncExpandBtn();
+      });
+
+      // 9. Floating Ask Gemini Drawer
+      const askFab = document.getElementById('askFab');
+      const askDrawer = document.getElementById('askDrawer');
+      const askCloseBtn = document.getElementById('askCloseBtn');
+      const askInput = document.getElementById('askInput');
+      const askToast = document.getElementById('askToast');
+      const askFallbackBox = document.getElementById('askFallbackBox');
+      const askFallbackText = document.getElementById('askFallbackText');
+
+      askFab.addEventListener('click', () => {
+        askDrawer.classList.toggle('open');
+        if (askDrawer.classList.contains('open')) askInput.focus();
+      });
+      askCloseBtn.addEventListener('click', () => askDrawer.classList.remove('open'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && askDrawer.classList.contains('open')) askDrawer.classList.remove('open');
+      });
+
+      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          askInput.value = btn.dataset.quick;
+          askInput.focus();
+        });
+      });
+
+      function buildPrompt(userQ) {
+        const lines = [
+          '請扮演親切、有耐心的台灣國小四年級數學老師，正在教一位小四下學期的女生「分數」單元（108 課綱：等值分數、簡單異分母比較、分數與小數互換、數線）。',
+          '請用台灣繁體中文、貼近日常生活的比喻和簡單步驟一步步解釋，語氣溫暖鼓勵、不要太長、絕對不要用五年級以上或國中超綱公式。',
+          ''
+        ];
+        if (document.getElementById('askIncLab').checked) {
+          lines.push(`【我目前互動魔法台的數字】`);
+          lines.push(`- 比較台：小美 ${fracText(state.numA * state.mulA, state.denA * state.mulA)} vs 小晴 ${fracText(state.numB, state.denB)}`);
+          lines.push(`- 小數變身機：${fracText(state.decNum, state.decDen)} ＝ ${formatDecClean(state.decNum, state.decDen)}`);
+          lines.push('');
+        }
+        if (document.getElementById('askIncWrong').checked) {
+          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          if (wrongs.length > 0) {
+            lines.push('【我剛剛測驗答錯的題目】');
+            wrongs.forEach(w => {
+              lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}；正確是：${w.opts[w.ans]}）`);
+            });
+            lines.push('');
+          }
+        }
+        lines.push(`【我想問的問題】\n${userQ || '請用生活例子幫我複習今天的分數重點！'}`);
+        return lines.join('\n');
+      }
+
+      function copyPromptSafe(text) {
+        return new Promise((resolve) => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+          } else {
+            resolve(fallbackCopy(text));
+          }
+        });
+      }
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function renderAskHistory() {
+        const wrap = document.getElementById('askHistoryWrap');
+        const list = document.getElementById('askHistoryList');
+        if (!state.askHistory.length) { wrap.style.display = 'none'; return; }
+        wrap.style.display = 'flex';
+        list.innerHTML = state.askHistory.slice(0, 6).map((q, i) => `
+          <div class="ask-hist-item">
+            <span class="ask-hist-q">${q.replace(/</g, '&lt;')}</span>
+            <button type="button" class="ask-hist-re" data-reask="${i}">填入</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('askHistoryList').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-reask]');
+        if (!b) return;
+        askInput.value = state.askHistory[Number(b.dataset.reask)] || '';
+        askInput.focus();
+      });
+      document.getElementById('askClearHistBtn').addEventListener('click', () => {
+        state.askHistory = [];
+        persistUnit();
+        renderAskHistory();
+      });
+
+      async function handleAsk(openGemini) {
+        const q = askInput.value.trim();
+        const prompt = buildPrompt(q);
+        if (q) {
+          state.askHistory = [q, ...state.askHistory.filter(x => x !== q)].slice(0, 6);
+          persistUnit();
+          renderAskHistory();
+        }
+        const ok = await copyPromptSafe(prompt);
+        askFallbackText.value = prompt;
+        askFallbackBox.classList.toggle('show', !ok);
+        askToast.textContent = ok
+          ? (openGemini ? '✅ 已複製完整提問！已開啟 Gemini，直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
+        askToast.classList.add('show');
+        if (openGemini) {
+          window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      document.getElementById('askSendBtn').addEventListener('click', () => handleAsk(true));
+      document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
+      askInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true);
+      });
+
+      // Initialize all modules
+      applyTheme(prefs.theme || 'light', false);
+      applyFilter(prefs.examFilter || 'all', false);
+      setViewMode(prefs.viewMode || '2d', false);
+      applyMasked(Boolean(state.masked), false);
+      updateProgressUI();
+      renderLabB();
+      renderQuiz();
+      renderAskHistory();
+      syncExpandBtn();
+    })();
+  </script>
+</body>
+</html>

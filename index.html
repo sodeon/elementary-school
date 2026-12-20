@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國小互動學習小天地｜小四下後半總目錄</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var prefs = raw ? JSON.parse(raw) : {};
+        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fdf9fc;
+      --card: #ffffff;
+      --ink: #231942;
+      --muted: #5e548e;
+      --line: #eadcf5;
+      --primary: #db2777;
+      --primary-2: #7c3aed;
+      --primary-soft: #fdf2f8;
+      --must: #e11d48;
+      --must-bg: #fff1f2;
+      --imp: #b45309;
+      --imp-bg: #fffbeb;
+      --skip: #475569;
+      --skip-bg: #f1f5f9;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --sem-4b-bg: #fdf2f8;
+      --sem-4b-ink: #be185d;
+      --sem-5a-bg: #f5f3ff;
+      --sem-5a-ink: #6d28d9;
+      --shadow: 0 6px 22px rgba(124, 58, 237, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #100e1c;
+      --card: #1a162b;
+      --ink: #f5f3ff;
+      --muted: #c4b5fd;
+      --line: #2e264a;
+      --primary: #f472b6;
+      --primary-2: #a78bfa;
+      --primary-soft: #31152c;
+      --must: #fb7185;
+      --must-bg: #351520;
+      --imp: #fbbf24;
+      --imp-bg: #2e220d;
+      --skip: #cbd5e1;
+      --skip-bg: #1e2438;
+      --ok: #4ade80;
+      --ok-bg: #0f291e;
+      --sem-4b-bg: #3d1834;
+      --sem-4b-ink: #f9a8d4;
+      --sem-5a-bg: #2c1e52;
+      --sem-5a-ink: #ddd6fe;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #db2777 0%, #8b5cf6 56%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.24);
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.02rem);
+    }
+    .theme-btn {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(35, 25, 66, 0.34);
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .theme-btn.accent {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.48);
+    }
+    .theme-btn.accent:hover { background: rgba(255, 255, 255, 0.32); }
+    .hero p {
+      margin: 0 0 14px;
+      color: #fdf2f8;
+      font-size: 0.96rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .badge-must { background: var(--must-bg); color: var(--must); }
+    .badge-imp { background: var(--imp-bg); color: var(--imp); }
+    .badge-skip { background: var(--skip-bg); color: var(--skip); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .subj-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .subj-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .subj-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .subject-block { margin-bottom: 22px; }
+    .subject-block.hidden { display: none; }
+    .subject-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .curriculum-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grade-group { margin-bottom: 18px; }
+    .grade-group:last-child { margin-bottom: 0; }
+    .grade-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .grade-head .grade-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sem-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .sem-4b { background: var(--sem-4b-bg); color: var(--sem-4b-ink); }
+    .sem-5a { background: var(--sem-5a-bg); color: var(--sem-5a-ink); }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .unit-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s;
+    }
+    .unit-card:hover { border-color: var(--primary); }
+    .unit-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .unit-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+    .unit-desc {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tier-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .tier-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .tier-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .tier-title { font-size: 0.9rem; font-weight: 800; color: var(--primary); }
+    .progress-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .progress-pill.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .empty-hint {
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Methodology & Markdown Reader Entry Card */
+    .docs-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .docs-card.drag-over {
+      border-color: var(--primary);
+      border-style: dashed;
+      background: var(--primary-soft);
+    }
+    .docs-info { flex: 1 1 320px; min-width: 0; }
+    .docs-info h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .docs-info p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .docs-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .doc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .doc-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .doc-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .doc-btn.primary:hover { opacity: 0.92; }
+
+    /* Markdown Reader Modal */
+    .md-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(20, 14, 38, 0.72);
+    }
+    .md-modal.open { display: flex; }
+    .md-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      height: min(92vh, 920px);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .md-dialog.drag-over::after {
+      content: "📄 放開滑鼠即可閱讀此 Markdown (.md) 檔案";
+      position: absolute;
+      inset: 10px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 2.5px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+    .md-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .md-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .md-filename { font-weight: 800; font-size: 0.96rem; color: var(--ink); word-break: break-all; }
+    .md-source-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .md-source-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .md-source-pill.warn { background: var(--imp-bg); color: var(--imp); }
+    .md-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .md-tool-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .md-tool-btn:hover { border-color: var(--primary); }
+    .md-tool-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .md-tool-btn.close-btn { background: var(--must-bg); border-color: transparent; color: var(--must); }
+    .md-tool-btn.close-btn:hover { border-color: var(--must); }
+    .md-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      background: var(--imp-bg);
+      color: var(--imp);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .md-notice.show { display: flex; }
+
+    .md-layout { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+    .md-toc {
+      width: 248px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--line);
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 14px 12px;
+      font-size: 0.82rem;
+    }
+    .md-toc.hidden { display: none; }
+    .md-toc-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 0 0 8px 6px;
+    }
+    .md-toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .md-toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 7px;
+      line-height: 1.35;
+    }
+    .md-toc-link:hover { background: var(--primary-soft); color: var(--primary); }
+    .md-toc-link.lvl-1 { font-weight: 800; color: var(--ink); }
+    .md-toc-link.lvl-2 { padding-left: 10px; font-weight: 700; }
+    .md-toc-link.lvl-3 { padding-left: 22px; font-size: 0.78rem; }
+    .md-toc-link.lvl-4 { padding-left: 32px; font-size: 0.76rem; }
+
+    .md-scroll { flex: 1; min-width: 0; overflow-y: auto; padding: 24px 28px 40px; scroll-behavior: smooth; }
+    .md-body { max-width: 780px; margin: 0 auto; font-size: 0.96rem; line-height: 1.72; word-wrap: break-word; }
+    .md-body.size-sm { font-size: 0.88rem; }
+    .md-body.size-lg { font-size: 1.08rem; }
+
+    .md-body h1, .md-body h2, .md-body h3, .md-body h4, .md-body h5, .md-body h6 {
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 1.45em 0 0.6em;
+      scroll-margin-top: 16px;
+    }
+    .md-body > :first-child { margin-top: 0; }
+    .md-body h1 { font-size: 1.6em; padding-bottom: 0.35em; border-bottom: 2px solid var(--line); }
+    .md-body h2 { font-size: 1.3em; padding-bottom: 0.28em; border-bottom: 1px solid var(--line); }
+    .md-body h3 { font-size: 1.12em; }
+    .md-body h4 { font-size: 1.02em; }
+    .md-body p { margin: 0 0 0.9em; }
+    .md-body hr { border: 0; border-top: 1px solid var(--line); margin: 1.6em 0; }
+    .md-body a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    .md-body ul, .md-body ol { margin: 0 0 0.95em; padding-left: 1.55em; }
+    .md-body li { margin: 0.3em 0; }
+    .md-body ul.md-task-list { list-style: none; padding-left: 0.4em; }
+    .md-body li.md-task-item { display: flex; align-items: flex-start; gap: 8px; }
+    .md-task-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      border-radius: 5px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .md-task-box.checked { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .md-task-content { flex: 1; min-width: 0; }
+    .md-body blockquote {
+      margin: 0.75em 0 1em;
+      padding: 10px 14px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink);
+    }
+    .md-body blockquote > :last-child { margin-bottom: 0; }
+    .md-alert {
+      margin: 0.9em 0;
+      padding: 10px 14px;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      background: var(--primary-soft);
+    }
+    .md-alert-title { font-weight: 800; font-size: 0.85em; margin-bottom: 4px; color: var(--primary); }
+    .md-alert.tip { border-left-color: var(--ok); background: var(--ok-bg); }
+    .md-alert.tip .md-alert-title { color: var(--ok); }
+    .md-alert.warning, .md-alert.important { border-left-color: var(--imp); background: var(--imp-bg); }
+    .md-alert.warning .md-alert-title, .md-alert.important .md-alert-title { color: var(--imp); }
+    .md-alert.caution { border-left-color: var(--must); background: var(--must-bg); }
+    .md-alert.caution .md-alert-title { color: var(--must); }
+
+    .md-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+    .md-code-block {
+      margin: 0.9em 0 1.1em;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .md-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+    .md-copy-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .md-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .md-code-block pre { margin: 0; padding: 12px 14px; overflow-x: auto; line-height: 1.5; }
+    .md-code-block pre code { background: transparent; border: 0; padding: 0; font-size: 0.84em; }
+
+    .md-table-wrap { overflow-x: auto; margin: 1em 0 1.2em; border: 1px solid var(--line); border-radius: 12px; }
+    .md-body table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    .md-body th, .md-body td { padding: 9px 11px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); vertical-align: top; }
+    .md-body th:last-child, .md-body td:last-child { border-right: 0; }
+    .md-body tr:last-child td { border-bottom: 0; }
+    .md-body thead th { background: var(--bg); font-weight: 800; color: var(--ink); }
+    .md-body tbody tr:nth-child(even) { background: rgba(139, 92, 246, 0.05); }
+    .md-body img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+
+    .md-math {
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .md-math sup, .md-math sub { font-style: normal; font-size: 0.74em; }
+    .md-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-size: 0.88em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .md-frac .mn { padding: 0 3px 1px; border-bottom: 1.5px solid currentColor; }
+    .md-frac .md { padding: 1px 3px 0; }
+
+    .md-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .md-empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+    .md-empty-state h3 { margin: 0 0 8px; color: var(--ink); }
+    .md-empty-state p { margin: 0 0 16px; }
+
+    @media (max-width: 768px) {
+      .md-modal { padding: 0; }
+      .md-dialog { height: 100vh; height: 100dvh; border-radius: 0; border: 0; }
+      .md-layout { flex-direction: column; }
+      .md-toc { width: 100%; max-height: 32vh; border-right: 0; border-bottom: 1px solid var(--line); }
+      .md-scroll { padding: 16px 16px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>✨ 國小互動學習小天地（小四下後半）</h1>
+        <div class="hero-actions">
+          <button class="theme-btn accent" id="heroMethodologyBtn" type="button" title="閱讀設計方法論與 Markdown 文件">📘 方法論 / MD 閱讀器</button>
+          <button class="theme-btn" id="themeToggleBtn" aria-label="切換淺色或深色主題">🌙 星空深色</button>
+        </div>
+      </div>
+      <p>每個單元 20～25 分鐘輕鬆玩懂：動手切圖、生活甜點實例、必背 4 句口訣＋期末小測驗，嚴格對齊台灣 108 課綱不超綱！</p>
+      <div class="legend">
+        <span class="badge badge-must">🔥 段考必考</span>
+        <span class="badge badge-imp">⭐ 素養加分</span>
+        <span class="badge badge-skip">🚫 五年級才考（先免背）</span>
+        <span class="badge badge-ok">📱 電腦・iPad・手機離線可用</span>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="科目篩選">
+      <button class="subj-btn active" data-subj="all">全部科目</button>
+      <button class="subj-btn" data-subj="math">🔢 數學 (1)</button>
+      <button class="subj-btn" data-subj="science">🌿 自然 (即將推出)</button>
+      <button class="subj-btn" data-subj="chinese">📖 國語 (即將推出)</button>
+      <button class="subj-btn" data-subj="social">🌏 社會 / 英語 (即將推出)</button>
+    </nav>
+
+    <!-- Math -->
+    <section class="subject-block" data-subj="math">
+      <div class="subject-title">
+        <span>🔢 數學科（1 個單元）</span>
+        <span class="curriculum-hint">📋 依台灣 108 課綱順序：四下後半 → 五上</span>
+      </div>
+
+      <div class="grade-group" data-grade="4b">
+        <h3 class="grade-head">四年級下學期（四下後半・期末核心） <span class="grade-sub">康軒・翰林・南一共通必考</span></h3>
+        <div class="unit-grid">
+          <article class="unit-card" data-order="4b-fractions">
+            <div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">四下後半 · 分數單元</span>
+                <span>22 分鐘互動冒險</span>
+              </div>
+              <h2>分數魔法冒險：等值分數、比大小＆變小數</h2>
+              <p class="unit-desc">草莓蛋糕／手搖飲量杯／12 顆馬卡龍寫實圖＋2D/甜點盒/數線三模式魔法台＋湊 10 湊 100 小數變身機＋0.7 vs 0.07 防粗心警報器＋8 題期末闖關。</p>
+              <div class="tags">
+                <span class="badge badge-must">🔥 等值分數 &amp; 異分母比大小</span>
+                <span class="badge badge-must">🔥 分數⇄小數 &amp; 數線</span>
+                <span class="badge badge-skip">🚫 複雜異分母加減</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <a class="tier-btn" href="math-fractions.html" data-unit-key="el_unit_math_fractions_v1">
+                <span class="tier-title">🍰 進入分數互動教材 (22m) →</span>
+                <span class="progress-pill" data-progress-slot>尚未開始</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Markdown Reader Entry -->
+    <section class="docs-card" id="docsDropZone" aria-label="設計方法論與 Markdown 文件閱讀區">
+      <div class="docs-info">
+        <h2>📘 設計方法論 ＆ Markdown 閱讀器</h2>
+        <p>直接閱讀專案的 <code>METHODOLOGY.md</code>（在家接力指南與 108 課綱清單）、<code>AGENTS.md</code>，或開啟／拖放任何本機 <code>.md</code> 筆記檔。</p>
+      </div>
+      <div class="docs-actions">
+        <button class="doc-btn primary" type="button" id="openMethodologyBtn">📖 閱讀 METHODOLOGY.md</button>
+        <button class="doc-btn" type="button" id="openAgentsBtn">⚙️ AGENTS.md</button>
+        <button class="doc-btn" type="button" id="openLocalMdBtn">📂 開啟 .md 檔</button>
+      </div>
+      <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
+    </section>
+
+    <!-- Other subjects placeholder -->
+    <section class="subject-block" data-subj="other">
+      <div class="empty-hint">
+        🌈 更多四下後半單元（小數乘以整數、周長與面積、時間計算、昆蟲的一生、奇妙電路…）會隨著學習進度陸續加入這裡！
+      </div>
+    </section>
+  </main>
+
+  <!-- Markdown Reader Modal -->
+  <div class="md-modal" id="mdReaderModal" role="dialog" aria-modal="true" aria-labelledby="mdFileNameLabel">
+    <div class="md-dialog" id="mdDialog">
+      <header class="md-header">
+        <div class="md-title-group">
+          <span class="md-filename" id="mdFileNameLabel">METHODOLOGY.md</span>
+          <span class="md-source-pill" id="mdSourcePill">載入中</span>
+        </div>
+        <div class="md-toolbar">
+          <button class="md-tool-btn" type="button" id="mdSwitchMethodologyBtn" title="切換至 METHODOLOGY.md">📘 方法論</button>
+          <button class="md-tool-btn" type="button" id="mdSwitchAgentsBtn" title="切換至 AGENTS.md">⚙️ 規範</button>
+          <button class="md-tool-btn" type="button" id="mdOpenOtherBtn" title="從本機開啟其他 .md 檔案">📂 開啟 .md</button>
+          <button class="md-tool-btn" type="button" id="mdToggleTocBtn" title="顯示或隱藏目錄">📑 目錄</button>
+          <button class="md-tool-btn" type="button" id="mdFontDownBtn" title="縮小字體">A-</button>
+          <button class="md-tool-btn" type="button" id="mdFontUpBtn" title="放大字體">A+</button>
+          <button class="md-tool-btn" type="button" id="mdReloadBtn" title="重新讀取檔案">🔄</button>
+          <button class="md-tool-btn close-btn" type="button" id="mdCloseBtn" aria-label="關閉閱讀器">✕ 關閉</button>
+        </div>
+      </header>
+      <div class="md-notice" id="mdNoticeBar">
+        <span id="mdNoticeText"></span>
+        <button class="md-tool-btn" type="button" id="mdNoticePickBtn">📂 改從本機選擇最新檔</button>
+      </div>
+      <div class="md-layout">
+        <aside class="md-toc" id="mdTocPanel" aria-label="文件目錄">
+          <div class="md-toc-title">📑 文件目錄</div>
+          <ul class="md-toc-list" id="mdTocList"></ul>
+        </aside>
+        <div class="md-scroll" id="mdScrollArea">
+          <article class="md-body" id="mdContentBody"></article>
+        </div>
+      </div>
+      <footer class="md-footer">
+        <span id="mdStatsLabel">支援拖放 .md 檔直接閱讀</span>
+        <button class="md-tool-btn" type="button" id="mdScrollTopBtn">⬆ 回到頂端</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const PREFS_KEY = 'el_prefs_v1';
+    const INDEX_KEY = 'el_index_v1';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+      } catch (e) {
+        return Object.assign({}, fallback);
+      }
+    }
+    function saveJSON(key, obj) {
+      try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    // 1. Shared Theme Sync
+    const prefs = loadJSON(PREFS_KEY, {
+      theme: document.documentElement.getAttribute('data-theme') || 'light'
+    });
+    const themeBtn = document.getElementById('themeToggleBtn');
+    function applyTheme(t, persist) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ 粉彩淺色' : '🌙 星空深色';
+      if (persist) {
+        prefs.theme = t;
+        saveJSON(PREFS_KEY, prefs);
+      }
+    }
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+    applyTheme(prefs.theme || 'light', false);
+
+    // 2. Subject Filter Persistence
+    const indexState = loadJSON(INDEX_KEY, { subject: 'all' });
+    const btns = document.querySelectorAll('.subj-btn');
+    const blocks = document.querySelectorAll('.subject-block[data-subj]:not([data-subj="other"])');
+    const emptyBlock = document.querySelector('.subject-block[data-subj="other"]');
+
+    function applySubject(target, persist) {
+      btns.forEach(b => b.classList.toggle('active', b.dataset.subj === target));
+      let visibleCount = 0;
+      blocks.forEach(bl => {
+        const show = (target === 'all' || bl.dataset.subj === target);
+        bl.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      emptyBlock.classList.toggle('hidden', target !== 'all' && visibleCount > 0);
+      if (persist) {
+        indexState.subject = target;
+        saveJSON(INDEX_KEY, indexState);
+      }
+    }
+    btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
+    applySubject(indexState.subject || 'all', false);
+
+    // 3. Auto-read each unit's saved progress & quiz score
+    document.querySelectorAll('[data-unit-key]').forEach(el => {
+      const key = el.dataset.unitKey;
+      const slot = el.querySelector('[data-progress-slot]');
+      if (!key || !slot) return;
+      const u = loadJSON(key, null);
+      if (!u) return;
+      const parts = [];
+      const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
+      const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 4);
+      if (done > 0) parts.push(done >= total ? '✅ 破關' : `${done}/${total} 關`);
+      if (u.quizAnswered > 0) parts.push(`測驗 ${u.quizScore}/${u.quizTotal || 8}`);
+      if (parts.length > 0) {
+        slot.textContent = parts.join(' · ');
+        if (done >= total && u.quizScore === (u.quizTotal || 8)) slot.classList.add('done');
+      }
+    });
+
+    // 4. Built-in Markdown Parser & Reader (supports METHODOLOGY.md, AGENTS.md, and any local .md file)
+    (function initMarkdownReader() {
+      const modal = document.getElementById('mdReaderModal');
+      const dialog = document.getElementById('mdDialog');
+      const fileNameLabel = document.getElementById('mdFileNameLabel');
+      const sourcePill = document.getElementById('mdSourcePill');
+      const noticeBar = document.getElementById('mdNoticeBar');
+      const noticeText = document.getElementById('mdNoticeText');
+      const noticePickBtn = document.getElementById('mdNoticePickBtn');
+      const tocPanel = document.getElementById('mdTocPanel');
+      const tocList = document.getElementById('mdTocList');
+      const scrollArea = document.getElementById('mdScrollArea');
+      const contentBody = document.getElementById('mdContentBody');
+      const statsLabel = document.getElementById('mdStatsLabel');
+      const fileInput = document.getElementById('mdFileInput');
+      const docsDropZone = document.getElementById('docsDropZone');
+
+      const btnHeroOpen = document.getElementById('heroMethodologyBtn');
+      const btnCardMethod = document.getElementById('openMethodologyBtn');
+      const btnCardAgents = document.getElementById('openAgentsBtn');
+      const btnCardLocal = document.getElementById('openLocalMdBtn');
+      const btnSwitchMethod = document.getElementById('mdSwitchMethodologyBtn');
+      const btnSwitchAgents = document.getElementById('mdSwitchAgentsBtn');
+      const btnOpenOther = document.getElementById('mdOpenOtherBtn');
+      const btnToggleToc = document.getElementById('mdToggleTocBtn');
+      const btnFontDown = document.getElementById('mdFontDownBtn');
+      const btnFontUp = document.getElementById('mdFontUpBtn');
+      const btnReload = document.getElementById('mdReloadBtn');
+      const btnClose = document.getElementById('mdCloseBtn');
+      const btnScrollTop = document.getElementById('mdScrollTopBtn');
+
+      const EMBEDDED_MAP = {
+        'METHODOLOGY.md': 'embedded-methodology',
+        'AGENTS.md': 'embedded-agents'
+      };
+
+      const FONT_SIZES = ['sm', 'md', 'lg'];
+      let fontSize = FONT_SIZES.includes(indexState.mdFontSize) ? indexState.mdFontSize : 'md';
+      let tocVisible = typeof indexState.mdTocVisible === 'boolean'
+        ? indexState.mdTocVisible
+        : (window.innerWidth > 768);
+      let currentSource = { type: 'repo', name: 'METHODOLOGY.md' };
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = (url || '').trim();
+        if (!trimmed) return '#';
+        if (/^(https?:|mailto:|#|\/|\.\.?\/)/i.test(trimmed)) return trimmed;
+        if (/^[a-z0-9._-]+(\/[a-z0-9._-]+)*(\?[^#]*)?(#.*)?$/i.test(trimmed)) return trimmed;
+        return '#';
+      }
+
+      function stripInlineMd(str) {
+        return str
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/(\*\*|__|~~|\*|_)/g, '')
+          .replace(/<br\s*\/?>/gi, ' ')
+          .trim();
+      }
+
+      function formatMath(expr) {
+        return expr
+          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="md-frac"><span class="mn">$1</span><span class="md">$2</span></span>')
+          .replace(/\\times/g, '×')
+          .replace(/\\div/g, '÷')
+          .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+          .replace(/\^([A-Za-z0-9+-])/g, '<sup>$1</sup>')
+          .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+          .replace(/_([A-Za-z0-9+-])/g, '<sub>$1</sub>');
+      }
+
+      function applyEmphasisAndMath(text) {
+        const mathTokens = [];
+        let out = text.replace(/(^|[^\w\\])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\w)/g, (_, pre, expr) => {
+          const idx = mathTokens.length;
+          mathTokens.push(`<span class="md-math">${formatMath(expr)}</span>`);
+          return pre + `\u0001MATH${idx}\u0001`;
+        });
+
+        out = out
+          .replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/(^|[\s(（「【])__([^_]+)__(?=[\s)）」】，。、：；！？.,!?;:]|$)/g, '$1<strong>$2</strong>')
+          .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+          .replace(/(^|[^\w*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
+          .replace(/(^|[\s(（「【])_([^_\n]+)_(?=[\s)）」】，。、：；！？.,!?;:]|$)/g, '$1<em>$2</em>');
+
+        out = out.replace(/\u0001MATH(\d+)\u0001/g, (_, idx) => mathTokens[Number(idx)] || '');
+        return out;
+      }
+
+      function parseInline(raw) {
+        if (!raw) return '';
+        const codeTokens = [];
+        const linkTokens = [];
+
+        let s = raw.replace(/(``+)([\s\S]*?)\1|`([^`\n]+)`/g, (_, _ticks, dbl, sgl) => {
+          const code = dbl !== undefined ? dbl.trim() : sgl;
+          const idx = codeTokens.length;
+          codeTokens.push(`<code>${escapeHtml(code)}</code>`);
+          return `\u0001CODE${idx}\u0001`;
+        });
+
+        s = s.replace(/<br\s*\/?>/gi, '\u0001BR\u0001');
+        s = escapeHtml(s);
+
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, url, title) => {
+          const safe = sanitizeUrl(url);
+          const idx = linkTokens.length;
+          const titleAttr = title ? ` title="${title}"` : '';
+          linkTokens.push(`<img src="${safe}" alt="${alt}"${titleAttr} loading="lazy" />`);
+          return `\u0001LINK${idx}\u0001`;
+        });
+
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, label, url, title) => {
+          const safe = sanitizeUrl(url);
+          const idx = linkTokens.length;
+          const titleAttr = title ? ` title="${title}"` : '';
+          const inner = applyEmphasisAndMath(label);
+          const isExternal = /^https?:/i.test(safe);
+          const isRelMd = !isExternal && /\.md(#.*)?$/i.test(safe);
+          const extra = isExternal
+            ? ' target="_blank" rel="noopener noreferrer"'
+            : (isRelMd ? ` data-md-link="${safe}"` : '');
+          linkTokens.push(`<a href="${safe}"${titleAttr}${extra}>${inner}</a>`);
+          return `\u0001LINK${idx}\u0001`;
+        });
+
+        s = applyEmphasisAndMath(s);
+        s = s.replace(/\u0001LINK(\d+)\u0001/g, (_, idx) => linkTokens[Number(idx)] || '');
+        s = s.replace(/\u0001CODE(\d+)\u0001/g, (_, idx) => codeTokens[Number(idx)] || '');
+        s = s.replace(/\u0001BR\u0001/g, '<br />');
+        return s;
+      }
+
+      function splitTableRow(line) {
+        const cells = [];
+        let cur = '';
+        let inCode = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '\\' && line[i + 1] === '|') { cur += '|'; i++; continue; }
+          if (ch === '`') { inCode = !inCode; cur += ch; continue; }
+          if (ch === '|' && !inCode) { cells.push(cur.trim()); cur = ''; continue; }
+          cur += ch;
+        }
+        cells.push(cur.trim());
+        if (line.trim().startsWith('|') && cells.length > 0 && cells[0] === '') cells.shift();
+        if (line.trim().endsWith('|') && cells.length > 0 && cells[cells.length - 1] === '') cells.pop();
+        return cells;
+      }
+
+      function isTableSeparator(line) {
+        if (!line || !line.includes('|')) return false;
+        const cells = splitTableRow(line);
+        if (cells.length === 0) return false;
+        return cells.every(c => /^:?-{3,}:?$/.test(c.replace(/\s+/g, '')));
+      }
+
+      function isBlockStart(line, nextLine) {
+        if (/^ {0,3}(`{3,}|~{3,})/.test(line)) return true;
+        if (/^ {0,3}#{1,6}\s+/.test(line)) return true;
+        if (/^ {0,3}(?:(\*\s*){3,}|(-\s*){3,}|(_\s*){3,})$/.test(line)) return true;
+        if (/^ {0,3}>\s?/.test(line)) return true;
+        if (/^\s*([-*+]|\d+\.)\s+/.test(line)) return true;
+        if (line.includes('|') && isTableSeparator(nextLine)) return true;
+        return false;
+      }
+
+      function parseMarkdown(mdText) {
+        const lines = (mdText || '').replace(/\r\n?/g, '\n').split('\n');
+        const toc = [];
+        let headingSeq = 0;
+
+        function parseBlocks(blockLines) {
+          const out = [];
+          let i = 0;
+          while (i < blockLines.length) {
+            const line = blockLines[i];
+            if (/^\s*$/.test(line)) { i++; continue; }
+
+            const fenceMatch = line.match(/^ {0,3}(`{3,}|~{3,})\s*(.*)$/);
+            if (fenceMatch) {
+              const fenceChar = fenceMatch[1][0];
+              const fenceLen = fenceMatch[1].length;
+              const lang = (fenceMatch[2] || '').trim() || 'text';
+              const codeLines = [];
+              i++;
+              while (i < blockLines.length) {
+                const closeRe = new RegExp(`^ {0,3}${fenceChar}{${fenceLen},}\\s*$`);
+                if (closeRe.test(blockLines[i])) { i++; break; }
+                codeLines.push(blockLines[i]);
+                i++;
+              }
+              out.push(
+                `<div class="md-code-block">` +
+                `<div class="md-code-head"><span>${escapeHtml(lang)}</span>` +
+                `<button class="md-copy-btn" type="button" data-copy-code>📋 複製</button></div>` +
+                `<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre></div>`
+              );
+              continue;
+            }
+
+            const headMatch = line.match(/^ {0,3}(#{1,6})\s+(.+?)\s*#*$/);
+            if (headMatch) {
+              const level = headMatch[1].length;
+              const rawTitle = headMatch[2].trim();
+              const id = `md-sec-${++headingSeq}`;
+              if (level <= 4) toc.push({ level, id, text: stripInlineMd(rawTitle) });
+              out.push(`<h${level} id="${id}">${parseInline(rawTitle)}</h${level}>`);
+              i++;
+              continue;
+            }
+
+            if (/^ {0,3}(?:(\*\s*){3,}|(-\s*){3,}|(_\s*){3,})$/.test(line)) {
+              out.push('<hr />');
+              i++;
+              continue;
+            }
+
+            if (/^ {0,3}>\s?/.test(line)) {
+              const qLines = [];
+              while (i < blockLines.length && /^ {0,3}>\s?/.test(blockLines[i])) {
+                qLines.push(blockLines[i].replace(/^ {0,3}>\s?/, ''));
+                i++;
+              }
+              const alertMatch = qLines[0] && qLines[0].trim().match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]$/i);
+              if (alertMatch) {
+                const kind = alertMatch[1].toLowerCase();
+                const labels = { note: 'ℹ️ 備註', tip: '💡 小技巧', important: '📌 重點', warning: '⚠️ 注意', caution: '🚨 警告' };
+                out.push(`<div class="md-alert ${kind}"><div class="md-alert-title">${labels[kind] || kind.toUpperCase()}</div>${parseBlocks(qLines.slice(1))}</div>`);
+              } else {
+                out.push(`<blockquote>${parseBlocks(qLines)}</blockquote>`);
+              }
+              continue;
+            }
+
+            if (line.includes('|') && i + 1 < blockLines.length && isTableSeparator(blockLines[i + 1])) {
+              const headers = splitTableRow(line);
+              const aligns = splitTableRow(blockLines[i + 1]).map(c => {
+                const t = c.replace(/\s+/g, '');
+                if (t.startsWith(':') && t.endsWith(':')) return 'center';
+                if (t.endsWith(':')) return 'right';
+                return 'left';
+              });
+              i += 2;
+              const rows = [];
+              while (i < blockLines.length && blockLines[i].trim() !== '' && blockLines[i].includes('|')) {
+                rows.push(splitTableRow(blockLines[i]));
+                i++;
+              }
+              let thead = '<thead><tr>';
+              headers.forEach((h, idx) => { thead += `<th style="text-align:${aligns[idx] || 'left'}">${parseInline(h)}</th>`; });
+              thead += '</tr></thead>';
+              let tbody = '<tbody>';
+              rows.forEach(r => {
+                tbody += '<tr>';
+                for (let c = 0; c < headers.length; c++) {
+                  tbody += `<td style="text-align:${aligns[c] || 'left'}">${parseInline(r[c] || '')}</td>`;
+                }
+                tbody += '</tr>';
+              });
+              tbody += '</tbody>';
+              out.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+              continue;
+            }
+
+            const listStart = line.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+            if (listStart) {
+              const baseIndent = listStart[1].length;
+              const isOrdered = /^\d+\.$/.test(listStart[2]);
+              const tag = isOrdered ? 'ol' : 'ul';
+              const items = [];
+              let hasTaskItem = false;
+
+              while (i < blockLines.length) {
+                const cur = blockLines[i];
+                const m = cur.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+                if (!m) break;
+                const ind = m[1].length;
+                const curOrdered = /^\d+\.$/.test(m[2]);
+                if (ind !== baseIndent || curOrdered !== isOrdered) break;
+
+                const contentIndent = ind + m[2].length + 1;
+                const firstText = m[3];
+                const subLines = [];
+                i++;
+
+                while (i < blockLines.length) {
+                  const next = blockLines[i];
+                  if (/^\s*$/.test(next)) {
+                    let k = i + 1;
+                    while (k < blockLines.length && /^\s*$/.test(blockLines[k])) k++;
+                    if (k < blockLines.length) {
+                      const nextIndent = (blockLines[k].match(/^(\s*)/) || ['', ''])[1].length;
+                      if (nextIndent > baseIndent) { subLines.push(''); i++; continue; }
+                    }
+                    break;
+                  }
+                  const nextIndent = (next.match(/^(\s*)/) || ['', ''])[1].length;
+                  if (nextIndent > baseIndent) {
+                    subLines.push(next.slice(Math.min(nextIndent, contentIndent)));
+                    i++;
+                  } else {
+                    break;
+                  }
+                }
+
+                const taskMatch = !isOrdered ? firstText.match(/^\[([ xX])\]\s+(.*)$/) : null;
+                if (taskMatch) {
+                  hasTaskItem = true;
+                  const checked = taskMatch[1].toLowerCase() === 'x';
+                  const body = parseInline(taskMatch[2]) + (subLines.length ? parseBlocks(subLines) : '');
+                  items.push(`<li class="md-task-item"><span class="md-task-box${checked ? ' checked' : ''}" aria-hidden="true">${checked ? '✓' : ''}</span><div class="md-task-content">${body}</div></li>`);
+                } else {
+                  const body = parseInline(firstText) + (subLines.length ? parseBlocks(subLines) : '');
+                  items.push(`<li>${body}</li>`);
+                }
+
+                if (i < blockLines.length && /^\s*$/.test(blockLines[i])) {
+                  const peek = blockLines[i + 1];
+                  if (peek) {
+                    const pm = peek.match(/^(\s*)([-*+]|\d+\.)\s+/);
+                    if (pm && pm[1].length === baseIndent && (/^\d+\.$/.test(pm[2]) === isOrdered)) i++;
+                  }
+                }
+              }
+
+              const cls = hasTaskItem ? ' class="md-task-list"' : '';
+              out.push(`<${tag}${cls}>${items.join('')}</${tag}>`);
+              continue;
+            }
+
+            const pLines = [line];
+            i++;
+            while (i < blockLines.length && !/^\s*$/.test(blockLines[i]) && !isBlockStart(blockLines[i], blockLines[i + 1])) {
+              pLines.push(blockLines[i]);
+              i++;
+            }
+            out.push(`<p>${pLines.map(parseInline).join('<br />')}</p>`);
+          }
+          return out.join('\n');
+        }
+
+        const html = parseBlocks(lines);
+        return { html, toc, lineCount: lines.length, charCount: (mdText || '').replace(/\s+/g, '').length };
+      }
+
+      function applyFontSize() {
+        contentBody.classList.remove('size-sm', 'size-lg');
+        if (fontSize === 'sm') contentBody.classList.add('size-sm');
+        if (fontSize === 'lg') contentBody.classList.add('size-lg');
+        indexState.mdFontSize = fontSize;
+        saveJSON(INDEX_KEY, indexState);
+      }
+      function applyTocVisibility() {
+        tocPanel.classList.toggle('hidden', !tocVisible);
+        btnToggleToc.classList.toggle('active', tocVisible);
+      }
+      function updateActiveSwitchButtons(fileName) {
+        btnSwitchMethod.classList.toggle('active', fileName === 'METHODOLOGY.md');
+        btnSwitchAgents.classList.toggle('active', fileName === 'AGENTS.md');
+      }
+      function showNotice(message, showPick) {
+        if (!message) { noticeBar.classList.remove('show'); return; }
+        noticeText.textContent = message;
+        noticePickBtn.style.display = showPick ? '' : 'none';
+        noticeBar.classList.add('show');
+      }
+
+      function renderDocument(title, mdText, badgeText, badgeType, noticeMsg) {
+        fileNameLabel.textContent = title;
+        sourcePill.textContent = badgeText;
+        sourcePill.className = 'md-source-pill' + (badgeType ? ' ' + badgeType : '');
+        showNotice(noticeMsg || '', Boolean(noticeMsg));
+        updateActiveSwitchButtons(title);
+
+        const parsed = parseMarkdown(mdText);
+        contentBody.innerHTML = parsed.html || '<div class="md-empty-state"><h3>此檔案沒有可顯示的內容</h3></div>';
+        if (parsed.toc.length > 0) {
+          tocList.innerHTML = parsed.toc.map(item =>
+            `<li><a class="md-toc-link lvl-${item.level}" href="#${item.id}" data-toc-target="${item.id}">${escapeHtml(item.text)}</a></li>`
+          ).join('');
+        } else {
+          tocList.innerHTML = '<li style="padding:6px 8px;color:var(--muted);">此文件沒有標題大綱</li>';
+        }
+        statsLabel.textContent = `${parsed.lineCount} 行 · 約 ${parsed.charCount.toLocaleString()} 字 · 可直接拖放其他 .md 檔閱讀`;
+        scrollArea.scrollTop = 0;
+        applyFontSize();
+        applyTocVisibility();
+      }
+
+      function renderLoadFallbackPrompt(fileName) {
+        fileNameLabel.textContent = fileName;
+        sourcePill.textContent = '需手動選取';
+        sourcePill.className = 'md-source-pill warn';
+        showNotice('', false);
+        updateActiveSwitchButtons(fileName);
+        tocList.innerHTML = '';
+        contentBody.innerHTML =
+          `<div class="md-empty-state">` +
+          `<h3>📂 離線模式無法自動讀取 ${escapeHtml(fileName)}</h3>` +
+          `<p>因為瀏覽器安全限制（<code>file://</code> 協議），請直接選擇本機的 <code>${escapeHtml(fileName)}</code> 或將 <code>.md</code> 檔拖放到這個視窗。</p>` +
+          `<button class="doc-btn primary" type="button" data-pick-local-md>📂 選擇本機 .md 檔開啟</button>` +
+          `</div>`;
+        statsLabel.textContent = '支援 .md / .markdown / .txt 檔案';
+      }
+
+      function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+      async function openRepoMd(fileName) {
+        const cleanName = fileName.replace(/^\.\//, '').split('#')[0];
+        currentSource = { type: 'repo', name: cleanName };
+        openModal();
+        fileNameLabel.textContent = cleanName;
+        sourcePill.textContent = '載入中…';
+        sourcePill.className = 'md-source-pill';
+
+        try {
+          const res = await fetch(cleanName, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const text = await res.text();
+          renderDocument(cleanName, text, '即時讀取', 'ok', '');
+          return;
+        } catch (err) {
+          const embId = EMBEDDED_MAP[cleanName];
+          const embEl = embId ? document.getElementById(embId) : null;
+          if (embEl && embEl.textContent.trim()) {
+            renderDocument(
+              cleanName,
+              embEl.textContent.replace(/^\n/, ''),
+              '離線內建版',
+              'warn',
+              `目前以本機檔案（file://）開啟，瀏覽器阻擋自動讀取外部檔，已改顯示內建 ${cleanName}；若剛修改過檔案，可點右側按鈕直接開啟最新 .md 檔。`
+            );
+          } else {
+            renderLoadFallbackPrompt(cleanName);
+          }
+        }
+      }
+
+      function openLocalFile(file) {
+        if (!file) return;
+        currentSource = { type: 'local', name: file.name, file };
+        openModal();
+        const reader = new FileReader();
+        reader.onload = () => renderDocument(file.name, String(reader.result || ''), '本機檔案', 'ok', '');
+        reader.onerror = () => renderLoadFallbackPrompt(file.name);
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function copyTextSafe(text, btn) {
+        const done = () => {
+          const orig = btn.textContent;
+          btn.textContent = '✅ 已複製';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+      function fallbackCopy(text, onDone) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (onDone) onDone();
+        } catch (e) {}
+      }
+
+      btnHeroOpen.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
+      btnCardMethod.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
+      btnCardAgents.addEventListener('click', () => openRepoMd('AGENTS.md'));
+      btnCardLocal.addEventListener('click', () => fileInput.click());
+      btnSwitchMethod.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
+      btnSwitchAgents.addEventListener('click', () => openRepoMd('AGENTS.md'));
+      btnOpenOther.addEventListener('click', () => fileInput.click());
+      noticePickBtn.addEventListener('click', () => fileInput.click());
+      btnClose.addEventListener('click', closeModal);
+      btnScrollTop.addEventListener('click', () => { scrollArea.scrollTop = 0; });
+
+      btnToggleToc.addEventListener('click', () => {
+        tocVisible = !tocVisible;
+        indexState.mdTocVisible = tocVisible;
+        saveJSON(INDEX_KEY, indexState);
+        applyTocVisibility();
+      });
+      btnFontDown.addEventListener('click', () => {
+        const i = FONT_SIZES.indexOf(fontSize);
+        if (i > 0) { fontSize = FONT_SIZES[i - 1]; applyFontSize(); }
+      });
+      btnFontUp.addEventListener('click', () => {
+        const i = FONT_SIZES.indexOf(fontSize);
+        if (i < FONT_SIZES.length - 1) { fontSize = FONT_SIZES[i + 1]; applyFontSize(); }
+      });
+      btnReload.addEventListener('click', () => {
+        if (currentSource.type === 'repo') openRepoMd(currentSource.name);
+        else if (currentSource.file) openLocalFile(currentSource.file);
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) openLocalFile(f);
+        fileInput.value = '';
+      });
+
+      tocList.addEventListener('click', (e) => {
+        const a = e.target.closest('[data-toc-target]');
+        if (!a) return;
+        e.preventDefault();
+        const target = document.getElementById(a.dataset.tocTarget);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.innerWidth <= 768) { tocVisible = false; applyTocVisibility(); }
+      });
+
+      contentBody.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+          const codeEl = copyBtn.closest('.md-code-block').querySelector('pre code');
+          if (codeEl) copyTextSafe(codeEl.textContent, copyBtn);
+          return;
+        }
+        const pickBtn = e.target.closest('[data-pick-local-md]');
+        if (pickBtn) { fileInput.click(); return; }
+        const mdLink = e.target.closest('a[data-md-link]');
+        if (mdLink) { e.preventDefault(); openRepoMd(mdLink.getAttribute('data-md-link')); }
+      });
+
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+      function attachDropTarget(el) {
+        let dragDepth = 0;
+        el.addEventListener('dragenter', (e) => { e.preventDefault(); dragDepth++; el.classList.add('drag-over'); });
+        el.addEventListener('dragover', (e) => { e.preventDefault(); });
+        el.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (dragDepth === 0) el.classList.remove('drag-over'); });
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dragDepth = 0;
+          el.classList.remove('drag-over');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) openLocalFile(file);
+        });
+      }
+      attachDropTarget(docsDropZone);
+      attachDropTarget(dialog);
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const mdParam = params.get('md');
+        if (mdParam) openRepoMd(mdParam);
+        else if (window.location.hash === '#methodology') openRepoMd('METHODOLOGY.md');
+        else if (window.location.hash === '#agents') openRepoMd('AGENTS.md');
+      } catch (e) {}
+
+      window.__elParseMarkdown = parseMarkdown;
+    })();
+  </script>
+
+  <!-- Offline fallback snapshots for file:// protocol (live fetch is always attempted first) -->
+  <script type="text/markdown" id="embedded-methodology">
+# 國小互動教材：設計方法論與在家接力指南（小四下後半起）
+
+這份文件記錄本專案的完整教學設計方法論、技術規範與製作 SOP，讓家長或孩子在家開啟 Antigravity 時，可以直接請它無縫接力產出剩下各科單元的 20～25 分鐘互動教材，風格可愛清爽、品質一致，且嚴格對齊台灣 108 課綱不超綱。
+
+---
+
+## 一、在家怎麼叫 Antigravity 接力做新單元？
+
+打開這個專案資料夾（`elementary`），直接開一個新對話，把下面其中一句貼給 Antigravity 即可（專案內的 `AGENTS.md` 與本文件會自動生效）：
+
+### 常用接力指令（直接複製改主題）
+- **做一個全新 20～25 分鐘單元**：
+  > 「請依 `METHODOLOGY.md` 與 `math-fractions.html` 的標準範本，幫我設計【小四下數學｜小數乘以整數與時間計算】的 20 分鐘互動 HTML 教材，記得附 3 個小四女生喜歡的生活實例＋無文字寫實圖、2D/生活實境切換、必背口訣自測與白話小教室展開詳解，完成後更新 `index.html` 並 commit。」
+- **拿學校錯題／不熟的單元來做教材**：
+  > 「我這幾題【小四下數學｜周長與面積】一直寫錯（貼題目或照片）。請依 `METHODOLOGY.md` 幫我做一份 20 分鐘互動教材，把卡住的地方做成可操作圖形與白話展開拆解。」
+- **叫小四試讀夥伴（`study-buddy`）幫忙檢查**：
+  > 「請呼叫 `study-buddy` 試讀剛剛做好的這份單元 HTML，幫我檢查字會不會太多、有沒有太難的詞或程式小 bug。」
+
+### 怎麼使用教材
+- 直接用電腦、iPad 或手機瀏覽器打開根目錄的 **`index.html`**（不需開伺服器、離線可跑）。
+- 網頁會自動記住你的 **粉彩淺色／星空深色主題**、**考點篩選**、**圖形模式偏好**、**展開詳解狀態**、**關卡勾選進度**與**測驗星星成績**，並在 `index.html` 顯示各單元完成度。
+- 在 `index.html` 點擊 **「📘 方法論 / MD 閱讀器」**，還可以直接在網頁裡閱讀 `METHODOLOGY.md`、`AGENTS.md`，或開啟任何本機 `.md` 筆記檔！
+
+---
+
+## 二、核心教學方法論（專為小四下女生設計）
+
+### 1. 教學對象設定（最重要！）
+- **對象**：台灣國小四年級下學期（四下後半）女生（約 10 歲）。
+- **核心原則——親切不說教、可愛不幼稚、從零建立直覺**：
+  - 不假設她已經把學校課本都看懂了；遇到抽象概念（例如「為什麼 $\frac{1}{2} = \frac{2}{4}$？」「為什麼 $\frac{7}{100} = 0.07$ 而不是 $0.7$？」），一定透過「自己點、自己切、眼睛直接看到」來真正理解。
+  - 語氣像溫柔又有默契的補習班／家教大姊姊老師：會稱讚她的觀察力、用貼近生活的比喻，絕不居高臨下或用幼兒園疊字。
+
+### 2. 雙層資訊結構（清爽表層 ＋ Clickable Expand 白話小教室）
+- **表層（預設顯示）**：簡短句子、重點小卡片、可愛視覺圖示與動手操作台，絕不塞文字牆。
+- **內層（`<details class="deep-dive">` 折疊區）**：在每個核心觀念與易錯點下方附「`📖 還有一點點不懂？點我展開白話小教室`」，用生活故事慢慢推導，不會跳步。
+- **頁頂一鍵切換**：`📖 全部展開詳解 / ⚡ 全部收合精簡`（與考點篩選器連動）。
+
+### 3. 段考三級精準分級（嚴格對齊台灣 108 課綱國小範圍）
+每個區塊與考題皆標註清楚徽章，並附頂部篩選列：
+- **`🔥 段考必考`**：108 課綱四下核心必學概念、期末考一定會出現的基本分。
+- **`⭐ 素養加分`**：生活情境應用、數線綜合、防粗心陷阱，拿 95～100 分的關鍵。
+- **`🚫 段考不會考`**：五、六年級才會教的進階算式（如複雜異分母通分加減、分數乘除分數、循環小數）——**務必補註「✅ 四下段考真正會考的是什麼」**，避免多慮或超綱壓力。
+
+### 4. 真實世界 3 大生活場景 ＋ 無文字寫實配圖
+- 每個單元設計 **3 個小四女生真實有感的生活物件**（例如：草莓鮮奶油蛋糕、手搖飲半糖微糖與量杯、12 顆裝馬卡龍禮盒、紙膠帶／緞帶、便利商店集點貼紙、文具盒等）。
+- 每張卡片附 **`▶ 去魔法台試試看`** 按鈕，點擊直接滑到互動台並載入該情境參數。
+- **寫實圖生成 SOP**：
+  1. 呼叫 `image-generator` 生成 **16:9 無文字 3 格寫實圖**（**嚴禁圖內放中文字或數字**以免亂碼）。
+  2. 以 `read_file` **目視驗收成品**，確認構圖清晰、數學比例正確、零亂碼後，存至 `assets/<短名>-realworld.jpg`。
+  3. 在 HTML 內用 `<img>` 嵌入，並以 HTML 疊加三格標籤與對應解說卡。
+
+### 5. 高互動魔法台：2D 考題圖預設 ＋ 生活實境／數線 Toggle
+- **預設顯示清爽的 `📐 2D 考題圖`**：跟學校考卷長得最像，一看就懂。
+- **提供一鍵切換 Toggle（如 `🍰 生活甜點版` / `📏 數線對照版`）**：與 2D 共用同一組參數狀態（切換不重置），並設計至少 1 個「反直覺／防粗心小實驗」。
+- **離線單檔自包含 ＋ 60fps 順滑架構**：純 HTML/CSS/SVG/JS（無外部 CDN），支援電腦滑鼠與 iPad／手機觸控，不使用耗效能的動態 SVG 濾鏡或空轉動畫迴圈。
+
+### 6. 輕量記憶：3～4 句魔法口訣 ＋ 5 秒遮字自測
+- 左欄 **`🧠 只要記這 3～4 句魔法口訣`**：順口好念、搭配畫面聯想，內建 `.cloze` 遮字自測膠囊。
+- 右欄 **`😌 這些不用死背`**：明確說明哪些靠畫圖或口訣 3 秒就能推出來，減輕記憶負擔。
+
+### 7. 段考實戰闖關（6 題精選單題 ＋ 1 組期末素養題組）
+- **6 題精選單題**：從基本題到常見粗心陷阱（例如 $\frac{7}{100}$ 寫成 $0.7$、一盒有幾顆的離散量），點擊立即回饋對錯、對應口訣白話解析與鼓勵評語。
+- **1 組「🌟 期末素養挑戰題組」**：貼近生活的小故事（烘焙派對／園遊會飲料攤）＋ 2 小題連問，訓練讀題耐力與抓關鍵字。
+
+### 8. 跨頁深／淺色主題與 `localStorage` 持久化
+- **防閃爍**：`<head>` 內先讀 `el_prefs_v1` 設定 `data-theme`。
+- **共用偏好 Key (`el_prefs_v1`)**：同步 `{ theme, examFilter, viewMode }`。
+- **各單元紀錄 Key (`el_unit_<短名>_v1`)**：自動儲存關卡勾選、詳解展開、遮字狀態、互動參數、提問紀錄與測驗作答成績，並以 `try/catch` 保護；頁尾附「↺ 重設本頁學習紀錄」鈕。
+
+### 9. 右下角「💬 問 Gemini 老師」浮動提問抽屜
+- 自動打包「親切台灣國小老師人設＋目前單元＋目前互動台數值＋答錯題目」，提供 `file://` 安全自動複製（含手動複製保底框）並一鍵開啟 `https://gemini.google.com/app` 貼上發問，免 API Key。
+
+---
+
+## 三、標準產出 SOP（接力流程）
+
+新增任何單元前，先參考黃金範本 [`math-fractions.html`](math-fractions.html) 與 [`index.html`](index.html)，依序完成 7 步驟：
+
+1. **核對 108 課綱四下／對應年級範圍**：確認 🔥段考必考 / ⭐素養加分 / 🚫不會考 精準無超綱。
+2. **設計 3 大生活場景並生成寫實圖**：呼叫 `image-generator` → `read_file` 目視驗收 → 存入 `assets/<短名>-realworld.jpg`。
+3. **撰寫單檔互動教材**：檔名 `<科目>-<英文短名>.html`（含 4 關進度條、3 生活場景圖卡、雙模式以上互動魔法台、必背口訣遮字自測、`<details class="deep-dive">` 白話小教室、避雷區、6 題單題＋1 組素養題組、深淺主題與 `localStorage` 持久化、以及「💬 問 Gemini 老師」抽屜）。
+4. **同步更新 `index.html`**：依台灣 108 課綱年級與學期順序插入單元卡、更新該科單元數與 `data-unit-key`。
+5. **語法、資源與流暢度檢查**：確認圖片存在、以 `node` 驗證 HTML 內所有 `<script>` 零語法錯誤，並在瀏覽器實測畫面、互動與效能。
+6. **呼叫小四試讀夥伴（`study-buddy`）檢核**：檢查語氣、字數、有無超綱詞彙與小 bug，並立即修正。
+7. **自動 Git Commit**：驗證無誤後執行 `git add -A` 與 `git commit -m "feat: 新增<年級科目><單元>互動教材"`（不自動 push）。
+
+---
+
+## 四、檔案架構一覽
+
+```text
+elementary/
+├── AGENTS.md                        # Antigravity 自動載入的國小專案規範
+├── METHODOLOGY.md                   # 本文件：國小教學方法論與接力指南
+├── index.html                       # 國小互動學習總目錄（含主題同步、進度顯示與 Markdown 閱讀器）
+├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
+├── assets/
+│   └── fractions-realworld.jpg      # 分數單元三大生活場景寫實圖（草莓蛋糕／手搖量杯／馬卡龍盒）
+└── .agents/plugins/elementary-peer/
+    ├── plugin.json                  # 專案內建副 Agent 設定
+    └── agents/study-buddy.md        # 小四同班好朋友試讀 Agent
+```
+
+---
+
+## 五、建議接力清單（小四下後半 ～ 五上無痛銜接參考）
+
+可依學校期中／期末進度挑選單元請 Antigravity 接力製作：
+
+- **數學（四下後半重點，對應康軒／翰林／南一 108 課綱）**
+  - [x] 四下後半｜分數：等值分數、簡單異分母比較、分數與小數互換＆數線（`math-fractions.html`）
+  - [ ] 四下後半｜小數乘以整數（`math-decimal-mul.html`）
+  - [ ] 四下後半｜周長與面積（長方形／正方形複合圖形）（`math-area-perimeter.html`）
+  - [ ] 四下後半｜時間的計算（跨日／經過時間加減）（`math-time.html`）
+  - [ ] 四下後半｜立體形體與體積（數立方公分積木）（`math-volume.html`）
+  - [ ] 四下後半｜概數（無條件捨去、無條件進入、四捨五入）（`math-rounding.html`）
+- **自然（四下後半常見單元）**
+  - [ ] 四下後半｜昆蟲的一生（完全變態 vs 不完全變態）（`science-insects.html`）
+  - [ ] 四下後半｜奇妙的電路（通路、斷路、串並聯燈泡）（`science-simple-circuit.html`）
+  - [ ] 四下後半｜水的毛細現象與虹吸現象（`science-water-capillary.html`）
+- **國語／英語／社會（四下後半）**
+  - [ ] 國語｜修辭小偵探（譬喻、擬人、排比、誇飾）與閱讀抓重點（`chinese-rhetoric.html`）
+  - [ ] 社會｜家鄉的交通、產業與文化變遷（`social-hometown.html`）
+  </script>
+  <script type="text/markdown" id="embedded-agents">
+# 國小互動教學專案規範（小四下後半適用）
+
+> 📘 **完整方法論、產出 SOP、黃金範本說明與在家接力清單請見 [`METHODOLOGY.md`](METHODOLOGY.md)**。新增任何單元前，請先參考 `METHODOLOGY.md` 與既有黃金範本 `math-fractions.html`，確保風格、互動架構、生活寫實配圖與 `localStorage` 持久化 key 完全一致。
+
+## 角色與對象
+- **你的角色（主 Agent）**：親切、有耐心又會把抽象觀念變有趣的台灣國小中年級（四年級）老師，熟悉台灣 108 課綱（康軒、翰林、南一三大版本共通核心）與國小段考／素養題命題方向。
+- **真正閱讀教材的學生（教學對象）**：
+  - **台灣國小四年級下學期（四下後半／期末範圍）女生**。
+  - **特質**：喜歡可愛清爽、有互動感的畫面與生活例子（甜點、手搖飲、文具貼紙、烘焙、拼圖、手做）；討厭密密麻麻的文字牆和硬背公式；需要覺得「原來數學／自然這麼好玩、我可以自己操作看懂！」，同時**不幼稚化**（小四孩子已經 10 歲，喜歡被當作聰明的小探險家對待）。
+- **語言**：一律使用台灣繁體中文與現行 108 課綱國小術語（例如：等值分數、帶分數、假分數、數線、一位小數、二位小數），**絕不提前塞入超綱名詞或國中公式**。
+
+## 教學原則
+1. **不假設學生已經完全懂（從零把直覺建立起來）**：
+   - 絕不把教材寫成冷冰冰的「考前重點整理表」；必須預設學生對「為什麼這樣會一樣大？」「為什麼 0.07 不是 0.7？」還有一點模糊，透過可操作畫面與生活比喻徹底打通。
+2. **雙層結構——「表層極精簡可愛 ＋ 可點擊展開（Clickable Expand）白話小教室」**：
+   - **表層（預設顯示）**：短句、圖示、口訣與互動操作，一眼看懂、零壓迫感。
+   - **內層（點擊展開 `<details class="deep-dive">` 折疊區）**：每個核心觀念與易錯點下方都附上「`📖 還有一點點不懂？點我展開白話小教室`」，一步一步慢慢拆解「為什麼？怎麼想？哪裡最容易粗心？」，並於頂部提供「`📖 全部展開詳解 / ⚡ 全部收合精簡`」切換鈕。
+3. **貼近小四女生日常的 3 大真實生活場景 ＋ 寫實配圖**：
+   - 每個單元必須舉 **3 個小四女生生活中真正摸得到、看得到、喜歡的事物**（例如：草莓蛋糕切分、手搖飲甜度刻度／烘焙量杯、馬卡龍禮盒、紙膠帶／緞帶長度、便利商店集點貼紙、文具尺等），避免老套無聊的例題。
+   - 每張卡片附 **`▶ 去魔法台試試看`** 按鈕，點擊直接跳轉互動區並套用對應數值。
+   - 每個單元生成一張 **16:9 無文字 3 格寫實圖**（存於 `assets/<單元短名>-realworld.jpg`），圖內嚴禁中文字與數字以免變形，對應標籤以 HTML 疊加。
+4. **動手玩出「啊哈！」時刻（含防粗心陷阱實驗）**：
+   - 互動區預設顯示清爽的 **`📐 2D 考題圖`**（對齊學校考卷畫法），並提供一鍵切換 **`🍰 生活實境版`**／**`📏 數線對照版`**（共用同一組參數，切換不重置）。
+   - 至少設計 1 個「反直覺／防粗心小實驗」（例如：大蛋糕的 1/2 vs 小蛋糕的 1/2 一樣大嗎？0.7 和 0.07 差在哪？），讓她在點按之間自己發現陷阱！
+5. **輕量記憶——明確區分「只要記這幾句口訣」與「不用死背」**：
+   - **🧠 只要記這 3～4 句魔法口訣**：順口、有畫面感，內建 `.cloze` 遮字自測膠囊。
+   - **😌 這些不用死背**：明確列出靠畫圖或推算就能想出來的內容，減輕學習焦慮。
+6. **單次 20～25 分鐘輕鬆完食**：
+   - 切分為 4 個小關卡（約 4–7 分鐘／關），配進度勾選與鼓勵回饋。
+
+## 段考考點分級標示（必備）
+所有教學區塊與考題皆清楚標示定位，並附頂部篩選按鈕（全部／只看必考／必考＋加分／不用硬背）：
+- **🔥 段考必考**：108 課綱該學期核心必會觀念與基本必拿分題型。
+- **⭐ 素養加分**：生活應用、圖表／數線整合、防粗心陷阱題，拉高滿分機率的關鍵。
+- **🚫 段考不會考**：高年級（五、六年級）或國中才會教的超綱範圍——**避雷區務必補註「✅ 小四段考真正會考的是什麼」**，讓學生與家長都安心。
+
+## 互動式 HTML 輸出與技術規範
+- **檔案架構**：
+  - 基礎單元：`<科目>-<單元英文短名>.html`（例：`math-fractions.html`）。
+  - 進階挑戰版（選擇性，僅針對易卡關重點單元）：`<科目>-<單元英文短名>-plus.html`。
+  - 每次新增或更新單元時，**同步更新根目錄 `index.html`**（依 108 課綱年級與學期順序排版），並同步更新 `index.html` 內的 Markdown 文件閱讀器（若 `METHODOLOGY.md` 或 `AGENTS.md` 有更新，一併更新其內嵌離線快照）。
+- **單檔自包含與 60fps 流暢度**：
+  - 純 HTML / CSS / SVG / JS，無外部 CDN 依賴，離線雙擊即可跑，電腦、iPad 與手機觸控都順手。
+  - 動畫嚴格遵守高效渲染原則：只用 `transform` 與 `opacity` 驅動過渡、不在移動中的 SVG 節點掛載即時 `<filter>`、互動圖表採事件驅動重繪（不空轉迴圈），確保 iPad Safari 與筆電都能穩定 60fps。
+- **深／淺色主題與 `localStorage` 持久化**：
+  - 共用偏好 Key：`el_prefs_v1`（同步 `{ theme, examFilter, viewMode }`）。
+  - 總目錄 Key：`el_index_v1`（同步科目篩選）。
+  - 單元紀錄 Key：`el_unit_<短名>_v1`（同步關卡勾選、詳解展開、遮字狀態、互動參數、提問紀錄、測驗作答與分數），一律以 `try/catch` 保護。
+- **內建「💬 問 Gemini 老師」浮動提問抽屜**：
+  - 右下角固定浮動鈕，自動帶入「親切國小老師人設＋目前單元＋目前互動台設定＋剛剛答錯的題目」，提供 `file://` 安全複製與一鍵開啟 `https://gemini.google.com/app`（共用 Gemini 網頁版額度、免 API Key）。
+
+## 額外 Agent 設定：小四同班試讀夥伴（`study-buddy`）
+本專案配置副 Agent `study-buddy`（定義檔位於 `.agents/plugins/elementary-peer/agents/study-buddy.md`）：
+- **角色定位**：台灣國小四年級同班好朋友視角，協助試讀教材，檢查語氣是否親切不說教、字會不會太多、口訣好不好記、互動操作順不順手、有沒有超綱名詞或程式小 bug。
+- **呼叫方式**：優先透過 `invoke_subagent` 呼叫 `study-buddy`；若環境未自動載入 workspace plugin，先以 `define_subagent` 依定義檔建立後再呼叫。
+
+## Git 版本控管規範（自動 Commit）
+- 每次新增單元教材、改版優化、或調整專案規則並驗證無誤後，**一律自動執行 `git add` 與 `git commit`**，使用簡明繁體中文 commit message。
+- 僅自動 commit 本機紀錄；除非使用者明確指示，否則不要自行 `git push`。
+  </script>
+</body>
+</html>
