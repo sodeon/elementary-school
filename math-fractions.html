@@ -2845,8 +2845,8 @@
           const halfA = nA / dA, halfB = nB / dB;
           const halfShortcut = (halfA > 0.5 && halfB < 0.5) || (halfA < 0.5 && halfB > 0.5);
           rows += `<span class="lock-den">🔒 找等值分數：上下同乘才公平</span></div>`;
-          const stepA = mA > 1 ? `${fracHtml(nA, dA)} <span class="mul-badge">上下 ×${mA}</span> ＝ <strong>${fracHtml(eqA, commonD)}</strong>` : `<strong>${fracHtml(nA, dA)}</strong>（不動）`;
-          const stepB = mB > 1 ? `${fracHtml(nB, dB)} <span class="mul-badge">上下 ×${mB}</span> ＝ <strong>${fracHtml(eqB, commonD)}</strong>` : `<strong>${fracHtml(nB, dB)}</strong>（不動）`;
+          const stepA = mA > 1 ? `${fracHtml(nA, dA)} ＝ ${fracHtml(nA + '×' + mA, dA + '×' + mA)} ＝ <strong>${fracHtml(eqA, commonD)}</strong>` : `<strong>${fracHtml(nA, dA)}</strong>（不動）`;
+          const stepB = mB > 1 ? `${fracHtml(nB, dB)} ＝ ${fracHtml(nB + '×' + mB, dB + '×' + mB)} ＝ <strong>${fracHtml(eqB, commonD)}</strong>` : `<strong>${fracHtml(nB, dB)}</strong>（不動）`;
           rows += `<div class="nb-row"><span class="nb-tag">第 2 行・變同分母 ${commonD}</span><span>${stepA}　｜　${stepB}</span></div>`;
           if (halfShortcut) {
             rows += `<div class="nb-row"><span class="nb-tag" style="background:var(--imp-bg);color:var(--imp);">🌟 1/2 秒殺裁判</span><span>${halfA > 0.5 ? `${fracHtml(nA, dA)} 超過一半、${fracHtml(nB, dB)} 不到一半` : `${fracHtml(nB, dB)} 超過一半、${fracHtml(nA, dA)} 不到一半`}，不計算也能瞬間看出誰大！</span></div>`;
@@ -2875,8 +2875,8 @@
               <div class="map-row"><span class="map-life-chip">小晴：切 4 小塊拿 2 塊</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 4)} 個蛋糕</span></div>
             </div>`,
           calc: () => `
-            <div>把每 1 大塊再對切一半（總塊數和拿的塊數都變 2 倍）：</div>
-            <div>${fracHtml(1, 2)} <span class="mul-badge">上下 ×2</span> ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fracHtml(2, 4)}</strong>（長得不一樣但一樣大，叫<strong>等值分數</strong>！）</div>`,
+            <div>把每 1 大塊再對切一半（分子分母同乘 2）：</div>
+            <div>${fracHtml(1, 2)} ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fracHtml(2, 4)}</strong>（長得不一樣但一樣大，叫<strong>等值分數</strong>！）</div>`,
           back: () => '對回圖片看看兩個一樣大的草莓蛋糕：左邊的 <strong>1 大塊</strong>（上面 3 顆草莓）跟右邊的 <strong>2 小塊</strong>合起來份量完全相同，誰都沒吃虧！',
           action: () => {
             const p = PRESETS.cake;
@@ -2891,8 +2891,8 @@
           img: 'assets/frac-story-2-macarons.jpg',
           badge: '第 2 幕 / 共 4 幕・12 顆馬卡龍 PK！',
           chats: [
-            { who: 'mei', text: '「你看！我們兩盒馬卡龍裝滿都是 12 顆！我這盒橫著看有 3 排，我吃了 1 排，現在還剩滿滿 <strong>2 排</strong>（數數看有 <strong>8 顆</strong>）！」' },
-            { who: 'qing', text: '「我這盒是 2 顆一組、原本有 6 組，我只吃了 1 組，現在還剩 <strong>5 組</strong>（數數看有 <strong>10 顆</strong>，只空 2 格）！這樣誰剩比較多呀？」' }
+            { who: 'mei', text: '「你看！我們兩盒馬卡龍裝滿都是 12 顆！我這盒橫著看有 3 排，我吃掉了 1 排，現在還剩滿滿 <strong>2 排</strong>！」' },
+            { who: 'qing', text: '「我這盒是每次 2 顆 2 顆分著吃，原本分成 6 份，我只吃了 1 份，現在還剩 <strong>5 份</strong>（只空 2 格）！你猜我們誰剩比較多呀？」' }
           ],
           translate: () => `
             <div class="map-rows">
@@ -2900,8 +2900,8 @@
               <div class="map-row"><span class="map-life-chip">小晴：6 組裡剩 5 組（10 顆）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(5, 6)} 盒（＝ ${fracHtml(10, 12)} 盒）</span></div>
             </div>`,
           calc: () => `
-            <div>分母不同不好比，全部換成「一盒 12 顆」來比：</div>
-            <div>${fracHtml(2, 3)} <span class="mul-badge">上下 ×4</span> ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} <span class="mul-badge">上下 ×2</span> ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
+            <div>分母不同不好比，全部換成「分母 12」來比：</div>
+            <div>${fracHtml(2, 3)} ＝ ${fracHtml('2×4', '3×4')} ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} ＝ ${fracHtml('5×2', '6×2')} ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
           back: () => '算出的 <strong>8/12 ＜ 10/12</strong>，對回圖片裡兩個 12 格馬卡龍盒：小美剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！',
           action: () => {
             const p = PRESETS.macaron;
@@ -2925,7 +2925,7 @@
             </div>`,
           calc: () => `
             <div>把分母湊成 10 或 100，分數就變小數：</div>
-            <div>左杯：${fracHtml(1, 2)} <span class="mul-badge">×5</span> ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　右杯：${fracHtml(1, 4)} <span class="mul-badge">×25</span> ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
+            <div>左杯：${fracHtml(1, 2)} ＝ ${fracHtml('1×5', '2×5')} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　右杯：${fracHtml(1, 4)} ＝ ${fracHtml('1×25', '4×25')} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
           back: () => '以後看食譜寫 <strong>0.5 杯</strong>，就知道是倒到量杯<strong>正中間一半（1/2 杯）</strong>；看到 <strong>0.25 杯</strong>，就是倒 <strong>4 格裡的 1 格（1/4 杯）</strong>，分數和小數只是換件衣服寫！',
           action: () => {
             state.decNum = 1; state.decDen = 4; persistUnit(); renderLabB();
@@ -3298,7 +3298,9 @@
         } else {
           if (info.mul > 1) {
             rows += `<span class="mul-badge">分母 ${d} 配好朋友 ×${info.mul} 湊 ${info.target}！</span></div>`;
-            const fracPart = w > 0 ? `${w} 放著不動，分數 ${fracHtml(rem, d)} 上下 ×${info.mul} ＝ ${w}${fracHtml(scaledN, info.target)}` : `${fracHtml(rem + '×' + info.mul, d + '×' + info.mul)} ＝ <strong>${fracHtml(scaledN, info.target)}</strong>`;
+            const fracPart = w > 0
+              ? `整數 ${w} 不動，分數部分：${fracHtml(rem, d)} ＝ ${fracHtml(rem + '×' + info.mul, d + '×' + info.mul)} ＝ ${fracHtml(scaledN, info.target)} ➔ 合起來是 <strong><span class="mixed"><span class="w">${w}</span>${fracHtml(scaledN, info.target)}</span></strong>`
+              : `${fracHtml(rem, d)} ＝ ${fracHtml(rem + '×' + info.mul, d + '×' + info.mul)} ＝ <strong>${fracHtml(scaledN, info.target)}</strong>`;
             rows += `<div class="nb-row"><span class="nb-tag">第 2 行・上下同乘</span><span>${fracPart}</span></div>`;
           } else {
             rows += `<span class="lock-den">✅ 分母本來就是 ${info.target}，不用乘！</span></div>`;
@@ -3426,7 +3428,7 @@
             document.getElementById('coachStep1Row').innerHTML =
               `${fracHtml(prob.n, prob.d)} ＝ <input type="number" inputmode="numeric" class="coach-input" id="inDecScaled" placeholder="分子" aria-label="湊成10或100後的分子" /> / <strong>${prob.target}</strong> ` +
               `<button type="button" class="mem-btn" id="checkDecStep1Btn">✅ 檢查第 1 步</button>`;
-            document.getElementById('coachStep2Title').textContent = `第 2 步：把 ${prob.w > 0 ? prob.w + '又' : ''}${expScaled}/${prob.target} 寫成小數！`;
+            document.getElementById('coachStep2Title').textContent = `第 2 步：完成第 1 步後解鎖，把湊好的分數寫成小數！`;
             document.getElementById('coachStep2Row').innerHTML =
               `<span id="coachDecMid"></span> ＝ <input type="text" inputmode="decimal" class="coach-input" style="width:92px;" id="inDecFinal" placeholder="小數" aria-label="最後小數答案" /> ` +
               `<button type="button" class="mem-btn" id="checkDecFinalBtn">🎉 檢查最後答案</button>`;
@@ -3441,6 +3443,7 @@
                 fb1.className = 'coach-fb show ok';
                 fb1.innerHTML = `🎉 太棒了！${fracHtml(prob.n, prob.d)} ＝ <strong>${fracHtml(expScaled, prob.target)}</strong>！現在解鎖第 2 步寫成小數吧！`;
                 s2.classList.remove('locked');
+                document.getElementById('coachStep2Title').textContent = `第 2 步：把 ${prob.w > 0 ? prob.w + '又' : ''}${expScaled}/${prob.target} 寫成小數！`;
                 document.getElementById('coachDecMid').innerHTML = prob.w > 0 ? `<span class="mixed"><span class="w">${prob.w}</span>${fracHtml(expScaled, prob.target)}</span>` : fracHtml(expScaled, prob.target);
                 document.getElementById('inDecFinal').focus();
               } else {
@@ -3713,7 +3716,7 @@
         state = JSON.parse(JSON.stringify(defaultUnit));
         document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
         applyMasked(false, false);
-        stopAutoPlay();
+        loopShowAll = false;
         renderStoryScene(0);
         loadCoachProblem(COACH_PRESETS[0]);
         updateProgressUI();

@@ -1291,10 +1291,10 @@
       <div class="grid-2">
         <div class="mini-card">
           <h3>📏 規則總整理：為什麼「分母永遠不動」？ <span class="badge badge-must">🔥 必考</span></h3>
-          <p>分母是「<strong>每一小片的大小名字</strong>」（例如 1 個披薩切 4 片，每片都叫「四分之一個」）。</p>
+          <p>分母是「<strong>每 1 整個平分成幾片</strong>」（例如 1 個披薩切 4 片，1 片就是 <span class="frac"><span class="n">1</span><span class="d">4</span></span> 個）。加減的時候只是數「有幾片」，每片大小不變，所以<strong>分母保持不動</strong>：</p>
           <ul>
-            <li><strong>加法</strong>：1 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＋ 2 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＝ 3 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」（<span class="frac"><span class="n">3</span><span class="d">4</span></span>）</li>
-            <li><strong>減法</strong>：3 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」− 1 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」＝ 2 片「<span class="frac"><span class="n">1</span><span class="d">4</span></span>」（<span class="frac"><span class="n">2</span><span class="d">4</span></span>）</li>
+            <li><strong>加法</strong>：1 片和 2 片合起來是 3 片 ➔ 標準算式：<strong><span class="frac"><span class="n">1</span><span class="d">4</span></span> ＋ <span class="frac"><span class="n">2</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">3</span><span class="d">4</span></span></strong></li>
+            <li><strong>減法</strong>：3 片拿走 1 片剩下 2 片 ➔ 標準算式：<strong><span class="frac"><span class="n">3</span><span class="d">4</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> ＝ <span class="frac"><span class="n">2</span><span class="d">4</span></span></strong></li>
           </ul>
           <p style="margin-top:6px;color:var(--must);font-weight:800;">⚠️ 千萬不要把分母相減（4 − 4 ＝ 0 就完蛋啦！）。</p>
         </div>
@@ -1462,7 +1462,7 @@
         <div class="mistake-card">
           <div>
             <div class="mistake-wrong">❌ 錯法 3：整數減分數忘記整數少 1！</div>
-            <p style="margin:4px 0 0;font-size:0.86rem;">小糊塗算 2 杯鮮奶 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯，直接寫成 <strong>2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong> 或 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯</strong></p>
+            <p style="margin:4px 0 0;font-size:0.86rem;">小糊塗算「原本 2 杯鮮奶，倒掉 <span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯（2 − <span class="frac"><span class="n">3</span><span class="d">4</span></span>）」時，直接寫成 <strong>2<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong> 或 <strong>1<span class="frac"><span class="n">3</span><span class="d">4</span></span> 杯</strong></p>
           </div>
           <button type="button" class="action-pill" data-reveal-mistake="m3">🔍 點我看哪裡錯！</button>
           <div class="mistake-ans" id="m3">
@@ -2294,15 +2294,15 @@
 
           svg += `<rect x="44" y="186" width="732" height="74" rx="14" fill="${emptyFill}" stroke="${subtracted ? okFill : strokeCol}" stroke-width="2" />`;
           if (state.step === 0) {
-            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${ink}">目標：要拿走 ${state.wB} 整個 ＋ ${state.nB} 片</text>`;
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${ink}">目標：要拿走 ${state.wB} 個完整和 ${state.nB} 片（${fmtValText(state.wB, state.nB, d)}）</text>`;
             svg += `<text x="410" y="242" text-anchor="middle" font-size="13.5" font-weight="800" fill="${needBorrow ? '#e11d48' : okFill}">` +
               (needBorrow ? `⚠️ 現在零散只有 ${state.nA} 片，不夠拿 ${state.nB} 片！點上方「② ✂️ 拆開 1 整個」借 ${d} 片出來！` : `✅ 零散有 ${state.nA} 片夠拿 ${state.nB} 片！點上方「直接減完看答案」！`) +
               `</text>`;
           } else if (state.step === 1) {
-            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${goldFill}">✨ 變身完成：${fmtValText(state.wA, state.nA, d)} ＝ ${keptWholes} 整個 ＋ ${looseTotal} 片（${fmtValText(keptWholes, looseTotal, d)}）</text>`;
-            svg += `<text x="410" y="242" text-anchor="middle" font-size="13.5" font-weight="800" fill="${muted}">現在零散有 ${looseTotal} 片 ≥ ${state.nB} 片，夠減了！點「③ 🤚 拿走減數看答案」！</text>`;
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="14.5" font-weight="900" fill="${goldFill}">✨ 拆開後變成 ${keptWholes} 個完整和 ${looseTotal} 片 ➔ ${fmtValText(state.wA, state.nA, d)} ＝ ${fmtValText(keptWholes, looseTotal, d)}</text>`;
+            svg += `<text x="410" y="242" text-anchor="middle" font-size="13.5" font-weight="800" fill="${muted}">現在零散有 ${looseTotal} 片，夠拿 ${state.nB} 片了！點「③ 🤚 拿走減數看答案」！</text>`;
           } else {
-            svg += `<text x="410" y="216" text-anchor="middle" font-size="15.5" font-weight="900" fill="${okFill}">🎉 最後剩下：${resW} 整個 ＋ ${resN} 片 ＝ ${fmtValText(resW, resN, d)}</text>`;
+            svg += `<text x="410" y="216" text-anchor="middle" font-size="15.5" font-weight="900" fill="${okFill}">🎉 最後剩下 ${resW} 個完整和 ${resN} 片 ➔ 答案是 ${fmtValText(resW, resN, d)}</text>`;
             svg += `<text x="410" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="${muted}">整數：${keptWholes} − ${state.wB} ＝ ${resW}　｜　分子：${looseTotal} − ${state.nB} ＝ ${resN}（分母 ${d} 不動！）</text>`;
           }
         } else {
@@ -2413,18 +2413,18 @@
             `</div>`;
           if (needBorrow) {
             if (step >= 1) {
-              const strikeWhole = `<span class="strike-wrap"><span class="strike-old">${state.wA}</span><span class="borrow-new">${effW}</span></span>`;
-              const addBubble = state.nA === 0
-                ? `${fracHtml(d, d)}<span class="borrow-add">拆 1 變 ${d}/${d}</span>`
-                : `${fracHtml(state.nA + '＋' + d, d)}<span class="borrow-add">＋分母 ${d}</span>`;
+              const splitChain = (effW === 0 && state.nA === 0)
+                ? `${fmtValHtml(state.wA, state.nA, d)} ＝ <strong>${fracHtml(d, d)}</strong>`
+                : `${fmtValHtml(state.wA, state.nA, d)} ＝ ${effW > 0 ? `${effW} ＋ ` : ''}${fracHtml(d, d)}${state.nA > 0 ? ` ＋ ${fracHtml(state.nA, d)}` : ''} ＝ <strong>${fmtValHtml(effW, effN, d)}</strong>`;
               rows += `<div class="nb-row ${step === 1 ? 'active-row' : ''}">` +
-                `<span class="nb-tag">第 2 行・考卷劃掉借 1</span>` +
-                `<span>${strikeWhole}${addBubble} ＝ <strong>${fmtValHtml(effW, effN, d)}</strong> − ${fmtValHtml(state.wB, state.nB, d)}</span>` +
+                `<span class="nb-tag">第 2 行・把 1 拆成 ${d}/${d}</span>` +
+                `<span>${splitChain}　➔　${fmtValHtml(effW, effN, d)} − ${fmtValHtml(state.wB, state.nB, d)}</span>` +
+                `<span class="borrow-add">整數減 1、分子加分母 ${d}</span>` +
                 `</div>`;
             } else {
               rows += `<div class="nb-row" style="opacity:0.65;border-style:dashed;">` +
                 `<span class="nb-tag">第 2 行・等待借 1</span>` +
-                `<span>分子 ${state.nA} 不夠減 ${state.nB} → 按上方「② ✂️ 拆開 1 整個」看考卷上怎麼劃掉改寫！</span>` +
+                `<span>分子 ${state.nA} 不夠減 ${state.nB} → 按上方「② ✂️ 拆開 1 整個」看考卷上怎麼把 1 拆開！</span>` +
                 `</div>`;
             }
           }
@@ -2477,8 +2477,8 @@
           ],
           translate: () => `
             <div class="map-rows">
-              <div class="map-row"><span class="map-life-chip">桌上全部：2 個完整 ＋ 1 片（每盒切 4 片）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} 個</span></div>
-              <div class="map-row"><span class="map-life-chip">小晴要拿走：1 個完整 ＋ 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">桌上全部：2 個完整和 1 片（每個切 4 片）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴要拿走：1 個完整和 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
               <div class="map-row"><span class="map-life-chip">「拿走後還剩多少」寫成減法</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？</span></div>
             </div>`,
           calc: () => `
@@ -2492,18 +2492,18 @@
           img: 'assets/ops-story-2-borrow.jpg',
           badge: '第 2 幕 / 共 4 幕・借 1 拆開！',
           chats: [
-            { who: 'mei', text: '「啊哈！想到辦法了！我把其中 <strong>1 個完整披薩</strong>打開，把裡面的 <strong>4 片</strong>全部放進白托盤裡！這樣旁邊剩 <strong>1 個完整披薩</strong>，白托盤上原本 1 片加這 4 片，數數看——變成 <strong>5 片</strong>囉！」' }
+            { who: 'mei', text: '「啊哈！想到辦法了！我把其中 <strong>1 個完整披薩</strong>的 <strong>4 片</strong>全部移到我的白盤子上！這樣旁邊木板剩 <strong>1 個完整披薩</strong>，白盤子上原本 1 片加這 4 片，數數看——變成 <strong>5 片</strong>囉！」' }
           ],
           translate: () => `
             <div class="map-rows">
-              <div class="map-row"><span class="map-life-chip">2 個完整拆掉 1 個 ➔ 剩 1 個完整</span><span class="map-arrow">➔</span><span class="map-math-chip">整數 2 變 1</span></div>
-              <div class="map-row"><span class="map-life-chip">白盤原本 1 片 ＋ 新拆出 4 片 ＝ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">分子 1＋4 ＝ 5（分母 4 不動）</span></div>
-              <div class="map-row"><span class="map-life-chip">現在桌上 1 個完整 ＋ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">2 個完整拆掉 1 個，剩 1 個完整</span><span class="map-arrow">➔</span><span class="map-math-chip">整數 2 變 1</span></div>
+              <div class="map-row"><span class="map-life-chip">白盤原本 1 片和新移來的 4 片，合起來 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">分子 1 ＋ 4 ＝ 5（分母 4 不動）</span></div>
+              <div class="map-row"><span class="map-life-chip">現在桌上 1 個完整和 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
             </div>`,
           calc: () => `
-            <div>借 1 改寫：${fmtValHtml(2, 1, 4)} ➔ <span class="strike-wrap"><span class="strike-old">2</span><span class="borrow-new">1</span></span>${fracHtml('1＋4', 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong></div>
-            <div style="font-size:0.95rem;color:var(--muted);">💡 因為 1 個披薩切 4 片，所以借 1 是分子<strong>加分母 4</strong>（不是加 10）！</div>`,
-          back: () => '對回上面的圖片數一數：左邊 <strong>1 個完整（4 片）</strong> ＋ 右邊白托盤 <strong>5 片</strong> ＝ 還是 9 片，披薩完全沒變少，但現在 <strong>5 片夠拿 3 片</strong>啦！',
+            <div>借 1 拆開：${fmtValHtml(2, 1, 4)} ＝ 1 ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong></div>
+            <div style="font-size:0.95rem;color:var(--muted);">💡 因為 1 個披薩切 4 片，所以借 1 是把 1 拆成 4/4（分子<strong>加分母 4</strong>，不是加 10）！</div>`,
+          back: () => '對回上面的圖片數一數：左邊木板 <strong>1 個完整（4 片）</strong>，和右邊圓形白盤的 <strong>5 片</strong>合起來還是 9 片，披薩完全沒變少，但現在 <strong>5 片夠拿 3 片</strong>啦！',
           preset: 'pizzaBorrow',
           btnText: '▶ 去魔法台親手按「拆開 1 整個」看動畫！'
         },
@@ -2516,8 +2516,8 @@
           ],
           translate: () => `
             <div class="map-rows">
-              <div class="map-row"><span class="map-life-chip">剛剛借好位桌上全部：1 個完整 ＋ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
-              <div class="map-row"><span class="map-life-chip">小晴端走木托盤：1 個完整 ＋ 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">剛剛借好位桌上全部：1 個完整和 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴端走木托盤：1 個完整和 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
             </div>`,
           calc: () => `
             <div>整數減整數：<strong>1 − 1 ＝ 0</strong>　｜　分子減分子：<strong>5 − 3 ＝ 2</strong>（分母 4 鎖住不動！）</div>
@@ -2530,7 +2530,7 @@
           img: 'assets/ops-story-4-milk.jpg',
           badge: '第 4 幕 / 共 4 幕・烘焙量杯（整數減分數）！',
           chats: [
-            { who: 'mei', text: '「換來做草莓鬆餅囉！桌上本來準備了 <strong>2 整杯鮮奶</strong>（每杯都分成 4 大格），食譜說要倒 <strong>3 格</strong>進粉紅碗裡。左邊那整杯我先不動，只把右邊這杯倒出 3 格，右邊量杯剛好還剩 <strong>1 格</strong>！」' }
+            { who: 'mei', text: '「換來做草莓鬆餅囉！桌上本來準備了 <strong>2 整杯鮮奶</strong>（每杯都分成 4 大格），食譜說要倒 <strong>3/4 杯</strong>（也就是這杯裡的 <strong>3 大格</strong>）進粉紅碗裡。左邊那整杯我先不動，只把右邊這杯倒出 3 格，右邊量杯剛好還剩 <strong>1 格</strong>！」' }
           ],
           translate: () => `
             <div class="map-rows">
@@ -2902,7 +2902,7 @@
         svg += `<rect x="${resX}" y="38" width="${resBoxW}" height="128" rx="16" fill="${emptyFill}" stroke="${okFill}" stroke-width="2.5" />`;
         svg += `<text x="${resX + resBoxW / 2}" y="72" text-anchor="middle" font-size="14" font-weight="900" fill="${muted}">全部合起來共有</text>`;
         svg += `<text x="${resX + resBoxW / 2}" y="114" text-anchor="middle" font-size="28" font-weight="900" fill="${okFill}">${fmtValText(resW, resN, md)}</text>`;
-        svg += `<text x="${resX + resBoxW / 2}" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="${ink}">（共 ${totNum} 個 1/${md} ＝ ${totNum}/${md}）</text>`;
+        svg += `<text x="${resX + resBoxW / 2}" y="146" text-anchor="middle" font-size="13" font-weight="800" fill="${ink}">（共 ${totNum} 個 1/${md}，也就是 ${totNum}/${md}）</text>`;
 
         labBSvg.innerHTML = svg;
       }
@@ -2972,7 +2972,7 @@
           group: 'single',
           badge: '🔥 防粗心抓錯',
           badgeClass: 'badge-must',
-          q: '3. 小糊塗算「5又2/8 公尺緞帶 − 2又7/8 公尺緞帶」時寫成「3又5/8 公尺」，請問正確答案應該是多少？',
+          q: '3. 一條緞帶長 5又2/8 公尺，剪掉 2又7/8 公尺（5又2/8 − 2又7/8）。小糊塗算成「3又5/8 公尺」，請問正確答案應該是多少？',
           opts: ['3又5/8 公尺（小糊塗算對了）', '2又5/8 公尺', '2又3/8 公尺', '2又1/8 公尺'],
           ans: 2,
           exp: '小糊塗犯了「倒著減（7−2=5）」的錯！正確要把 5又2/8 借 1 變 4又10/8（2＋8＝10），再減 2又7/8 ＝ 2又3/8 公尺！'
@@ -3096,7 +3096,7 @@
         state = JSON.parse(JSON.stringify(defaultUnit));
         document.querySelectorAll('details.deep-dive').forEach(d => { d.open = false; });
         applyMasked(false, false);
-        stopAutoPlay();
+        loopShowAll = false;
         renderStoryScene(0);
         loadCoachProblem(COACH_PRESETS[0]);
         updateProgressUI();
