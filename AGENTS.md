@@ -50,6 +50,7 @@
   - 每次新增或更新單元時，**同步更新根目錄 `index.html`**（依 108 課綱年級與學期順序排版），並同步更新 `index.html` 內的 Markdown 文件閱讀器（若 `METHODOLOGY.md` 或 `AGENTS.md` 有更新，一併更新其內嵌離線快照）。
 - **單檔自包含與流暢度（本專案免跑 4 倍 CPU 限流壓測）**：
   - 純 HTML / CSS / SVG / JS，無外部 CDN 依賴，離線雙擊即可跑，電腦、iPad 與手機觸控都順手。
+  - **頂部導覽列（`.topbar`）一律不設 `position: sticky` 置頂**，把最大垂直空間留給繪本大圖、對話與互動魔法台。
   - 開發時維持高效渲染原則（以 `transform` 與 `opacity` 驅動過渡、不在移動中的 SVG 節點掛載即時 `<filter>`、互動圖表採事件驅動重繪），但**本教材專案一律不再執行「4 倍 CPU 限流（4x CPU Throttling）」幀率壓測**，只需確認語法、圖片與正常瀏覽器互動畫面無誤即可。
 - **深／淺色主題與 `localStorage` 持久化**：
   - 共用偏好 Key：`el_prefs_v1`（同步 `{ theme, examFilter, viewMode }`）。

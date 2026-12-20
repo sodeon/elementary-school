@@ -88,10 +88,7 @@
 
     /* Sticky Top Nav */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(253, 249, 252, 0.94);
+      background: rgba(253, 249, 252, 0.96);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
@@ -519,7 +516,7 @@
       overflow: hidden;
       background: #fffbfe;
       margin-bottom: 14px;
-      scroll-margin-top: 66px;
+      scroll-margin-top: 12px;
       box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
     }
     .st-tabs {
@@ -559,7 +556,7 @@
       padding: 8px 14px;
       background: #fff7fb;
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 62px;
+      scroll-margin-top: 10px;
     }
     .st-badge {
       display: inline-flex;
@@ -2660,7 +2657,7 @@
       function scrollToStoryImage() {
         if (!storyMetaEl) return;
         requestAnimationFrame(() => {
-          const top = Math.max(0, storyMetaEl.getBoundingClientRect().top + window.scrollY - 64);
+          const top = Math.max(0, storyMetaEl.getBoundingClientRect().top + window.scrollY - 10);
           window.scrollTo({ top, behavior: 'smooth' });
         });
       }
