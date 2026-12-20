@@ -1986,13 +1986,13 @@
         <span class="pill">⌨️ 支援 → / 空白鍵 互動繪本小劇場</span>
       </div>
       <h1>分數魔法冒險：等值分數、比大小＆變小數</h1>
-      <p>其實分數一點都不可怕！只要記得一件事：<strong>刀子切下去，全部跟你拿的那塊會一起被切到，所以整份蛋糕大小完全沒變！</strong>按 <strong>→</strong> 或 <strong>空白鍵</strong>，跟著小美和小晴一步步對照看懂吧！</p>
+      <p>其實分數一點都不可怕！只要記得一件事：<strong>刀子切下去，全部跟你拿的那塊會一起被切到，所以整份蛋糕大小完全沒變！</strong>按 <strong>→</strong> 或 <strong>空白鍵</strong>，跟著小語和小晴一步步對照看懂吧！</p>
 
       <div class="roadmap" style="grid-template-columns: repeat(3, 1fr);">
         <div class="road-item" id="roadItem1">
           <input type="checkbox" class="stage-check" data-stage="1" aria-label="標記第1關完成" />
           <a href="#stage1" style="color:inherit;text-decoration:none;flex:1;">
-            <span class="road-title">1. 小美繪本小劇場</span>
+            <span class="road-title">1. 小語繪本小劇場</span>
             <span class="road-time">8 分鐘・按 → 對照生活與數學</span>
           </a>
         </div>
@@ -2022,7 +2022,7 @@
     <!-- STAGE 1: 4-Scene Illustrated Storybook Theater + Core Concept -->
     <section class="section" id="stage1" data-level="must">
       <div class="sec-head">
-        <h2>1. 🎬 小美與小晴的分數小劇場：4 幕故事一次看懂等值、比大小與變小數！ <span class="time-tag">5 分鐘</span></h2>
+        <h2>1. 🎬 小語與小晴的分數小劇場：4 幕故事一次看懂等值、比大小與變小數！ <span class="time-tag">5 分鐘</span></h2>
         <span class="badge badge-must">🔥 段考必考</span>
       </div>
 
@@ -2038,7 +2038,7 @@
           <div class="st-who-legend" id="storyWhoLegend" aria-label="本幕登場角色"></div>
         </div>
         <div class="st-stage">
-          <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="async" alt="小美與小晴的分數繪本故事圖" />
+          <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="async" alt="小語與小晴的分數繪本故事圖" />
         </div>
         <div class="st-caption">
           <div class="loop-bar">
@@ -2202,7 +2202,7 @@
           <div class="story-box">
             <h3>🍓 期末素養挑戰題組：四年三班的園遊會甜點攤（第 7～8 題）</h3>
             <p style="margin:0 0 8px;font-size:0.9rem;">
-              園遊會開張了！小美負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
+              園遊會開張了！小語負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
             </p>
             <table class="story-table" aria-label="甜點攤賣出數量表">
               <thead>
@@ -2462,7 +2462,7 @@
       // 4. Focused Storybook Theater (Keyboard → / Space / ← + Side-by-Side Life <-> Math Alignment)
       // [備註] 互動魔法台暫時移走，目前聚焦把繪本小劇場的直覺體驗做到極致。
       const AVATARS = {
-        mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
+        mei: { name: '💜 小語', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
         qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
         arceus: { name: '✨ 阿爾宙斯', img: 'assets/avatar-arceus.jpg', cls: 'speaker-arceus', miniCls: 'arceus' }
       };
@@ -2476,7 +2476,7 @@
             { who: 'qing', text: '「才沒有咧～我只是多切一刀，把我的 2 塊併起來，跟你的半個蛋糕一模一樣大啦！」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小美：切 2 大塊拿 <span class="hl-a">1 塊</span>', math: `${fracHtml(1, 2)} 個蛋糕` },
+            { who: 'mei', tone: 'tone-a', life: '小語：切 2 大塊拿 <span class="hl-a">1 塊</span>', math: `${fracHtml(1, 2)} 個蛋糕` },
             { who: 'qing', tone: 'tone-b', life: '小晴：切 4 小塊拿 <span class="hl-b">2 塊</span>', math: `${fracHtml(2, 4)} 個蛋糕` }
           ],
           why: '💡 <strong>為什麼要這樣翻譯？</strong>光聽「2 塊 vs 1 塊」容易被騙；同時寫出分母（切幾塊）和分子（拿幾塊），才知道每塊大小不同！',
@@ -2494,14 +2494,14 @@
             { who: 'qing', text: '「我這盒是 2 顆一份、原本 6 份，只吃 1 份還剩 <span class="hl-b">5 份</span>！你猜我們誰剩比較多呀？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小美：3 排裡剩 <span class="hl-a">2 排</span>', math: `${fracHtml(2, 3)} 盒` },
+            { who: 'mei', tone: 'tone-a', life: '小語：3 排裡剩 <span class="hl-a">2 排</span>', math: `${fracHtml(2, 3)} 盒` },
             { who: 'qing', tone: 'tone-b', life: '小晴：6 份裡剩 <span class="hl-b">5 份</span>', math: `${fracHtml(5, 6)} 盒` }
           ],
           why: '💡 <strong>為什麼要翻譯成分數再換成同分母 12？</strong>一人用「排」、一人用「份」數標準不同，換成同一把「12 格尺」才公平！',
           calc: () => `
             <div>全部換成分母 12（一盒 12 顆）來比：</div>
             <div>${fracHtml(2, 3)} ＝ ${fracHtml('2×4', '3×4')} ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} ＝ ${fracHtml('5×2', '6×2')} ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
-          back: () => '抬頭數圖裡的 12 格盒子：小美剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！'
+          back: () => '抬頭數圖裡的 12 格盒子：小語剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！'
         },
         {
           img: 'assets/frac-story-3-ribbon.jpg',
@@ -2530,7 +2530,7 @@
             { who: 'qing', text: '「笑死！大披薩的一半比小披薩大超多，根本不能只聽『一半』就說吃一樣多！」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小美：<span class="hl-a">派對大披薩</span>的一半', math: `大披薩的 ${fracHtml(1, 2)}` },
+            { who: 'mei', tone: 'tone-a', life: '小語：<span class="hl-a">派對大披薩</span>的一半', math: `大披薩的 ${fracHtml(1, 2)}` },
             { who: 'qing', tone: 'tone-b', life: '小晴：<span class="hl-b">掌心迷你披薩</span>的一半', math: `小披薩的 ${fracHtml(1, 2)}` }
           ],
           why: '💡 <strong>為什麼一定要連「大／小披薩」一起寫？</strong>數字 1/2 只記「佔一半」、沒記原本有多大，不寫清楚就會被一樣的數字騙到！',
@@ -2654,7 +2654,7 @@
         const isPair = sc.cast && sc.cast.length > 1;
         storyWhoLegend.innerHTML = (sc.cast || ['mei']).map(who => {
           if (who === 'mei') {
-            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
+            return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小語" />💜 小語（${isPair ? '左・' : ''}星星髮夾）</span>`;
           }
           if (who === 'arceus') {
             return `<span class="who-chip arceus"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" />✨ 阿爾宙斯（右・創世神）</span>`;
@@ -2746,7 +2746,7 @@
           group: 'single',
           badge: '🔥 段考必考',
           badgeClass: 'badge-must',
-          q: '1. 一盒馬卡龍有 12 顆，小美吃了 2/3 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
+          q: '1. 一盒馬卡龍有 12 顆，小語吃了 2/3 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
           opts: ['吃了 6 顆（6/12 盒）', '吃了 8 顆（8/12 盒）', '吃了 9 顆（9/12 盒）', '吃了 4 顆（4/12 盒）'],
           ans: 1,
           exp: '口訣「上下同乘」：2/3 上下同乘 4 ＝ 8/12 盒！或是把 12 顆分成 3 份，每份 4 顆，拿 2 份就是 4 × 2 ＝ 8 顆喔！'
@@ -2796,8 +2796,8 @@
           group: 'single',
           badge: '⭐ 素養加分',
           badgeClass: 'badge-imp',
-          q: '6. 小美喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
-          opts: ['兩個人都喝 1/2，所以一樣多', '小美喝得比較多', '小晴喝得比較多', '一定是小晴喝完比較多'],
+          q: '6. 小語喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
+          opts: ['兩個人都喝 1/2，所以一樣多', '小語喝得比較多', '小晴喝得比較多', '一定是小晴喝完比較多'],
           ans: 1,
           exp: '還記得大蛋糕 vs 小蛋糕陷阱實驗嗎？兩瓶鮮奶原本的「1 整瓶」不一樣大，所以大瓶的一半當然比小瓶的一半多！'
         },
