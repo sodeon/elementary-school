@@ -1263,49 +1263,308 @@
       overflow: hidden;
     }
     .st-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .st-stage img.anim-scene-in {
+      animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     .st-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(35, 25, 66, 0.85);
+      background: rgba(35, 25, 66, 0.86);
       color: #fff;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
-    .st-caption { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-    .st-dialogue {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 12px 12px 0;
-      padding: 10px 14px;
-      font-size: 0.94rem;
-      line-height: 1.65;
+    .st-who-legend {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
-    .st-math-strip {
+    .who-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      color: #231942;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      border: 2px solid #f472b6;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+    .who-chip.qing { border-color: #14b8a6; }
+    .who-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .st-caption { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* 4-Step Closed Loop Header & Cards */
+    .loop-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .loop-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .loop-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .loop-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .loop-pill.reached {
+      background: var(--violet-soft);
+      border-color: #c4b5fd;
+      color: var(--primary-2);
+    }
+    .loop-pill.current {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+    }
+    .loop-stack { display: flex; flex-direction: column; gap: 11px; }
+    .loop-card {
+      border-radius: 16px;
+      padding: 13px 16px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      animation: loopCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .loop-card.step-life { background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%); border-color: #fbcfe8; }
+    .loop-card.step-translate { background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%); border-color: #c4b5fd; }
+    .loop-card.step-calc { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
+    .loop-card.step-back { background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border-color: #86efac; }
+    .loop-card-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step-life .loop-card-head { background: #fce7f3; color: #be185d; }
+    .step-translate .loop-card-head { background: #ede9fe; color: #6d28d9; }
+    .step-calc .loop-card-head { background: #fef3c7; color: #b45309; }
+    .step-back .loop-card-head { background: #dcfce7; color: #15803d; }
+
+    /* Big Avatar Chat Bubbles */
+    .chat-list { display: flex; flex-direction: column; gap: 12px; }
+    .chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      animation: chatBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .chat-row.speaker-qing { flex-direction: row-reverse; }
+    .chat-avatar-box {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 72px;
+    }
+    .chat-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid #ec4899;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.22);
+      background: #fff;
+    }
+    .speaker-qing .chat-avatar {
+      border-color: #14b8a6;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
+    }
+    .chat-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #be185d;
+      white-space: nowrap;
+    }
+    .speaker-qing .chat-name { background: #ccfbf1; color: #0f766e; }
+    .chat-bubble {
+      position: relative;
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 18px;
+      border-top-left-radius: 4px;
+      padding: 13px 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.72;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.08);
+    }
+    .speaker-qing .chat-bubble {
+      border-color: #5eead4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 4px;
+      background: #f0fdfa;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.09);
+    }
+    .chat-bubble strong { color: #be185d; }
+    .speaker-qing .chat-bubble strong { color: #0f766e; }
+
+    /* Mapping & Result Rows */
+    .map-rows { display: flex; flex-direction: column; gap: 8px; }
+    .map-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .map-life-chip {
+      background: #fff;
+      border: 1.5px solid #f9a8d4;
+      color: #9d174d;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .map-arrow { color: var(--primary-2); font-weight: 900; font-size: 1.05rem; }
+    .map-math-chip {
+      background: #fff;
+      border: 1.5px solid #a78bfa;
+      color: #5b21b6;
+      padding: 3px 11px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .loop-calc-body {
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.75;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .loop-back-body { font-size: 1.06rem; font-weight: 800; line-height: 1.7; color: #14532d; }
+    .loop-next-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--violet-soft);
-      border: 1px solid #ddd6fe;
+      padding-top: 2px;
     }
-    .st-math-eq {
-      font-size: 1.06rem;
+    .loop-next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.94rem;
       font-weight: 900;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(219, 39, 119, 0.28);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .st-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+    .loop-next-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .loop-next-btn.done {
+      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.26);
+    }
+    .st-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
     .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* 60fps Compositor-Only Keyframes (transform & opacity ONLY) */
+    @keyframes stFadePop {
+      from { opacity: 0.35; transform: scale(1.018); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes loopCardIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes chatBubbleIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes svgCutSlice {
+      0% { opacity: 0; transform: scaleY(0.1); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes svgCakeCut {
+      0% { opacity: 0; transform: scale(0.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes svgMacPop {
+      0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.76); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes nbRowIn {
+      from { opacity: 0; transform: translate3d(-10px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .anim-cut-line {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: svgCutSlice 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .anim-cake-cut {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgCakeCut 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .anim-mac-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgMacPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .nb-row.done-row {
+      animation: nbRowIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (max-width: 560px) {
+      .chat-avatar-box { width: 58px; }
+      .chat-avatar { width: 54px; height: 54px; }
+      .chat-bubble { font-size: 1rem; padding: 11px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-stage img.anim-scene-in, .loop-card, .chat-row,
+      .anim-cut-line, .anim-cake-cut, .anim-mac-pop, .nb-row.done-row {
+        animation: none !important;
+      }
+    }
 
     /* Notebook Paper Slow-Motion Calculation Boards */
     .notebook-board {
@@ -1470,6 +1729,24 @@
     [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
     [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
     [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
+    [data-theme="dark"] .who-chip { background: rgba(26, 22, 43, 0.92); color: #f5f3ff; }
+    [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
+    [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
+    [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
+    [data-theme="dark"] .loop-card.step-back { background: linear-gradient(135deg, #0d291e 0%, #0f2622 100%); border-color: #166534; }
+    [data-theme="dark"] .step-life .loop-card-head { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .step-translate .loop-card-head { background: #2e1d5c; color: #ddd6fe; }
+    [data-theme="dark"] .step-calc .loop-card-head { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .step-back .loop-card-head { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .chat-bubble { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
+    [data-theme="dark"] .speaker-qing .chat-bubble { background: #102627; border-color: #0f766e; }
+    [data-theme="dark"] .chat-bubble strong { color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
+    [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
+    [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
     [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
     [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
     [data-theme="dark"] .nb-row.done-row { background: #0f291e; border-color: #4ade80; }
@@ -1559,22 +1836,34 @@
           <button type="button" class="st-tab" data-scene="3">第 4 幕：大小披薩陷阱！</button>
         </div>
         <div class="st-stage">
-          <img id="storyImg" src="assets/frac-story-1-cake.jpg" alt="小美與小晴的分數繪本故事圖" />
+          <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="async" alt="小美與小晴的分數繪本故事圖" />
           <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
+          <div class="st-who-legend" aria-label="角色對照">
+            <span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（星星髮夾）</span>
+            <span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（薄荷綠衣）</span>
+          </div>
         </div>
         <div class="st-caption">
-          <div class="st-dialogue" id="storyDialogue"></div>
-          <div class="st-math-strip">
-            <div class="st-math-eq" id="storyMathEq"></div>
+          <div class="loop-bar">
+            <div class="loop-pills" role="tablist" aria-label="四步閉環學習">
+              <button type="button" class="loop-pill current" data-loop-step="1">① 💬 生活對話</button>
+              <button type="button" class="loop-pill" data-loop-step="2">② 🔄 翻譯成數學</button>
+              <button type="button" class="loop-pill" data-loop-step="3">③ 🧮 數學算一算</button>
+              <button type="button" class="loop-pill" data-loop-step="4">④ 🎉 回到生活看答案</button>
+            </div>
+            <button type="button" class="mem-btn" id="loopModeBtn">⚡ 一次展開全 4 步</button>
+          </div>
+          <div class="loop-stack" id="storyLoopStack"></div>
+          <div class="loop-next-row">
+            <button type="button" class="loop-next-btn" id="loopNextBtn">② 看看這些話怎麼「翻譯成數學」 ▶</button>
             <button type="button" class="try-lab-btn" id="storyTryBtn">▶ 把這幕搬去魔法台自己玩！</button>
           </div>
           <div class="st-nav">
             <div class="st-nav-group">
               <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
               <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
-              <button type="button" class="mem-btn" id="storyAutoBtn">🎬 自動播放故事</button>
             </div>
-            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">💡 每張圖裡的蛋糕片數、馬卡龍顆數、量杯刻度都可以一格一格數喔！</span>
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">💡 先看圖聽她們說什麼，再照「生活 ➔ 數學 ➔ 計算 ➔ 回生活」一步步點開！</span>
           </div>
         </div>
       </div>
@@ -2357,19 +2646,21 @@
                 const lx = bx + (k / d) * unitW;
                 s += `<line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + 58}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="2.2" />`;
               }
-              // Fine cut lines from magic multiplier
+              // Fine cut lines from magic multiplier (60fps scaleY animation)
               if (mul > 1) {
+                let cutIdx = 0;
                 for (let k = 1; k < dispD; k++) {
                   if (k % mul === 0) continue;
                   const lx = bx + (k / dispD) * unitW;
-                  s += `<line x1="${lx}" y1="${y + 2}" x2="${lx}" y2="${y + 56}" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 3" />`;
+                  s += `<line class="anim-cut-line" style="--dly:${cutIdx * 28}ms;" x1="${lx}" y1="${y + 2}" x2="${lx}" y2="${y + 56}" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3" />`;
+                  cutIdx++;
                 }
               }
-              // Common denominator overlay
+              // Common denominator overlay (60fps scaleY animation)
               if (showCommon && commonD <= 36) {
                 for (let k = 1; k < commonD; k++) {
                   const lx = bx + (k / commonD) * unitW;
-                  s += `<line x1="${lx}" y1="${y}" x2="${lx}" y2="${y + 58}" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 3" />`;
+                  s += `<line class="anim-cut-line" style="--dly:${k * 16}ms;" x1="${lx}" y1="${y}" x2="${lx}" y2="${y + 58}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3" />`;
                 }
               }
               // Outer crisp border per whole
@@ -2422,10 +2713,12 @@
                 const active = idx < count;
                 if (active) {
                   const mc = macColors[c % macColors.length];
+                  s += `<g class="anim-mac-pop" style="--dly:${idx * 24}ms;">`;
                   s += `<ellipse cx="${cx}" cy="${cy + 6}" rx="24" ry="12" fill="${mc}" opacity="0.85" />`;
                   s += `<rect x="${cx - 23}" y="${cy - 2}" width="46" height="8" rx="4" fill="#fff7ed" />`;
                   s += `<ellipse cx="${cx}" cy="${cy - 6}" rx="24" ry="12" fill="${mc}" />`;
                   s += `<ellipse cx="${cx - 7}" cy="${cy - 9}" rx="7" ry="3" fill="#ffffff" opacity="0.45" />`;
+                  s += `</g>`;
                 } else {
                   s += `<ellipse cx="${cx}" cy="${cy}" rx="22" ry="14" fill="none" stroke="${gridStroke}" stroke-width="2" stroke-dasharray="4 3" />`;
                 }
@@ -2469,7 +2762,7 @@
                     }
                   }
                   const isOrigCut = (k % mul === 0);
-                  s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${isOrigCut ? (dark ? '#141124' : '#ffffff') : '#fde047'}" stroke-width="${isOrigCut ? 2.2 : 1.5}" ${isOrigCut ? '' : 'stroke-dasharray="4 3"'} />`;
+                  s += `<line ${isOrigCut ? '' : `class="anim-cake-cut" style="--dly:${k * 26}ms;" `}x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${isOrigCut ? (dark ? '#141124' : '#ffffff') : '#fde047'}" stroke-width="${isOrigCut ? 2.2 : 1.8}" ${isOrigCut ? '' : 'stroke-dasharray="4 3"'} />`;
                 }
                 s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${crustCol}" stroke-width="2.5" />`;
               }
@@ -2563,13 +2856,28 @@
         nb.innerHTML = `<div class="nb-title"><span>✏️ 考卷手寫計算慢動作板（比大小這樣寫最清楚！）</span><span>上下同乘・公平不偏心</span></div><div class="nb-lines">${rows}</div>`;
       }
 
-      // 4B. Stage 1 Interactive 4-Scene Storybook Theater
+      // 4B. Stage 1 Interactive 4-Scene Storybook Theater (4-Step Closed Loop + Avatars, No Auto-Play)
+      const AVATARS = {
+        mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei' },
+        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing' }
+      };
       const STORY_SCENES = [
         {
           img: 'assets/frac-story-1-cake.jpg',
           badge: '第 1 幕 / 共 4 幕・等值分數！',
-          dialogue: '🍰 <strong>小美驚訝地問：</strong>「咦！你拿 2 塊、我只拿 1 塊，你比較多嗎？」<br>😊 <strong>小晴笑著指蛋糕：</strong>「你看！我的蛋糕切 4 塊拿 2 塊（<strong>2/4</strong>），拼起來跟你的半個蛋糕（<strong>1/2</strong>）一模一樣大喔！這就叫<strong>等值分數</strong>！」',
-          math: () => `${fracHtml(1, 2)} <span class="mul-badge">上下 ×2</span> ＝ <strong style="color:var(--primary);">${fracHtml(2, 4)}</strong>（蛋糕總量完全沒變！）`,
+          chats: [
+            { who: 'mei', text: '「欸小晴！你的蛋糕切了 4 塊、你要吃 2 塊，我的只切 2 大塊、我只吃 1 塊，這樣你是不是吃得比我多啊？」' },
+            { who: 'qing', text: '「才沒有咧～你看我這盤！我們兩個蛋糕本來就一樣大，我只是多切了一刀而已，把我的 2 塊併起來，跟你的半個蛋糕一模一樣大啦！」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">小美：切 2 大塊拿 1 塊</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(1, 2)} 個蛋糕</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴：切 4 小塊拿 2 塊</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 4)} 個蛋糕</span></div>
+            </div>`,
+          calc: () => `
+            <div>把每 1 大塊再對切一半（總塊數和拿的塊數都變 2 倍）：</div>
+            <div>${fracHtml(1, 2)} <span class="mul-badge">上下 ×2</span> ＝ ${fracHtml('1×2', '2×2')} ＝ <strong style="color:var(--primary);font-size:1.15rem;">${fracHtml(2, 4)}</strong>（長得不一樣但一樣大，叫<strong>等值分數</strong>！）</div>`,
+          back: () => '對回圖片看看兩個一樣大的草莓蛋糕：左邊的 <strong>1 大塊</strong>（上面 3 顆草莓）跟右邊的 <strong>2 小塊</strong>合起來份量完全相同，誰都沒吃虧！',
           action: () => {
             const p = PRESETS.cake;
             state.numA = p.numA; state.denA = p.denA; state.mulA = p.mulA;
@@ -2577,13 +2885,24 @@
             persistUnit(); setViewMode('dessert', true);
             document.getElementById('stage2').scrollIntoView({ behavior: 'smooth', block: 'start' });
           },
-          btnText: '▶ 去魔法台試切草莓蛋糕 1/2 ＝ 2/4！'
+          btnText: '▶ 去魔法台切草莓蛋糕看動畫！'
         },
         {
           img: 'assets/frac-story-2-macarons.jpg',
           badge: '第 2 幕 / 共 4 幕・12 顆馬卡龍 PK！',
-          dialogue: '🍬 <strong>小美數著格子說：</strong>「1 盒都是 12 顆馬卡龍！我的 <strong>2/3 盒</strong>佔滿上面 2 排＝<strong>8 顆（8/12 盒，空 4 格）</strong>，小晴的 <strong>5/6 盒</strong>有 <strong>10 顆（10/12 盒，只空 2 格）</strong>，排進一樣的 12 格裡一眼就分出勝負！」',
-          math: () => `${fracHtml(2, 3)}（＝${fracHtml(8, 12)}，8 顆） <strong>＜</strong> ${fracHtml(5, 6)}（＝${fracHtml(10, 12)}，10 顆）`,
+          chats: [
+            { who: 'mei', text: '「你看！我們兩盒馬卡龍裝滿都是 12 顆！我這盒橫著看有 3 排，我吃了 1 排，現在還剩滿滿 <strong>2 排</strong>（數數看有 <strong>8 顆</strong>）！」' },
+            { who: 'qing', text: '「我這盒是 2 顆一組、原本有 6 組，我只吃了 1 組，現在還剩 <strong>5 組</strong>（數數看有 <strong>10 顆</strong>，只空 2 格）！這樣誰剩比較多呀？」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">小美：3 排裡剩 2 排（8 顆）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 3)} 盒（＝ ${fracHtml(8, 12)} 盒）</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴：6 組裡剩 5 組（10 顆）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(5, 6)} 盒（＝ ${fracHtml(10, 12)} 盒）</span></div>
+            </div>`,
+          calc: () => `
+            <div>分母不同不好比，全部換成「一盒 12 顆」來比：</div>
+            <div>${fracHtml(2, 3)} <span class="mul-badge">上下 ×4</span> ＝ <strong>${fracHtml(8, 12)}</strong>　｜　${fracHtml(5, 6)} <span class="mul-badge">上下 ×2</span> ＝ <strong>${fracHtml(10, 12)}</strong> ➔ <strong style="color:var(--ok);">${fracHtml(2, 3)} ＜ ${fracHtml(5, 6)}</strong></div>`,
+          back: () => '算出的 <strong>8/12 ＜ 10/12</strong>，對回圖片裡兩個 12 格馬卡龍盒：小美剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！',
           action: () => {
             const p = PRESETS.macaron;
             state.numA = p.numA; state.denA = p.denA; state.mulA = 1;
@@ -2591,13 +2910,23 @@
             persistUnit(); setViewMode('dessert', true);
             document.getElementById('stage2').scrollIntoView({ behavior: 'smooth', block: 'start' });
           },
-          btnText: '▶ 去魔法台比 12 顆馬卡龍 2/3 vs 5/6！'
+          btnText: '▶ 去魔法台比 12 顆馬卡龍動畫！'
         },
         {
           img: 'assets/frac-story-3-milk.jpg',
           badge: '第 3 幕 / 共 4 幕・量杯分數變小數！',
-          dialogue: '🧋 <strong>小美在廚房指著 4 格量杯：</strong>「左杯停在正中間第 2 格，是 <strong>1/2 杯</strong>，湊分母 10 就是 <strong>0.5 杯</strong>；右杯停在第 1 格，是 <strong>1/4 杯</strong>，湊分母 100 就是 <strong>0.25 杯</strong>！分數和小數只是換件衣服寫！」',
-          math: () => `${fracHtml(1, 2)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　${fracHtml(1, 4)} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong>`,
+          chats: [
+            { who: 'mei', text: '「做珍珠鮮奶茶要照量杯倒鮮奶！你看左邊量杯剛好倒到正中間第 2 格（就是<strong>半杯</strong>），右邊這杯只倒到第 1 格。可是食譜上寫的是『0.5 杯』和『0.25 杯』，原來它們講的是同一件事喔？」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">左杯：4 格裡倒了 2 格（剛好半杯）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(2, 4)} ＝ ${fracHtml(1, 2)} 杯</span></div>
+              <div class="map-row"><span class="map-life-chip">右杯：4 格裡倒了 1 格</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(1, 4)} 杯</span></div>
+            </div>`,
+          calc: () => `
+            <div>把分母湊成 10 或 100，分數就變小數：</div>
+            <div>左杯：${fracHtml(1, 2)} <span class="mul-badge">×5</span> ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　右杯：${fracHtml(1, 4)} <span class="mul-badge">×25</span> ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
+          back: () => '以後看食譜寫 <strong>0.5 杯</strong>，就知道是倒到量杯<strong>正中間一半（1/2 杯）</strong>；看到 <strong>0.25 杯</strong>，就是倒 <strong>4 格裡的 1 格（1/4 杯）</strong>，分數和小數只是換件衣服寫！',
           action: () => {
             state.decNum = 1; state.decDen = 4; persistUnit(); renderLabB();
             document.getElementById('stage3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2607,8 +2936,19 @@
         {
           img: 'assets/frac-story-4-trap.jpg',
           badge: '第 4 幕 / 共 4 幕・防騙陷阱大破案！',
-          dialogue: '🍕 <strong>小美和小晴哈哈大笑：</strong>「我的大披薩切一半叫 <strong>1/2</strong>，你的迷你小披薩切一半也叫 <strong>1/2</strong>，可是大披薩的那一半超大塊耶！比大小前，一定要先確認<strong>『原本的 1 整個』一不一樣大</strong>！」',
-          math: () => `大披薩的 ${fracHtml(1, 2)} <strong style="color:var(--must);">≠</strong> 迷你披薩的 ${fracHtml(1, 2)}（整體不同不能直接比！）`,
+          chats: [
+            { who: 'mei', text: '「哈哈！剛剛你說你吃了半個披薩，我也說我吃了半個披薩——結果拿出來一看，我的是派對大披薩，你的竟然是掌心迷你小披薩耶！」' },
+            { who: 'qing', text: '「對耶笑死！大披薩的一半比小披薩的一半大超多，根本不能只聽到『都吃一半』就說我們吃一樣多啦！」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">小美：大披薩的一半</span><span class="map-arrow">➔</span><span class="map-math-chip">大披薩的 ${fracHtml(1, 2)}</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴：迷你披薩的一半</span><span class="map-arrow">➔</span><span class="map-math-chip">小披薩的 ${fracHtml(1, 2)}</span></div>
+            </div>`,
+          calc: () => `
+            <div>比大小前先確認<strong>「原本的 1 整個」一不一樣大</strong>！</div>
+            <div>大披薩的 ${fracHtml(1, 2)} <strong style="color:var(--must);font-size:1.15rem;">≠</strong> 迷你披薩的 ${fracHtml(1, 2)}（整體不同，不能直接比！）</div>`,
+          back: () => '段考看到「甲吃 1/2 個大披薩、乙吃 1/2 個小披薩，請問一樣多嗎？」別被字騙了！對回圖片想想：<strong>原本 1 整個大小不同，一半當然就不一樣大！</strong>',
           action: () => {
             const ts = document.getElementById('trapStage');
             if (!ts.classList.contains('show')) ts.classList.add('show');
@@ -2619,38 +2959,128 @@
         }
       ];
       let curScene = 0;
-      let autoPlayTimer = null;
+      let loopStep = 1;
+      let loopShowAll = false;
       const stTabs = document.querySelectorAll('.st-tab');
+      const loopPills = document.querySelectorAll('.loop-pill');
       const storyImg = document.getElementById('storyImg');
       const storyBadge = document.getElementById('storyBadge');
-      const storyDialogue = document.getElementById('storyDialogue');
-      const storyMathEq = document.getElementById('storyMathEq');
+      const storyLoopStack = document.getElementById('storyLoopStack');
+      const loopNextBtn = document.getElementById('loopNextBtn');
+      const loopModeBtn = document.getElementById('loopModeBtn');
       const storyTryBtn = document.getElementById('storyTryBtn');
-      const storyAutoBtn = document.getElementById('storyAutoBtn');
+
+      const LOOP_NEXT_LABELS = {
+        1: '② 看看這些話怎麼「翻譯成數學」 ▶',
+        2: '③ 用數學算一算 ▶',
+        3: '④ 把算出的答案「帶回生活對圖」 ▶'
+      };
+
+      function renderLoopCards() {
+        const sc = STORY_SCENES[curScene];
+        const maxShow = loopShowAll ? 4 : loopStep;
+        let html = '';
+
+        const chatsHtml = sc.chats.map((c, idx) => {
+          const av = AVATARS[c.who];
+          return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 90}ms;">
+            <div class="chat-avatar-box">
+              <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
+              <span class="chat-name">${av.name}</span>
+            </div>
+            <div class="chat-bubble">${c.text}</div>
+          </div>`;
+        }).join('');
+        html += `<div class="loop-card step-life">
+          <div class="loop-card-head">① 💬 生活對話（先看圖聽她們怎麼說）</div>
+          <div class="chat-list">${chatsHtml}</div>
+        </div>`;
+
+        if (maxShow >= 2) {
+          html += `<div class="loop-card step-translate">
+            <div class="loop-card-head">② 🔄 翻譯成數學（把生活裡的話變數字）</div>
+            ${sc.translate()}
+          </div>`;
+        }
+        if (maxShow >= 3) {
+          html += `<div class="loop-card step-calc">
+            <div class="loop-card-head">③ 🧮 用數學算一算（看清楚計算規則）</div>
+            <div class="loop-calc-body">${sc.calc()}</div>
+          </div>`;
+        }
+        if (maxShow >= 4) {
+          html += `<div class="loop-card step-back">
+            <div class="loop-card-head">④ 🎉 答案回到生活！（拿回圖片一起驗證）</div>
+            <div class="loop-back-body">${sc.back()}</div>
+          </div>`;
+        }
+
+        storyLoopStack.innerHTML = html;
+
+        loopPills.forEach(p => {
+          const s = Number(p.dataset.loopStep);
+          p.classList.toggle('current', !loopShowAll && s === loopStep);
+          p.classList.toggle('reached', s <= maxShow && (loopShowAll || s !== loopStep));
+        });
+
+        loopModeBtn.textContent = loopShowAll ? '👣 改成一步步揭曉' : '⚡ 一次展開全 4 步';
+        if (maxShow < 4) {
+          loopNextBtn.classList.remove('done');
+          loopNextBtn.textContent = LOOP_NEXT_LABELS[maxShow];
+        } else {
+          loopNextBtn.classList.add('done');
+          loopNextBtn.textContent = curScene < STORY_SCENES.length - 1
+            ? '✅ 4 步都看懂了！前往下一幕 ▶'
+            : '✅ 4 幕全看懂了！重看第 1 幕 ↺';
+        }
+      }
 
       function renderStoryScene(idx) {
         curScene = (idx + STORY_SCENES.length) % STORY_SCENES.length;
+        loopStep = loopShowAll ? 4 : 1;
         const sc = STORY_SCENES[curScene];
+        storyImg.classList.remove('anim-scene-in');
         storyImg.src = sc.img;
+        requestAnimationFrame(() => requestAnimationFrame(() => storyImg.classList.add('anim-scene-in')));
         storyBadge.textContent = sc.badge;
-        storyDialogue.innerHTML = sc.dialogue;
-        storyMathEq.innerHTML = sc.math();
         storyTryBtn.textContent = sc.btnText;
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
+        renderLoopCards();
       }
-      function stopAutoPlay() {
-        if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
-        storyAutoBtn.textContent = '🎬 自動播放故事';
-      }
-      stTabs.forEach(t => t.addEventListener('click', () => { stopAutoPlay(); renderStoryScene(Number(t.dataset.scene)); }));
-      document.getElementById('storyPrevBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene - 1); });
-      document.getElementById('storyNextBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene + 1); });
-      storyAutoBtn.addEventListener('click', () => {
-        if (autoPlayTimer) { stopAutoPlay(); return; }
-        storyAutoBtn.textContent = '⏸ 暫停播放';
-        autoPlayTimer = setInterval(() => { renderStoryScene(curScene + 1); }, 4200);
+
+      // Idle pre-decode of the 4 story illustrations so scene switches never stall at 60fps
+      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
+        STORY_SCENES.forEach(s => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = s.img;
+          if (im.decode) im.decode().catch(() => {});
+        });
       });
-      storyTryBtn.addEventListener('click', () => { stopAutoPlay(); STORY_SCENES[curScene].action(); });
+
+      stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene))));
+      document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1));
+      document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1));
+      loopPills.forEach(p => p.addEventListener('click', () => {
+        loopShowAll = false;
+        loopStep = Number(p.dataset.loopStep);
+        renderLoopCards();
+      }));
+      loopNextBtn.addEventListener('click', () => {
+        if (!loopShowAll && loopStep < 4) {
+          loopStep += 1;
+          renderLoopCards();
+        } else {
+          renderStoryScene(curScene + 1);
+        }
+      });
+      loopModeBtn.addEventListener('click', () => {
+        loopShowAll = !loopShowAll;
+        if (loopShowAll) loopStep = 4;
+        else loopStep = 1;
+        renderLoopCards();
+      });
+      storyTryBtn.addEventListener('click', () => { STORY_SCENES[curScene].action(); });
 
       numASlider.addEventListener('input', () => { state.numA = Number(numASlider.value); persistUnit(); renderLabA(); });
       denASlider.addEventListener('input', () => { state.denA = Number(denASlider.value); persistUnit(); renderLabA(); });

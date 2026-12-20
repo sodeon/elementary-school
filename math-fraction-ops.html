@@ -561,51 +561,288 @@
       object-fit: cover;
       display: block;
     }
+    .st-stage img.anim-scene-in {
+      animation: stFadePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     .st-badge {
       position: absolute;
       top: 12px;
       left: 12px;
-      background: rgba(35, 25, 66, 0.85);
+      background: rgba(35, 25, 66, 0.86);
       color: #fff;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
+    .st-who-legend {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .who-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.93);
+      color: #231942;
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      border: 2px solid #f472b6;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+    .who-chip.qing { border-color: #14b8a6; }
+    .who-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
     .st-caption {
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .st-dialogue {
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 12px 12px 0;
-      padding: 10px 14px;
-      font-size: 0.94rem;
-      line-height: 1.65;
+
+    /* 4-Step Closed Loop Header & Cards */
+    .loop-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .st-math-strip {
+    .loop-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .loop-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .loop-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .loop-pill.reached {
+      background: var(--violet-soft);
+      border-color: #c4b5fd;
+      color: var(--primary-2);
+    }
+    .loop-pill.current {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+    }
+    .loop-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .loop-card {
+      border-radius: 16px;
+      padding: 13px 16px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      animation: loopCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .loop-card.step-life {
+      background: linear-gradient(135deg, #fff9fc 0%, #fdf4ff 100%);
+      border-color: #fbcfe8;
+    }
+    .loop-card.step-translate {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+      border-color: #c4b5fd;
+    }
+    .loop-card.step-calc {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .loop-card.step-back {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border-color: #86efac;
+    }
+    .loop-card-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step-life .loop-card-head { background: #fce7f3; color: #be185d; }
+    .step-translate .loop-card-head { background: #ede9fe; color: #6d28d9; }
+    .step-calc .loop-card-head { background: #fef3c7; color: #b45309; }
+    .step-back .loop-card-head { background: #dcfce7; color: #15803d; }
+
+    /* Big Avatar Chat Bubbles */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      animation: chatBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .chat-row.speaker-qing { flex-direction: row-reverse; }
+    .chat-avatar-box {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 72px;
+    }
+    .chat-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3.5px solid #ec4899;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.22);
+      background: #fff;
+    }
+    .speaker-qing .chat-avatar {
+      border-color: #14b8a6;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.22);
+    }
+    .chat-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #be185d;
+      white-space: nowrap;
+    }
+    .speaker-qing .chat-name {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+    .chat-bubble {
+      position: relative;
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 18px;
+      border-top-left-radius: 4px;
+      padding: 13px 16px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.72;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(219, 39, 119, 0.08);
+    }
+    .speaker-qing .chat-bubble {
+      border-color: #5eead4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 4px;
+      background: #f0fdfa;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.09);
+    }
+    .chat-bubble strong { color: #be185d; }
+    .speaker-qing .chat-bubble strong { color: #0f766e; }
+
+    /* Mapping & Result Rows inside Loop Cards */
+    .map-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .map-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .map-life-chip {
+      background: #fff;
+      border: 1.5px solid #f9a8d4;
+      color: #9d174d;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+    .map-arrow {
+      color: var(--primary-2);
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+    .map-math-chip {
+      background: #fff;
+      border: 1.5px solid #a78bfa;
+      color: #5b21b6;
+      padding: 3px 11px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .loop-calc-body {
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.75;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .loop-back-body {
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.7;
+      color: #14532d;
+    }
+    .loop-next-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--violet-soft);
-      border: 1px solid #ddd6fe;
+      padding-top: 2px;
     }
-    .st-math-eq {
-      font-size: 1.08rem;
+    .loop-next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.94rem;
       font-weight: 900;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(219, 39, 119, 0.28);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .loop-next-btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .loop-next-btn.done {
+      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.26);
     }
     .st-nav {
       display: flex;
@@ -613,9 +850,93 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
     }
     .st-nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* 60fps Compositor-Only Keyframes (transform & opacity ONLY) */
+    @keyframes stFadePop {
+      from { opacity: 0.35; transform: scale(1.018); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes loopCardIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes chatBubbleIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes nbRowIn {
+      from { opacity: 0; transform: translate3d(-10px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes svgSliceBurst {
+      0% { opacity: 0.55; transform: translate3d(0, 0, 0) scale(0.9); }
+      60% { opacity: 1; transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(1.04); }
+      100% { opacity: 1; transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(1); }
+    }
+    @keyframes svgTakeAway {
+      0% { opacity: 0.96; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0.25; transform: translate3d(10px, -12px, 0) scale(0.88); }
+    }
+    @keyframes svgBarPop {
+      0% { opacity: 0.35; transform: translate3d(0, -10px, 0) scale(0.9); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes svgCarryCelebrate {
+      0% { opacity: 0.5; transform: scale(0.88); }
+      60% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes svgCrossIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 0.92; transform: scale(1); }
+    }
+    .anim-split-slice {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgSliceBurst 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .anim-bar-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgBarPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .anim-take-away {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgTakeAway 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .anim-carry-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgCarryCelebrate 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-cross-in {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgCrossIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+    .nb-row.active-row, .nb-row.done-row {
+      animation: nbRowIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (max-width: 560px) {
+      .chat-avatar-box { width: 58px; }
+      .chat-avatar { width: 54px; height: 54px; }
+      .chat-bubble { font-size: 1rem; padding: 11px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .st-stage img.anim-scene-in, .loop-card, .chat-row,
+      .anim-split-slice, .anim-bar-pop, .anim-take-away,
+      .anim-carry-pop, .anim-cross-in, .nb-row.active-row, .nb-row.done-row {
+        animation: none !important;
+      }
+    }
 
     /* Notebook Paper Slow-Motion Calculation Board */
     .notebook-board {
@@ -827,6 +1148,24 @@
     [data-theme="dark"] .expand-all-btn.expanded { background: #db2777; color: #fff; }
     [data-theme="dark"] .story-theater { background: #141124; border-color: #831843; }
     [data-theme="dark"] .st-tabs { background: linear-gradient(135deg, #2a1427 0%, #21183b 100%); }
+    [data-theme="dark"] .who-chip { background: rgba(26, 22, 43, 0.92); color: #f5f3ff; }
+    [data-theme="dark"] .loop-card.step-life { background: linear-gradient(135deg, #251326 0%, #1d1533 100%); border-color: #831843; }
+    [data-theme="dark"] .loop-card.step-translate { background: linear-gradient(135deg, #1d1638 0%, #171836 100%); border-color: #5b21b6; }
+    [data-theme="dark"] .loop-card.step-calc { background: linear-gradient(135deg, #2c200d 0%, #261b0b 100%); border-color: #92400e; }
+    [data-theme="dark"] .loop-card.step-back { background: linear-gradient(135deg, #0d291e 0%, #0f2622 100%); border-color: #166534; }
+    [data-theme="dark"] .step-life .loop-card-head { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .step-translate .loop-card-head { background: #2e1d5c; color: #ddd6fe; }
+    [data-theme="dark"] .step-calc .loop-card-head { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .step-back .loop-card-head { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .chat-bubble { background: #1a162b; border-color: #9d174d; color: #f5f3ff; }
+    [data-theme="dark"] .speaker-qing .chat-bubble { background: #102627; border-color: #0f766e; }
+    [data-theme="dark"] .chat-bubble strong { color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
+    [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
+    [data-theme="dark"] .loop-back-body { color: #bbf7d0; }
     [data-theme="dark"] .notebook-board { background-color: #161229; border-color: #5b21b6; background-image: linear-gradient(to right, rgba(167, 139, 250, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(167, 139, 250, 0.1) 1px, transparent 1px); }
     [data-theme="dark"] .nb-row { background: rgba(26, 22, 43, 0.92); }
     [data-theme="dark"] .nb-row.active-row { background: #2d1428; border-color: #f472b6; }
@@ -917,22 +1256,34 @@
           <button type="button" class="st-tab" data-scene="3">第 4 幕：量杯倒鮮奶！</button>
         </div>
         <div class="st-stage">
-          <img id="storyImg" src="assets/ops-story-1-start.jpg" alt="小美的分數故事繪本圖" />
+          <img id="storyImg" src="assets/ops-story-1-start.jpg" decoding="async" alt="小美的分數故事繪本圖" />
           <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
+          <div class="st-who-legend" aria-label="角色對照">
+            <span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（星星髮夾）</span>
+            <span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（薄荷綠衣）</span>
+          </div>
         </div>
         <div class="st-caption">
-          <div class="st-dialogue" id="storyDialogue"></div>
-          <div class="st-math-strip">
-            <div class="st-math-eq" id="storyMathEq"></div>
+          <div class="loop-bar">
+            <div class="loop-pills" role="tablist" aria-label="四步閉環學習">
+              <button type="button" class="loop-pill current" data-loop-step="1">① 💬 生活對話</button>
+              <button type="button" class="loop-pill" data-loop-step="2">② 🔄 翻譯成數學</button>
+              <button type="button" class="loop-pill" data-loop-step="3">③ 🧮 數學算一算</button>
+              <button type="button" class="loop-pill" data-loop-step="4">④ 🎉 回到生活看答案</button>
+            </div>
+            <button type="button" class="mem-btn" id="loopModeBtn">⚡ 一次展開全 4 步</button>
+          </div>
+          <div class="loop-stack" id="storyLoopStack"></div>
+          <div class="loop-next-row">
+            <button type="button" class="loop-next-btn" id="loopNextBtn">② 看看這些話怎麼翻譯成數學 ▶</button>
             <button type="button" class="try-lab-btn" id="storyTryBtn">▶ 把這幕數字搬去魔法台自己玩！</button>
           </div>
           <div class="st-nav">
             <div class="st-nav-group">
               <button type="button" class="action-pill" id="storyPrevBtn">◀ 上一幕</button>
               <button type="button" class="action-pill" id="storyNextBtn">下一幕 ▶</button>
-              <button type="button" class="mem-btn" id="storyAutoBtn">🎬 自動播放故事</button>
             </div>
-            <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">💡 每張圖裡的披薩片數和量杯刻度，都能一格一格數出來喔！</span>
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:700;">💡 自己照著「生活 ➔ 數學 ➔ 計算 ➔ 回生活」一步步點，圖裡的披薩和刻度都能一格格數喔！</span>
           </div>
         </div>
       </div>
@@ -1777,13 +2128,16 @@
         let svg = '';
 
         // Draw one unit: either Round Pizza cut into d slices OR crisp 2D Bar of d slices
+        // 60fps compositor-only SVG animations (transform & opacity only, zero <filter>)
         const drawUnit = (x, y, w, h, filledCount, fillColor, modeKind, opts) => {
           opts = opts || {};
           let s = '';
           const boxBg = opts.opened ? (dark ? '#38240c' : '#fef3c7') : emptyFill;
           const borderC = opts.opened ? goldFill : (opts.crossed ? '#e11d48' : strokeCol);
           const dash = opts.opened ? 'stroke-dasharray="5 3"' : '';
+          const wrapCls = opts.carryPop ? ' class="anim-carry-pop"' : (opts.crossed ? ' class="anim-take-away"' : '');
 
+          s += `<g${wrapCls}>`;
           if (modeKind === 'pizza') {
             const cx = x + w / 2;
             const cy = y + h / 2;
@@ -1795,6 +2149,7 @@
             for (let k = 0; k < d; k++) {
               const a1 = -Math.PI / 2 + (k / d) * Math.PI * 2;
               const a2 = -Math.PI / 2 + ((k + 1) / d) * Math.PI * 2;
+              const mid = (a1 + a2) / 2;
               const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
               const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
               const large = (a2 - a1) > Math.PI ? 1 : 0;
@@ -1803,28 +2158,42 @@
               const isBorrowedPiece = opts.highlightFrom !== undefined && k >= opts.highlightFrom && k < filledCount;
               if (isFilled) {
                 const colNow = isBorrowedPiece ? '#fbbf24' : (opts.secondFrom !== undefined && k >= opts.secondFrom ? purpFill : '#fb923c');
-                const op = (opts.crossed || isSubtracted) ? 0.25 : 0.92;
-                // Pizza slice crust + cheese
+                const op = (opts.crossed || isSubtracted) ? 0.28 : 0.94;
+                // Radial burst offset when just borrowed (step 1) or fly-away when subtracted (step 2)
+                let sliceWrapOpen = '<g>';
+                if (opts.animateSplit) {
+                  const dx = (Math.cos(mid) * 6.5).toFixed(1);
+                  const dy = (Math.sin(mid) * 6.5).toFixed(1);
+                  sliceWrapOpen = `<g class="anim-split-slice" style="--dx:${dx}px;--dy:${dy}px;--dly:${k * 42}ms;">`;
+                } else if (isSubtracted) {
+                  sliceWrapOpen = `<g class="anim-take-away" style="--dly:${k * 45}ms;">`;
+                }
+                s += sliceWrapOpen;
                 s += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${colNow}" opacity="${op}" />`;
                 const rIn = r * 0.84;
                 const ix1 = cx + rIn * Math.cos(a1), iy1 = cy + rIn * Math.sin(a1);
                 const ix2 = cx + rIn * Math.cos(a2), iy2 = cy + rIn * Math.sin(a2);
                 s += `<path d="M ${cx} ${cy} L ${ix1} ${iy1} A ${rIn} ${rIn} 0 ${large} 1 ${ix2} ${iy2} Z" fill="${isBorrowedPiece ? '#fde68a' : (opts.secondFrom !== undefined && k >= opts.secondFrom ? '#ddd6fe' : '#fed7aa')}" opacity="${op}" />`;
-                // Cute tomato dot on slice
-                const mid = (a1 + a2) / 2;
                 const tx = cx + r * 0.52 * Math.cos(mid);
                 const ty = cy + r * 0.52 * Math.sin(mid);
                 s += `<circle cx="${tx}" cy="${ty}" r="${d >= 8 ? 3.5 : 5}" fill="${isSubtracted || opts.crossed ? '#94a3b8' : '#e11d48'}" opacity="${op}" />`;
+                s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="1.8" />`;
+                s += `</g>`;
                 if (isSubtracted) {
-                  s += `<line x1="${tx - 7}" y1="${ty - 7}" x2="${tx + 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" />`;
-                  s += `<line x1="${tx + 7}" y1="${ty - 7}" x2="${tx - 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" />`;
+                  s += `<g class="anim-cross-in">`;
+                  s += `<line x1="${tx - 7}" y1="${ty - 7}" x2="${tx + 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />`;
+                  s += `<line x1="${tx + 7}" y1="${ty - 7}" x2="${tx - 7}" y2="${ty + 7}" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />`;
+                  s += `</g>`;
                 }
+              } else {
+                s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="1.8" />`;
               }
-              s += `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="${dark ? '#141124' : '#ffffff'}" stroke-width="1.8" />`;
             }
             if (opts.crossed) {
+              s += `<g class="anim-cross-in">`;
               s += `<line x1="${cx - r * 0.72}" y1="${cy - r * 0.72}" x2="${cx + r * 0.72}" y2="${cy + r * 0.72}" stroke="#e11d48" stroke-width="3.6" stroke-linecap="round" />`;
               s += `<line x1="${cx + r * 0.72}" y1="${cy - r * 0.72}" x2="${cx - r * 0.72}" y2="${cy + r * 0.72}" stroke="#e11d48" stroke-width="3.6" stroke-linecap="round" />`;
+              s += `</g>`;
             }
           } else {
             s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${boxBg}" stroke="${borderC}" stroke-width="${opts.opened ? 2.5 : 2}" ${dash} />`;
@@ -1835,18 +2204,28 @@
               const isSubtracted = opts.crossFrom !== undefined && i >= opts.crossFrom && i < filledCount;
               const isBorrowedPiece = opts.highlightFrom !== undefined && i >= opts.highlightFrom && i < filledCount;
               const colNow = isBorrowedPiece ? goldFill : (opts.secondFrom !== undefined && i >= opts.secondFrom ? purpFill : fillColor);
-              const op = (opts.crossed || isSubtracted) ? 0.25 : 0.88;
+              const op = (opts.crossed || isSubtracted) ? 0.25 : 0.9;
+              let cellCls = '';
+              if (isFilled && opts.animateSplit) cellCls = ` class="anim-bar-pop" style="--dly:${i * 38}ms;"`;
+              else if (isFilled && isSubtracted) cellCls = ` class="anim-take-away" style="--dly:${i * 42}ms;"`;
+              s += `<g${cellCls}>`;
               s += `<rect x="${sx + 1}" y="${y + 5}" width="${Math.max(2, sw - 2)}" height="${h - 10}" rx="4" fill="${isFilled ? colNow : (dark ? '#1a1430' : '#ffffff')}" opacity="${isFilled ? op : 1}" stroke="${strokeCol}" stroke-width="1" />`;
+              s += `</g>`;
               if (isFilled && (opts.crossed || isSubtracted)) {
+                s += `<g class="anim-cross-in">`;
                 s += `<line x1="${sx + 3}" y1="${y + 8}" x2="${sx + sw - 3}" y2="${y + h - 8}" stroke="#e11d48" stroke-width="2.2" />`;
                 s += `<line x1="${sx + sw - 3}" y1="${y + 8}" x2="${sx + 3}" y2="${y + h - 8}" stroke="#e11d48" stroke-width="2.2" />`;
+                s += `</g>`;
               }
             }
             if (opts.crossed) {
+              s += `<g class="anim-cross-in">`;
               s += `<line x1="${x + 10}" y1="${y + 10}" x2="${x + w - 10}" y2="${y + h - 10}" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`;
               s += `<line x1="${x + w - 10}" y1="${y + 10}" x2="${x + 10}" y2="${y + h - 10}" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`;
+              s += `</g>`;
             }
           }
+          s += `</g>`;
           if (opts.tag) {
             s += `<text x="${x + w / 2}" y="${y + h + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="${opts.tagColor || muted}">${opts.tag}</text>`;
           }
@@ -1883,6 +2262,7 @@
               const crossInOpened = subtracted ? Math.max(0, state.nB - crossInOrig) : 0;
               opts = {
                 opened: true,
+                animateSplit: state.step === 1,
                 highlightFrom: 0,
                 crossFrom: subtracted ? (d - crossInOpened) : undefined,
                 tag: subtracted ? `拆開的那個（拿走 ${crossInOpened} 片）` : `✂️ 拆開借來（＋${d} 片）`,
@@ -1952,12 +2332,12 @@
             svg += `<text x="149" y="92" text-anchor="middle" font-size="14.5" font-weight="900" fill="${okFill}">最後整數</text>`;
             svg += `<text x="149" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="${ink}">${resW} 整個${needCarry ? ' (含進位+1)' : ''}</text>`;
             if (needCarry) {
-              svg += drawUnit(286, 50, 190, 100, d, pinkFill, state.labView, { secondFrom: state.nA, opened: true, tag: `✨ 湊滿 ${d}/${d} 進位變 ＋1 整個！`, tagColor: goldFill });
+              svg += drawUnit(286, 50, 190, 100, d, pinkFill, state.labView, { secondFrom: state.nA, opened: true, carryPop: true, tag: `✨ 湊滿 ${d}/${d} 進位變 ＋1 整個！`, tagColor: goldFill });
               if (resN > 0) {
                 svg += drawUnit(516, 50, 190, 100, resN, purpFill, state.labView, { tag: `剩下零散 ${resN}/${d}`, tagColor: purpFill });
               }
             } else {
-              svg += drawUnit(286, 50, 240, 100, resN, pinkFill, state.labView, { secondFrom: state.nA, tag: `合併零散 ${resN}/${d}`, tagColor: okFill });
+              svg += drawUnit(286, 50, 240, 100, resN, pinkFill, state.labView, { secondFrom: state.nA, carryPop: true, tag: `合併零散 ${resN}/${d}`, tagColor: okFill });
             }
           }
 
@@ -2083,76 +2463,214 @@
         nb.innerHTML = `<div class="nb-title"><span>✏️ 考卷手寫計算慢動作板（考卷上照這樣寫絕不會錯！）</span><span>分母不動・一步一行</span></div><div class="nb-lines">${rows}</div>`;
       }
 
-      // 4B. Stage 1 Interactive 4-Scene Storybook Theater
+      // 4B. Stage 1 Interactive 4-Scene Storybook Theater (4-Step Closed Loop + Avatars, No Auto-Play)
+      const AVATARS = {
+        mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei' },
+        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing' }
+      };
       const STORY_SCENES = [
         {
           img: 'assets/ops-story-1-start.jpg',
           badge: '第 1 幕 / 共 4 幕・發現問題！',
-          dialogue: '👧 <strong>小美苦惱地說：</strong>「派對桌上有 <strong>2 個完整披薩（每個切 4 片）＋ 小盤上 1 片</strong>，一共 <strong>2又1/4 個</strong>。小晴他們要拿走 <strong>1 個又 3 片（1又3/4 個）</strong>，可是盤上只有 1 片，怎麼拿得出 3 片呢？」',
-          math: () => `原題：${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？ <span class="eq-status-pill">🚨 1 片 ＜ 3 片，不夠減！</span>`,
+          chats: [
+            { who: 'mei', text: '「糟糕！派對桌上有 <strong>2 個完整的披薩</strong>（每個都切 4 片），旁邊白盤子上還多了 <strong>1 片</strong>。可是小晴那一桌需要 <strong>1 個完整披薩再加 3 片</strong>，我盤子上只有 1 片，怎麼拿得出 3 片啦？」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">桌上全部：2 個完整 ＋ 1 片（每盒切 4 片）</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴要拿走：1 個完整 ＋ 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">「拿走後還剩多少」寫成減法</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？</span></div>
+            </div>`,
+          calc: () => `
+            <div>先檢查零散片（分子）：<strong>1 ＜ 3</strong>，不夠減！</div>
+            <div style="font-size:0.95rem;color:var(--must);">🚨 千萬不能偷懶算成「3 − 1」喔！準備跟旁邊的整數<strong>借 1 整個</strong>來拆開！</div>`,
+          back: () => '盤子上只有 <strong>1 片</strong>不夠拿 3 片，所以小美決定從旁邊 <strong>2 個完整的披薩</strong>裡挑 1 個打開拆開！快按「下一幕 ▶」看她怎麼拆！',
           preset: 'pizzaBorrow',
-          btnText: '▶ 用 2又1/4 − 1又3/4 去魔法台操作！'
+          btnText: '▶ 用 2又1/4 − 1又3/4 去魔法台自己拆！'
         },
         {
           img: 'assets/ops-story-2-borrow.jpg',
           badge: '第 2 幕 / 共 4 幕・借 1 拆開！',
-          dialogue: '💡 <strong>小美眼睛一亮：</strong>「啊哈！把其中 <strong>1 個完整披薩（4 片）</strong> 拿來倒進白托盤裡！原本 2 個完整變 <strong>1 個完整</strong>，托盤上原本 1 片 ＋ 新拆開的 4 片 ＝ <strong>5 片</strong>（數數看，真的有 5 片喔！）。」',
-          math: () => `借 1 變身：${fmtValHtml(2, 1, 4)} ➔ <span class="strike-wrap"><span class="strike-old">2</span><span class="borrow-new">1</span></span>${fracHtml('1＋4', 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong>`,
+          chats: [
+            { who: 'mei', text: '「啊哈！想到辦法了！我把其中 <strong>1 個完整披薩</strong>打開，把裡面的 <strong>4 片</strong>全部放進白托盤裡！這樣旁邊剩 <strong>1 個完整披薩</strong>，白托盤上原本 1 片加這 4 片，數數看——變成 <strong>5 片</strong>囉！」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">2 個完整拆掉 1 個 ➔ 剩 1 個完整</span><span class="map-arrow">➔</span><span class="map-math-chip">整數 2 變 1</span></div>
+              <div class="map-row"><span class="map-life-chip">白盤原本 1 片 ＋ 新拆出 4 片 ＝ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">分子 1＋4 ＝ 5（分母 4 不動）</span></div>
+              <div class="map-row"><span class="map-life-chip">現在桌上 1 個完整 ＋ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
+            </div>`,
+          calc: () => `
+            <div>借 1 改寫：${fmtValHtml(2, 1, 4)} ➔ <span class="strike-wrap"><span class="strike-old">2</span><span class="borrow-new">1</span></span>${fracHtml('1＋4', 4)} ＝ <strong style="color:var(--primary);">${fmtValHtml(1, 5, 4)}</strong></div>
+            <div style="font-size:0.95rem;color:var(--muted);">💡 因為 1 個披薩切 4 片，所以借 1 是分子<strong>加分母 4</strong>（不是加 10）！</div>`,
+          back: () => '對回上面的圖片數一數：左邊 <strong>1 個完整（4 片）</strong> ＋ 右邊白托盤 <strong>5 片</strong> ＝ 還是 9 片，披薩完全沒變少，但現在 <strong>5 片夠拿 3 片</strong>啦！',
           preset: 'pizzaBorrow',
-          btnText: '▶ 去魔法台親手按「拆開 1 整個」！'
+          btnText: '▶ 去魔法台親手按「拆開 1 整個」看動畫！'
         },
         {
           img: 'assets/ops-story-3-take.jpg',
-          badge: '第 3 幕 / 共 4 幕・輕鬆分完！',
-          dialogue: '😊 <strong>小晴開心接過托盤：</strong>「謝謝小美！我拿走 <strong>1 個完整披薩 ＋ 3 片（1又3/4 個）</strong>！看看小美面前的白盤子，5 片減 3 片，清清楚楚剩下 <strong>2 片（2/4 個）</strong>！」',
-          math: () => `算完囉：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);">${fracHtml(2, 4)}</strong>（半個披薩！）`,
+          badge: '第 3 幕 / 共 4 幕・開心分完！',
+          chats: [
+            { who: 'qing', text: '「耶～謝謝小美！我把這 <strong>1 個完整披薩</strong>跟 <strong>3 片披薩</strong>端去我們那一桌囉！」' },
+            { who: 'mei', text: '「不客氣！哇，你看我面前白盤子上，原本 5 片分走 3 片，剛好還剩下 <strong>2 片</strong>耶！」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">剛剛借好位桌上全部：1 個完整 ＋ 5 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 5, 4)} 個</span></div>
+              <div class="map-row"><span class="map-life-chip">小晴端走木托盤：1 個完整 ＋ 3 片</span><span class="map-arrow">➔</span><span class="map-math-chip">${fmtValHtml(1, 3, 4)} 個</span></div>
+            </div>`,
+          calc: () => `
+            <div>整數減整數：<strong>1 − 1 ＝ 0</strong>　｜　分子減分子：<strong>5 − 3 ＝ 2</strong>（分母 4 鎖住不動！）</div>
+            <div>完整算式：${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.18rem;">${fracHtml(2, 4)}</strong></div>`,
+          back: () => '算出的 <strong>2/4 個</strong>，對回圖片看小美面前的白盤子：清清楚楚剩下 <strong>2 片披薩</strong>（拼起來剛好是<strong>半個披薩</strong>），小美跟弟弟一人吃 1 片剛剛好！',
           preset: 'pizzaBorrow',
-          btnText: '▶ 去魔法台換其他披薩數字試試！'
+          btnText: '▶ 去魔法台看披薩拿走動畫！'
         },
         {
           img: 'assets/ops-story-4-milk.jpg',
           badge: '第 4 幕 / 共 4 幕・烘焙量杯（整數減分數）！',
-          dialogue: '🥛 <strong>小美換上圍裙做鬆餅：</strong>「桌上原本有 <strong>2 整杯鮮奶</strong>（每杯 4 格），食譜要倒掉 <strong>3/4 杯</strong>進粉紅碗！左邊那 1 整杯不動，只把右邊 1 杯拆成 4/4 杯倒出 3 格，右杯剛好剩 <strong>1 格（1/4 杯）</strong>，合起來剩 <strong>1又1/4 杯</strong>！」',
-          math: () => `整數減分數：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);">${fmtValHtml(1, 1, 4)} 杯</strong>`,
+          chats: [
+            { who: 'mei', text: '「換來做草莓鬆餅囉！桌上本來準備了 <strong>2 整杯鮮奶</strong>（每杯都分成 4 大格），食譜說要倒 <strong>3 格</strong>進粉紅碗裡。左邊那整杯我先不動，只把右邊這杯倒出 3 格，右邊量杯剛好還剩 <strong>1 格</strong>！」' }
+          ],
+          translate: () => `
+            <div class="map-rows">
+              <div class="map-row"><span class="map-life-chip">原本 2 整杯鮮奶（每杯 4 格）</span><span class="map-arrow">➔</span><span class="map-math-chip"><strong>2</strong> 杯</span></div>
+              <div class="map-row"><span class="map-life-chip">倒進粉紅碗的 3 格</span><span class="map-arrow">➔</span><span class="map-math-chip">${fracHtml(3, 4)} 杯</span></div>
+              <div class="map-row"><span class="map-life-chip">把右邊那 1 整杯看成 4 格</span><span class="map-arrow">➔</span><span class="map-math-chip">2 ＝ ${fmtValHtml(1, 4, 4)}</span></div>
+            </div>`,
+          calc: () => `
+            <div>整數借 1 拆開：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.18rem;">${fmtValHtml(1, 1, 4)} 杯</strong></div>
+            <div style="font-size:0.95rem;color:var(--muted);">💡 整數 1 不動，分子 4 − 3 ＝ 1，分母 4 鎖住不動！</div>`,
+          back: () => '算出的 <strong>1又1/4 杯</strong>，對回圖片看兩個透明量杯：左邊 <strong>1 整杯滿的（4 格）</strong> ＋ 右邊 <strong>1 格鮮奶</strong>，一格都不差！',
           preset: 'milkWholeSub',
           btnText: '▶ 用 2 − 3/4 去魔法台操作！'
         }
       ];
       let curScene = 0;
-      let autoPlayTimer = null;
+      let loopStep = 1;
+      let loopShowAll = false;
       const stTabs = document.querySelectorAll('.st-tab');
+      const loopPills = document.querySelectorAll('.loop-pill');
       const storyImg = document.getElementById('storyImg');
       const storyBadge = document.getElementById('storyBadge');
-      const storyDialogue = document.getElementById('storyDialogue');
-      const storyMathEq = document.getElementById('storyMathEq');
+      const storyLoopStack = document.getElementById('storyLoopStack');
+      const loopNextBtn = document.getElementById('loopNextBtn');
+      const loopModeBtn = document.getElementById('loopModeBtn');
       const storyTryBtn = document.getElementById('storyTryBtn');
-      const storyAutoBtn = document.getElementById('storyAutoBtn');
+
+      const LOOP_NEXT_LABELS = {
+        1: '② 看看這些話怎麼「翻譯成數學」 ▶',
+        2: '③ 用數學算一算 ▶',
+        3: '④ 把算出的答案「帶回生活對圖」 ▶'
+      };
+
+      function renderLoopCards() {
+        const sc = STORY_SCENES[curScene];
+        const maxShow = loopShowAll ? 4 : loopStep;
+        let html = '';
+
+        // Step 1: Natural Life Dialogue with Big Avatars
+        const chatsHtml = sc.chats.map((c, idx) => {
+          const av = AVATARS[c.who];
+          return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 90}ms;">
+            <div class="chat-avatar-box">
+              <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
+              <span class="chat-name">${av.name}</span>
+            </div>
+            <div class="chat-bubble">${c.text}</div>
+          </div>`;
+        }).join('');
+        html += `<div class="loop-card step-life">
+          <div class="loop-card-head">① 💬 生活對話（先看圖聽她們怎麼說）</div>
+          <div class="chat-list">${chatsHtml}</div>
+        </div>`;
+
+        if (maxShow >= 2) {
+          html += `<div class="loop-card step-translate">
+            <div class="loop-card-head">② 🔄 翻譯成數學（把生活裡的話變數字）</div>
+            ${sc.translate()}
+          </div>`;
+        }
+        if (maxShow >= 3) {
+          html += `<div class="loop-card step-calc">
+            <div class="loop-card-head">③ 🧮 用數學算一算（看清楚計算規則）</div>
+            <div class="loop-calc-body">${sc.calc()}</div>
+          </div>`;
+        }
+        if (maxShow >= 4) {
+          html += `<div class="loop-card step-back">
+            <div class="loop-card-head">④ 🎉 答案回到生活！（拿回圖片一格一格驗證）</div>
+            <div class="loop-back-body">${sc.back()}</div>
+          </div>`;
+        }
+
+        storyLoopStack.innerHTML = html;
+
+        loopPills.forEach(p => {
+          const s = Number(p.dataset.loopStep);
+          p.classList.toggle('current', !loopShowAll && s === loopStep);
+          p.classList.toggle('reached', s <= maxShow && (loopShowAll || s !== loopStep));
+        });
+
+        loopModeBtn.textContent = loopShowAll ? '👣 改成一步步揭曉' : '⚡ 一次展開全 4 步';
+        if (maxShow < 4) {
+          loopNextBtn.classList.remove('done');
+          loopNextBtn.textContent = LOOP_NEXT_LABELS[maxShow];
+        } else {
+          loopNextBtn.classList.add('done');
+          loopNextBtn.textContent = curScene < STORY_SCENES.length - 1
+            ? '✅ 4 步都看懂了！前往下一幕 ▶'
+            : '✅ 4 幕全看懂了！重看第 1 幕 ↺';
+        }
+      }
 
       function renderStoryScene(idx) {
         curScene = (idx + STORY_SCENES.length) % STORY_SCENES.length;
+        loopStep = loopShowAll ? 4 : 1;
         const sc = STORY_SCENES[curScene];
+        storyImg.classList.remove('anim-scene-in');
         storyImg.src = sc.img;
+        requestAnimationFrame(() => requestAnimationFrame(() => storyImg.classList.add('anim-scene-in')));
         storyBadge.textContent = sc.badge;
-        storyDialogue.innerHTML = sc.dialogue;
-        storyMathEq.innerHTML = sc.math();
         storyTryBtn.textContent = sc.btnText;
         storyTryBtn.dataset.preset = sc.preset;
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
+        renderLoopCards();
       }
-      function stopAutoPlay() {
-        if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
-        storyAutoBtn.textContent = '🎬 自動播放故事';
-      }
-      stTabs.forEach(t => t.addEventListener('click', () => { stopAutoPlay(); renderStoryScene(Number(t.dataset.scene)); }));
-      document.getElementById('storyPrevBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene - 1); });
-      document.getElementById('storyNextBtn').addEventListener('click', () => { stopAutoPlay(); renderStoryScene(curScene + 1); });
-      storyAutoBtn.addEventListener('click', () => {
-        if (autoPlayTimer) { stopAutoPlay(); return; }
-        storyAutoBtn.textContent = '⏸ 暫停播放';
-        autoPlayTimer = setInterval(() => { renderStoryScene(curScene + 1); }, 4200);
+
+      // Idle pre-decode of the 4 story illustrations so scene switches never stall at 60fps
+      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
+        STORY_SCENES.forEach(s => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = s.img;
+          if (im.decode) im.decode().catch(() => {});
+        });
+      });
+
+      stTabs.forEach(t => t.addEventListener('click', () => renderStoryScene(Number(t.dataset.scene))));
+      document.getElementById('storyPrevBtn').addEventListener('click', () => renderStoryScene(curScene - 1));
+      document.getElementById('storyNextBtn').addEventListener('click', () => renderStoryScene(curScene + 1));
+      loopPills.forEach(p => p.addEventListener('click', () => {
+        loopShowAll = false;
+        loopStep = Number(p.dataset.loopStep);
+        renderLoopCards();
+      }));
+      loopNextBtn.addEventListener('click', () => {
+        if (!loopShowAll && loopStep < 4) {
+          loopStep += 1;
+          renderLoopCards();
+        } else {
+          renderStoryScene(curScene + 1);
+        }
+      });
+      loopModeBtn.addEventListener('click', () => {
+        loopShowAll = !loopShowAll;
+        if (loopShowAll) loopStep = 4;
+        else loopStep = 1;
+        renderLoopCards();
       });
       storyTryBtn.addEventListener('click', () => {
-        stopAutoPlay();
         const p = PRESETS[storyTryBtn.dataset.preset];
         if (!p) return;
         Object.assign(state, p);
