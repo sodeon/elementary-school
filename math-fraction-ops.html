@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>" />
-  <title>小四數學｜分數加減與借位（全螢幕沉浸精靈）</title>
+  <title>小四數學｜分數加減與借位（小語的繪本小劇場）</title>
   <script>
     (function () {
       try {
@@ -277,9 +277,10 @@
       color: var(--primary);
     }
 
-    /* ============================================================
-       MAIN WIZARD STAGE: 100dvh, ZERO Vertical Scroll!
-       ============================================================ */
+    @media (max-width: 1120px) {
+      body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
+      body.immersion .wizard-main { padding-left: 84px; padding-right: 18px; }
+    }
     .wizard-main {
       flex: 1;
       min-width: 0;
@@ -421,7 +422,7 @@
     .align-rows { display: flex; flex-direction: column; gap: 6px; }
     .align-row {
       display: grid;
-      grid-template-columns: 1.08fr 36px 1.28fr;
+      grid-template-columns: 1.06fr 48px 1.28fr;
       gap: 6px;
       align-items: center;
       transition: opacity 0.22s ease;
@@ -818,6 +819,7 @@
       .align-row { grid-template-columns: 1fr; gap: 4px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
       .align-conn { transform: rotate(90deg); }
       .wiz-opts, .wiz-opts.cols-3, .grid-3 { grid-template-columns: 1fr; }
+      .wiz-footer { height: auto; flex-wrap: wrap; padding: 6px 4px 56px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .side-rail, .st-stage-frame img.st-img-after { transition: none !important; }
@@ -992,7 +994,7 @@
 
         <div class="unit-badge">
           <h1>🍕 分數加減與借位</h1>
-          <p>按 → / 空白鍵 進入全沉浸學習</p>
+          <p>按 → / 空白鍵 專心看故事</p>
         </div>
 
         <div class="rail-group-label">故事小劇場（共 5 幕）</div>
@@ -1024,8 +1026,8 @@
         <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
           <div class="img-stage-slot">
             <div class="st-stage-frame" id="storyStageFrame">
-              <img id="storyImg" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="分數加減故事繪本圖" />
-              <img id="storyImgAfter" class="st-img-after" src="assets/ops-story-0-same-den.jpg" decoding="async" alt="" aria-hidden="true" />
+              <img id="storyImg" src="assets/ops-story-0-same-den.jpg" decoding="sync" alt="分數加減故事繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/ops-story-0-same-den.jpg" decoding="sync" alt="" aria-hidden="true" />
             </div>
           </div>
           <div class="info-deck" id="storyStageBox"></div>
@@ -1047,7 +1049,7 @@
           </span>
         </div>
         <div class="wiz-foot-group">
-          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 進入沉浸學習</span>
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
         </div>
       </footer>
     </main>
@@ -1109,7 +1111,7 @@
     </div>
     <div class="ask-body">
       <div class="ask-ctx-box">
-        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的精靈畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
         <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
       </div>
       <div class="ask-quick">
@@ -1219,14 +1221,14 @@
             { who: 'mew', text: '「咪～我這邊也有 <span class="hl-b">2 片一樣大的</span>！我們兩盤合起來一共有幾個披薩呀？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '小語盤上：<span class="hl-a">1 片</span>（每整個切 4 片）', math: `${fracHtml(1, 4)} 個` },
+            { who: 'mei', tone: 'tone-a', life: '小語盤上：<span class="hl-a">1 片</span>（每 1 個切 4 片）', math: `${fracHtml(1, 4)} 個` },
             { who: 'mew', tone: 'tone-b', life: '夢幻盤上：<span class="hl-b">2 片</span>（每片一樣大）', math: `${fracHtml(2, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道兩盤合起來有幾個？', math: `${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼這樣寫？</strong>分母 4 記錄「每片有多大」，分子記錄「有幾片」，寫清楚就不會數錯！',
           solvedLife: () => '🎉 看回大圖：左盤 <strong>1 片</strong>和右盤 <strong>2 片</strong>，合起來剛好 <strong>3 片</strong>',
           calcEq: () => `${fracHtml(1, 4)} ＋ ${fracHtml(2, 4)} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fracHtml(3, 4)} 個</strong>`,
-          solvedStrip: () => '💡 <strong>算理重點：</strong>每片大小完全沒變，所以<strong>分母 4 不動</strong>，只要把分子 1 ＋ 2 ＝ 3！'
+          solvedStrip: () => '💡 <strong>記住這句就好：</strong>每片大小完全沒變，所以<strong>分母 4 不動</strong>，只要把分子 1 ＋ 2 ＝ 3！'
         },
         {
           img: 'assets/ops-story-4-waffle-start.jpg',
@@ -1243,10 +1245,10 @@
             { who: 'rayquaza', tone: 'tone-b', life: '烈空座等一下要拿：<span class="hl-b">3 塊</span>', math: `${fracHtml(3, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道小語這邊會剩幾個？', math: `<strong>2</strong> − ${fracHtml(3, 4)} ＝ ？` }
           ],
-          why: () => `💡 <strong>為什麼要先拆 1 個？</strong>兩個鬆餅都完完整整、沒有零散塊能減，先把中間那個看成 4 塊（2 ＝ ${fmtValHtml(1, 4, 4)}）就能拿 3 塊！`,
+          why: () => '💡 <strong>遇到小難題了！</strong>兩個鬆餅都完完整整、沒有零散塊能直接拿 3 塊——下一拍把中間那個拆成 4 塊試試看！',
           solvedLife: () => '🎉 圖變了！小語左盤 <strong>1 整個完整</strong>、中盤剛好剩 <strong>1 塊</strong>',
           calcEq: () => `<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.12rem;">${fmtValHtml(1, 1, 4)} 個</strong>`,
-          solvedStrip: () => `💡 <strong>算理重點：</strong>先把 2 拆成 ${fmtValHtml(1, 4, 4)}，整數 1 不動，分子 4 − 3 ＝ 1（加上烈空座盤上 3 塊剛好是原本 2 個！）`
+          solvedStrip: () => `💡 <strong>記住這句就好：</strong>先把 2 拆成 ${fmtValHtml(1, 4, 4)}，整數 1 不動，分子 4 − 3 ＝ 1（加上烈空座盤上 3 塊剛好是原本 2 個！）`
         },
         {
           img: 'assets/ops-story-1-start.jpg',
@@ -1259,12 +1261,12 @@
             { who: 'mei', text: '「桌上有 <span class="hl-a">2 個完整披薩（每個切 4 片）和白盤上 1 片</span>——可是白盤上只有 1 片，怎麼拿得出 3 片給你啊？」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '桌上原有：<span class="hl-a">2 個完整和 1 片</span>（每個切 4 片）', math: `${fmtValHtml(2, 1, 4)} 個` },
+            { who: 'mei', tone: 'tone-a', life: '桌上原有：<span class="hl-a">2 個完整和 1 片</span>（每 1 個切 4 片）', math: `${fmtValHtml(2, 1, 4)} 個` },
             { who: 'qing', tone: 'tone-b', life: '小晴要拿走：<span class="hl-b">1 個完整和 3 片</span>', math: `${fmtValHtml(1, 3, 4)} 個` },
             { who: 'mei', tone: 'tone-c', life: '想知道分出去後剩幾個？', math: `${fmtValHtml(2, 1, 4)} − ${fmtValHtml(1, 3, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼要寫成帶分數？</strong>平常夠拿時，只要「完整減完整、零散減零散」就好；分開對齊後，馬上就能檢查夠不夠拿！',
-          solvedLife: () => '🔍 看回大圖：白盤真的只有 <strong>1 片</strong>，不夠拿 3 片！',
+          solvedLife: () => `🔍 對齊分數一看：${fracHtml(1, 4)} 比 ${fracHtml(3, 4)} 小，白盤不夠拿 3 片！`,
           calcEq: () => `零散片數 <strong>1 ＜ 3</strong> ➔ 要借 1 個拆開`,
           solvedStrip: () => '💡 <strong>別倒著算 3 − 1 喔！</strong>按 <strong>→</strong> 下一幕一起來幫小語把中間 1 個完整披薩拆開！'
         },
@@ -1275,12 +1277,12 @@
           step3Btn: '③ 拆開變身＋看大圖變化 (→) ▶',
           calcPill: '🧮 拆開變身',
           chats: [
-            { who: 'mei', text: '「用剛剛烈空座鬆餅那招！如果我把中間木板這 <span class="hl-a">1 個完整披薩（4 片）</span>拆開移到白盤上——原本白盤上的 <span class="hl-b">1 片</span>加上這 4 片，這樣木板會剩幾個完整、白盤會變成幾片呢？」' }
+            { who: 'mei', text: '「用剛剛烈空座鬆餅那招！如果我把中間木板這 <span class="hl-a">1 個完整披薩（4 片）</span>拆開移到白盤上——原本白盤上的 <span class="hl-b">1 片</span>加上這 4 片，拆完後桌上會變成什麼樣子呢？」' }
           ],
           alignRows: () => [
             { who: 'mei', tone: 'tone-a', life: '現在桌上有：<span class="hl-a">2 個完整和 1 片</span>', math: `${fmtValHtml(2, 1, 4)} 個` },
             { who: 'mei', tone: 'tone-b', life: '打算把中間 1 個完整拆成 <span class="hl-b">4 片</span>', math: `<strong>2</strong> ＝ <strong>1</strong> ＋ ${fracHtml(4, 4)}` },
-            { who: 'mei', tone: 'tone-c', life: '剩下 1 個完整，加上移來的 4 片和白盤原本 1 片', math: `<strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ ？` }
+            { who: 'mei', tone: 'tone-c', life: '剩下的完整披薩，加上移來 4 片和白盤原本 1 片', math: `<strong>1</strong> ＋ ${fracHtml(4, 4)} ＋ ${fracHtml(1, 4)} ＝ ？` }
           ],
           why: () => '💡 <strong>為什麼拆 1 個會多出 4 片（而不是 10 片）？</strong>因為這個披薩 1 整個就是切 4 片（分母是 4），拆 1 個當然掉出 4 片！',
           solvedLife: () => '🎉 圖變了！左木板剩 <strong>1 整個</strong>、白盤變 <strong>5 片</strong>（共 9 片）',
@@ -1305,53 +1307,53 @@
           why: () => '💡 <strong>為什麼對齊減這麼好用？</strong>完整減完整、零散減零散，以後就算有 10 個披薩也一秒算對、不會數亂！',
           solvedLife: () => '🎉 圖變了！兩木板全空，小語白盤清清楚楚剩 <strong>2 片</strong>',
           calcEq: () => `${fmtValHtml(1, 5, 4)} − ${fmtValHtml(1, 3, 4)} ＝ <strong style="color:var(--ok);font-size:1.14rem;">${fracHtml(2, 4)} 個</strong>`,
-          solvedStrip: () => '💡 <strong>算理重點：</strong>整數 1 − 1 ＝ 0，分子 5 − 3 ＝ 2（分母 4 不動！小晴托盤裝好 1 完整和 3 片，一片都不差！）'
+          solvedStrip: () => '💡 <strong>記住這句就好：</strong>整數 1 − 1 ＝ 0，分子 5 − 3 ＝ 2（分母 4 不動！小晴托盤裝好 1 個完整和 3 片，一片都不差！）'
         }
       ];
 
-      // 3. Quiz Data (1 question per Wizard slide!)
+      // 3. Quiz Data (1 question per slide, story-aligned tags + Xiaoyu's real-animal / little-vet themes!)
       const QUIZ = [
         {
           id: 'q1',
-          q: '1. 【第 1 站練習】一個披薩切 8 片，小語吃了 2/8 個，夢幻吃了 3/8 個，兩個人一共吃了幾個？（2/8 ＋ 3/8）',
+          q: '1. 【夢幻披薩篇】一個披薩切 8 片，小語吃了 2/8 個，夢幻吃了 3/8 個，兩個人一共吃了幾個？（2/8 ＋ 3/8）',
           opts: ['5/8 個', '5/16 個', '1/8 個', '6/8 個'],
           ans: 0,
           exp: '每片都是 1/8 沒有變小，2 片和 3 片合起來是 5 片 ➔ 5/8 個！'
         },
         {
           id: 'q2',
-          q: '2. 【第 2 站練習】下午茶烤了 3 個 4 塊格子鬆餅，烈空座吃掉 1/4 個（1 塊）後，還剩下幾個鬆餅？（3 − 1/4）',
+          q: '2. 【烈空座鬆餅篇】下午茶烤了 3 個 4 塊格子鬆餅，烈空座吃掉 1/4 個（1 塊）後，還剩下幾個鬆餅？（3 − 1/4）',
           opts: ['3又3/4 個', '2又1/4 個', '2又3/4 個', '1又3/4 個'],
           ans: 2,
-          exp: '留 2 個完整的先不動，把另 1 個拆成 4/4（3 ＝ 2又4/4），拿走 1/4 後剛好剩 2又3/4 個！'
+          exp: '留 2 個完整的先不動，把另 1 個拆成 4/4（3 ＝ 2又4/4），2又4/4 − 1/4 ＝ 2又3/4，還剩 2又3/4 個！'
         },
         {
           id: 'q3',
-          q: '3. 【第 2 站練習】一條布置教室的彩帶長 5 公尺，剪掉 2又3/5 公尺做氣球串，還剩幾公尺？（5 − 2又3/5）',
+          q: '3. 【🐾 小小獸醫・進階拆 1】小語在動物醫院幫可愛小狗做領巾，一條緞帶長 5 公尺，剪掉 2又3/5 公尺後還剩幾公尺？（提示：先拆 1 公尺變 5/5，再整數減整數、分子減分子！）',
           opts: ['3又3/5 公尺', '3又2/5 公尺', '2又3/5 公尺', '2又2/5 公尺'],
           ans: 3,
-          exp: '先拆 1 公尺變 5/5（5 ＝ 4又5/5），整數 4 − 2 ＝ 2，分子 5 − 3 ＝ 2，剩下 2又2/5 公尺！'
+          exp: '先把 5 拆成 4又5/5，整數 4 − 2 ＝ 2，分子 5 − 3 ＝ 2，4又5/5 − 2又3/5 ＝ 2又2/5，還剩 2又2/5 公尺！'
         },
         {
           id: 'q4',
-          q: '4. 【第 3 站練習】桌上有 3又1/8 個大披薩（每個切 8 片），大家吃掉 1又5/8 個，還剩幾個？',
+          q: '4. 【披薩借 1 篇】桌上有 3又1/8 個大披薩（每個切 8 片），大家吃掉 1又5/8 個，還剩幾個？',
           opts: ['2又4/8 個', '1又4/8 個', '1又6/8 個', '2又6/8 個'],
           ans: 1,
-          exp: '1 片不夠拿 5 片！拆 1 個 8 片披薩出來：3又1/8 ＝ 2又9/8（1＋8＝9），再減 1又5/8 ＝ 1又4/8 個！'
+          exp: '1 片不夠拿 5 片！把 3又1/8 拆 1 個披薩暫寫成 2又9/8（1＋8＝9），2又9/8 − 1又5/8 ＝ 1又4/8，還剩 1又4/8 個！'
         },
         {
           id: 'q5',
-          q: '5. 【防粗心挑戰】一條緞帶長 5又2/8 公尺，剪掉 2又7/8 公尺（5又2/8 − 2又7/8），還剩幾公尺？',
+          q: '5. 【🐾 小小獸醫・防粗心挑戰】幫兔兔佈置小窩的彩帶原本長 5又2/8 公尺，剪掉 2又7/8 公尺（5又2/8 − 2又7/8），還剩幾公尺？',
           opts: ['3又5/8 公尺', '2又5/8 公尺', '2又3/8 公尺', '2又1/8 公尺'],
           ans: 2,
-          exp: '不能拿 7 − 2 倒著減喔！把 5又2/8 拆 1 公尺變 4又10/8（2＋8＝10），再減 2又7/8 ＝ 2又3/8 公尺！'
+          exp: '不能拿 7 − 2 倒著減喔！把 5又2/8 拆 1 公尺暫寫成 4又10/8（2＋8＝10），4又10/8 − 2又7/8 ＝ 2又3/8，還剩 2又3/8 公尺！'
         },
         {
           id: 'q6',
           q: '6. 【⭐ 加分挑戰・小小進位】下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個，一共吃了幾個？（提示：滿 4 塊就會湊成 1 個完整的喔！）',
           opts: ['2又6/8 個', '2又2/4 個', '3又2/4 個', '3又1/4 個'],
           ans: 2,
-          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6（2又6/4）。滿 4 塊就湊成 1 整個進位，剩 2 塊 ➔ 3又2/4 個！'
+          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6，先暫記成 2又6/4；滿 4 塊就進位成 1 整個，剩 2 塊 ➔ 3又2/4 個！'
         }
       ];
 
@@ -1399,7 +1401,7 @@
         if (immersion) {
           document.getElementById('askDrawer').classList.remove('open');
         }
-        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Esc 回選單' : '⌨️ 按 → 進入沉浸學習';
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Esc 回選單' : '⌨️ 按 → 專心看故事';
       }
 
       function updateRailBadges() {
@@ -1585,8 +1587,8 @@
             <span class="wiz-kicker">✨ 小暖身 1 / 3：分母不動（不計分）</span>
             <p class="wiz-prompt">大披薩平分成 <strong>6 片</strong>。小語盤上有 ${fracHtml(2, 6)} 個，夢幻盤上有 ${fracHtml(3, 6)} 個。兩盤合起來一共有幾個披薩？</p>
             <div class="wiz-opts">
-              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>${fracHtml(5, 6)} 個</button>
               <button type="button" class="wiz-opt-btn ${!solved && warmupLastTry[0] === 'try' ? 'try' : ''}" data-w="0" data-ans="try" ${solved ? 'disabled' : ''}>${fracHtml(5, 12)} 個</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>${fracHtml(5, 6)} 個</button>
             </div>
             <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
               ${solved ? richFrac('🎉 答對了！2 片和 3 片合起來是 5 片，每片一樣是 1/6，所以是 5/6 個！按 → 繼續下一題～') : tryMsg}
@@ -1601,12 +1603,12 @@
             <span class="wiz-kicker">🌿 小暖身 2 / 3：先拆 1 個完整的（不計分）</span>
             <p class="wiz-prompt">下午茶烤了 <strong>2 個</strong> 4 塊格子鬆餅，烈空座這次只吃掉 ${fracHtml(1, 4)} 個（1 塊）。小語這邊還剩幾個鬆餅？</p>
             <div class="wiz-opts cols-3">
-              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 3, 4)} 個</button>
               <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>${fmtValHtml(2, 3, 4)} 個</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 3, 4)} 個</button>
               <button type="button" class="wiz-opt-btn ${!solved && t === 'try3' ? 'try' : ''}" data-w="1" data-ans="try3" ${solved ? 'disabled' : ''}>${fmtValHtml(1, 1, 4)} 個</button>
             </div>
             <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
-              ${solved ? richFrac('🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，加上沒動的 1 個完整 ＝ 1又3/4 個！按 → 繼續～') : tryMsg}
+              ${solved ? richFrac('🎉 太棒了！把 2 想成 1又4/4，4 塊拿走 1 塊剩 3 塊，再加上沒動的 1 個完整，就是 1又3/4 個！按 → 繼續～') : tryMsg}
             </div>
           </div>`;
         } else {
@@ -1625,9 +1627,9 @@
               <strong>第 ① 小步</strong>：盤上 1 片不夠拿 3 片，拆 1 個完整披薩移過來。拆完後 <strong>${fmtValHtml(3, 1, 4)}</strong> 會變成多少？
             </p>
             <div class="wiz-opts cols-3">
-              <button type="button" class="wiz-opt-btn ${stepADone ? 'ok' : ''}" data-w="3a" data-ans="ok" ${stepADone ? 'disabled' : ''}>${fmtValHtml(2, 5, 4)}</button>
               <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'ten' ? 'try' : ''}" data-w="3a" data-ans="ten" ${stepADone ? 'disabled' : ''}>${fmtValHtml(2, 11, 4)}</button>
               <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'forgot' ? 'try' : ''}" data-w="3a" data-ans="forgot" ${stepADone ? 'disabled' : ''}>${fmtValHtml(3, 5, 4)}</button>
+              <button type="button" class="wiz-opt-btn ${stepADone ? 'ok' : ''}" data-w="3a" data-ans="ok" ${stepADone ? 'disabled' : ''}>${fmtValHtml(2, 5, 4)}</button>
             </div>
             <div class="wiz-fb ${stepADone ? 'show ok' : (msgA ? 'show try' : '')}">
               ${stepADone ? richFrac('🎉 完全正確！3 個拿走 1 個剩 2 個，拆出的 4 片加原本 1 片變 5 片 ➔ 2又5/4！來完成第 ② 小步吧！') : msgA}
@@ -1879,7 +1881,7 @@
         }
 
         if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
-        if (e.target.closest('#gateShowMenuBtn') || e.target.closest('#summaryOpenMenuBtn')) { setImmersion(false); renderWizard(); return; }
+        if (e.target.closest('#gateShowMenuBtn')) { setImmersion(false); renderWizard(); return; }
         if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
           document.getElementById('askDrawer').classList.add('open');
           document.getElementById('askInput').focus();
@@ -1951,7 +1953,8 @@
       });
 
       // Clear Save
-      document.getElementById('clearSaveBtn').addEventListener('click', () => {
+      document.getElementById('clearSaveBtn').addEventListener('click', (e) => {
+        e.currentTarget.blur();
         if (!confirm('確定要重設這一頁的學習紀錄和小練習嗎？（不會影響深淺色主題）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
@@ -1997,7 +2000,7 @@
           ''
         ];
         if (document.getElementById('askIncLab').checked) {
-          lines.push('【我目前正在看的精靈畫面】');
+          lines.push('【我目前正在看的故事畫面】');
           lines.push(`- ${describeCurrentStep()}`);
           lines.push('');
         }
