@@ -607,7 +607,7 @@
       margin-top: 16px;
     }
 
-    /* ---- BOTTOM WIZARD FOOTER BAR (Fixed 48px, Ultra-Clean!) ---- */
+    /* ---- BOTTOM WIZARD FOOTER BAR (Fixed 48px, Ultra-Clean, clears bottom-right Gemini FAB!) ---- */
     .wiz-footer {
       width: 100%;
       max-width: 920px;
@@ -617,8 +617,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 4px;
+      padding: 0 148px 0 4px;
     }
+    @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
     .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
     .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
     .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #e2d9f3; transition: transform 0.16s, background 0.16s; }
@@ -707,8 +708,25 @@
     .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
     .clock-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.78; font-size: 0.96rem; }
 
-    /* Ask Gemini Drawer (Hidden in Immersion Mode unless explicitly opened from menu) */
-    .ask-drawer { position: fixed; right: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
+    /* Always-Available Bottom-Right Ask Gemini FAB & Drawer (Works on EVERY Step & Immersion Mode!) */
+    .ask-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 13px;
+      z-index: 95;
+      border: none;
+      background: linear-gradient(135deg, #ec4899 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ask-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(219, 39, 119, 0.38); }
+    .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
     .ask-drawer.open { display: flex; }
     .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.92rem; }
@@ -832,7 +850,6 @@
       <div class="rail-bottom">
         <button type="button" class="rail-util-btn" id="openClockModalBtn">🕐 借 1 為什麼不是加 10？</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">👪 安心筆記（四年級範圍）</button>
-        <button type="button" class="rail-util-btn gemini-rail" id="askFab">💬 問 Gemini 老師</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重設本頁學習紀錄</button>
       </div>
     </aside>
@@ -919,7 +936,8 @@
     </div>
   </div>
 
-  <!-- Ask Gemini Drawer -->
+  <!-- Always-Available Bottom-Right Ask Gemini FAB & Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜">💬 問 Gemini 老師</button>
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
@@ -1675,7 +1693,6 @@
         if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
         if (e.target.closest('#gateShowMenuBtn') || e.target.closest('#summaryOpenMenuBtn')) { setImmersion(false); renderWizard(); return; }
         if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
-          setImmersion(false);
           document.getElementById('askDrawer').classList.add('open');
           document.getElementById('askInput').focus();
           return;
@@ -1717,7 +1734,11 @@
 
         if (e.key === 'Escape') {
           if (hasModal) { closeAllModals(); return; }
-          if (drawer && drawer.classList.contains('open')) { drawer.classList.remove('open'); return; }
+          if (drawer && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+            return;
+          }
           if (immersion) { setImmersion(false); renderWizard(); return; }
           return;
         }
@@ -1784,7 +1805,7 @@
       function buildPrompt(userQ) {
         const lines = [
           '請扮演非常溫柔、有耐心的台灣國小四年級家教老師，正在陪一位小四女生「從零慢慢學會」分數加減與借位（108 課綱國小四年級，不用背公式、不用高中理化感的量杯，也不用五年級異分母通分）。',
-          '請用她喜歡的生活例子（例如切塊披薩、天生分 4 塊的格子鬆餅、包裝緞帶，甚至可以加入夢幻、烈空座、阿爾宙斯等寶可夢一起玩），每次只講一小步，確認她懂了再往下。',
+          '請用她喜歡的生活例子（例如切塊披薩、天生分 4 塊的格子鬆餅、包裝緞帶，甚至可以加入可愛小動物／小小獸醫照護或夢幻、烈空座、阿爾宙斯等寶可夢一起玩），每次只講一小步，確認她懂了再往下。',
           ''
         ];
         if (document.getElementById('askIncLab').checked) {
