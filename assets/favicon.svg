@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="55%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" />
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" />
+  <!-- Cute Animal Paw -->
+  <ellipse cx="32" cy="40" rx="11.5" ry="9" fill="#ffffff" />
+  <circle cx="19" cy="27" r="4.8" fill="#ffffff" />
+  <circle cx="27.5" cy="21" r="4.8" fill="#ffffff" />
+  <circle cx="36.5" cy="21" r="4.8" fill="#ffffff" />
+  <circle cx="45" cy="27" r="4.8" fill="#ffffff" />
+  <!-- Golden Sparkle -->
+  <path d="M51 8 L52.7 13.3 L58 15 L52.7 16.7 L51 22 L49.3 16.7 L44 15 L49.3 13.3 Z" fill="#fde047" />
+</svg>

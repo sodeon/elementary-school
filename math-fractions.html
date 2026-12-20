@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍰</text></svg>" />
-  <title>小四數學｜等值分數、比大小＆變小數（小語的繪本小劇場）</title>
+  <meta name="theme-color" id="metaThemeColor" content="#fff8fc" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>🍰 草莓蛋糕與阿爾宙斯｜小語的故事屋</title>
   <script>
     (function () {
       try {
         const raw = localStorage.getItem('el_prefs_v1');
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && (p.theme === 'dark' || p.theme === 'light')) {
-            document.documentElement.setAttribute('data-theme', p.theme);
-          }
-        }
+        const p = raw ? JSON.parse(raw) : null;
+        const t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0f0d1b' : '#fff8fc');
       } catch (e) {}
     })();
   </script>
@@ -1203,6 +1207,8 @@
       const themeBtn = document.getElementById('themeToggleBtn');
       function applyTheme(t, persist) {
         document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0f0d1b' : '#fff8fc');
         themeBtn.textContent = t === 'dark' ? '☀️ 晴天' : '🌙 星空';
         if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
       }
