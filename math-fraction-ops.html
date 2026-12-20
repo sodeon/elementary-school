@@ -588,6 +588,7 @@
       box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
     }
     .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
+    .who-chip.rayquaza { border-color: #16a34a; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.14); }
     .who-chip img {
       width: 24px;
       height: 24px;
@@ -712,6 +713,43 @@
       border: 2px solid #ec4899;
     }
     .align-mini-av.qing { border-color: #14b8a6; }
+    .align-mini-av.rayquaza { border-color: #16a34a; }
+    .speaker-rayquaza { flex-direction: row-reverse; }
+    .speaker-rayquaza .chat-avatar { border-color: #16a34a; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24); }
+    .speaker-rayquaza .chat-name { background: #dcfce7; color: #15803d; }
+    .speaker-rayquaza .chat-bubble { border-color: #4ade80; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #f0fdf4; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.1); }
+    .speaker-rayquaza .chat-bubble strong { color: #15803d; }
+
+    /* Collapsible Section Fold (Default Folded for Skip Zone & Quiz to prevent overwhelm) */
+    details.section-fold { border-radius: 16px; }
+    details.section-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+      user-select: none;
+    }
+    details.section-fold > summary::-webkit-details-marker { display: none; }
+    .fold-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .fold-title-wrap h2 { margin: 0; font-size: 1.12rem; font-weight: 900; color: var(--ink); }
+    .fold-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fold-pill {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      border: 1.5px solid #c4b5fd;
+    }
+    .quiz-fold .fold-pill { background: var(--primary-soft); color: var(--primary); border-color: #f9a8d4; }
+    details.section-fold[open] > summary .fold-pill::after { content: ' ▴'; }
+    details.section-fold:not([open]) > summary .fold-pill::after { content: ' ▾'; }
+    .fold-body { margin-top: 14px; }
     .align-conn {
       text-align: center;
       font-size: 1.15rem;
@@ -1332,6 +1370,11 @@
     [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
     [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
     [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .speaker-rayquaza .chat-bubble { background: #0d281b; border-color: #15803d; }
+    [data-theme="dark"] .speaker-rayquaza .chat-bubble strong { color: #86efac; }
+    [data-theme="dark"] .speaker-rayquaza .chat-name { background: #123d28; color: #86efac; }
+    [data-theme="dark"] .fold-pill { background: #241b40; color: #ddd6fe; border-color: #6d28d9; }
+    [data-theme="dark"] .quiz-fold .fold-pill { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
     [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
     [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
     [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
@@ -1417,7 +1460,7 @@
           <button type="button" class="st-tab active" data-scene="0">第 1 幕：糟糕不夠分！</button>
           <button type="button" class="st-tab" data-scene="1">第 2 幕：拆開借 1！</button>
           <button type="button" class="st-tab" data-scene="2">第 3 幕：開心分完！</button>
-          <button type="button" class="st-tab" data-scene="3">第 4 幕：量杯倒鮮奶！</button>
+          <button type="button" class="st-tab" data-scene="3">第 4 幕：烈空座吃鬆餅！</button>
         </div>
         <div class="st-meta-bar">
           <span class="st-badge" id="storyBadge">第 1 幕 / 共 4 幕</span>
@@ -1465,7 +1508,7 @@
           <h3>✂️ 分數減法卡住時，永遠只有 3 種情況！ <span class="badge badge-must">🔥 必考</span></h3>
           <ul>
             <li><strong>情況 1（直接減）</strong>：分子夠減（如 2<span class="frac"><span class="n">3</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>）→ 整數減整數、分子減分子 ＝ <strong>1<span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>。</li>
-            <li><strong>情況 2（整數拆 1 個）</strong>：如 2 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> → 先把 2 杯改成 <strong>1<span class="frac"><span class="n">4</span><span class="d">4</span></span> 杯</strong>，再減 ＝ <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 杯</strong>。</li>
+            <li><strong>情況 2（整數拆 1 個）</strong>：如 2 − <span class="frac"><span class="n">3</span><span class="d">4</span></span> → 先把 2 個鬆餅改成 <strong>1<span class="frac"><span class="n">4</span><span class="d">4</span></span> 個</strong>，再減 ＝ <strong>1<span class="frac"><span class="n">1</span><span class="d">4</span></span> 個</strong>。</li>
             <li><strong>情況 3（分子不夠減，借 1 個！）</strong>：如 2<span class="frac"><span class="n">1</span><span class="d">4</span></span> − 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> → 借 1 整個拆出 4 片變 <strong>1<span class="frac"><span class="n">5</span><span class="d">4</span></span></strong>，再減 ＝ <strong><span class="frac"><span class="n">2</span><span class="d">4</span></span></strong>！</li>
           </ul>
         </div>
@@ -1514,7 +1557,7 @@
             </div>
             <div class="mem-row">
               <div class="mem-slogan">2️⃣ 整數減分數：只拆 <span class="cloze">1 個整數</span> 變假分數（分母幾就變幾分之幾），其他整數先不動！</div>
-              <div class="mem-how">💭 例子：2 杯 − 3/4 杯 → 把 2 寫成 1又4/4 再減 ＝ 1又1/4 杯！</div>
+              <div class="mem-how">💭 例子：2 個格子鬆餅吃掉 3/4 個 → 把 2 寫成 1又4/4 再減 ＝ 1又1/4 個！</div>
             </div>
             <div class="mem-row">
               <div class="mem-slogan">3️⃣ 減法借位救星：分子不夠減，整數 <span class="cloze">減 1</span>、分子 <span class="cloze">加分母</span>，絕不加 10 也不 <span class="cloze">倒著減</span>！</div>
@@ -1538,56 +1581,73 @@
       </div>
     </section>
 
-    <!-- Skip Zone -->
+    <!-- Skip Zone (Default Folded) -->
     <section class="section" id="skipZone" data-level="skip">
-      <div class="sec-head">
-        <h2>🚫 安心避雷區：這些四下段考不會考（五、六年級才學！）</h2>
-        <span class="badge badge-skip">🚫 段考不會考</span>
-      </div>
-      <div class="grid-3">
-        <div class="skip-card">
-          <h3>❌ 複雜異分母加減法</h3>
-          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種要先通分才能減的算式，是<strong>五年級上學期</strong>的進度。</p>
-          <div class="skip-note">✅ 四年級真正會考：同分母分數加減、整數減分數、帶分數借位減法！</div>
+      <details class="section-fold" id="skipFold">
+        <summary>
+          <div class="fold-title-wrap">
+            <h2>🚫 安心避雷區：這些四下段考不會考（五、六年級才學！）</h2>
+            <span class="badge badge-skip">🚫 段考不會考</span>
+          </div>
+          <div class="fold-right">
+            <span class="fold-pill">點我展開偷看</span>
+          </div>
+        </summary>
+        <div class="fold-body">
+          <div class="grid-3">
+            <div class="skip-card">
+              <h3>❌ 複雜異分母加減法</h3>
+              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span> 這種要先通分才能減的算式，是<strong>五年級上學期</strong>的進度。</p>
+              <div class="skip-note">✅ 四年級真正會考：同分母分數加減、整數減分數、帶分數借位減法！</div>
+            </div>
+            <div class="skip-card">
+              <h3>❌ 分數 × 分數、分數 ÷ 分數</h3>
+              <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>才會學的！</p>
+              <div class="skip-note">✅ 四年級真正會考：分數 × 整數（整數倍，包含真分數、假分數、帶分數）。</div>
+            </div>
+            <div class="skip-card">
+              <h3>❌ 小數 − 大數（負數）</h3>
+              <p>國中才會教負分數，國小不會考不夠減變成負數。</p>
+              <div class="skip-note">✅ 四年級真正會考：大數減小數，但「分數部分不夠減」需要跟前面的整數借 1 個！</div>
+            </div>
+          </div>
         </div>
-        <div class="skip-card">
-          <h3>❌ 分數 × 分數、分數 ÷ 分數</h3>
-          <p>像 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">3</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>才會學的！</p>
-          <div class="skip-note">✅ 四年級真正會考：分數 × 整數（整數倍，包含真分數、假分數、帶分數）。</div>
-        </div>
-        <div class="skip-card">
-          <h3>❌ 小數 − 大數（負數）</h3>
-          <p>國中才會教負分數，國小不會考不夠減變成負數。</p>
-          <div class="skip-note">✅ 四年級真正會考：大數減小數，但「分數部分不夠減」需要跟前面的整數借 1 個！</div>
-        </div>
-      </div>
+      </details>
     </section>
 
-    <!-- STAGE 4: Quiz (100% Real-Life Scenarios!) -->
+    <!-- STAGE 4: Quiz (Default Folded so kids aren't startled by a wall of questions) -->
     <section class="section" id="stage4" data-level="imp">
-      <div class="sec-head">
-        <h2>4. 減法＆計算實戰闖關：6 題生活精選 ＋ 班級慶生題組 <span class="time-tag">5 分鐘</span></h2>
-        <span class="badge badge-imp">⭐ 素養加分</span>
-      </div>
+      <details class="section-fold quiz-fold" id="quizFold">
+        <summary>
+          <div class="fold-title-wrap">
+            <h2>3. 🎮 減法＆計算實戰闖關：6 題生活精選 ＋ 班級慶生題組 <span class="time-tag">5 分鐘</span></h2>
+            <span class="badge badge-imp">⭐ 素養加分</span>
+          </div>
+          <div class="fold-right">
+            <span class="fold-pill" id="quizFoldBadge">準備好再點我展開挑戰（0 / 8 題）</span>
+          </div>
+        </summary>
+        <div class="fold-body">
+          <div id="quizContainer"></div>
 
-      <div id="quizContainer"></div>
+          <div class="story-box">
+            <h3>🍕 班級慶生會挑戰題組：大披薩分享派對（第 7～8 題）</h3>
+            <p style="margin:0;font-size:0.9rem;">
+              四年三班開慶生會，每個大披薩都切 <strong>8 片</strong>。活動一開始，餐桌上有 <strong>4<span class="frac"><span class="n">2</span><span class="d">8</span></span> 個</strong>大披薩。第一輪同學吃掉了 <strong>1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 個</strong>；過了一下子，老師又端來 <strong>2 盤</strong>剛烤好的披薩，每一盤剛好是 <strong><span class="frac"><span class="n">7</span><span class="d">8</span></span> 個</strong>（7 片熱騰騰的）！
+            </p>
+          </div>
 
-      <div class="story-box">
-        <h3>🍕 班級慶生會挑戰題組：大披薩分享派對（第 7～8 題）</h3>
-        <p style="margin:0;font-size:0.9rem;">
-          四年三班開慶生會，每個大披薩都切 <strong>8 片</strong>。活動一開始，餐桌上有 <strong>4<span class="frac"><span class="n">2</span><span class="d">8</span></span> 個</strong>大披薩。第一輪同學吃掉了 <strong>1<span class="frac"><span class="n">5</span><span class="d">8</span></span> 個</strong>；過了一下子，老師又端來 <strong>2 盤</strong>剛烤好的披薩，每一盤剛好是 <strong><span class="frac"><span class="n">7</span><span class="d">8</span></span> 個</strong>（7 片熱騰騰的）！
-        </p>
-      </div>
+          <div id="storyQuizContainer"></div>
 
-      <div id="storyQuizContainer"></div>
-
-      <div class="score-bar">
-        <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="back-link" href="math-fractions.html">🍰 回去複習：等值分數＆變小數</a>
-          <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+          <div class="score-bar">
+            <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="back-link" href="math-fractions.html">🍰 回去複習：等值分數＆變小數</a>
+              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <div class="save-footer">
@@ -1614,7 +1674,7 @@
       <div class="ask-quick">
         <button type="button" class="ask-quick-btn" data-quick="我還是有點搞不懂帶分數減法借 1，可以用披薩或時間的例子再講一次嗎？">🍕 再講一次減法借 1</button>
         <button type="button" class="ask-quick-btn" data-quick="整數減帶分數（像 4 − 1又2/5 公尺緞帶）我一直算錯，可以一步一步帶我做嗎？">🎀 帶我算整數減帶分數</button>
-        <button type="button" class="ask-quick-btn" data-quick="請用真實生活場景（披薩、量杯牛奶、緞帶或小時）出 1 題小四分數減法借位練習題給我，等我答完再公佈答案！">📝 出一題借位讓我練</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用真實生活場景（切塊披薩、格子鬆餅、包裝緞帶或小時）出 1 題小四分數減法借位練習題給我，等我答完再公佈答案！">📝 出一題借位讓我練</button>
         <button type="button" class="ask-quick-btn" data-quick="為什麼分數加減時分母不能相加減？">❓ 為什麼分母不能減</button>
       </div>
       <textarea class="ask-input" id="askInput" placeholder="哪一題分數減法卡住了？直接把題目打進來，老師一步一步帶你算～"></textarea>
@@ -1760,6 +1820,10 @@
           else if (f === 'skip') show = lv === 'skip';
           sec.classList.toggle('hidden-by-filter', !show);
         });
+        if (f === 'skip') {
+          const sf = document.getElementById('skipFold');
+          if (sf) sf.open = true;
+        }
         if (persist) { prefs.examFilter = f; saveJSON(PREFS_KEY, prefs); }
         syncExpandBtn();
       }
@@ -1802,7 +1866,8 @@
       // [備註] 互動魔法台暫時移走，目前聚焦把繪本小劇場的直覺體驗做到極致。
       const AVATARS = {
         mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
-        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' }
+        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
+        rayquaza: { name: '🐉 烈空座', img: 'assets/avatar-rayquaza.jpg', cls: 'speaker-rayquaza', miniCls: 'rayquaza' }
       };
       const STORY_SCENES = [
         {
@@ -1860,21 +1925,22 @@
           back: () => '抬頭看小美的圓形白盤：清清楚楚剩下 <strong>2 片披薩</strong>（剛好半個披薩），跟算出的 <strong>2/4</strong> 一片都不差！'
         },
         {
-          img: 'assets/ops-story-4-milk.jpg',
-          badge: '第 4 幕 / 共 4 幕・烘焙量杯（整數減分數）！',
-          cast: ['mei'],
+          img: 'assets/ops-story-4-waffle.jpg',
+          badge: '第 4 幕 / 共 4 幕・烈空座吃鬆餅（整數減分數）！',
+          cast: ['mei', 'rayquaza'],
           chats: [
-            { who: 'mei', text: '「做鬆餅囉！原本有 <span class="hl-a">2 整杯鮮奶</span>（每杯 4 格），食譜要倒 <span class="hl-b">3/4 杯（3 格）</span>進粉紅碗。我只倒右邊那杯，右杯剛好還剩 <span class="hl-c">1 格</span>！」' }
+            { who: 'mei', text: '「下午茶烤了 <span class="hl-a">2 個完整的格子鬆餅</span>（每個天生分成 4 塊），烈空座來作客要吃 <span class="hl-b">3 塊</span>！」' },
+            { who: 'rayquaza', text: '「吼～好香！我只拿右邊那個鬆餅的 <span class="hl-b">3 塊</span>，左邊那整個沒動，中間盤子還剩 <span class="hl-c">1 塊</span>喔！」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '原本準備 <span class="hl-a">2 整杯鮮奶</span>（把右杯看成 4 格）', math: `2 ＝ ${fmtValHtml(1, 4, 4)} 杯` },
-            { who: 'mei', tone: 'tone-b', life: '倒進粉紅碗的 <span class="hl-b">3 格</span>', math: `${fracHtml(3, 4)} 杯` }
+            { who: 'mei', tone: 'tone-a', life: '原本準備 <span class="hl-a">2 個完整鬆餅</span>（把右邊 1 個看成 4 塊）', math: `2 ＝ ${fmtValHtml(1, 4, 4)} 個` },
+            { who: 'rayquaza', tone: 'tone-b', life: '烈空座盤子上拿走的 <span class="hl-b">3 塊</span>', math: `${fracHtml(3, 4)} 個` }
           ],
-          why: '💡 <strong>為什麼把 2 翻譯成 1又4/4？</strong>就像拿 100 元買飲料先「換零錢」，鮮奶總量一滴沒變，卻馬上能輕鬆減掉 3/4！',
+          why: '💡 <strong>為什麼把 2 翻譯成 1又4/4？</strong>就像拿 100 元買飲料先「換零錢」，鬆餅總量一塊沒變，卻馬上能輕鬆減掉 3/4！',
           calc: () => `
-            <div>標準算式：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fmtValHtml(1, 1, 4)} 杯</strong></div>
+            <div>標準算式：<strong>2</strong> − ${fracHtml(3, 4)} ＝ ${fmtValHtml(1, 4, 4)} − ${fracHtml(3, 4)} ＝ <strong style="color:var(--ok);font-size:1.15rem;">${fmtValHtml(1, 1, 4)} 個</strong></div>
             <div style="font-size:0.94rem;color:var(--muted);">💡 整數 1 不動，分子 4 − 3 ＝ 1，分母 4 鎖住不動！</div>`,
-          back: () => '抬頭看兩個透明量杯：左邊 <strong>1 整杯滿的</strong>，右邊剛好剩 <strong>1 格鮮奶</strong>，跟算出的 <strong>1又1/4 杯</strong>完全一樣！'
+          back: () => '抬頭看桌上三盤鬆餅：左盤 <strong>1 整個完整</strong>、中間盤剩 <strong>1 塊</strong>（共 <strong>1又1/4 個</strong>），加上右邊烈空座的 3 塊，剛好就是原本 2 個鬆餅！'
         }
       ];
 
@@ -1995,6 +2061,9 @@
           if (who === 'mei') {
             return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
           }
+          if (who === 'rayquaza') {
+            return `<span class="who-chip rayquaza"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" />🐉 烈空座（右・天空龍）</span>`;
+          }
           return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
         }).join('');
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
@@ -2083,10 +2152,10 @@
           group: 'single',
           badge: '🔥 段考必考',
           badgeClass: 'badge-must',
-          q: '1. 做鬆餅準備了 2 杯鮮奶，用掉 3/4 杯後，還剩下幾杯鮮奶？（2 − 3/4）',
-          opts: ['2又1/4 杯', '1又3/4 杯', '1又1/4 杯', '2又3/4 杯'],
+          q: '1. 下午茶烤了 2 個圓形格子鬆餅（每個分成 4 塊），烈空座吃掉 3/4 個後，還剩下幾個鬆餅？（2 − 3/4）',
+          opts: ['2又1/4 個', '1又3/4 個', '1又1/4 個', '2又3/4 個'],
           ans: 2,
-          exp: '口訣「只拆 1 個整數」：把 2 杯寫成 1又4/4 杯，倒掉 3/4 杯，剛好剩下 1又1/4 杯！'
+          exp: '口訣「只拆 1 個整數」：把 2 個鬆餅寫成 1又4/4 個，吃掉 3/4 個，剛好剩下 1又1/4 個！'
         },
         {
           id: 'q2',
@@ -2123,10 +2192,10 @@
           group: 'single',
           badge: '🔥 段考必考',
           badgeClass: 'badge-must',
-          q: '5. 做蛋糕用了 1又3/4 杯鮮奶，做布丁又用了 1又3/4 杯鮮奶，一共用了幾杯？（小心進位！）',
-          opts: ['2又6/8 杯', '2又2/4 杯', '3又2/4 杯', '3又1/4 杯'],
+          q: '5. 下午茶第一盤吃了 1又3/4 個格子鬆餅，第二盤又吃了 1又3/4 個格子鬆餅，一共吃了幾個？（小心進位！）',
+          opts: ['2又6/8 個', '2又2/4 個', '3又2/4 個', '3又1/4 個'],
           ans: 2,
-          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6，得到 2又6/4。從 6 拿 4 湊成 1 整杯進位，剩下 2 → 3又2/4 杯！'
+          exp: '分母 4 不動！整數 1＋1＝2，分子 3＋3＝6，得到 2又6/4。從 6 拿 4 湊成 1 整個進位，剩下 2 → 3又2/4 個！'
         },
         {
           id: 'q6',
@@ -2204,6 +2273,12 @@
         state.quizTotal = QUIZ.length;
         persistUnit();
 
+        const quizFoldBadge = document.getElementById('quizFoldBadge');
+        if (quizFoldBadge) {
+          quizFoldBadge.textContent = ansCount === 0
+            ? `準備好再點我展開挑戰（0 / ${QUIZ.length} 題）`
+            : (score === QUIZ.length ? `🏆 滿分 ${score} / ${QUIZ.length} 題！` : `已答 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
+        }
         const scoreText = document.getElementById('scoreText');
         if (ansCount === 0) scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
         else if (ansCount < QUIZ.length) scoreText.textContent = `目前答對：${score} / ${ansCount} 題（總共 ${QUIZ.length} 題，繼續加油！）`;
@@ -2217,6 +2292,9 @@
         if (!btn || btn.disabled) return;
         state.quizPicks[btn.dataset.qid] = Number(btn.dataset.idx);
         renderQuiz();
+      });
+      document.querySelectorAll('a[href="#stage4"]').forEach(a => {
+        a.addEventListener('click', () => { const qf = document.getElementById('quizFold'); if (qf) qf.open = true; });
       });
       document.getElementById('resetQuizBtn').addEventListener('click', () => { state.quizPicks = {}; renderQuiz(); });
 
@@ -2253,7 +2331,7 @@
       function buildPrompt(userQ) {
         const lines = [
           '請扮演親切、有耐心的台灣國小四年級數學老師，正在教一位小四女生「分數加減規則、減法借位、與分數的整數倍」（108 課綱國小四年級，絕不使用五年級異分母通分或國中公式）。',
-          '她最容易卡在「分數減法（整數減分數、帶分數分子不夠減要借 1）」，請用真實生活中真的會這樣講的例子（例如切塊披薩、烘焙量杯鮮奶、包裝緞帶公尺、小時與分鐘），一步一步溫柔講解。',
+          '她最容易卡在「分數減法（整數減分數、帶分數分子不夠減要借 1）」，請用小四學生真實生活中的例子（例如切塊披薩、4 塊格子鬆餅、包裝緞帶公尺、小時與分鐘，不要用高中理化感的量杯），一步一步溫柔講解。',
           ''
         ];
         if (document.getElementById('askIncLab').checked) {

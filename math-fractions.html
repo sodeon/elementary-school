@@ -1295,6 +1295,7 @@
       box-shadow: 0 2px 6px rgba(219, 39, 119, 0.1);
     }
     .who-chip.qing { border-color: #14b8a6; box-shadow: 0 2px 6px rgba(20, 184, 166, 0.1); }
+    .who-chip.arceus { border-color: #eab308; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.16); }
     .who-chip img {
       width: 24px;
       height: 24px;
@@ -1400,6 +1401,43 @@
       border: 2px solid #ec4899;
     }
     .align-mini-av.qing { border-color: #14b8a6; }
+    .align-mini-av.arceus { border-color: #eab308; }
+    .speaker-arceus { flex-direction: row-reverse; }
+    .speaker-arceus .chat-avatar { border-color: #eab308; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28); }
+    .speaker-arceus .chat-name { background: #fef9c3; color: #a16207; }
+    .speaker-arceus .chat-bubble { border-color: #facc15; border-top-left-radius: 18px; border-top-right-radius: 4px; background: #fefce8; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.12); }
+    .speaker-arceus .chat-bubble strong { color: #a16207; }
+
+    /* Collapsible Section Fold (Default Folded for Skip Zone & Quiz to prevent overwhelm) */
+    details.section-fold { border-radius: 16px; }
+    details.section-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+      user-select: none;
+    }
+    details.section-fold > summary::-webkit-details-marker { display: none; }
+    .fold-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .fold-title-wrap h2 { margin: 0; font-size: 1.12rem; font-weight: 900; color: var(--ink); }
+    .fold-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .fold-pill {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--primary-2);
+      border: 1.5px solid #c4b5fd;
+    }
+    .quiz-fold .fold-pill { background: var(--primary-soft); color: var(--primary); border-color: #f9a8d4; }
+    details.section-fold[open] > summary .fold-pill::after { content: ' ▴'; }
+    details.section-fold:not([open]) > summary .fold-pill::after { content: ' ▾'; }
+    .fold-body { margin-top: 14px; }
     .align-conn {
       text-align: center;
       font-size: 1.15rem;
@@ -1904,6 +1942,11 @@
     [data-theme="dark"] .speaker-qing .chat-bubble strong { color: #5eead4; }
     [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
     [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .speaker-arceus .chat-bubble { background: #2a220c; border-color: #ca8a04; }
+    [data-theme="dark"] .speaker-arceus .chat-bubble strong { color: #fde047; }
+    [data-theme="dark"] .speaker-arceus .chat-name { background: #422e08; color: #fde047; }
+    [data-theme="dark"] .fold-pill { background: #241b40; color: #ddd6fe; border-color: #6d28d9; }
+    [data-theme="dark"] .quiz-fold .fold-pill { background: #31152c; color: #f9a8d4; border-color: #9d174d; }
     [data-theme="dark"] .map-life-chip { background: #1a162b; border-color: #9d174d; color: #f9a8d4; }
     [data-theme="dark"] .map-math-chip { background: #1a162b; border-color: #7c3aed; color: #ddd6fe; }
     [data-theme="dark"] .map-why-box { background: rgba(26, 22, 43, 0.78); border-color: #7c3aed; color: #e9d5ff; }
@@ -1987,7 +2030,7 @@
         <div class="st-tabs" role="tablist" aria-label="選擇故事劇幕">
           <button type="button" class="st-tab active" data-scene="0">第 1 幕：蛋糕 1/2 ＝ 2/4</button>
           <button type="button" class="st-tab" data-scene="1">第 2 幕：12 顆馬卡龍 PK</button>
-          <button type="button" class="st-tab" data-scene="2">第 3 幕：量杯變小數！</button>
+          <button type="button" class="st-tab" data-scene="2">第 3 幕：阿爾宙斯對折緞帶！</button>
           <button type="button" class="st-tab" data-scene="3">第 4 幕：大小披薩陷阱！</button>
         </div>
         <div class="st-meta-bar">
@@ -2107,74 +2150,91 @@
       </div>
     </section>
 
-    <!-- Skip / Out of Scope for Grade 4B -->
+    <!-- Skip / Out of Scope for Grade 4B (Default Folded) -->
     <section class="section" id="skipZone" data-level="skip">
-      <div class="sec-head">
-        <h2>🚫 安心避雷區：這些四下段考不會考（五年級才學！）</h2>
-        <span class="badge badge-skip">🚫 段考不會考</span>
-      </div>
-      <div class="grid-3">
-        <div class="skip-card">
-          <h3>❌ 複雜異分母加減法</h3>
-          <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">3</span><span class="d">7</span></span> 這種要找最小公倍數通分再加減的題目，是<strong>五年級上學期</strong>才會教的。</p>
-          <div class="skip-note">✅ 四下真正會考：同分母加減，以及用等值分數做「簡單異分母比大小」。</div>
+      <details class="section-fold" id="skipFold">
+        <summary>
+          <div class="fold-title-wrap">
+            <h2>🚫 安心避雷區：這些四下段考不會考（五年級才學！）</h2>
+            <span class="badge badge-skip">🚫 段考不會考</span>
+          </div>
+          <div class="fold-right">
+            <span class="fold-pill">點我展開偷看</span>
+          </div>
+        </summary>
+        <div class="fold-body">
+          <div class="grid-3">
+            <div class="skip-card">
+              <h3>❌ 複雜異分母加減法</h3>
+              <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> ＋ <span class="frac"><span class="n">3</span><span class="d">7</span></span> 這種要找最小公倍數通分再加減的題目，是<strong>五年級上學期</strong>才會教的。</p>
+              <div class="skip-note">✅ 四下真正會考：同分母加減，以及用等值分數做「簡單異分母比大小」。</div>
+            </div>
+            <div class="skip-card">
+              <h3>❌ 分數 × 分數、除以分數</h3>
+              <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">4</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>的進度，現在先不用怕！</p>
+              <div class="skip-note">✅ 四下真正會考：分數的整數倍（例如 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ 2<span class="frac"><span class="n">1</span><span class="d">4</span></span>）。</div>
+            </div>
+            <div class="skip-card">
+              <h3>❌ 除不盡的循環小數</h3>
+              <p>例如把 <span class="frac"><span class="n">1</span><span class="d">3</span></span> 或 <span class="frac"><span class="n">2</span><span class="d">7</span></span> 換成 0.3333… 這種無窮小數，國小四年級不會考。</p>
+              <div class="skip-note">✅ 四下真正會考：分母能湊成 10 或 100 的（2, 4, 5, 10, 20, 25, 50, 100）。</div>
+            </div>
+          </div>
         </div>
-        <div class="skip-card">
-          <h3>❌ 分數 × 分數、除以分數</h3>
-          <p>例如 <span class="frac"><span class="n">2</span><span class="d">3</span></span> × <span class="frac"><span class="n">4</span><span class="d">5</span></span> 或除以分數要顛倒相乘，是<strong>五下～六上</strong>的進度，現在先不用怕！</p>
-          <div class="skip-note">✅ 四下真正會考：分數的整數倍（例如 <span class="frac"><span class="n">3</span><span class="d">4</span></span> × 3 ＝ <span class="frac"><span class="n">9</span><span class="d">4</span></span> ＝ 2<span class="frac"><span class="n">1</span><span class="d">4</span></span>）。</div>
-        </div>
-        <div class="skip-card">
-          <h3>❌ 除不盡的循環小數</h3>
-          <p>例如把 <span class="frac"><span class="n">1</span><span class="d">3</span></span> 或 <span class="frac"><span class="n">2</span><span class="d">7</span></span> 換成 0.3333… 這種無窮小數，國小四年級不會考。</p>
-          <div class="skip-note">✅ 四下真正會考：分母能湊成 10 或 100 的（2, 4, 5, 10, 20, 25, 50, 100）。</div>
-        </div>
-      </div>
+      </details>
     </section>
 
-    <!-- STAGE 4: Final Exam Quiz (6 Single + 1 Story Set x 2) -->
+    <!-- STAGE 4: Final Exam Quiz (Default Folded so kids aren't startled by a wall of questions) -->
     <section class="section" id="stage4" data-level="imp">
-      <div class="sec-head">
-        <h2>4. 期末小測驗闖關：6 題精選 ＋ 甜點派對素養題組 <span class="time-tag">5 分鐘</span></h2>
-        <span class="badge badge-imp">⭐ 素養加分</span>
-      </div>
+      <details class="section-fold quiz-fold" id="quizFold">
+        <summary>
+          <div class="fold-title-wrap">
+            <h2>3. 🎮 期末小測驗闖關：6 題精選 ＋ 甜點派對素養題組 <span class="time-tag">5 分鐘</span></h2>
+            <span class="badge badge-imp">⭐ 素養加分</span>
+          </div>
+          <div class="fold-right">
+            <span class="fold-pill" id="quizFoldBadge">準備好再點我展開挑戰（0 / 8 題）</span>
+          </div>
+        </summary>
+        <div class="fold-body">
+          <div id="quizContainer"></div>
 
-      <div id="quizContainer"></div>
+          <div class="story-box">
+            <h3>🍓 期末素養挑戰題組：四年三班的園遊會甜點攤（第 7～8 題）</h3>
+            <p style="margin:0 0 8px;font-size:0.9rem;">
+              園遊會開張了！小美負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
+            </p>
+            <table class="story-table" aria-label="甜點攤賣出數量表">
+              <thead>
+                <tr>
+                  <th>口味</th>
+                  <th>🍓 草莓塔</th>
+                  <th>🫐 藍莓塔</th>
+                  <th>🍋 檸檬塔</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>賣出盒數</strong></td>
+                  <td><span class="frac"><span class="n">3</span><span class="d">4</span></span> 盒</td>
+                  <td><strong>0.8</strong> 盒</td>
+                  <td><span class="frac"><span class="n">7</span><span class="d">10</span></span> 盒</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-      <div class="story-box">
-        <h3>🍓 期末素養挑戰題組：四年三班的園遊會甜點攤（第 7～8 題）</h3>
-        <p style="margin:0 0 8px;font-size:0.9rem;">
-          園遊會開張了！小美負責賣迷你水果塔，<strong>每一種口味都是 20 個裝成 1 大盒</strong>。中午時，她記錄下三種口味已經賣出的數量：
-        </p>
-        <table class="story-table" aria-label="甜點攤賣出數量表">
-          <thead>
-            <tr>
-              <th>口味</th>
-              <th>🍓 草莓塔</th>
-              <th>🫐 藍莓塔</th>
-              <th>🍋 檸檬塔</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>賣出盒數</strong></td>
-              <td><span class="frac"><span class="n">3</span><span class="d">4</span></span> 盒</td>
-              <td><strong>0.8</strong> 盒</td>
-              <td><span class="frac"><span class="n">7</span><span class="d">10</span></span> 盒</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <div id="storyQuizContainer"></div>
 
-      <div id="storyQuizContainer"></div>
-
-      <div class="score-bar">
-        <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="back-link" href="math-fraction-ops.html">🍕 下一單元：分數加減＆減法借位 →</a>
-          <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+          <div class="score-bar">
+            <div class="score-text" id="scoreText">目前答對：0 / 8 題（點選答案立刻看解析喔！）</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="back-link" href="math-fraction-ops.html">🍕 下一單元：分數加減＆減法借位 →</a>
+              <button type="button" class="mem-btn" id="resetQuizBtn">🔄 重新挑戰測驗</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <div class="save-footer">
@@ -2357,6 +2417,10 @@
           else if (f === 'skip') show = lv === 'skip';
           sec.classList.toggle('hidden-by-filter', !show);
         });
+        if (f === 'skip') {
+          const sf = document.getElementById('skipFold');
+          if (sf) sf.open = true;
+        }
         if (persist) { prefs.examFilter = f; saveJSON(PREFS_KEY, prefs); }
         syncExpandBtn();
       }
@@ -2399,7 +2463,8 @@
       // [備註] 互動魔法台暫時移走，目前聚焦把繪本小劇場的直覺體驗做到極致。
       const AVATARS = {
         mei: { name: '💜 小美', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
-        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' }
+        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
+        arceus: { name: '✨ 阿爾宙斯', img: 'assets/avatar-arceus.jpg', cls: 'speaker-arceus', miniCls: 'arceus' }
       };
       const STORY_SCENES = [
         {
@@ -2439,21 +2504,22 @@
           back: () => '抬頭數圖裡的 12 格盒子：小美剩 <strong>8 顆</strong>（空 4 格）、小晴剩 <strong>10 顆</strong>（空 2 格），小晴真的多 <strong>2 顆馬卡龍</strong>！'
         },
         {
-          img: 'assets/frac-story-3-milk.jpg',
-          badge: '第 3 幕 / 共 4 幕・量杯分數變小數！',
-          cast: ['mei'],
+          img: 'assets/frac-story-3-ribbon.jpg',
+          badge: '第 3 幕 / 共 4 幕・阿爾宙斯對折緞帶變小數！',
+          cast: ['mei', 'arceus'],
           chats: [
-            { who: 'mei', text: '「做奶茶倒鮮奶！左杯停在正中間 <span class="hl-a">第 2 格（半杯）</span>，右杯停在 <span class="hl-b">第 1 格</span>。為什麼食譜上卻寫 0.5 杯和 0.25 杯呀？」' }
+            { who: 'mei', text: '「美勞課包裝禮物！我拿了兩條一樣的 <span class="hl-a">1 公尺長緞帶</span>，上面對折成 2 段塗 <span class="hl-a">1 段粉紅</span>，下面對折成 4 段塗 <span class="hl-b">1 段紫色</span>！」' },
+            { who: 'arceus', text: '「我幫你把兩條緞帶拉直對齊！在文具店標籤上，上面這半條寫成 <strong>0.5 公尺</strong>，下面這 1 小段寫成 <strong>0.25 公尺</strong>喔！」' }
           ],
           alignRows: () => [
-            { who: 'mei', tone: 'tone-a', life: '左杯：4 格裡倒了 <span class="hl-a">2 格（半杯）</span>', math: `${fracHtml(2, 4)} ＝ ${fracHtml(1, 2)} 杯` },
-            { who: 'mei', tone: 'tone-b', life: '右杯：4 格裡倒了 <span class="hl-b">1 格</span>', math: `${fracHtml(1, 4)} 杯` }
+            { who: 'mei', tone: 'tone-a', life: '上緞帶：1 公尺對折 2 段，粉紅佔 <span class="hl-a">1 段</span>', math: `${fracHtml(1, 2)} 公尺` },
+            { who: 'mei', tone: 'tone-b', life: '下緞帶：1 公尺對折 4 段，紫色佔 <span class="hl-b">1 段</span>', math: `${fracHtml(1, 4)} 公尺` }
           ],
-          why: '💡 <strong>為什麼要再翻譯成小數？</strong>電子秤、食譜和飲料標示沒辦法印上下兩層分數線，換成小數就能自由看懂！',
+          why: '💡 <strong>為什麼要再翻譯成小數？</strong>直尺、身高體重和文具店標籤沒辦法印上下兩層分數線，換成小數就能一眼看懂長度！',
           calc: () => `
             <div>把分母湊成 10 或 100（2 配 5 湊 10、4 配 25 湊 100）：</div>
-            <div>左杯：${fracHtml(1, 2)} ＝ ${fracHtml('1×5', '2×5')} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　右杯：${fracHtml(1, 4)} ＝ ${fracHtml('1×25', '4×25')} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
-          back: () => '抬頭看兩個 4 格量杯：以後看到食譜寫 <strong>0.5 杯</strong>就是半杯（2 格）、<strong>0.25 杯</strong>就是 1 格，分數和小數只是換件衣服寫！'
+            <div>粉紅：${fracHtml(1, 2)} ＝ ${fracHtml('1×5', '2×5')} ＝ ${fracHtml(5, 10)} ＝ <strong style="color:var(--primary);">0.5</strong>　｜　紫色：${fracHtml(1, 4)} ＝ ${fracHtml('1×25', '4×25')} ＝ ${fracHtml(25, 100)} ＝ <strong style="color:var(--primary-2);">0.25</strong></div>`,
+          back: () => '抬頭看兩條對齊的緞帶：上面粉紅半條就是 <strong>0.5 公尺</strong>，下面紫色 1 小段剛好是它的一半（<strong>0.25 公尺</strong>），分數和小數只是換件衣服寫！'
         },
         {
           img: 'assets/frac-story-4-trap.jpg',
@@ -2590,6 +2656,9 @@
           if (who === 'mei') {
             return `<span class="who-chip"><img src="assets/avatar-xiaomei.jpg" alt="小美" />💜 小美（${isPair ? '左・' : ''}星星髮夾）</span>`;
           }
+          if (who === 'arceus') {
+            return `<span class="who-chip arceus"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" />✨ 阿爾宙斯（右・創世神）</span>`;
+          }
           return `<span class="who-chip qing"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" />💚 小晴（${isPair ? '右・' : ''}薄荷綠衣）</span>`;
         }).join('');
         stTabs.forEach((t, i) => t.classList.toggle('active', i === curScene));
@@ -2707,10 +2776,10 @@
           group: 'single',
           badge: '🔥 段考必考',
           badgeClass: 'badge-must',
-          q: '4. 食譜寫需要 3/4 杯鮮奶，如果量杯上標的是小數刻度，應該倒到哪裡？',
-          opts: ['0.34 杯', '0.6 杯', '0.75 杯', '0.85 杯'],
+          q: '4. 美勞課需要一條 3/4 公尺長的包裝緞帶，如果在標籤上改用小數寫，會是多少公尺？',
+          opts: ['0.34 公尺', '0.6 公尺', '0.75 公尺', '0.85 公尺'],
           ans: 2,
-          exp: '口訣「4 配 25 湊 100」：3/4 上下同乘 25 ＝ 75/100 ＝ 0.75 杯！千萬別直接把 3 和 4 寫成 0.34 喔！'
+          exp: '口訣「4 配 25 湊 100」：3/4 上下同乘 25 ＝ 75/100 ＝ 0.75 公尺！千萬別直接把 3 和 4 寫成 0.34 喔！'
         },
         {
           id: 'q5',
@@ -2801,6 +2870,12 @@
         state.quizTotal = QUIZ.length;
         persistUnit();
 
+        const quizFoldBadge = document.getElementById('quizFoldBadge');
+        if (quizFoldBadge) {
+          quizFoldBadge.textContent = ansCount === 0
+            ? `準備好再點我展開挑戰（0 / ${QUIZ.length} 題）`
+            : (score === QUIZ.length ? `🏆 滿分 ${score} / ${QUIZ.length} 題！` : `已答 ${ansCount} / ${QUIZ.length} 題・答對 ${score} 題`);
+        }
         const scoreText = document.getElementById('scoreText');
         if (ansCount === 0) {
           scoreText.textContent = `目前答對：0 / ${QUIZ.length} 題（點選答案立刻看解析喔！）`;
@@ -2824,6 +2899,9 @@
         renderQuiz();
       });
 
+      document.querySelectorAll('a[href="#stage4"]').forEach(a => {
+        a.addEventListener('click', () => { const qf = document.getElementById('quizFold'); if (qf) qf.open = true; });
+      });
       document.getElementById('resetQuizBtn').addEventListener('click', () => {
         state.quizPicks = {};
         renderQuiz();
