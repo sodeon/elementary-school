@@ -98,6 +98,7 @@ elementary/
 ├── index.html                       # 國小互動學習總目錄（含主題同步、進度顯示與 Markdown 閱讀器）
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
 ├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
+├── math-four-ops.html               # [計算專攻] 四年級數學：整數四則計算（兩步驟併式、由左而右、先乘除後加減、有括號先算）
 ├── assets/
 │   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼（依惠語神韻繪製之溫暖插畫）
 │   ├── avatar-xiaoqing.jpg          # 小晴圓形大頭貼
@@ -131,6 +132,7 @@ elementary/
 - **數學（四下後半重點，對應康軒／翰林／南一 108 課綱）**
   - [x] 四下後半｜分數：等值分數、簡單異分母比較、分數與小數互換＆數線（`math-fractions.html`）
   - [x] 四年級計算專攻｜分數算數大破關：加減規則、減法借位拆盒＆分數的整數倍（`math-fraction-ops.html`）
+  - [x] 四年級計算專攻｜整數四則計算：兩步驟併式、由左而右、先乘除後加減＆括號先算（`math-four-ops.html`）
   - [ ] 四下後半｜小數乘以整數（`math-decimal-mul.html`）
   - [ ] 四下後半｜周長與面積（長方形／正方形複合圖形）（`math-area-perimeter.html`）
   - [ ] 四下後半｜時間的計算（跨日／經過時間加減）（`math-time.html`）

@@ -775,7 +775,7 @@
           <img class="hero-avatar" src="assets/avatar-xiaomei.jpg" alt="小語的繪本頭像" />
           <div class="hero-title-wrap">
             <h1>✨ 嗨，小語！今天想翻哪一本故事？</h1>
-            <p>小晴、阿爾宙斯、烈空座和夢幻都準備好了——挑一本翻開，按 → 就能開始玩！</p>
+            <p>小晴、阿爾宙斯、烈空座、夢幻，還有動物醫院的夥伴都準備好了——挑一本翻開，按 → 就能開始玩！</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -786,7 +786,7 @@
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部故事</button>
-      <button class="subj-btn" data-subj="math">🔢 數學故事 (2)</button>
+      <button class="subj-btn" data-subj="math">🔢 數學故事 (3)</button>
       <button class="subj-btn" data-subj="science">🌿 自然（準備中）</button>
       <button class="subj-btn" data-subj="chinese">📖 國語（準備中）</button>
     </nav>
@@ -840,6 +840,29 @@
             <div class="tier-links">
               <div class="tier-btn">
                 <span class="tier-title">🍕 翻開這本故事 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="unit-card" href="math-four-ops.html" data-order="4b-four-ops" data-unit-key="el_unit_math_four_ops_v1">
+            <div>
+              <img class="unit-cover" src="assets/four-story-1-before.jpg" alt="小語與路卡利歐在動物醫院幫小柴犬分餅乾繪本封面" />
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">🩺 故事 3</span>
+                <span>🐾 動物醫院・點心分裝・海邊站</span>
+              </div>
+              <h2>路卡利歐、沙奈朵與動物醫院大點名</h2>
+              <p class="unit-desc">為什麼 3 ＋ 4 × 2 要先算乘法？什麼時候一定要加括號？快來動物醫院和路卡利歐、沙奈朵、拉帝亞斯、波克基斯一起分點心！</p>
+              <div class="tags">
+                <span class="topic-chip">🐾 由左而右</span>
+                <span class="topic-chip alt">🍎 先乘除後加減</span>
+                <span class="topic-chip mint">🐱 括號先算</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <div class="tier-btn">
+                <span class="tier-title">🩺 翻開這本故事 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -1688,6 +1711,7 @@ elementary/
 ├── index.html                       # 國小互動學習總目錄（含主題同步、進度顯示與 Markdown 閱讀器）
 ├── math-fractions.html              # [黃金範本] 四下後半數學：等值分數、異分母比較、分數與小數互換＆數線
 ├── math-fraction-ops.html           # [計算專攻] 四年級數學：分數加減規則、減法借位拆盒＆分數的整數倍
+├── math-four-ops.html               # [計算專攻] 四年級數學：整數四則計算（兩步驟併式、由左而右、先乘除後加減、有括號先算）
 ├── assets/
 │   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼（依惠語神韻繪製之溫暖插畫）
 │   ├── avatar-xiaoqing.jpg          # 小晴圓形大頭貼
@@ -1721,6 +1745,7 @@ elementary/
 - **數學（四下後半重點，對應康軒／翰林／南一 108 課綱）**
   - [x] 四下後半｜分數：等值分數、簡單異分母比較、分數與小數互換＆數線（`math-fractions.html`）
   - [x] 四年級計算專攻｜分數算數大破關：加減規則、減法借位拆盒＆分數的整數倍（`math-fraction-ops.html`）
+  - [x] 四年級計算專攻｜整數四則計算：兩步驟併式、由左而右、先乘除後加減＆括號先算（`math-four-ops.html`）
   - [ ] 四下後半｜小數乘以整數（`math-decimal-mul.html`）
   - [ ] 四下後半｜周長與面積（長方形／正方形複合圖形）（`math-area-perimeter.html`）
   - [ ] 四下後半｜時間的計算（跨日／經過時間加減）（`math-time.html`）

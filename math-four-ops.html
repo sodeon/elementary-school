@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f8fcff" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>🩺 路卡利歐、沙奈朵與動物醫院大點名｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        const raw = localStorage.getItem('el_prefs_v1');
+        const p = raw ? JSON.parse(raw) : null;
+        const t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0e1322' : '#f8fcff');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8fcff;
+      --rail-bg: #f1f8fe;
+      --card: #ffffff;
+      --ink: #1e243b;
+      --muted: #526082;
+      --line: #d9e8f8;
+      --primary: #0284c7;
+      --primary-2: #7c3aed;
+      --primary-soft: #e0f2fe;
+      --violet-soft: #f3e8ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --warm: #b45309;
+      --warm-bg: #fef3c7;
+      --warm-border: #fcd34d;
+      --shadow: 0 8px 26px rgba(2, 132, 199, 0.09);
+      --img-h: clamp(235px, calc(100dvh - 345px), 420px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(186, 230, 253, 0.74) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(209, 250, 229, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(254, 215, 170, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(254, 205, 211, 0.64) 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Unit 3 Signature Ambient Backdrop: Sunny Animal Clinic Stethoscope Heart, Lucario Aura Rings, Gardevoir Fairy Petals, Latias Ocean Swirl, Togekiss Triangles & Cute Animal Paws (Static, Non-Distracting!) */
+    .theme-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .theme-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .theme-backdrop .bg-motif { opacity: 0.34; }
+    .theme-backdrop .bg-soft { opacity: 0.25; }
+    .theme-backdrop .bg-spark { opacity: 0.42; }
+    [data-theme="dark"] .theme-backdrop .bg-motif { opacity: 0.22; }
+    [data-theme="dark"] .theme-backdrop .bg-soft { opacity: 0.16; }
+    [data-theme="dark"] .theme-backdrop .bg-spark { opacity: 0.32; }
+
+    /* ============================================================
+       APP SHELL: Left Scenario Sidebar + Full-Viewport Wizard Stage
+       Pressing first ArrowRight enters TRUE IMMERSION MODE!
+       ============================================================ */
+    .app-shell {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left Scenario Sidebar (Hides completely in Immersion Mode!) */
+    .side-rail {
+      width: 238px;
+      flex-shrink: 0;
+      height: 100dvh;
+      background: rgba(241, 248, 254, 0.93);
+      border-right: 1.5px solid var(--line);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, padding 0.28s ease, border-color 0.22s ease;
+    }
+    body.immersion .side-rail {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      opacity: 0;
+      border-right-color: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rail-top { display: flex; flex-direction: column; gap: 9px; }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      white-space: nowrap;
+    }
+    .back-link:hover { opacity: 0.88; }
+    .theme-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .unit-badge {
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+    }
+    .unit-badge h1 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .unit-badge p {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rail-group-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--muted);
+      padding: 2px 6px 0;
+      letter-spacing: 0.03em;
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-item {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .rail-item:hover { background: var(--card); border-color: var(--line); }
+    .rail-item.active {
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.24);
+    }
+    .rail-item .rail-check { font-size: 0.76rem; opacity: 0.85; }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .rail-util-btn {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rail-util-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .rail-util-btn.reset-rail { color: var(--muted); font-size: 0.74rem; }
+
+    /* Whisper-Quiet Immersion Escape Pill (Only visible during Immersion Mode) */
+    .exit-immersion-btn {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 60;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, border-color 0.15s, color 0.15s;
+    }
+    body.immersion .exit-immersion-btn {
+      opacity: 0.74;
+      pointer-events: auto;
+    }
+    body.immersion .exit-immersion-btn:hover,
+    body.immersion .exit-immersion-btn:focus-visible {
+      opacity: 1;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    @media (min-width: 760px) and (max-width: 1120px) {
+      body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
+      body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
+      .wiz-footer { padding: 0 168px 0 4px; }
+    }
+
+    .wizard-main {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
+      padding: 12px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .wizard-inner {
+      width: 100%;
+      max-width: 920px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* ---- MODE A: STORYBOOK VIEW (PIXEL-LOCKED IMAGE SLOT!) ---- */
+    .story-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-view.hidden { display: none; }
+
+    /* LOCKED HEIGHT IMAGE SLOT: NEVER resizes across Beat 1/2/3 OR Immersion toggle! */
+    .img-stage-slot {
+      height: var(--img-h);
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #bae6fd;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .st-stage-frame {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .st-stage-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .st-stage-frame img.st-img-after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .st-stage-frame img.st-img-after.show { opacity: 1; }
+    .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .info-deck {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    .hl-a { background: #e0f2fe; color: #0369a1; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+    .hl-b { background: #ede9fe; color: #5b21b6; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+    .hl-c { background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+
+    /* Beat 1: Big-Avatar Natural Dialogue */
+    .chat-card {
+      border-radius: 18px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #f8fcff 0%, #f5f3ff 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .chat-row { display: flex; align-items: center; gap: 13px; animation: chatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-row.speaker-qing,
+    .chat-row.speaker-lucario,
+    .chat-row.speaker-gardevoir,
+    .chat-row.speaker-latias,
+    .chat-row.speaker-togekiss { flex-direction: row-reverse; }
+    .chat-avatar-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 68px; }
+    .chat-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; box-shadow: 0 3px 9px rgba(219, 39, 119, 0.18); background: #fff; }
+    .chat-name { font-size: 0.74rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; background: #fce7f3; color: #be185d; white-space: nowrap; }
+    .chat-bubble {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      padding: 11px 15px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .speaker-qing .chat-avatar { border-color: #14b8a6; }
+    .speaker-qing .chat-name { background: #ccfbf1; color: #0f766e; }
+    .speaker-qing .chat-bubble { border-color: #5eead4; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0fdfa; }
+
+    .speaker-lucario .chat-avatar { border-color: #0284c7; }
+    .speaker-lucario .chat-name { background: #e0f2fe; color: #0369a1; }
+    .speaker-lucario .chat-bubble { border-color: #7dd3fc; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0f9ff; }
+
+    .speaker-gardevoir .chat-avatar { border-color: #10b981; }
+    .speaker-gardevoir .chat-name { background: #d1fae5; color: #047857; }
+    .speaker-gardevoir .chat-bubble { border-color: #6ee7b7; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #ecfdf5; }
+
+    .speaker-latias .chat-avatar { border-color: #e11d48; }
+    .speaker-latias .chat-name { background: #ffe4e6; color: #be123c; }
+    .speaker-latias .chat-bubble { border-color: #fda4af; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #fff1f2; }
+
+    .speaker-togekiss .chat-avatar { border-color: #8b5cf6; }
+    .speaker-togekiss .chat-name { background: #ede9fe; color: #6d28d9; }
+    .speaker-togekiss .chat-bubble { border-color: #c4b5fd; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f5f3ff; }
+
+    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK (Beat 3 solves Row 3 IN PLACE!) */
+    .unified-box {
+      border-radius: 17px;
+      padding: 10px 13px;
+      background: linear-gradient(135deg, #f8fcff 0%, #f5f3ff 100%);
+      border: 2px solid #bae6fd;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-rows { display: flex; flex-direction: column; gap: 6px; }
+    .align-row {
+      display: grid;
+      grid-template-columns: 1.06fr 48px 1.28fr;
+      gap: 6px;
+      align-items: center;
+      transition: opacity 0.22s ease;
+    }
+    .unified-box.solved-mode .align-row.tone-a,
+    .unified-box.solved-mode .align-row.tone-b {
+      opacity: 0.86;
+    }
+    .align-life-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.8px solid #7dd3fc;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.36;
+      color: var(--ink);
+    }
+    .align-row.tone-b .align-life-cell { border-color: #c4b5fd; }
+    .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
+    .align-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
+    .align-mini-av.qing { border-color: #14b8a6; }
+    .align-mini-av.lucario { border-color: #0284c7; }
+    .align-mini-av.gardevoir { border-color: #10b981; }
+    .align-mini-av.latias { border-color: #e11d48; }
+    .align-mini-av.togekiss { border-color: #8b5cf6; }
+    .align-conn {
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #0284c7;
+      white-space: nowrap;
+      animation: alignArrowPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-math-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: #ffffff;
+      border: 1.8px solid #38bdf8;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #0369a1;
+      animation: alignSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-row.tone-b .align-math-cell { border-color: #8b5cf6; color: #5b21b6; }
+    .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
+
+    /* Beat 3 In-Place Solved Highlight on Row 3! */
+    .align-row.row-solved .align-life-cell {
+      background: #ecfdf5;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-row.row-solved .align-conn { color: #16a34a; }
+    .align-row.row-solved .align-math-cell {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #22c55e;
+      color: var(--ink);
+      font-size: 1.06rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .calc-pill {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .why-strip {
+      margin-top: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #38bdf8;
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.44;
+      color: #1e3a5f;
+    }
+    .why-strip.solved-strip {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
+    }
+    .aha-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .aha-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.8px solid #f472b6; flex-shrink: 0; }
+    .aha-who { color: #db2777; }
+
+    /* ---- MODE B: WIZARD CARDS VIEW (Warmups, Completion Gate, 1-per-Slide Quiz) ---- */
+    .wizard-card-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+    .wizard-card-view.hidden { display: none; }
+
+    .wiz-panel {
+      width: 100%;
+      max-width: 740px;
+      margin: auto;
+      background: var(--card);
+      border: 2px solid #bae6fd;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wiz-panel.solved { border-color: #4ade80; background: #f0fdf4; }
+    .wiz-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-title {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wiz-prompt {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .wiz-opts.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .wiz-opt-btn {
+      border: 2px solid #bae6fd;
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
+    }
+    .wiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+    .wiz-opt-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .wiz-opt-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .wiz-fb {
+      margin-top: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.62;
+      display: none;
+    }
+    .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
+    .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
+    .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-substep {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #86efac;
+      display: none;
+    }
+    .wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
+    .wiz-helper-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ghost-btn {
+      border: 1.5px dashed #93c5fd;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--primary-2); color: var(--primary-2); }
+
+    .gate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ---- BOTTOM WIZARD FOOTER BAR ---- */
+    .wiz-footer {
+      width: 100%;
+      max-width: 920px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 148px 0 4px;
+    }
+    @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
+    .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
+    .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
+    .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: transform 0.16s, background 0.16s; }
+    .beat-dot.on { background: var(--primary); transform: scale(1.28); }
+    .beat-dot.done { background: #8b5cf6; }
+
+    .action-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .action-pill:disabled { opacity: 0.38; cursor: default; }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+    }
+    .next-btn.done { background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
+    .next-btn.soft-skip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1.5px solid var(--line);
+      box-shadow: none;
+    }
+    .next-btn.soft-skip:hover { border-color: var(--primary); color: var(--primary); }
+    .kbd-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+    /* ---- CLEAN MODALS (4 Visual Discoveries & Relaxed Scope Note — Zero Page Scroll!) ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(690px, 100%);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.34);
+      animation: modalIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+    .modal-close {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .discovery-card {
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 11px 13px;
+      background: #f8fcff;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .discovery-card h3 { margin: 0 0 5px; font-size: 0.94rem; color: var(--primary); }
+    .discovery-card p { margin: 0; color: var(--ink); font-weight: 700; }
+    .skip-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #f8fafc; font-size: 0.87rem; }
+    .skip-card h3 { margin: 0 0 5px; font-size: 0.92rem; }
+    .skip-card p { margin: 0 0 7px; color: var(--muted); }
+    .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
+
+    /* Always-Available Ask Gemini FAB & Drawer */
+    .ask-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 13px;
+      z-index: 95;
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ask-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(124, 58, 237, 0.38); }
+    .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #93c5fd; border-radius: 18px; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
+    .ask-drawer.open { display: flex; }
+    .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.92rem; }
+    .ask-head-sub { font-size: 0.74rem; opacity: 0.9; font-weight: 700; }
+    .ask-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 900; }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-ctx-pill { font-size: 0.76rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn { border: 1px solid #bae6fd; background: var(--bg); color: var(--ink); padding: 5px 9px; border-radius: 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .ask-input { width: 100%; min-height: 70px; border: 1.5px solid #93c5fd; border-radius: 11px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; background: var(--bg); color: var(--ink); resize: vertical; }
+    .ask-actions { display: flex; gap: 8px; }
+    .ask-send-btn { flex: 1; border: none; background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%); color: #fff; padding: 8px 12px; border-radius: 11px; font-weight: 900; font-size: 0.84rem; cursor: pointer; }
+    .ask-copy-only { border: 1.5px solid #93c5fd; background: var(--card); color: var(--primary); padding: 8px 11px; border-radius: 11px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .ask-toast { display: none; font-size: 0.78rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 6px 10px; border-radius: 9px; }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--muted); }
+    .ask-fallback-box.show { display: flex; }
+    .ask-fallback-box textarea { width: 100%; height: 84px; font-size: 0.76rem; border-radius: 8px; padding: 6px; }
+
+    @keyframes stFadePop { from { opacity: 0.45; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+    @keyframes modalIn { from { opacity: 0.88; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardIn { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes chatIn { from { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.988); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+
+    /* Mobile Portrait & Short-Window Responsive Layout */
+    @media (max-width: 759px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+      .app-shell { height: auto; min-height: 100dvh; flex-direction: column; }
+      .side-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 84vw);
+        height: 100dvh;
+        z-index: 108;
+        background: var(--rail-bg);
+        border-right: 1.5px solid var(--line);
+        box-shadow: 12px 0 38px rgba(15, 23, 42, 0.34);
+        transform: translateX(0);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      }
+      body.immersion .side-rail {
+        width: min(300px, 84vw);
+        padding: 12px 12px 14px;
+        border-right: 1.5px solid var(--line);
+        transform: translateX(-108%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .exit-immersion-btn { top: 8px; left: 8px; padding: 5px 11px; font-size: 0.78rem; }
+      body.immersion .exit-immersion-btn { opacity: 0.94; }
+      .wizard-main,
+      body.immersion .wizard-main {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        padding: 46px 6px 14px;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; gap: 8px; }
+      .img-stage-slot { height: auto; width: 100%; border-radius: 14px; }
+      .st-stage-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      .st-stage-frame img { width: 100%; height: 100%; object-fit: cover; }
+      .chat-card { padding: 10px; border-radius: 14px; }
+      .chat-avatar-box { width: 52px; }
+      .chat-avatar { width: 42px; height: 42px; }
+      .chat-bubble { font-size: 0.94rem; padding: 8px 11px; }
+      .unified-box { padding: 9px; border-radius: 14px; }
+      .align-row { grid-template-columns: 1fr; gap: 3px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+      .align-row:last-child { border-bottom: none; padding-bottom: 0; }
+      .align-conn {
+        animation: none;
+        transform: none;
+        font-size: 0;
+        line-height: 1;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .align-conn::after {
+        content: "↓";
+        font-size: 0.96rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .align-life-cell { font-size: 0.88rem; padding: 6px 9px; }
+      .align-math-cell { font-size: 0.96rem; padding: 6px 9px; }
+      .aha-wrap { align-items: flex-start; }
+      .wiz-opts, .wiz-opts.cols-3, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .wiz-footer { height: auto; flex-wrap: nowrap; justify-content: center; padding: 2px 2px 6px; gap: 6px; }
+      .wiz-foot-group { width: 100%; justify-content: space-between; gap: 6px; }
+      .wiz-foot-group:last-child { display: none; }
+      .action-pill { white-space: nowrap; padding: 7px 10px; font-size: 0.8rem; flex-shrink: 0; }
+      .next-btn { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 12px; font-size: 0.84rem; }
+      .beat-dots { padding: 0 2px; gap: 4px; flex-shrink: 0; }
+      .kbd-mini { display: none; }
+      .ask-fab {
+        top: 6px;
+        right: 8px;
+        bottom: auto;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+      }
+      .ask-fab .ask-fab-label { display: none; }
+      .ask-drawer {
+        top: 46px;
+        right: 8px;
+        bottom: auto;
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 60px);
+      }
+    }
+    @media (min-width: 760px) and (max-height: 610px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .wizard-main { height: auto; overflow: visible; }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .side-rail, .st-stage-frame img.st-img-after { transition: none !important; }
+      .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .align-conn, .align-math-cell, .wiz-panel { animation: none !important; }
+    }
+
+    /* Dark Theme */
+    [data-theme="dark"] {
+      --bg: #0e1322; --rail-bg: #131a2e; --card: #182138; --ink: #f1f5ff; --muted: #b6c4e6; --line: #293659;
+      --primary: #38bdf8; --primary-2: #a78bfa; --primary-soft: #122c44; --violet-soft: #231b42;
+      --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
+      --warm: #fcd34d; --warm-bg: #2e220d; --warm-border: #92400e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.44);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(3, 105, 161, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(6, 95, 70, 0.32) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(154, 52, 18, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(159, 18, 57, 0.26) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .side-rail { background: rgba(19, 26, 46, 0.94); }
+    [data-theme="dark"] .img-stage-slot { background: #11182c; border-color: #1e4d7a; }
+    [data-theme="dark"] .exit-immersion-btn { background: rgba(24, 33, 56, 0.92); border-color: #365080; }
+    [data-theme="dark"] body.immersion .exit-immersion-btn { opacity: 0.88; }
+    [data-theme="dark"] .hl-a { background: #123654; color: #bae6fd; }
+    [data-theme="dark"] .hl-b { background: #2e1d5c; color: #ddd6fe; }
+    [data-theme="dark"] .hl-c { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .chat-card { background: linear-gradient(135deg, #13223b 0%, #1c1938 100%); border-color: #1e4d7a; }
+    [data-theme="dark"] .chat-bubble { background: #182138; border-color: #9d174d; color: #f1f5ff; }
+    [data-theme="dark"] .speaker-qing .chat-bubble { background: #0f292a; border-color: #0f766e; }
+    [data-theme="dark"] .speaker-lucario .chat-bubble { background: #0f253d; border-color: #0284c7; }
+    [data-theme="dark"] .speaker-gardevoir .chat-bubble { background: #0c2b22; border-color: #059669; }
+    [data-theme="dark"] .speaker-latias .chat-bubble { background: #2d1421; border-color: #be123c; }
+    [data-theme="dark"] .speaker-togekiss .chat-bubble { background: #22183d; border-color: #7c3aed; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .speaker-qing .chat-name { background: #113a38; color: #5eead4; }
+    [data-theme="dark"] .speaker-lucario .chat-name { background: #123654; color: #7dd3fc; }
+    [data-theme="dark"] .speaker-gardevoir .chat-name { background: #0d3b2c; color: #6ee7b7; }
+    [data-theme="dark"] .speaker-latias .chat-name { background: #4c1428; color: #fda4af; }
+    [data-theme="dark"] .speaker-togekiss .chat-name { background: #2e1d5c; color: #ddd6fe; }
+    [data-theme="dark"] .unified-box { background: linear-gradient(135deg, #122138 0%, #1a1838 100%); border-color: #1d4ed8; }
+    [data-theme="dark"] .align-life-cell, [data-theme="dark"] .align-math-cell { background: #182138; }
+    [data-theme="dark"] .align-life-cell { border-color: #0284c7; color: #f1f5ff; }
+    [data-theme="dark"] .align-row.tone-b .align-life-cell { border-color: #6d28d9; }
+    [data-theme="dark"] .align-row.tone-c .align-life-cell { border-color: #b45309; }
+    [data-theme="dark"] .align-math-cell { border-color: #38bdf8; color: #7dd3fc; }
+    [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #a78bfa; color: #ddd6fe; }
+    [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
+    [data-theme="dark"] .why-strip { background: rgba(24, 33, 56, 0.88); border-color: #0284c7; color: #e0f2fe; }
+    [data-theme="dark"] .why-strip.solved-strip { background: #0f291e; border-color: #16a34a; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #f1f5ff; }
+    [data-theme="dark"] .calc-pill { background: #57340c; color: #fef08a; border-color: #d97706; }
+    [data-theme="dark"] .beat-dot { background: #334155; }
+    [data-theme="dark"] .wiz-panel { border-color: #1e4d7a; }
+    [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .wiz-opt-btn { border-color: #29466e; }
+    [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note { color: #bbf7d0; background: #0f291e; }
+    [data-theme="dark"] .wiz-fb.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .discovery-card { background: #131c31; border-color: #1e4d7a; }
+    [data-theme="dark"] .skip-card { background: #131c31; }
+    [data-theme="dark"] .aha-who { color: #f472b6; }
+  </style>
+</head>
+<body>
+
+  <!-- Unit 3 Signature Thematic Backdrop: Animal Clinic Vet Heart, Lucario Aura Rings, Gardevoir Fairy Petals, Latias Ocean Swirl, Togekiss Confetti & Animal Paws (Static, Outer Margins Only!) -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Lucario Sky-Blue Aura Wave Rings + Vet Clinic Heart -->
+      <g class="bg-motif" transform="translate(0 38)">
+        <circle cx="88" cy="96" r="46" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="10 7"/>
+        <circle cx="88" cy="96" r="28" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+        <path d="M88,108 C88,108 72,97 72,88 C72,82 77,78 82,81 C85,82.5 87,85 88,87 C89,85 91,82.5 94,81 C99,78 104,82 104,88 C104,97 88,108 88,108 Z" fill="#f472b6"/>
+      </g>
+
+      <!-- Left Margin Middle: Cute Dog Bone + Puppy Paw Print -->
+      <g class="bg-motif">
+        <g transform="translate(76 310) rotate(-20)" fill="#fde68a" stroke="#d97706" stroke-width="2.2">
+          <rect x="-20" y="-8" width="40" height="16" rx="4"/>
+          <circle cx="-22" cy="-7" r="8"/><circle cx="-22" cy="7" r="8"/>
+          <circle cx="22" cy="-7" r="8"/><circle cx="22" cy="7" r="8"/>
+        </g>
+        <g transform="translate(64 496) rotate(14)" fill="#38bdf8">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+
+      <!-- Bottom-Left: Mini Carrot Doodle + Soft Parentheses Accent -->
+      <g class="bg-soft">
+        <g transform="translate(86 734) rotate(-24)">
+          <path d="M-12,-14 L12,-14 L0,28 Z" fill="#fb923c" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M0,-14 C-4,-24 -10,-26 -12,-20 M0,-14 C0,-26 4,-28 6,-20 M0,-14 C6,-24 12,-24 12,-18" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <path d="M132,786 Q116,812 132,838" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M168,786 Q184,812 168,838" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Top-Right: Gardevoir Mint Fairy Petals & Golden Sparkles -->
+      <g class="bg-motif">
+        <g transform="translate(1356 106)" fill="#6ee7b7" stroke="#10b981" stroke-width="1.8">
+          <ellipse cx="0" cy="-22" rx="9" ry="16"/>
+          <ellipse cx="22" cy="0" rx="16" ry="9"/>
+          <ellipse cx="0" cy="22" rx="9" ry="16"/>
+          <ellipse cx="-22" cy="0" rx="16" ry="9"/>
+          <circle cx="0" cy="0" r="7" fill="#fef08a" stroke="none"/>
+        </g>
+        <path d="M1288,58 L1291,68 L1301,71 L1291,74 L1288,84 L1285,74 L1275,71 L1285,68 Z" fill="#fbbf24" class="bg-spark"/>
+      </g>
+
+      <!-- Right Margin Middle: Latias Coral Sky Swirl + Gentle Ocean Wave -->
+      <g class="bg-motif">
+        <path d="M1292,318 Q1352,282 1428,316" fill="none" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+        <path d="M1310,342 Q1364,316 1432,344" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <g transform="translate(1366 472) rotate(-14)" fill="#10b981">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+
+      <!-- Bottom-Right: Togekiss Red/Blue Cheerful Triangles & Soft Sparkles -->
+      <g class="bg-soft">
+        <polygon points="1340,710 1364,724 1344,744" fill="#fb7185"/>
+        <polygon points="1386,742 1412,732 1404,762" fill="#38bdf8"/>
+        <polygon points="1328,776 1352,784 1336,804" fill="#60a5fa"/>
+        <polygon points="1376,792 1400,806 1378,822" fill="#f472b6"/>
+        <path d="M1296,744 L1299,753 L1308,756 L1299,759 L1296,768 L1293,759 L1284,756 L1293,753 Z" fill="#fbbf24"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Whisper-Quiet Escape Button when in Immersion Mode -->
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" aria-label="顯示側邊劇幕選單">☰ 選單</button>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO SIDEBAR (Auto-hides on first → press for 100% Immersion!) -->
+    <aside class="side-rail" id="sideRail" aria-label="單元劇幕導覽">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
+        </div>
+
+        <div class="unit-badge">
+          <h1>🩺 整數四則計算</h1>
+          <p>動物醫院・點心分裝・寶可夢搭檔</p>
+        </div>
+
+        <div class="rail-group-label">繪本小劇場（按 → 專心看）</div>
+        <nav class="rail-nav" id="railNav">
+          <button type="button" class="rail-item active" data-step="story-0"><span>🐾 1. 路卡利歐分餅乾</span></button>
+          <button type="button" class="rail-item" data-step="story-1"><span>🍎 2. 沙奈朵數蘋果</span></button>
+          <button type="button" class="rail-item" data-step="story-2"><span>🐱 3. 粉紅禮盒加括號</span></button>
+          <button type="button" class="rail-item" data-step="story-3"><span>🦦 4. 拉帝亞斯端小魚餅</span></button>
+          <button type="button" class="rail-item" data-step="story-4"><span>🥕 5. 波克基斯分蘿蔔</span></button>
+          <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
+          <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 生活小練習（6 題）</span><span class="rail-check" id="railQuizStatus">0/6</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="openDiscoveryModalBtn">💡 4 個一看就懂的小發現</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
+      </div>
+    </aside>
+
+    <!-- [備註] 互動魔法台暫時移走，目前聚焦全螢幕零捲動繪本精靈與沉浸體驗；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE (100dvh, Non-Scrollable!) -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <!-- VIEW A: STORYBOOK VIEW (PIXEL-LOCKED ILLUSTRATION + SCENARIO INFO ONLY) -->
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/four-story-1-before.jpg" decoding="sync" alt="整數四則計算故事繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/four-story-1-after.jpg" decoding="sync" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <!-- VIEW B: WIZARD CARDS (Warmup 1-3, Completion Gate, 1-per-Slide Quiz 1-6, Result) -->
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <!-- ULTRA-CLEAN BOTTOM WIZARD CONTROLS -->
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 翻譯成數學 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true">
+            <span class="beat-dot on"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: 4 Understanding-First Visual Discoveries (Zero Rote Cloze!) -->
+  <div class="modal-backdrop" id="discoveryModal" role="dialog" aria-modal="true" aria-label="4 個一看就懂的小發現">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>💡 4 個一看就懂的小發現</h2>
+        <button type="button" class="modal-close" data-close-modal="discoveryModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="grid-2">
+        <div class="discovery-card">
+          <h3>🐾 1. 只有加減或只有乘除：照故事順序！</h3>
+          <p>像路卡利歐分餅乾 <strong>9 − 3 ＋ 2</strong>、拉帝亞斯端小魚餅 <strong>6 ÷ 3 × 2</strong>，都像看故事一樣<strong>由左而右</strong>算，才不會把後面先偷加或偷乘！</p>
+        </div>
+        <div class="discovery-card">
+          <h3>🍎 2. 有乘除又有加減：成組的先算！</h3>
+          <p>像沙奈朵的 <strong>3 ＋ 4 × 2</strong>，2 籃每籃 4 顆本來是一組，先把 <strong>4 × 2</strong> 算清楚再加白盤 3 顆，才不會把白盤也多算兩倍！</p>
+        </div>
+        <div class="discovery-card">
+          <h3>🐱 3. 括號 ( ) 像把同一盒先綁起來！</h3>
+          <p>像三花小貓的粉紅禮盒 <strong>(2 ＋ 3) × 3</strong>，括號把每盒先合起來，不管裡面是加還是減，只要框進 <strong>( )</strong> 就最先算！</p>
+        </div>
+        <div class="discovery-card">
+          <h3>🥕 4. 一次扣掉兩份，別忘記幫它們戴括號！</h3>
+          <p>像波克基斯分紅蘿蔔 <strong>10 − (3 ＋ 2)</strong> 和連減 <strong>10 − 3 − 2</strong> 都是 5 根，但漏了括號變成 <strong>10 − 3 ＋ 2</strong> 意思就完全不一樣囉！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Relaxed Scope Note (Spoken directly to Xiaoyu!) -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著學">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>😌 放輕鬆！這 3 種現在還不用急著學</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>以後再學：中括號與超長算式</h3>
+          <p>像 <strong>[ (12 ＋ 8) × 3 − 10 ] ÷ 5</strong> 這種好多層括號的大算式，等<strong>高年級</strong>再慢慢破關就好。</p>
+          <div class="skip-note">✅ 現在看懂：兩步驟故事併成一個算式、看懂小括號 ( )！</div>
+        </div>
+        <div class="skip-card">
+          <h3>以後再學：巧算速算拆拆樂</h3>
+          <p>像把 <strong>99 × 47</strong> 拆成 <strong>(100 − 1) × 47</strong> 的分配律巧算，以後高年級再來玩。</p>
+          <div class="skip-note">✅ 現在看懂：一步一步照順序算準、零粗心就很棒！</div>
+        </div>
+        <div class="skip-card">
+          <h3>以後再學：負數與分數混合四則</h3>
+          <p>現在不會出現不夠減的負數，也不會把分數、小數全混在一個四則長算式裡。</p>
+          <div class="skip-note">✅ 現在先用清楚的整數把運算順序的直覺打超穩！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Always-Available Ask Gemini FAB & Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜" title="問 Gemini 老師">💬<span class="ask-fab-label"> 問 Gemini 老師</span></button>
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
+      </div>
+      <div class="ask-quick">
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點不懂為什麼 3 ＋ 4 × 2 要先算乘法，可以用沙奈朵和蘋果再慢慢講一次嗎？">🍎 為什麼先乘後加</button>
+        <button type="button" class="ask-quick-btn" data-quick="我不太確定什麼時候一定要加括號，可以用動物醫院買點心的例子再帶我試一次嗎？">🐱 什麼時候加括號</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用動物醫院或路卡利歐、拉帝亞斯出 1 題小四整數四則兩步驟題目讓我試試看，先不要公布答案！">📝 出 1 題讓我試試看</button>
+      </div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一步還有點模糊？直接打進來，老師陪你一步步想～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'el_prefs_v1';
+      const UNIT_KEY = 'el_unit_math_four_ops_v1';
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+        } catch (e) {
+          return Object.assign({}, fallback);
+        }
+      }
+      function saveJSON(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
+      const defaultUnit = {
+        storyScenesSeen: 0,
+        storyTotal: 5,
+        storyFinished: false,
+        stages: [false, false, false],
+        stagesDone: 0,
+        stagesTotal: 3,
+        quizPicks: {},
+        quizAnswered: 0,
+        quizScore: 0,
+        quizTotal: 6
+      };
+      let state = loadJSON(UNIT_KEY, defaultUnit);
+      if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
+      if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+
+      function persistUnit() {
+        state.stagesDone = state.stages.filter(Boolean).length;
+        state.stagesTotal = 3;
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
+        saveJSON(UNIT_KEY, state);
+        updateRailBadges();
+      }
+
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+      // 1. Theme Sync
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0e1322' : '#f8fcff');
+        themeBtn.textContent = t === 'dark' ? '☀️ 晴天' : '🌙 星空';
+        if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
+      }
+      themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
+
+      // 2. Story Data (5 Diverse Camera Perspectives, Pixel-Locked Stop-Motion, Natural Advanced Pokémon Lore!)
+      const AVATARS = {
+        mei: { name: '💜 小語', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
+        qing: { name: '💚 小晴', img: 'assets/avatar-xiaoqing.jpg', cls: 'speaker-qing', miniCls: 'qing' },
+        lucario: { name: '💙 路卡利歐', img: 'assets/avatar-lucario.jpg', cls: 'speaker-lucario', miniCls: 'lucario' },
+        gardevoir: { name: '🌿 沙奈朵', img: 'assets/avatar-gardevoir.jpg', cls: 'speaker-gardevoir', miniCls: 'gardevoir' },
+        latias: { name: '❤️ 拉帝亞斯', img: 'assets/avatar-latias.jpg', cls: 'speaker-latias', miniCls: 'latias' },
+        togekiss: { name: '✨ 波克基斯', img: 'assets/avatar-togekiss.jpg', cls: 'speaker-togekiss', miniCls: 'togekiss' }
+      };
+      function xiaoyuAha(quote) {
+        return `<span class="aha-wrap"><img class="aha-av" src="assets/avatar-xiaomei.jpg" alt="小語" /><span><strong class="aha-who">小語：</strong>${quote}</span></span>`;
+      }
+
+      const STORY_SCENES = [
+        {
+          img: 'assets/four-story-1-before.jpg',
+          imgAfter: 'assets/four-story-1-after.jpg',
+          title: '第 1 幕：路卡利歐分餅乾（加減混合由左而右）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「路卡利歐，你用波導感應到小柴犬肚子餓了對不對？木盤上有 <span class="hl-a">9 塊</span>骨頭餅乾，我等一下先分 <span class="hl-b">3 塊</span>進牠的空碗！」' },
+            { who: 'lucario', text: '「沒錯！牠看醫生都沒發抖，跟我『精神力』特性一樣不會畏縮呢！你分完 3 塊後，我再把藍籃子這 <span class="hl-c">2 塊</span>補進木盤裡，那木盤最後會有幾塊？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '原本木盤 <span class="hl-a">9 塊</span>，先分給小柴犬 <span class="hl-b">3 塊</span>', math: '9 − 3' },
+            { who: 'lucario', tone: 'tone-b', life: '路卡利歐再從籃子補進 <span class="hl-c">2 塊</span>', math: '＋ 2' },
+            { who: 'mei', tone: 'tone-c', life: '把兩件事併成一個算式，最後木盤上有幾塊？', math: '9 − 3 ＋ 2 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼把兩步併在一起？</strong>順著事情發生的先後「由左往右」寫成一個算式，一眼就看懂先分出 3 塊、再補進 2 塊！',
+          solvedLife: () => '🎉 圖變了！柴犬碗 <strong>3 塊</strong>、籃子空了，木盤剩 <strong>8 塊</strong>',
+          calcEq: () => '9 − 3 ＋ 2 ＝ 6 ＋ 2 ＝ <strong style="color:var(--ok);font-size:1.12rem;">8</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「喔～只有加和減的時候就要照順序從左算到右！如果偷先算 3 ＋ 2 變 9 − 5 ＝ 4，就跟木盤真的剩 8 塊對不起來了！」')
+        },
+        {
+          img: 'assets/four-story-2-apples.jpg',
+          title: '第 2 幕：沙奈朵數蘋果（為什麼要先乘後加？）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「沙奈朵，幫兔兔們準備點心囉！白盤子上單獨放了 <span class="hl-a">3 顆</span>小蘋果，旁邊還有 <span class="hl-b">2 個小竹籃，每籃都裝 4 顆</span>！」' },
+            { who: 'gardevoir', text: '「放心，這 2 籃小蘋果放得超穩——就算隔壁故事的烈空座飛過來，我的妖精屬性連牠的龍招都無效呢！對了，盤子和竹籃裡一共有幾顆小蘋果？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '白盤上單獨放著：<span class="hl-a">3 顆</span>小蘋果', math: '3' },
+            { who: 'gardevoir', tone: 'tone-b', life: '2 個小竹籃，每籃裝 <span class="hl-b">4 顆</span>', math: '4 × 2' },
+            { who: 'mei', tone: 'tone-c', life: '想知道全部合起來一共幾顆？', math: '3 ＋ 4 × 2 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼要先算 4 × 2？</strong>因為「每籃 4 顆、共 2 籃」本來就是一組！若偷先算 3 ＋ 4 再 × 2，等於把白盤上只有 3 顆的蘋果也變兩倍，就怪怪的囉！',
+          solvedLife: () => '🎉 看回大圖：白盤 <strong>3 顆</strong>加兩籃 <strong>8 顆</strong>，一共 <strong>11 顆</strong>',
+          calcEq: () => '3 ＋ 4 × 2 ＝ 3 ＋ 8 ＝ <strong style="color:var(--ok);font-size:1.12rem;">11</strong>（顆）',
+          solvedStrip: () => xiaoyuAha('「原來『先乘除、後加減』超有道理！先把成組的 2 籃（4 × 2 ＝ 8）算清楚，再加白盤那 3 顆，才不會把單獨的也多算！」')
+        },
+        {
+          img: 'assets/four-story-3-boxes.jpg',
+          title: '第 3 幕：粉紅禮盒加括號（為什麼要有括號？）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「小晴，動物醫院新來了三花小貓！我在<strong>每個粉紅禮盒</strong>裡都先裝進 <span class="hl-a">2 塊星星餅乾</span>和 <span class="hl-b">3 塊圓圓餅乾</span>。」' },
+            { who: 'qing', text: '「哇，小貓眼睛都亮了！我們一模一樣裝了 <span class="hl-c">3 盒</span>，那這 3 盒全部合起來一共有幾塊餅乾呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '每 1 盒先裝進 <span class="hl-a">2 塊星星</span>和 <span class="hl-b">3 塊圓圓</span>', math: '(2 ＋ 3)' },
+            { who: 'qing', tone: 'tone-b', life: '一模一樣準備了 <span class="hl-c">3 盒</span>', math: '× 3' },
+            { who: 'mei', tone: 'tone-c', life: '3 盒全部合起來一共有幾塊餅乾？', math: '(2 ＋ 3) × 3 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼一定要加括號 ( )？</strong>沒加括號寫成 2 ＋ 3 × 3 會變成「先乘後加」只算 3 盒圓圓餅；加上 ( ) 就像把同一盒綁在一起先算！',
+          solvedLife: () => '🎉 看回大圖：每盒有 <strong>5 塊</strong>，3 盒合起來剛剛好 <strong>15 塊</strong>',
+          calcEq: () => '(2 ＋ 3) × 3 ＝ 5 × 3 ＝ <strong style="color:var(--ok);font-size:1.12rem;">15</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「懂了！括號 ( ) 就像把同一盒的餅乾先框成一組，不管裡面是加還是減，只要被括號包起來就要最先算！」')
+        },
+        {
+          img: 'assets/four-story-4-before.jpg',
+          imgAfter: 'assets/four-story-4-after.jpg',
+          title: '第 4 幕：拉帝亞斯端小魚餅（乘除混合也是由左而右！）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「拉帝亞斯，大木板上有 <span class="hl-a">6 塊</span>小魚餅乾，等一下先平分裝到 <span class="hl-b">3 個空盤子</span>裡，再請你端走其中 <span class="hl-c">2 盤</span>給小水獺！」' },
+            { who: 'latias', text: '「包在我身上！我天生有『飄浮』特性，連地面屬性招式都打不到我，浮空端盤子超穩！那我這趟一共會端走幾塊小魚餅乾呀？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '<span class="hl-a">6 塊</span>先平分到 <span class="hl-b">3 個盤子</span>（算出 1 盤幾塊）', math: '6 ÷ 3' },
+            { who: 'latias', tone: 'tone-b', life: '拉帝亞斯等一下要端走其中 <span class="hl-c">2 盤</span>', math: '× 2' },
+            { who: 'mei', tone: 'tone-c', life: '想知道拉帝亞斯一共端走幾塊？', math: '6 ÷ 3 × 2 ＝ ？' }
+          ],
+          why: () => '💡 <strong>大陷阱提醒！</strong>乘和除一樣大，遇到 6 ÷ 3 × 2 要照故事順序「由左而右」先分盤再拿 2 盤；千萬別誤以為「先乘後除」把 3 × 2 先乘起來喔！',
+          solvedLife: () => '🎉 圖變了！每盤 <strong>2 塊</strong>，拉帝亞斯浮空端走 <strong>2 盤</strong>共 <strong>4 塊</strong>',
+          calcEq: () => '6 ÷ 3 × 2 ＝ 2 × 2 ＝ <strong style="color:var(--ok);font-size:1.12rem;">4</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「喔～原來『先乘除』不是先乘再除！乘和除一樣大，只有乘除時就照順序從左算到右，先分好 1 盤 2 塊、2 盤就是 4 塊！」')
+        },
+        {
+          img: 'assets/four-story-5-before.jpg',
+          imgAfter: 'assets/four-story-5-after.jpg',
+          title: '第 5 幕：波克基斯分蘿蔔（一起扣掉要加括號！）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「波克基斯，木盤裡有 <span class="hl-a">10 根</span>迷你紅蘿蔔！等一下要分 <span class="hl-b">3 根</span>進兔兔的粉紅碗，再分 <span class="hl-c">2 根</span>進天竺鼠的黃色碗。」' },
+            { who: 'togekiss', text: '「波克～靠我的『天恩』特性讓好運機率翻倍，祝福牠們吃飽飽！先把牠們倆<strong>合起來要吃的</strong>算好，再從木盤裡減掉，木盤最後會剩幾根呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '木盤裡原本放了 <span class="hl-a">10 根</span>迷你紅蘿蔔', math: '10' },
+            { who: 'togekiss', tone: 'tone-b', life: '兔兔 <span class="hl-b">3 根</span>和天竺鼠 <span class="hl-c">2 根</span>「合起來」要拿走', math: '(3 ＋ 2)' },
+            { who: 'mei', tone: 'tone-c', life: '一起拿走後，木盤裡還會剩幾根？', math: '10 − (3 ＋ 2) ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼這題要加括號？</strong>如果漏掉括號寫成 10 − 3 ＋ 2，就會變成第 1 幕「扣 3 又加 2」；加上 ( ) 才代表「把 3 根和 2 根一起扣掉」！',
+          solvedLife: () => '🎉 圖變了！粉紅碗 <strong>3 根</strong>、黃碗 <strong>2 根</strong>，木盤剩 <strong>5 根</strong>',
+          calcEq: () => '10 − (3 ＋ 2) ＝ 10 − 5 ＝ <strong style="color:var(--ok);font-size:1.12rem;">5</strong>（根）',
+          solvedStrip: () => xiaoyuAha('「超清楚！用 10 − (3 ＋ 2) 先把分出去的合起來減，跟一個一個連減 10 − 3 − 2 都是剩 5 根——記得千萬別漏掉括號喔！」')
+        }
+      ];
+
+      // 3. Quiz Data (1 question per slide, real-life Grade 4 numbers + Little-Vet + Natural Advanced Pokémon Easter Eggs!)
+      const QUIZ = [
+        {
+          id: 'q1',
+          q: '1. 【路卡利歐點心庫存】動物醫院原有 120 塊小狗肉乾，上午分給狗狗們 45 塊，下午路卡利歐又幫忙補貨 30 塊。現在庫存有幾塊？（算式：120 − 45 ＋ 30）',
+          opts: ['45 塊', '95 塊', '105 塊', '135 塊'],
+          ans: 2,
+          exp: '只有加減要由左而右！先算 120 − 45 ＝ 75，再加補貨的 30 ➔ 75 ＋ 30 ＝ 105（塊）。就像路卡利歐的必中招式「波導彈」一樣，照順序算絕不會偏掉喔！'
+        },
+        {
+          id: 'q2',
+          q: '2. 【沙奈朵動物醫院結帳】小語拿 500 元跟超級沙奈朵一起買 4 包貓砂，每包 85 元，老闆要找回多少元？（算式：500 − 85 × 4）',
+          opts: ['160 元', '180 元', '260 元', '340 元'],
+          ans: 0,
+          exp: '先乘後減！先算 4 包貓砂：85 × 4 ＝ 340，再算 500 − 340 ＝ 160（元）！小彩蛋：超級沙奈朵的特性「妖精皮膚」會把一般屬性招式轉成妖精屬性，配巨聲超帥！'
+        },
+        {
+          id: 'q3',
+          q: '3. 【🐾 小小獸醫・先除後加】動物醫院的架上原本有 12 罐小貓主食罐。今天新到 48 罐平分放進 6 個箱子裡，小語搬了其中 1 箱放到架上，現在架上共有幾罐？（算式：12 ＋ 48 ÷ 6）',
+          opts: ['10 罐', '18 罐', '24 罐', '20 罐'],
+          ans: 3,
+          exp: '先除後加！先算出 1 箱有幾罐：48 ÷ 6 ＝ 8，再加原本架上的 12 罐 ➔ 12 ＋ 8 ＝ 20（罐）！（如果先算 12 ＋ 48 再 ÷ 6 變 10 罐，比原本 12 罐還少就不合理囉！）'
+        },
+        {
+          id: 'q4',
+          q: '4. 【拉帝亞斯海洋保育站】保育站烤了 48 塊小魚餅乾平分成 6 盤，拉帝亞斯幫忙浮空端走其中 2 盤給小水獺，一共端走幾塊？（算式：48 ÷ 6 × 2）',
+          opts: ['4 塊', '16 塊', '12 塊', '24 塊'],
+          ans: 1,
+          exp: '乘和除一樣大，要由左而右！先平分 48 ÷ 6 ＝ 8（每盤 8 塊），再算 2 盤：8 × 2 ＝ 16（塊），千萬別錯算成 48 ÷ 12 ＝ 4 喔！小彩蛋：拉帝亞斯專屬招式「薄霧球」還有 50% 機率降對手特攻呢！'
+        },
+        {
+          id: 'q5',
+          q: '5. 【🐾 小小獸醫・自己列式找零】小語帶了 300 元幫小柴犬買 1 條 125 元的牽繩和 1 個 75 元的飼料碗，把兩樣合起來結帳後，還剩多少元？',
+          opts: ['100 元', '150 元', '200 元', '250 元'],
+          ans: 0,
+          exp: '把兩樣合起來扣掉，記得戴括號寫成 300 − (125 ＋ 75)！先算括號裡面 125 ＋ 75 ＝ 200，再算 300 − 200 ＝ 100（元）！'
+        },
+        {
+          id: 'q6',
+          q: '6. 【✨ 波克基斯・自己列式買禮盒】每份慶祝禮盒有 1 包 35 元的貓草餅乾和 1 包 25 元的小魚餅乾，小語和波克基斯一共買了 4 份禮盒，總共要付多少元？',
+          opts: ['135 元', '165 元', '240 元', '200 元'],
+          ans: 2,
+          exp: '先把每份禮盒用括號框起來寫成 (35 ＋ 25) × 4！先算 1 份 35 ＋ 25 ＝ 60，再買 4 份 ➔ 60 × 4 ＝ 240（元）！波克基斯配「天恩＋空氣斬」畏縮連發都沒你算得快！'
+        }
+      ];
+
+      // ============================================================
+      // WIZARD STATE MACHINE (Pure Keyboard ← / → Non-Scrollable!)
+      // ============================================================
+      const TOTAL_STORY_BEATS = STORY_SCENES.length * 3; // 15
+      const WARMUP_START = TOTAL_STORY_BEATS; // 15..17
+      const QUIZ_GATE_STEP = WARMUP_START + 3; // 18
+      const QUIZ_START_STEP = QUIZ_GATE_STEP + 1; // 19..24
+      const QUIZ_END_STEP = QUIZ_START_STEP + QUIZ.length; // 25
+
+      let wizStep = 0;
+      let immersion = false;
+      let renderedStoryScene = -1;
+      let renderedUnifiedScene = -1;
+      let lastShownImgUrl = '';
+      let sceneAnimRaf1 = 0;
+      let sceneAnimRaf2 = 0;
+      let warmup3aSolved = false;
+      let warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+
+      const storyView = document.getElementById('storyView');
+      const wizardCardView = document.getElementById('wizardCardView');
+      const storyStageFrame = document.getElementById('storyStageFrame');
+      const storyImg = document.getElementById('storyImg');
+      const storyImgAfter = document.getElementById('storyImgAfter');
+      const storyStageBox = document.getElementById('storyStageBox');
+      const wizPrevBtn = document.getElementById('wizPrevBtn');
+      const wizNextBtn = document.getElementById('wizNextBtn');
+      const beatDotsEl = document.getElementById('beatDots');
+      const kbdHint = document.getElementById('kbdHint');
+      const railItems = document.querySelectorAll('.rail-item');
+      const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+
+      function setImmersion(on) {
+        immersion = Boolean(on);
+        document.body.classList.toggle('immersion', immersion);
+        if (immersion) {
+          document.getElementById('askDrawer').classList.remove('open');
+        }
+        if (wizStep === 0) {
+          wizPrevBtn.disabled = !immersion;
+          wizPrevBtn.textContent = immersion ? '◀ 顯示選單' : '◀ 上一步';
+        } else if (wizStep === QUIZ_END_STEP) {
+          wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 幕 ▶';
+        }
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab / Esc 選單' : '⌨️ 按 → 看故事・Tab 收選單';
+      }
+
+      function updateRailBadges() {
+        const wDone = state.stages.filter(Boolean).length;
+        const wEl = document.getElementById('railWarmupStatus');
+        if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
+        let qAns = 0, qOk = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
+        });
+        const qEl = document.getElementById('railQuizStatus');
+        if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
+      }
+
+      function syncRailActive() {
+        let activeKey = 'story-0';
+        if (wizStep < TOTAL_STORY_BEATS) activeKey = `story-${Math.floor(wizStep / 3)}`;
+        else if (wizStep < QUIZ_GATE_STEP) activeKey = 'warmup-0';
+        else activeKey = 'quiz-gate';
+        railItems.forEach(btn => btn.classList.toggle('active', btn.dataset.step === activeKey));
+      }
+
+      function updateRow3AndStrip(unifiedEl, sc, isSolved) {
+        const rows = sc.alignRows();
+        const r3 = rows[2];
+        const av = AVATARS[r3.who];
+        const row3El = unifiedEl.querySelector('#alignRow3');
+        const stripEl = unifiedEl.querySelector('#unifiedStrip');
+
+        unifiedEl.classList.toggle('solved-mode', isSolved);
+        if (row3El) {
+          row3El.className = `align-row ${r3.tone}${isSolved ? ' row-solved' : ''}`;
+          if (isSolved) {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <span>${sc.solvedLife()}</span>
+              </div>
+              <div class="align-conn">━━➔</div>
+              <div class="align-math-cell"><span class="calc-pill">${sc.calcPill}</span><span>${sc.calcEq()}</span></div>
+            `;
+          } else {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                <span>${r3.life}</span>
+              </div>
+              <div class="align-conn">—➔</div>
+              <div class="align-math-cell">${r3.math}</div>
+            `;
+          }
+        }
+        if (stripEl) {
+          stripEl.className = `why-strip${isSolved ? ' solved-strip' : ''}`;
+          stripEl.innerHTML = isSolved ? sc.solvedStrip() : sc.why();
+        }
+      }
+
+      function renderDots(count, currentIndex) {
+        beatDotsEl.innerHTML = Array.from({ length: count }, (_, i) => {
+          const cls = i === currentIndex ? 'beat-dot on' : (i < currentIndex ? 'beat-dot done' : 'beat-dot');
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+
+      function renderStoryStep(sceneIdx, beat) {
+        storyView.classList.remove('hidden');
+        wizardCardView.classList.add('hidden');
+
+        const sc = STORY_SCENES[sceneIdx];
+        const showAfter = Boolean(sc.imgAfter && beat >= 3);
+        const nextVisibleUrl = showAfter ? sc.imgAfter : sc.img;
+        const sceneChanged = (renderedStoryScene !== sceneIdx);
+
+        if (sceneChanged) {
+          renderedStoryScene = sceneIdx;
+          renderedUnifiedScene = -1;
+          const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
+          if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
+          if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
+          storyStageFrame.classList.remove('anim-scene-in');
+
+          storyImgAfter.style.transition = 'none';
+          storyImg.src = sc.img;
+          if (sc.imgAfter) {
+            storyImgAfter.src = sc.imgAfter;
+            storyImgAfter.style.display = 'block';
+            storyImgAfter.classList.toggle('show', showAfter);
+          } else {
+            storyImgAfter.classList.remove('show');
+            storyImgAfter.style.display = 'none';
+          }
+          void storyImgAfter.offsetWidth;
+          storyImgAfter.style.transition = '';
+
+          if (!isSameVisibleImg && lastShownImgUrl !== '') {
+            sceneAnimRaf1 = requestAnimationFrame(() => {
+              sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
+            });
+          }
+        } else {
+          storyImgAfter.classList.toggle('show', showAfter);
+        }
+        lastShownImgUrl = nextVisibleUrl;
+
+        if (beat === 1) {
+          renderedUnifiedScene = -1;
+          const chatsHtml = sc.chats.map((c, idx) => {
+            const av = AVATARS[c.who];
+            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 70}ms;">
+              <div class="chat-avatar-box">
+                <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
+                <span class="chat-name">${av.name}</span>
+              </div>
+              <div class="chat-bubble">${c.text}</div>
+            </div>`;
+          }).join('');
+          storyStageBox.innerHTML = `<div class="chat-card"><div class="chat-list">${chatsHtml}</div></div>`;
+        } else {
+          const existingUnified = renderedUnifiedScene === sceneIdx ? storyStageBox.querySelector('.unified-box') : null;
+          if (!existingUnified) {
+            const rowsHtml = sc.alignRows().map((r, idx) => {
+              const av = AVATARS[r.who];
+              const rowId = idx === 2 ? ' id="alignRow3"' : '';
+              return `<div class="align-row ${r.tone}"${rowId}>
+                <div class="align-life-cell">
+                  <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                  <span>${r.life}</span>
+                </div>
+                <div class="align-conn" style="--dly:${idx * 55}ms;">—➔</div>
+                <div class="align-math-cell" style="--dly:${idx * 55 + 30}ms;">${r.math}</div>
+              </div>`;
+            }).join('');
+            storyStageBox.innerHTML = `<div class="unified-box">
+              <div class="align-rows">${rowsHtml}</div>
+              <div class="why-strip" id="unifiedStrip">${sc.why()}</div>
+            </div>`;
+            renderedUnifiedScene = sceneIdx;
+            if (beat >= 3) updateRow3AndStrip(storyStageBox.querySelector('.unified-box'), sc, true);
+          } else {
+            updateRow3AndStrip(existingUnified, sc, beat >= 3);
+          }
+        }
+
+        wizPrevBtn.disabled = (wizStep === 0 && !immersion);
+        wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+        renderDots(3, beat - 1);
+        wizNextBtn.classList.remove('soft-skip');
+
+        if (beat === 1) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = '② 翻譯成數學 (→) ▶';
+        } else if (beat === 2) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = sc.step3Btn || '③ 算一算＋看回大圖 (→) ▶';
+        } else {
+          wizNextBtn.classList.add('done');
+          wizNextBtn.textContent = sceneIdx < STORY_SCENES.length - 1
+            ? '✅ 懂了！按 → 去下一幕 ▶'
+            : '✅ 5 幕都懂了！按 → 玩小暖身 ▶';
+        }
+      }
+
+      function renderWarmupSlide(wIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const solved = state.stages[wIdx];
+        let html = '';
+
+        if (wIdx === 0) {
+          const tryMsg = warmupLastTry[0] === 'try'
+            ? '💭 小提醒：小語只買了 1 個 50 元項圈，如果先算 50 ＋ 20 再 × 3，等於把項圈也算了 3 次喔！先算 3 包潔牙棒 20 × 3 再加 50 試試看～'
+            : '';
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">✨ 小暖身 1 / 3：先乘後加（不計分）</span>
+            <p class="wiz-prompt">小語在動物醫院幫小狗買 <strong>1 個 50 元的小項圈</strong>，和 <strong>3 包每包 20 元的潔牙棒</strong>（50 ＋ 20 × 3）。一共要付多少元？</p>
+            <div class="wiz-opts">
+              <button type="button" class="wiz-opt-btn ${!solved && warmupLastTry[0] === 'try' ? 'try' : ''}" data-w="0" data-ans="try" ${solved ? 'disabled' : ''}>210 元</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>110 元</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? '🎉 答對了！先把 3 包潔牙棒算出來（20 × 3 ＝ 60），再加上 1 個項圈 50 元 ➔ 50 ＋ 60 ＝ 110（元）！按 → 繼續下一題～' : tryMsg}
+            </div>
+          </div>`;
+        } else if (wIdx === 1) {
+          const t = warmupLastTry[1];
+          const tryMsg = t === 'try2'
+            ? '💭 踩到「先乘後除」大陷阱啦！乘和除一樣大，遇到 24 ÷ 4 × 3 要由左往右先算 24 ÷ 4 ＝ 6，再 × 3 喔！'
+            : (t === 'try3' ? '💭 再檢查一次九九乘法：24 ÷ 4 ＝ 6，接著 6 × 3 ＝ ？再試一次～' : '');
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🦦 小暖身 2 / 3：乘除由左而右（不計分）</span>
+            <p class="wiz-prompt">海邊保育站有 <strong>24 塊</strong>小魚餅乾，平分成 <strong>4 盤</strong>，拉帝亞斯幫小水獺端走其中 <strong>3 盤</strong>（24 ÷ 4 × 3）。一共端走幾塊？</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>2 塊</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>18 塊</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try3' ? 'try' : ''}" data-w="1" data-ans="try3" ${solved ? 'disabled' : ''}>9 塊</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? '🎉 太厲害了！乘除一樣大照順序由左而右：24 ÷ 4 ＝ 6（每盤 6 塊），6 × 3 ＝ 18（塊）！完全沒中陷阱！按 → 繼續～' : tryMsg}
+            </div>
+          </div>`;
+        } else {
+          const stepADone = solved || warmup3aSolved;
+          const ta = warmupLastTry['3a'];
+          const msgA = ta === 'no_paren'
+            ? '💭 小心喔！45 ＋ 25 × 3 會先算乘法，等於只買了 1 罐肉泥和 3 條點心棒；要把「1 罐和 1 條」先綁成一組，記得戴上括號 ( )！'
+            : (ta === 'only_first' ? '💭 45 × 3 ＋ 25 只把肉泥買了 3 罐，點心棒忘記乘 3 囉！把兩樣先裝進括號 ( ) 裡再一起 × 3！' : '');
+          const tb = warmupLastTry['3b'];
+          const msgB = tb === 'try' ? '💭 有括號要先算裡面喔！先算 45 ＋ 25 ＝ 70，再算 70 × 3 ＝ ？' : '';
+
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🐱 小暖身 3 / 3：分兩步練習括號併式！</span>
+            <p class="wiz-prompt" style="margin-bottom:10px;">
+              幫小狗準備禮物組：每組裡有 <strong>1 罐 45 元肉泥</strong>和 <strong>1 條 25 元點心棒</strong>，一共買 <strong>3 組</strong>。<br />
+              <strong>第 ① 小步</strong>：哪一個算式能正確算出 3 組一共多少元？
+            </p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'no_paren' ? 'try' : ''}" data-w="3a" data-ans="no_paren" ${stepADone ? 'disabled' : ''}>45 ＋ 25 × 3</button>
+              <button type="button" class="wiz-opt-btn ${stepADone ? 'ok' : ''}" data-w="3a" data-ans="ok" ${stepADone ? 'disabled' : ''}>(45 ＋ 25) × 3</button>
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'only_first' ? 'try' : ''}" data-w="3a" data-ans="only_first" ${stepADone ? 'disabled' : ''}>45 × 3 ＋ 25</button>
+            </div>
+            <div class="wiz-fb ${stepADone ? 'show ok' : (msgA ? 'show try' : '')}">
+              ${stepADone ? '🎉 完全正確！先用括號把每組的 (45 ＋ 25) 綁起來，再一起 × 3！來完成第 ② 小步吧！' : msgA}
+            </div>
+
+            <div class="wiz-substep ${stepADone ? 'show' : ''}">
+              <p class="wiz-prompt" style="margin-bottom:10px;">
+                <strong>第 ② 小步（最後一步！）</strong>：算算看 <strong>(45 ＋ 25) × 3</strong> 等於多少元？
+              </p>
+              <div class="wiz-opts">
+                <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="3b" data-ans="ok" ${solved ? 'disabled' : ''}>210 元</button>
+                <button type="button" class="wiz-opt-btn ${!solved && tb === 'try' ? 'try' : ''}" data-w="3b" data-ans="try" ${solved ? 'disabled' : ''}>120 元</button>
+              </div>
+              <div class="wiz-fb ${solved ? 'show ok' : (msgB ? 'show try' : '')}">
+                ${solved ? '🏆 大成功！先算括號裡面 45 ＋ 25 ＝ 70，再算 70 × 3 ＝ 210（元）！括號併式完全學會啦！' : msgB}
+              </div>
+            </div>
+
+            <div class="wiz-helper-row">
+              <button type="button" class="ghost-btn" data-open-modal="discoveryModal">💡 回頭看看：4 個一看就懂的小發現</button>
+            </div>
+          </div>`;
+        }
+
+        wizardCardView.innerHTML = html;
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 上一步';
+        renderDots(3, wIdx);
+        wizNextBtn.classList.toggle('done', solved);
+        wizNextBtn.classList.toggle('soft-skip', !solved);
+        wizNextBtn.textContent = solved
+          ? (wIdx < 2 ? '🎉 下一題小暖身 (→) ▶' : '🎉 完成小暖身 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizGate() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        wizardCardView.innerHTML = `<div class="wiz-panel">
+          <span class="wiz-kicker">🎉 故事與暖身大破關！</span>
+          <h2 class="wiz-title">太棒了！動物醫院的整數四則祕密全看懂囉！</h2>
+          <p class="wiz-prompt" style="margin-bottom:8px;">
+            接下來有 <strong>6 題超生活的小練習</strong>（一次只出現 1 題、慢慢想不用急）。準備好了嗎？
+            ${ansCount > 0 ? `<br /><span style="color:var(--primary);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
+          </p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 6 題小練習 (→) ▶</button>
+            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／看 4 個小發現</button>
+            <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回小暖身';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('done', 'soft-skip');
+        wizNextBtn.textContent = '開始 6 題小練習 (→) ▶';
+      }
+
+      function renderQuizSlide(qIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const item = QUIZ[qIdx];
+        const picked = state.quizPicks[item.id];
+        const answered = typeof picked === 'number';
+        const isCorrect = answered && picked === item.ans;
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
+          <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+          <p class="wiz-prompt">${item.q}</p>
+          <div class="wiz-opts">
+            ${item.opts.map((opt, idx) => {
+              let cls = 'wiz-opt-btn';
+              if (answered) {
+                if (idx === item.ans) cls += ' ok';
+                else if (idx === picked) cls += ' try';
+              }
+              return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
+            ${answered ? ((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = qIdx === 0 ? '◀ 回準備頁' : '◀ 上一題';
+        renderDots(QUIZ.length, qIdx);
+        wizNextBtn.classList.toggle('done', answered);
+        wizNextBtn.classList.toggle('soft-skip', !answered);
+        wizNextBtn.textContent = answered
+          ? (qIdx < QUIZ.length - 1 ? '🎉 下一題 (→) ▶' : '🏆 看本次成績 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizSummary() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        const headline = score === QUIZ.length
+          ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
+          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
+          <span class="wiz-kicker">🎊 這一本故事全部通關！</span>
+          <h2 class="wiz-title">${headline}</h2>
+          <p class="wiz-prompt">太棒了小語！你已經真正看懂「括號先框起來算、成組的乘除先算、只有加減或只有乘除就照故事由左往右算」，以後幫動物醫院算點心跟結帳都超穩！</p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn done" id="summaryRestartStoryBtn">🔁 從第 1 幕再看一次故事</button>
+            <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 題</button>
+            <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
+            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋挑下一本</a>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回第 6 題';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('soft-skip');
+        wizNextBtn.classList.add('done');
+        wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 幕 ▶';
+      }
+
+      function recordStoryProgress() {
+        if (wizStep <= 0 || wizStep >= TOTAL_STORY_BEATS) return;
+        const seen = Math.floor(wizStep / 3) + 1;
+        const finished = wizStep >= TOTAL_STORY_BEATS - 1;
+        let changed = false;
+        if (seen > (state.storyScenesSeen || 0)) { state.storyScenesSeen = seen; changed = true; }
+        if (state.storyTotal !== STORY_SCENES.length) { state.storyTotal = STORY_SCENES.length; changed = true; }
+        if (finished && !state.storyFinished) { state.storyFinished = true; changed = true; }
+        if (changed) persistUnit();
+      }
+
+      function renderWizard() {
+        recordStoryProgress();
+        syncRailActive();
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const sceneIdx = Math.floor(wizStep / 3);
+          const beat = (wizStep % 3) + 1;
+          renderStoryStep(sceneIdx, beat);
+        } else if (wizStep < QUIZ_GATE_STEP) {
+          renderWarmupSlide(wizStep - WARMUP_START);
+        } else if (wizStep === QUIZ_GATE_STEP) {
+          renderQuizGate();
+        } else if (wizStep < QUIZ_END_STEP) {
+          renderQuizSlide(wizStep - QUIZ_START_STEP);
+        } else {
+          renderQuizSummary();
+        }
+      }
+
+      function isUnansweredQuestionStep() {
+        if (wizStep >= WARMUP_START && wizStep < QUIZ_GATE_STEP) {
+          return !state.stages[wizStep - WARMUP_START];
+        }
+        if (wizStep >= QUIZ_START_STEP && wizStep < QUIZ_END_STEP) {
+          const q = QUIZ[wizStep - QUIZ_START_STEP];
+          return typeof state.quizPicks[q.id] !== 'number';
+        }
+        return false;
+      }
+
+      function stepForward(opts) {
+        const fromKeyboard = Boolean(opts && opts.fromKeyboard);
+        if (fromKeyboard && isUnansweredQuestionStep()) {
+          const fbs = wizardCardView.querySelectorAll('.wiz-fb');
+          const fb = (wizStep === WARMUP_START + 2 && warmup3aSolved && fbs[1]) ? fbs[1] : fbs[0];
+          if (fb && !fb.classList.contains('show')) {
+            fb.className = 'wiz-fb show try';
+            fb.textContent = '💡 先選一個答案試試看，或點下方「先跳過這題」喔！';
+          }
+          return;
+        }
+        if (!immersion && wizStep < QUIZ_END_STEP) setImmersion(true);
+
+        if (wizStep < QUIZ_END_STEP) {
+          wizStep += 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        } else {
+          wizStep = 0;
+          renderWizard();
+        }
+      }
+
+      function stepBackward() {
+        if (wizStep > 0) {
+          wizStep -= 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        }
+      }
+
+      // Preload all illustrations smoothly in idle time
+      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
+        const urls = new Set();
+        STORY_SCENES.forEach(s => { urls.add(s.img); if (s.imgAfter) urls.add(s.imgAfter); });
+        urls.forEach(u => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = u;
+          if (im.decode) im.decode().catch(() => {});
+        });
+      });
+
+      // Controls & Sidebar Navigation
+      wizNextBtn.addEventListener('click', () => { stepForward(); wizNextBtn.blur(); });
+      wizPrevBtn.addEventListener('click', () => { stepBackward(); wizPrevBtn.blur(); });
+      exitImmersionBtn.addEventListener('click', () => { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
+
+      railItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.step;
+          if (key.startsWith('story-')) wizStep = Number(key.replace('story-', '')) * 3;
+          else if (key === 'warmup-0') wizStep = WARMUP_START;
+          else if (key === 'quiz-gate') wizStep = QUIZ_GATE_STEP;
+          if (window.innerWidth <= 759) setImmersion(true);
+          renderWizard();
+          btn.blur();
+        });
+      });
+      document.querySelector('.wizard-main').addEventListener('click', (e) => {
+        if (window.innerWidth <= 759 && !immersion) {
+          e.stopPropagation();
+          e.preventDefault();
+          setImmersion(true);
+        }
+      }, true);
+
+      // Delegated clicks inside Wizard Card View
+      wizardCardView.addEventListener('click', (e) => {
+        const wBtn = e.target.closest('.wiz-opt-btn[data-w]');
+        if (wBtn && !wBtn.disabled) {
+          const w = wBtn.dataset.w;
+          const ans = wBtn.dataset.ans;
+          if (w === '0') {
+            if (ans === 'ok') { state.stages[0] = true; warmupLastTry[0] = null; persistUnit(); }
+            else warmupLastTry[0] = ans;
+            renderWarmupSlide(0);
+          } else if (w === '1') {
+            if (ans === 'ok') { state.stages[1] = true; warmupLastTry[1] = null; persistUnit(); }
+            else warmupLastTry[1] = ans;
+            renderWarmupSlide(1);
+          } else if (w === '3a') {
+            if (ans === 'ok') { warmup3aSolved = true; warmupLastTry['3a'] = null; }
+            else warmupLastTry['3a'] = ans;
+            renderWarmupSlide(2);
+          } else if (w === '3b') {
+            if (ans === 'ok') { state.stages[2] = true; warmupLastTry['3b'] = null; persistUnit(); }
+            else warmupLastTry['3b'] = ans;
+            renderWarmupSlide(2);
+          }
+          wBtn.blur();
+          return;
+        }
+
+        const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
+        if (qBtn && !qBtn.disabled) {
+          state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          persistUnit();
+          renderWizard();
+          qBtn.blur();
+          return;
+        }
+
+        if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
+        if (e.target.closest('#gateShowMenuBtn')) { setImmersion(false); renderWizard(); return; }
+        if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
+          document.getElementById('askDrawer').classList.add('open');
+          document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
+        if (e.target.closest('#summaryResetQuizBtn')) {
+          state.quizPicks = {};
+          persistUnit();
+          wizStep = QUIZ_START_STEP;
+          renderWizard();
+          return;
+        }
+        const modalTrig = e.target.closest('[data-open-modal]');
+        if (modalTrig) { openModal(modalTrig.dataset.openModal); modalTrig.blur(); }
+      });
+
+      // Modals
+      function openModal(id) {
+        const drawer = document.getElementById('askDrawer');
+        if (drawer) drawer.classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      }
+      document.getElementById('openDiscoveryModalBtn').addEventListener('click', (e) => { openModal('discoveryModal'); e.currentTarget.blur(); });
+      document.getElementById('openSkipModalBtn').addEventListener('click', (e) => { openModal('skipModal'); e.currentTarget.blur(); });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeAllModals());
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); });
+      });
+
+      // Global Keyboard Navigation (→ / Space / ← / Tab / Esc)
+      document.addEventListener('keydown', (e) => {
+        const drawer = document.getElementById('askDrawer');
+        const hasModal = Boolean(document.querySelector('.modal-backdrop.open'));
+
+        if (e.key === 'Escape') {
+          if (hasModal) { closeAllModals(); return; }
+          if (drawer && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+            return;
+          }
+          if (immersion) { setImmersion(false); renderWizard(); return; }
+          return;
+        }
+
+        if (hasModal) return;
+        if (drawer && drawer.classList.contains('open')) return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          setImmersion(!immersion);
+          if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+          renderWizard();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepForward({ fromKeyboard: true });
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBackward();
+        } else if (e.key === ' ' || e.code === 'Space') {
+          if (tag === 'button' || tag === 'a') return;
+          e.preventDefault();
+          stepForward({ fromKeyboard: true });
+        }
+      });
+
+      // Clear Save
+      document.getElementById('clearSaveBtn').addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        if (!confirm('確定要重玩這一本故事、把暖身和小練習清成全新的嗎？（晴天／星空背景不會變喔）')) return;
+        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultUnit));
+        warmup3aSolved = false;
+        warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+        wizStep = 0;
+        setImmersion(window.innerWidth <= 759);
+        updateRailBadges();
+        renderWizard();
+      });
+
+      // Ask Gemini Drawer
+      const askFab = document.getElementById('askFab');
+      const askDrawer = document.getElementById('askDrawer');
+      const askCloseBtn = document.getElementById('askCloseBtn');
+      const askInput = document.getElementById('askInput');
+      const askToast = document.getElementById('askToast');
+      const askFallbackBox = document.getElementById('askFallbackBox');
+      const askFallbackText = document.getElementById('askFallbackText');
+
+      askFab.addEventListener('click', () => {
+        if (window.innerWidth <= 759 && !immersion) setImmersion(true);
+        askDrawer.classList.toggle('open');
+        if (askDrawer.classList.contains('open')) askInput.focus();
+        else askFab.blur();
+      });
+      askCloseBtn.addEventListener('click', () => { askDrawer.classList.remove('open'); askCloseBtn.blur(); });
+      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => { askInput.value = btn.dataset.quick; askInput.focus(); });
+      });
+
+      function describeCurrentStep() {
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const s = Math.floor(wizStep / 3);
+          const b = (wizStep % 3) + 1;
+          return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
+        }
+        if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 6 題小練習';
+        if (wizStep < QUIZ_END_STEP) return `生活小練習 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 題`;
+        return '生活小練習完成頁';
+      }
+
+      function buildPrompt(userQ) {
+        const lines = [
+          '請扮演非常溫柔、有耐心的台灣國小四年級家教老師，正在陪「小語」（小四女生，超喜歡真實小動物、夢想以後當獸醫，也非常懂寶可夢，喜歡路卡利歐、沙奈朵、拉帝亞斯、波克基斯、烈空座、阿爾宙斯等）從零慢慢理解整數四則計算（108 課綱國小四年級：兩步驟併式、由左而右、先乘除後加減、有括號先算；不用硬背口訣、不用五年級分配律或中括號）。',
+          '請用她喜歡的生活例子（動物醫院照護小狗／小貓／兔兔／小水獺、買寵物點心結帳，也可以自然融入進階寶可夢特性或招式梗），每次只講一小步，確認她懂了再往下。',
+          ''
+        ];
+        if (document.getElementById('askIncLab').checked) {
+          lines.push('【我目前正在看的故事畫面】');
+          lines.push(`- ${describeCurrentStep()}`);
+          lines.push('');
+        }
+        if (document.getElementById('askIncWrong').checked) {
+          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          if (wrongs.length > 0) {
+            lines.push('【我剛才小練習想錯的題目】');
+            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });
+            lines.push('');
+          }
+        }
+        lines.push(`【我想問老師的問題】\n${userQ || '請用動物醫院買點心的故事，一步一步帶我再懂一次先乘除後加減和括號！'}`);
+        return lines.join('\n');
+      }
+
+      function copyPromptSafe(text) {
+        return new Promise((resolve) => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+          } else { resolve(fallbackCopy(text)); }
+        });
+      }
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      async function handleAsk(openGemini) {
+        const q = askInput.value.trim();
+        const prompt = buildPrompt(q);
+        const ok = await copyPromptSafe(prompt);
+        askFallbackText.value = prompt;
+        askFallbackBox.classList.toggle('show', !ok);
+        askToast.textContent = ok
+          ? (openGemini ? '✅ 已複製！打開 Gemini 後直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
+        askToast.classList.add('show');
+        if (openGemini) window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      }
+      document.getElementById('askSendBtn').addEventListener('click', () => handleAsk(true));
+      document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
+      askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
+
+      // Init
+      applyTheme(prefs.theme || 'light', false);
+      if (window.innerWidth <= 759) setImmersion(true);
+      updateRailBadges();
+      renderWizard();
+    })();
+  </script>
+</body>
+</html>
