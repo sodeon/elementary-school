@@ -2452,6 +2452,7 @@
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 2 話降臨晴空鬆餅露臺陪你數格子鬆餅，只要學會畫龍點睛就能不拿超進化石直接超級進化！',
           forms: [
             { id: 'rayquaza', label: '🐉 天空原貌' },
+            { id: 'rayquaza-shiny', label: '✨ 異色黑龍' },
             { id: 'rayquaza-mega', label: '🔥 超級烈空座', size: '10.8 m ／ 392.0 kg' },
             { id: 'rayquaza-mega-shiny', label: '✨ 異色黑龍超級進化', size: '10.8 m ／ 392.0 kg' }
           ]
@@ -2468,7 +2469,7 @@
           ability: '精神力（超級進化：適應力）',
           move: '波導彈',
           size: '1.2 m ／ 54.0 kg',
-          formTip: '⚡ 「超級路卡利歐 Z」來自《傳說 Z-A》且附 6 種原版遊戲招式姿態！超級進化後「適應力」會讓本系招式威力變成 2 倍！',
+          formTip: '⚡ 全部形態都能自由切換 6 種《傳說 Z-A》原版遊戲招式姿態！超級進化後「適應力」會讓本系招式威力變成 2 倍！',
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話陽光動物醫院早班搭檔！用波導一秒發現小柴犬肚子餓了，陪你照順序分骨頭餅乾。',
           forms: [
             { id: 'lucario-za', label: '⚡ 超級路卡利歐 Z', size: '1.3 m ／ 49.4 kg' },
@@ -2513,6 +2514,7 @@
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話在海邊保育站浮空穩穩端起兩盤小魚餅乾給小水獺，提醒你乘除一樣大要從左算到右！',
           forms: [
             { id: 'latias', label: '❤️ 紅翼原貌' },
+            { id: 'latias-shiny', label: '✨ 異色金黃' },
             { id: 'latias-mega', label: '💜 超級拉帝亞斯', size: '1.8 m ／ 52.0 kg' }
           ]
         },
@@ -2895,13 +2897,13 @@
               d[i + 2] = Math.round(d[i + 2] * 0.80);
             }
           } else if (variant === 'mew-shiny') {
-            // Soft pink fur -> official Shiny Mew vibrant pastel sky-blue!
-            const pinkHue = (hue >= 285 || hue <= 24) ? 1 : 0;
-            const pinkMask = pinkHue * sstep(0.06, 0.16, s) * sstep(0.32, 0.55, max);
+            // Soft pink fur (including low-sat UNITE pastel pink) -> official Shiny Mew vibrant pastel sky-blue!
+            const pinkHue = (hue >= 275 || hue <= 32) ? 1 : 0;
+            const pinkMask = pinkHue * sstep(0.015, 0.065, s) * sstep(0.28, 0.48, max);
             if (pinkMask > 0.01) {
               const lum = 0.3 * r + 0.59 * g + 0.11 * b;
-              const tr = Math.min(255, Math.round((0.40 + lum * 0.14) * 255));
-              const tg = Math.min(255, Math.round((0.76 + lum * 0.16) * 255));
+              const tr = Math.min(255, Math.round((0.34 + lum * 0.18) * 255));
+              const tg = Math.min(255, Math.round((0.72 + lum * 0.18) * 255));
               const tb = Math.min(255, Math.round((0.92 + lum * 0.08) * 255));
               d[i]     = Math.round(d[i]     * (1 - pinkMask) + tr * pinkMask);
               d[i + 1] = Math.round(d[i + 1] * (1 - pinkMask) + tg * pinkMask);
@@ -2938,12 +2940,14 @@
         if (!scene || !hemiLight || !keyLight || !fillLight || !rimLight) return;
         const baseProf = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
         let prof = baseProf;
-        if (formId === 'rayquaza-mega-shiny') {
+        if (formId === 'rayquaza-shiny' || formId === 'rayquaza-mega-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0xf59e0b, flare: 0xfbbf24, shadowTint: 0x3a4158, rimStr: 1.12 });
         } else if (formId === 'mew-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x38bdf8, flare: 0x7dd3fc, shadowTint: 0x567ba8 });
-        } else if (formId === 'lucario-shiny') {
+        } else if (formId === 'lucario-shiny' || formId === 'latias-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0xeab308, flare: 0xfacc15, shadowTint: 0x6b6040 });
+        } else if (formId === 'gardevoir-mega-shiny') {
+          prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x38bdf8, flare: 0x93c5fd, shadowTint: 0x3b4868, rimStr: 1.05 });
         }
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         rimLight.color.setHex(prof.rim);
@@ -4176,9 +4180,10 @@
         const nextAct = mixer.clipAction(clip);
         nextAct.reset();
         nextAct.enabled = true;
+        const isLoopClip = /待機|行走|巡航|疾飛|奔跑|滑行|滑步|飛翔|飛行|動態/.test(clip.name);
         const isOneShot = (clip.userData && typeof clip.userData.isOneShot === 'boolean')
           ? clip.userData.isOneShot
-          : /咆哮|近戰|遠程|登場/.test(clip.name);
+          : !isLoopClip;
         if (isOneShot && activeClips.length > 1) {
           nextAct.setLoop(window.Pokedex3DEngine.THREE.LoopOnce, 1);
           nextAct.clampWhenFinished = false;
@@ -4226,11 +4231,15 @@
         clipsRow.classList.add('is-loading');
 
         const SHINY_BASE_MAP = {
+          'rayquaza-shiny': 'rayquaza',
           'rayquaza-mega-shiny': 'rayquaza-mega',
           'mew-shiny': 'mew',
-          'lucario-shiny': 'lucario'
+          'lucario-shiny': 'lucario',
+          'gardevoir-mega-shiny': 'gardevoir-mega',
+          'latias-shiny': 'latias'
         };
         const modelFileKey = SHINY_BASE_MAP[form.id] || form.id;
+        const wantsRareVariant = form.id.endsWith('-shiny');
         // Only show loading spinner overlay if fetch takes >110ms (instant zero-flash swap when cached!)
         if (!activeRoot) {
           loadingEl.classList.add('show');
@@ -4251,12 +4260,40 @@
           const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
           const prof = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
 
-          loader.parse(arrayBuf.slice(0), '', (gltf) => {
+          loader.parse(arrayBuf.slice(0), '', async (gltf) => {
             if (myToken !== loadToken || !modal.classList.contains('open')) {
               disposeObject3D(gltf.scene);
               return;
             }
             clearActiveModel();
+
+            // Apply official KHR_materials_variants ('rare' Shiny) natively when present in Legends Z-A GLB!
+            let appliedOfficialRare = false;
+            if (wantsRareVariant && gltf.parser && gltf.parser.json && gltf.parser.json.extensions && gltf.parser.json.extensions.KHR_materials_variants) {
+              const variants = gltf.parser.json.extensions.KHR_materials_variants.variants || [];
+              const rareIdx = variants.findIndex(v => v && v.name === 'rare');
+              if (rareIdx >= 0) {
+                const swapTasks = [];
+                gltf.scene.traverse(obj => {
+                  const ext = obj.userData && obj.userData.gltfExtensions && obj.userData.gltfExtensions.KHR_materials_variants;
+                  if (!ext || !Array.isArray(ext.mappings)) return;
+                  const hit = ext.mappings.find(mp => Array.isArray(mp.variants) && mp.variants.includes(rareIdx));
+                  if (hit && typeof hit.material === 'number') {
+                    swapTasks.push(gltf.parser.getDependency('material', hit.material).then(rareMat => {
+                      if (rareMat) {
+                        obj.material = rareMat;
+                        appliedOfficialRare = true;
+                      }
+                    }));
+                  }
+                });
+                if (swapTasks.length > 0) await Promise.all(swapTasks);
+                if (myToken !== loadToken || !modal.classList.contains('open')) {
+                  disposeObject3D(gltf.scene);
+                  return;
+                }
+              }
+            }
 
             const root = new THREE.Group();
             const motionGroup = new THREE.Group();
@@ -4290,10 +4327,32 @@
               // Universal Legacy-Phong Auto-Calibration: prevents washed-out pale colors on ALL 3DS/FBX non-PBR Pokémon (current & future)!
               const upgradeMat = (m) => {
                 if (!m) return m;
+                const isBeamUnlit = /^beam_[ab]/i.test(m.name || '');
+                if (isBeamUnlit) {
+                  // Faithful Unlit glowing golden energy streamers for Mega Rayquaza (prevents keyLight white clipping!)
+                  const beamMat = new THREE.MeshBasicMaterial({
+                    name: m.name,
+                    color: new THREE.Color(0xffe07d),
+                    map: m.map || null,
+                    transparent: m.transparent,
+                    opacity: m.opacity,
+                    alphaTest: m.alphaTest || 0,
+                    side: THREE.DoubleSide
+                  });
+                  if (beamMat.map) {
+                    beamMat.map.anisotropy = maxAniso;
+                    beamMat.map.needsUpdate = true;
+                  }
+                  m.dispose();
+                  return beamMat;
+                }
+
                 const isLegacyPhong = Boolean(
                   (m.userData && m.userData.fromFBX && m.userData.fromFBX.isTruePBR === false)
                   || m.isMeshBasicMaterial
                 );
+                const isBakedZA = Boolean(!isLegacyPhong && !m.roughnessMap && !m.metalnessMap && m.map);
+                const isSoftPastel = (dexId === 'mew');
                 let mat = m;
                 if (m.isMeshBasicMaterial) {
                   mat = new THREE.MeshPhysicalMaterial({
@@ -4322,8 +4381,8 @@
                     emissive: m.emissive ? m.emissive.clone() : new THREE.Color(0x000000),
                     emissiveMap: m.emissiveMap || null,
                     emissiveIntensity: m.emissiveMap ? prof.emisMul : 0,
-                    roughness: isLegacyPhong ? Math.max(m.roughness || 0.56, 0.60) : m.roughness,
-                    metalness: isLegacyPhong ? Math.min(m.metalness || 0, 0.08) : m.metalness,
+                    roughness: (isLegacyPhong || isBakedZA) ? Math.max(m.roughness || 0.56, 0.62) : m.roughness,
+                    metalness: (isLegacyPhong || isBakedZA) ? Math.min(m.metalness || 0, 0.06) : m.metalness,
                     transparent: m.transparent,
                     opacity: m.opacity,
                     alphaTest: m.alphaTest,
@@ -4335,28 +4394,31 @@
 
                 const texName = (mat.map && mat.map.name) || '';
                 const isEye = /eye|pupil|iris|mouth/i.test(`${mat.name || ''} ${texName}`);
-                if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
-                  mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-mega-shiny', maxAniso);
-                } else if (form.id === 'mew-shiny' && mat.map && !isEye) {
-                  mat.map = makeShinyVariantTexture(THREE, mat.map, 'mew-shiny', maxAniso);
-                } else if (form.id === 'lucario-shiny' && mat.map) {
-                  mat.map = makeShinyVariantTexture(THREE, mat.map, 'lucario-shiny', maxAniso);
+                if (!appliedOfficialRare) {
+                  if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
+                    mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-mega-shiny', maxAniso);
+                  } else if (form.id === 'mew-shiny' && mat.map && !isEye) {
+                    mat.map = makeShinyVariantTexture(THREE, mat.map, 'mew-shiny', maxAniso);
+                  } else if (form.id === 'lucario-shiny' && mat.map) {
+                    mat.map = makeShinyVariantTexture(THREE, mat.map, 'lucario-shiny', maxAniso);
+                  }
                 }
 
-                const applyLegacyCal = isLegacyPhong && !isEye;
-                mat.envMapIntensity = isEye ? 1.05 : (applyLegacyCal ? prof.envMul * 0.62 : prof.envMul);
+                const calMode = isEye ? 'none' : (isLegacyPhong ? 'legacy' : (isBakedZA ? 'za' : (isSoftPastel ? 'pastel' : 'pbr')));
+                const isTamedCal = (calMode !== 'none' && calMode !== 'pbr');
+                mat.envMapIntensity = isEye ? 1.05 : (isTamedCal ? prof.envMul * 0.56 : prof.envMul);
                 if (mat.isMeshPhysicalMaterial) {
-                  // Sleek Switch PBR sheen — automatically tames clearcoat & white glare on legacy 3DS Phong rips!
-                  mat.clearcoat = isEye ? 0.85 : (form.id === 'rayquaza-mega-shiny' ? 0.58 : (applyLegacyCal ? prof.clearcoat * 0.44 : prof.clearcoat));
-                  mat.clearcoatRoughness = isEye ? 0.10 : (form.id === 'rayquaza-mega-shiny' ? 0.14 : (applyLegacyCal ? 0.30 : 0.18));
-                  mat.specularIntensity = isEye ? 1.0 : (applyLegacyCal ? 0.62 : 0.86);
+                  // Sleek Switch PBR sheen — automatically tames clearcoat & white glare on non-ORM / legacy / pastel rips!
+                  mat.clearcoat = isEye ? 0.85 : (isTamedCal ? prof.clearcoat * 0.42 : prof.clearcoat);
+                  mat.clearcoatRoughness = isEye ? 0.10 : (isTamedCal ? 0.30 : 0.18);
+                  mat.specularIntensity = isEye ? 1.0 : (isTamedCal ? 0.55 : 0.86);
                   if (!isEye && prof.sheen > 0) {
-                    mat.sheen = applyLegacyCal ? prof.sheen * 0.65 : prof.sheen;
+                    mat.sheen = isTamedCal ? prof.sheen * 0.60 : prof.sheen;
                     mat.sheenRoughness = 0.62;
                     mat.sheenColor = new THREE.Color(0xffffff);
                   }
                   if (!isEye && gameUniforms) {
-                    const cacheKey = applyLegacyCal ? 'pkm-switch-game-v3-legacy' : 'pkm-switch-game-v3-pbr';
+                    const cacheKey = `pkm-switch-game-v4-${calMode}`;
                     mat.customProgramCacheKey = () => cacheKey;
                     mat.onBeforeCompile = (shader) => {
                       shader.uniforms.uRimColor = gameUniforms.uRimColor;
@@ -4364,7 +4426,7 @@
                       shader.uniforms.uShadowTint = gameUniforms.uShadowTint;
                       shader.uniforms.uKeyDirView = gameUniforms.uKeyDirView;
                       let fs = 'uniform vec3 uRimColor;\nuniform float uRimStrength;\nuniform vec3 uShadowTint;\nuniform vec3 uKeyDirView;\n' + shader.fragmentShader;
-                      if (applyLegacyCal) {
+                      if (calMode === 'legacy') {
                         // Universal pre-lighting albedo depth & chroma calibration (preserves pure whites/blacks, enriches pale 3DS midtones!)
                         fs = fs.replace(
                           '#include <map_fragment>',
@@ -4375,10 +4437,32 @@
                             diffuseColor.rgb = max(vec3(0.0), mix(vec3(cLum), cLin, 1.42));
                           }`
                         );
+                      } else if (calMode === 'za') {
+                        // Legends Z-A baked-albedo calibration: restores deep blacks, rich emerald/crimson/cobalt without over-saturating!
+                        fs = fs.replace(
+                          '#include <map_fragment>',
+                          `#include <map_fragment>
+                          {
+                            vec3 cLin = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.36));
+                            float cLum = dot(cLin, vec3(0.2126, 0.7152, 0.0722));
+                            diffuseColor.rgb = max(vec3(0.0), mix(vec3(cLum), cLin, 1.32));
+                          }`
+                        );
+                      } else if (calMode === 'pastel') {
+                        // Soft pastel calibration (UNITE Mew): keeps blush pink & sky blue vivid under bright studio key light!
+                        fs = fs.replace(
+                          '#include <map_fragment>',
+                          `#include <map_fragment>
+                          {
+                            vec3 cLin = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.22));
+                            float cLum = dot(cLin, vec3(0.2126, 0.7152, 0.0722));
+                            diffuseColor.rgb = max(vec3(0.0), mix(vec3(cLum), cLin, 1.65));
+                          }`
+                        );
                       }
-                      const litTint = applyLegacyCal ? 'vec3(1.03, 1.02, 1.00)' : 'vec3(1.14, 1.11, 1.06)';
-                      const specAmt = applyLegacyCal ? '0.12' : '0.26';
-                      const rimScale = applyLegacyCal ? '0.68' : '1.00';
+                      const litTint = calMode === 'pbr' ? 'vec3(1.14, 1.11, 1.06)' : (calMode === 'za' ? 'vec3(0.92, 0.91, 0.90)' : 'vec3(0.98, 0.97, 0.96)');
+                      const specAmt = isTamedCal ? '0.10' : '0.26';
+                      const rimScale = isTamedCal ? '0.62' : '1.00';
                       shader.fragmentShader = fs.replace(
                         '#include <opaque_fragment>',
                         `
@@ -4452,7 +4536,7 @@
                 const tmpV = new THREE.Vector3();
                 let count = 0;
                 target.traverse(o => {
-                  if (/^(Waist|Hips|Spine\d+|Neck\d+|Head|Jaw|Tail\d+|LArm|RArm)(?:_\d+)?$/i.test(o.name || '')) {
+                  if (/^(Waist|Hips|Spine_?\d+|Neck_?\d+|Head|Jaw|Tail_?\d+|LArm|RArm|l_arm|r_arm)(?:_\d+)?$/i.test(o.name || '')) {
                     o.getWorldPosition(tmpV);
                     bBox.expandByPoint(tmpV);
                     count++;
@@ -4476,14 +4560,16 @@
 
             // Hero Evolution Scale Progression: Mega / Complete forms feel genuinely BIGGER & more majestic on the pedestal!
             const FORM_FRAME_PROFILE = {
-              'rayquaza':             { targetDim: 2.08, camDistMul: 1.05, yLift: 0.14, fitWMul: 1.32 },
-              'rayquaza-mega':        { targetDim: 2.48, camDistMul: 0.98, yLift: 0.18, xShift: 0.18, fitWMul: 1.18, coreBonesOnly: true },
-              'rayquaza-mega-shiny':  { targetDim: 2.48, camDistMul: 0.98, yLift: 0.18, xShift: 0.18, fitWMul: 1.18, coreBonesOnly: true },
+              'rayquaza':             { targetDim: 2.02, camDistMul: 1.06, yLift: 0.16, fitWMul: 1.32 },
+              'rayquaza-shiny':       { targetDim: 2.02, camDistMul: 1.06, yLift: 0.16, fitWMul: 1.32 },
+              'rayquaza-mega':        { targetDim: 2.58, camDistMul: 0.94, yLift: 0.16, xShift: 0.10, fitWMul: 1.14, coreBonesOnly: true },
+              'rayquaza-mega-shiny':  { targetDim: 2.58, camDistMul: 0.94, yLift: 0.16, xShift: 0.10, fitWMul: 1.14, coreBonesOnly: true },
               'zygarde-10':           { targetDim: 1.44, camDistMul: 1.18, fitWMul: 1.42 },
               'zygarde-50':           { targetDim: 2.12, camDistMul: 1.00, fitWMul: 1.36 },
               'zygarde-100':          { targetDim: 2.40, camDistMul: 0.94, fitWMul: 1.32 },
               'zygarde-mega':         { targetDim: 2.62, camDistMul: 0.88, fitWMul: 1.24 },
               'latias':               { targetDim: 1.88, camDistMul: 1.04, fitWMul: 1.36 },
+              'latias-shiny':         { targetDim: 1.88, camDistMul: 1.04, fitWMul: 1.36 },
               'latias-mega':          { targetDim: 2.86, camDistMul: 0.86, fitWMul: 1.08 },
               'lucario':              { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
               'lucario-shiny':        { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
@@ -4500,7 +4586,7 @@
             const size = box.getSize(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z, 0.001);
             const isLongSoarer = size.z > size.y * 2.4 && size.z > size.x * 1.4;
-            const isCoiledRay = (form.id === 'rayquaza' || form.id === 'rayquaza-mega' || form.id === 'rayquaza-mega-shiny');
+            const isCoiledRay = (form.id === 'rayquaza' || form.id === 'rayquaza-shiny' || form.id === 'rayquaza-mega' || form.id === 'rayquaza-mega-shiny');
             const targetDim = isLongSoarer ? 3.1 : (fProf.targetDim || 2.15);
             const scale = targetDim / maxDim;
             model.scale.setScalar(scale);
