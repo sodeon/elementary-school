@@ -2884,6 +2884,28 @@
               d[i + 1] = Math.round(d[i + 1] * 0.80);
               d[i + 2] = Math.round(d[i + 2] * 0.80);
             }
+          } else if (variant === 'rayquaza-emerald') {
+            // Deepen pale 3DS sage-mint green -> rich authentic emerald dragon green (prevents PBR white washout!)
+            const greenHue = sstep(90, 118, hue) * (1 - sstep(168, 195, hue));
+            const greenMask = greenHue * sstep(0.12, 0.26, s) * sstep(0.20, 0.35, max);
+            if (greenMask > 0.01) {
+              const tr = Math.max(8, Math.round(d[i] * 0.42));
+              const tg = Math.max(24, Math.round(d[i + 1] * 0.82));
+              const tb = Math.max(12, Math.round(d[i + 2] * 0.50));
+              d[i]     = Math.round(d[i]     * (1 - greenMask) + tr * greenMask);
+              d[i + 1] = Math.round(d[i + 1] * (1 - greenMask) + tg * greenMask);
+              d[i + 2] = Math.round(d[i + 2] * (1 - greenMask) + tb * greenMask);
+            } else if (hue >= 38 && hue <= 76 && s > 0.28 && max > 0.45) {
+              // Deepen pale yellow rings -> rich warm gold
+              d[i]     = Math.min(255, Math.round(d[i] * 1.04));
+              d[i + 1] = Math.round(d[i + 1] * 0.88);
+              d[i + 2] = Math.round(d[i + 2] * 0.42);
+            } else if ((hue <= 22 || hue >= 332) && s > 0.24 && max > 0.42) {
+              // Deepen pale pink trim -> vivid coral crimson
+              d[i]     = Math.min(255, Math.round(d[i] * 1.02));
+              d[i + 1] = Math.round(d[i + 1] * 0.66);
+              d[i + 2] = Math.round(d[i + 2] * 0.68);
+            }
           } else if (variant === 'mew-shiny') {
             // Soft pink fur -> official Shiny Mew vibrant pastel sky-blue!
             const pinkHue = (hue >= 285 || hue <= 24) ? 1 : 0;
@@ -2928,7 +2950,9 @@
         if (!scene || !hemiLight || !keyLight || !fillLight || !rimLight) return;
         const baseProf = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
         let prof = baseProf;
-        if (formId === 'rayquaza-mega-shiny') {
+        if (formId === 'rayquaza') {
+          prof = Object.assign({}, baseProf, { rim: 0x34d399, rimStr: 0.62, clearcoat: 0.22, envMul: 0.56 });
+        } else if (formId === 'rayquaza-mega-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0xf59e0b, flare: 0xfbbf24, shadowTint: 0x3a4158, rimStr: 1.12 });
         } else if (formId === 'mew-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x38bdf8, flare: 0x7dd3fc, shadowTint: 0x567ba8 });
@@ -3613,21 +3637,21 @@
                 const rWave = Math.sin(w * 2 - k * 0.44 + side * 0.7) * amp * (0.28 + u * 0.85) * (1 + roar * 1.1 + surge * 1.3);
                 let archPitch = 0, archYaw = 0;
                 if (style === 'jaw') {
-                  // Sweeps gracefully outward -> curls downward along the dragon's S-coil -> flicks up at the golden tips!
-                  if (u < 0.22) {
-                    archPitch = -0.09 * rScale;
-                    archYaw = side * 0.14 * rScale;
-                  } else if (u < 0.62) {
-                    archPitch = -0.14 * rScale;
-                    archYaw = -side * 0.12 * rScale;
+                  // Sweeps gracefully outward -> curls tightly back along the dragon's S-coil -> flicks up at golden tips!
+                  if (u < 0.20) {
+                    archPitch = -0.10 * rScale;
+                    archYaw = side * 0.16 * rScale;
+                  } else if (u < 0.64) {
+                    archPitch = -0.18 * rScale;
+                    archYaw = -side * 0.17 * rScale;
                   } else {
-                    archPitch = 0.16 * rScale;
-                    archYaw = side * 0.08 * rScale;
+                    archPitch = 0.20 * rScale;
+                    archYaw = side * 0.11 * rScale;
                   }
                 } else {
-                  // Streamer B / C: soft billowing S-curve trailing the body
-                  archPitch = (u < 0.45 ? -0.06 : 0.09) * rScale;
-                  archYaw = side * (u < 0.5 ? 0.08 : -0.07) * rScale;
+                  // Streamer B / C: compact billowing S-curve framing the coiled tail
+                  archPitch = (u < 0.45 ? -0.09 : 0.14) * rScale;
+                  archYaw = side * (u < 0.5 ? 0.12 : -0.12) * rScale;
                 }
                 api.rot(chain[k], archPitch + rWave * 0.7, archYaw + rWave * 0.85, side * 0.03);
               }
@@ -4318,19 +4342,22 @@
                   m.dispose();
                 }
 
-                const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '');
-                if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
+                const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '') || (form.id === 'rayquaza' && /Material #35/i.test(mat.name || ''));
+                if (form.id === 'rayquaza' && !isEye && mat.map) {
+                  mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-emerald', maxAniso);
+                  mat.roughness = Math.max(mat.roughness || 0.52, 0.56);
+                } else if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-mega-shiny', maxAniso);
                 } else if (form.id === 'mew-shiny' && mat.map && /Material #62/i.test(mat.name || '')) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'mew-shiny', maxAniso);
                 } else if (form.id === 'lucario-shiny' && mat.map) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'lucario-shiny', maxAniso);
                 }
-                mat.envMapIntensity = isEye ? 1.05 : prof.envMul;
+                mat.envMapIntensity = isEye ? 1.05 : (form.id === 'rayquaza' ? 0.54 : prof.envMul);
                 if (mat.isMeshPhysicalMaterial) {
                   // Sleek glossy Nintendo Switch game sheen + crisp directional Fresnel Rim & specular glint!
-                  mat.clearcoat = isEye ? 0.85 : (form.id === 'rayquaza-mega-shiny' ? 0.58 : prof.clearcoat);
-                  mat.clearcoatRoughness = isEye ? 0.10 : (form.id === 'rayquaza-mega-shiny' ? 0.14 : 0.18);
+                  mat.clearcoat = isEye ? 0.85 : (form.id === 'rayquaza' ? 0.20 : (form.id === 'rayquaza-mega-shiny' ? 0.58 : prof.clearcoat));
+                  mat.clearcoatRoughness = isEye ? 0.10 : (form.id === 'rayquaza' ? 0.30 : (form.id === 'rayquaza-mega-shiny' ? 0.14 : 0.18));
                   mat.specularIntensity = isEye ? 1.0 : 0.86;
                   if (!isEye && prof.sheen > 0) {
                     mat.sheen = prof.sheen;
@@ -4411,8 +4438,27 @@
             }
 
             // Recompute skinned bounding boxes from the posed skeleton!
-            const computePosedBox = (target) => {
+            // For Mega Rayquaza, measure core dragon skeleton (Waist/Spine/Neck/Head/Tail) so long whiskers/ribbons NEVER shrink the dragon!
+            const computePosedBox = (target, coreBonesOnly = false) => {
               target.updateMatrixWorld(true);
+              if (coreBonesOnly) {
+                const bBox = new THREE.Box3();
+                const tmpV = new THREE.Vector3();
+                let count = 0;
+                target.traverse(o => {
+                  if (/^(Waist|Hips|Spine\d+|Neck\d+|Head|Jaw|Tail\d+|LArm|RArm)(?:_\d+)?$/i.test(o.name || '')) {
+                    o.getWorldPosition(tmpV);
+                    bBox.expandByPoint(tmpV);
+                    count++;
+                  }
+                });
+                if (count >= 6 && !bBox.isEmpty()) {
+                  // Pad slightly for dragon body thickness / head crest
+                  const pad = bBox.getSize(new THREE.Vector3()).length() * 0.11;
+                  bBox.expandByScalar(pad);
+                  return bBox;
+                }
+              }
               target.traverse(o => {
                 if (o.isSkinnedMesh && o.skeleton) {
                   o.skeleton.update();
@@ -4422,14 +4468,35 @@
               return new THREE.Box3().setFromObject(target);
             };
 
+            // Hero Evolution Scale Progression: Mega / Complete forms feel genuinely BIGGER & more majestic on the pedestal!
+            const FORM_FRAME_PROFILE = {
+              'rayquaza':             { targetDim: 2.08, camDistMul: 1.05, yLift: 0.14, fitWMul: 1.32 },
+              'rayquaza-mega':        { targetDim: 2.48, camDistMul: 0.98, yLift: 0.18, xShift: 0.18, fitWMul: 1.18, coreBonesOnly: true },
+              'rayquaza-mega-shiny':  { targetDim: 2.48, camDistMul: 0.98, yLift: 0.18, xShift: 0.18, fitWMul: 1.18, coreBonesOnly: true },
+              'zygarde-10':           { targetDim: 1.44, camDistMul: 1.18, fitWMul: 1.42 },
+              'zygarde-50':           { targetDim: 2.12, camDistMul: 1.00, fitWMul: 1.36 },
+              'zygarde-100':          { targetDim: 2.40, camDistMul: 0.94, fitWMul: 1.32 },
+              'zygarde-mega':         { targetDim: 2.62, camDistMul: 0.88, fitWMul: 1.24 },
+              'latias':               { targetDim: 1.88, camDistMul: 1.04, fitWMul: 1.36 },
+              'latias-mega':          { targetDim: 2.86, camDistMul: 0.86, fitWMul: 1.08 },
+              'lucario':              { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
+              'lucario-shiny':        { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
+              'lucario-mega':         { targetDim: 2.18, camDistMul: 0.96, fitWMul: 1.34 },
+              'lucario-za':           { targetDim: 2.26, camDistMul: 0.94, fitWMul: 1.34 },
+              'gardevoir':            { targetDim: 2.02, camDistMul: 1.02, fitWMul: 1.36 },
+              'gardevoir-mega':       { targetDim: 2.24, camDistMul: 0.96, fitWMul: 1.32 },
+              'gardevoir-mega-shiny': { targetDim: 2.24, camDistMul: 0.96, fitWMul: 1.32 }
+            };
+            const fProf = FORM_FRAME_PROFILE[form.id] || {};
+
             // Normalize scale & center cleanly on pedestal (y = 0)
-            const box = computePosedBox(model);
+            const box = computePosedBox(model, Boolean(fProf.coreBonesOnly));
             const size = box.getSize(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z, 0.001);
             const isLongSoarer = size.z > size.y * 2.4 && size.z > size.x * 1.4;
             const isCoiledRay = (form.id === 'rayquaza' || form.id === 'rayquaza-mega' || form.id === 'rayquaza-mega-shiny');
-            const isMegaRay = (form.id === 'rayquaza-mega' || form.id === 'rayquaza-mega-shiny');
-            const scale = (isLongSoarer ? 3.1 : (isMegaRay ? 2.75 : (isCoiledRay ? 2.55 : 2.15))) / maxDim;
+            const targetDim = isLongSoarer ? 3.1 : (fProf.targetDim || 2.15);
+            const scale = targetDim / maxDim;
             model.scale.setScalar(scale);
             if (isLongSoarer) {
               model.rotation.y = Math.PI * 0.28;
@@ -4439,13 +4506,14 @@
             }
             model.updateMatrixWorld(true);
 
-            const scaledBox = computePosedBox(model);
+            const scaledBox = computePosedBox(model, Boolean(fProf.coreBonesOnly));
             const center = scaledBox.getCenter(new THREE.Vector3());
             model.position.x -= center.x;
+            if (fProf.xShift) model.position.x += fProf.xShift;
             model.position.z -= center.z;
             model.position.y -= scaledBox.min.y;
             if (isLongSoarer) model.position.y += 0.26;
-            else if (isCoiledRay) model.position.y += 0.16;
+            else if (fProf.yLift) model.position.y += fProf.yLift;
             baseModelY = 0;
 
             scene.add(root);
@@ -4456,10 +4524,10 @@
             const finalW = Math.max(finalSize.x, finalSize.z, 0.6);
             const fovRad = THREE.MathUtils.degToRad(camera.fov);
             const aspect = Math.max(camera.aspect || 1.2, 0.75);
-            const fitH = (finalH * 1.48) / (2 * Math.tan(fovRad / 2));
-            const fitW = (finalW * (isLongSoarer ? 1.15 : 1.42)) / (2 * Math.tan(fovRad / 2) * aspect);
-            const dist = Math.max(fitH, fitW, isLongSoarer ? 3.1 : 3.6);
-            const targetY = finalH * 0.46 + (isLongSoarer ? 0.24 : (isCoiledRay ? 0.12 : 0));
+            const fitH = (finalH * 1.46) / (2 * Math.tan(fovRad / 2));
+            const fitW = (finalW * (isLongSoarer ? 1.15 : (fProf.fitWMul || 1.40))) / (2 * Math.tan(fovRad / 2) * aspect);
+            const dist = Math.max(fitH, fitW, isLongSoarer ? 3.1 : 3.45) * (fProf.camDistMul || 1.0);
+            const targetY = finalH * 0.46 + (isLongSoarer ? 0.24 : (fProf.yLift ? fProf.yLift * 0.75 : 0));
             defaultTarget = new THREE.Vector3(0, targetY, 0);
             defaultCamPos = new THREE.Vector3(dist * 0.14, targetY + dist * 0.16, dist);
             camera.position.copy(defaultCamPos);
