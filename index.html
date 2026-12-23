@@ -2635,6 +2635,7 @@
       let pedestalRing = null;
       let mixer = null;
       let activeAction = null;
+      let activeFinishHandler = null;
       let activeClips = [];
       let clock = null;
       let autoRotate = true;
@@ -2727,7 +2728,14 @@
       }
 
       function clearActiveModel() {
-        if (mixer) { mixer.stopAllAction(); mixer = null; }
+        if (mixer) {
+          if (activeFinishHandler) {
+            mixer.removeEventListener('finished', activeFinishHandler);
+            activeFinishHandler = null;
+          }
+          mixer.stopAllAction();
+          mixer = null;
+        }
         activeAction = null;
         activeClips = [];
         if (activeRoot && scene) {
@@ -3235,13 +3243,882 @@
         rafId = requestAnimationFrame(tick);
       }
 
+      function buildProceduralClips(THREE, formId, dexId, model, motionGroup, existingClips) {
+        // Native Z-A models already carry full 6-action game clips; preserve untouched
+        if (existingClips && existingClips.length >= 2) return existingClips;
+
+        // If model has 1 native clip (e.g. Miraidon), sample t=0 so extra skeletal clips start from live pose
+        if (existingClips && existingClips.length === 1) {
+          const tmpMixer = new THREE.AnimationMixer(motionGroup);
+          const act = tmpMixer.clipAction(existingClips[0]);
+          act.play();
+          tmpMixer.update(0.016);
+          tmpMixer.stopAllAction();
+        }
+        motionGroup.updateMatrixWorld(true);
+
+        const nodes = [];
+        const byLower = new Map();
+        model.traverse(obj => {
+          if (!obj.name) return;
+          const qW0 = obj.getWorldQuaternion(new THREE.Quaternion());
+          const pW0 = obj.getWorldPosition(new THREE.Vector3());
+          const info = {
+            obj,
+            name: obj.name,
+            q0: obj.quaternion.clone(),
+            p0: obj.position.clone(),
+            qW0,
+            qW0Inv: qW0.clone().invert(),
+            pW0
+          };
+          nodes.push(info);
+          const low = obj.name.toLowerCase();
+          if (!byLower.has(low)) byLower.set(low, info);
+        });
+
+        const find = (...patterns) => {
+          for (const pat of patterns) {
+            if (typeof pat === 'string') {
+              const hit = byLower.get(pat.toLowerCase());
+              if (hit) return hit;
+            } else {
+              const hit = nodes.find(n => pat.test(n.name));
+              if (hit) return hit;
+            }
+          }
+          return null;
+        };
+
+        const findChain = (regex) => {
+          const matched = [];
+          for (const n of nodes) {
+            const m = n.name.match(regex);
+            if (m) matched.push({ info: n, idx: parseInt(m[1], 10) || 0 });
+          }
+          matched.sort((a, b) => a.idx - b.idx);
+          return matched.map(x => x.info);
+        };
+
+        // Detect model facing yaw offset (Miraidon faces -X in world space; others face +Z)
+        let yawOffset = 0;
+        if (dexId === 'miraidon') {
+          const headN = find(/^head_/i, 'head');
+          const hipsN = find(/^hips_/i, 'hips');
+          if (headN && hipsN) {
+            yawOffset = Math.atan2(headN.pW0.x - hipsN.pW0.x, headN.pW0.z - hipsN.pW0.z);
+          } else {
+            yawOffset = -Math.PI / 2;
+          }
+        }
+        const qYawFwd = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yawOffset);
+        const qYawInv = qYawFwd.clone().invert();
+
+        const tmpEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+        const tmpQWorld = new THREE.Quaternion();
+        const tmpQLocal = new THREE.Quaternion();
+        const tmpQRes = new THREE.Quaternion();
+        const smoothBell = (u, a, b) => {
+          if (u <= a || u >= b) return 0;
+          return Math.sin(((u - a) / (b - a)) * Math.PI);
+        };
+        const smoothPulse = (u, a, b) => {
+          const s = smoothBell(u, a, b);
+          return s * s;
+        };
+
+        function buildClip(name, duration, samples, opts, poseFn) {
+          const times = [];
+          for (let i = 0; i <= samples; i++) times.push((i / samples) * duration);
+          const boneQuats = new Map();
+          const touchedBones = new Map();
+          const mPos = new Float32Array((samples + 1) * 3);
+          const mQuat = new Float32Array((samples + 1) * 4);
+          let hasMotion = false;
+          let prevMQ = null;
+
+          for (let i = 0; i <= samples; i++) {
+            const u = (!opts.isOneShot && i === samples) ? 0 : (i / samples);
+            const frameRots = new Map();
+            let mp = [0, 0, 0];
+            let mr = [0, 0, 0];
+
+            const api = {
+              rot(info, rx = 0, ry = 0, rz = 0) {
+                if (!info) return;
+                const prev = frameRots.get(info.obj.uuid);
+                if (prev) { prev[0] += rx; prev[1] += ry; prev[2] += rz; }
+                else { frameRots.set(info.obj.uuid, [rx, ry, rz]); touchedBones.set(info.obj.uuid, info); }
+              },
+              motion(px = 0, py = 0, pz = 0, rx = 0, ry = 0, rz = 0) {
+                hasMotion = true;
+                mp = [px, py, pz];
+                mr = [rx, ry, rz];
+              }
+            };
+
+            poseFn(u, api);
+
+            for (const [uuid, [rx, ry, rz]] of frameRots.entries()) {
+              const info = touchedBones.get(uuid);
+              tmpEuler.set(rx, ry, rz, 'YXZ');
+              tmpQWorld.setFromEuler(tmpEuler);
+              if (yawOffset !== 0) {
+                tmpQWorld.premultiply(qYawFwd).multiply(qYawInv);
+              }
+              tmpQLocal.copy(info.qW0Inv).multiply(tmpQWorld).multiply(info.qW0);
+              tmpQRes.copy(info.q0).multiply(tmpQLocal).normalize();
+
+              let arr = boneQuats.get(uuid);
+              if (!arr) {
+                arr = new Float32Array((samples + 1) * 4);
+                // Backfill earlier frames with bind pose q0 if bone appeared mid-clip
+                for (let k = 0; k < i; k++) {
+                  arr[k * 4] = info.q0.x; arr[k * 4 + 1] = info.q0.y;
+                  arr[k * 4 + 2] = info.q0.z; arr[k * 4 + 3] = info.q0.w;
+                }
+                boneQuats.set(uuid, arr);
+              }
+              if (i > 0) {
+                const px = arr[(i - 1) * 4], py = arr[(i - 1) * 4 + 1], pz = arr[(i - 1) * 4 + 2], pw = arr[(i - 1) * 4 + 3];
+                if (px * tmpQRes.x + py * tmpQRes.y + pz * tmpQRes.z + pw * tmpQRes.w < 0) {
+                  tmpQRes.set(-tmpQRes.x, -tmpQRes.y, -tmpQRes.z, -tmpQRes.w);
+                }
+              }
+              arr[i * 4] = tmpQRes.x;
+              arr[i * 4 + 1] = tmpQRes.y;
+              arr[i * 4 + 2] = tmpQRes.z;
+              arr[i * 4 + 3] = tmpQRes.w;
+            }
+            // For any touched bone not set on this frame, keep bind pose
+            for (const [uuid, arr] of boneQuats.entries()) {
+              if (!frameRots.has(uuid)) {
+                const info = touchedBones.get(uuid);
+                arr[i * 4] = info.q0.x; arr[i * 4 + 1] = info.q0.y;
+                arr[i * 4 + 2] = info.q0.z; arr[i * 4 + 3] = info.q0.w;
+              }
+            }
+
+            mPos[i * 3] = mp[0]; mPos[i * 3 + 1] = mp[1]; mPos[i * 3 + 2] = mp[2];
+            tmpEuler.set(mr[0], mr[1], mr[2], 'YXZ');
+            tmpQWorld.setFromEuler(tmpEuler);
+            if (prevMQ && prevMQ.dot(tmpQWorld) < 0) tmpQWorld.set(-tmpQWorld.x, -tmpQWorld.y, -tmpQWorld.z, -tmpQWorld.w);
+            prevMQ = tmpQWorld.clone();
+            mQuat[i * 4] = tmpQWorld.x; mQuat[i * 4 + 1] = tmpQWorld.y;
+            mQuat[i * 4 + 2] = tmpQWorld.z; mQuat[i * 4 + 3] = tmpQWorld.w;
+          }
+
+          const tracks = [];
+          for (const [uuid, arr] of boneQuats.entries()) {
+            tracks.push(new THREE.QuaternionKeyframeTrack(`${uuid}.quaternion`, times, arr));
+          }
+          if (hasMotion) {
+            tracks.push(new THREE.VectorKeyframeTrack(`${motionGroup.uuid}.position`, times, mPos));
+            tracks.push(new THREE.QuaternionKeyframeTrack(`${motionGroup.uuid}.quaternion`, times, mQuat));
+          }
+          const clip = new THREE.AnimationClip(name, duration, tracks);
+          clip.userData = Object.assign({ isOneShot: false, isSpecial: false, flare: 0.9 }, opts || {});
+          return clip;
+        }
+
+        // ==================== 1. RAYQUAZA & MEGA RAYQUAZA (SKY DRAGON S-COIL!) ====================
+        if (formId === 'rayquaza' || formId === 'rayquaza-mega') {
+          const waist = find(/^Waist(_\d+)?$/i);
+          const hips = find(/^Hips(_\d+)?$/i);
+          const spine1 = find(/^Spine1(_\d+)?$/i);
+          const spine2 = find(/^Spine2(_\d+)?$/i);
+          const neck1 = find(/^Neck1(_\d+)?$/i);
+          const neck2 = find(/^Neck2(_\d+)?$/i);
+          const head = find(/^Head(_\d+)?$/i);
+          const jaw = find(/^Jaw(_\d+)?$/i);
+          const lArm = find(/^LArm(_\d+)?$/i);
+          const lFore = find(/^LForeArm(_\d+)?$/i);
+          const rArm = find(/^RArm(_\d+)?$/i);
+          const rFore = find(/^RForeArm(_\d+)?$/i);
+          const tail = findChain(/^Tail(\d+)(?:_\d+)?$/i);
+          const lFeelA = findChain(/^LFeelerA(\d+)(?:_\d+)?$/i);
+          const rFeelA = findChain(/^RFeelerA(\d+)(?:_\d+)?$/i);
+          const lFeelB = findChain(/^LFeelerB(\d+)(?:_\d+)?$/i);
+          const rFeelB = findChain(/^RFeelerB(\d+)(?:_\d+)?$/i);
+          const lFeelC = findChain(/^LFeelerC(\d+)(?:_\d+)?$/i);
+          const rFeelC = findChain(/^RFeelerC(\d+)(?:_\d+)?$/i);
+          const segScale = tail.length > 0 ? (13.5 / tail.length) : 1;
+
+          const poseDragon = (api, w, p) => {
+            const breathe = Math.sin(w);
+            const sway = Math.cos(w);
+            const roar = p.roar || 0;
+            const coilTight = p.coilTight || 1.0;
+            const surge = p.surge || 0;
+
+            // Majestic iconic anime/story Sky Dragon S-Coil:
+            // Tall proud neck & fierce head facing 3/4 forward, sinuous S-looping torso & coiled tail!
+            api.rot(waist, -0.78 - roar * 0.16 + breathe * 0.04, -0.34 + sway * 0.05, sway * 0.04);
+            api.rot(spine1, -0.36 - roar * 0.16 + breathe * 0.03, 0.22 + sway * 0.04, 0);
+            api.rot(spine2, -0.14 - roar * 0.14 + breathe * 0.02, 0.24, 0);
+            api.rot(neck1, 0.44 - roar * 0.24 - breathe * 0.04 + surge * 0.14, 0.06 + sway * 0.05, 0);
+            api.rot(neck2, 0.48 - roar * 0.18 - breathe * 0.03 + surge * 0.10, -0.06, 0);
+            api.rot(head, 0.34 - roar * 0.18 + surge * 0.08, -0.04 + Math.sin(w * 2) * 0.05, sway * 0.04);
+            api.rot(jaw, 0.08 + Math.max(0, breathe) * 0.06 + roar * 0.64 + surge * 0.44, 0, 0);
+
+            // Battle-ready tucked dragon claws (spread wide on Roar!)
+            const spread = roar * 0.55;
+            api.rot(lArm, 0.16 - spread * 0.28, -0.44 + spread * 0.58, -0.72 + spread * 0.52 + breathe * 0.06);
+            api.rot(lFore, -0.22, -0.74 + spread * 0.4, -0.14);
+            api.rot(rArm, 0.16 - spread * 0.28, 0.44 - spread * 0.58, 0.72 - spread * 0.52 - breathe * 0.06);
+            api.rot(rFore, -0.22, 0.74 - spread * 0.4, 0.14);
+
+            // Lower dragon body & tail: tight, tall 3D serpentine S-coil (classic coiled Sky Dragon!)
+            api.rot(hips, -0.16 * coilTight, -0.28 * coilTight, 0);
+            for (let k = 0; k < tail.length; k++) {
+              const tNorm = k / Math.max(tail.length - 1, 1);
+              const wave = Math.sin(w - k * 0.54) * (0.055 + tNorm * 0.055) * (1 + roar * 0.75 + surge * 1.1);
+              let pitch = 0, yaw = 0;
+              if (tNorm < 0.26) {
+                // First bend: dips down and coils sharply around to viewer's left/behind
+                pitch = (-0.06 + tNorm * 0.65) * segScale * coilTight;
+                yaw = -0.34 * segScale * coilTight;
+              } else if (tNorm < 0.58) {
+                // Mid coil: curves smoothly upward & sweeps behind the back in a regal dragon loop
+                const m = (tNorm - 0.26) / 0.32;
+                pitch = (0.28 - m * 0.14) * segScale * coilTight;
+                yaw = (-0.28 + m * 0.62) * segScale * coilTight;
+              } else if (tNorm < 0.82) {
+                // Upper S-reversal: arches gracefully across behind shoulder
+                const m = (tNorm - 0.58) / 0.24;
+                pitch = (-0.08 + m * 0.24) * segScale * coilTight;
+                yaw = (0.34 - m * 0.18) * segScale * coilTight;
+              } else {
+                // Tail fin: flicks proudly up & outward with lively sky-wind wave!
+                const m = (tNorm - 0.82) / 0.18;
+                pitch = (0.18 - m * 0.14) * segScale * coilTight;
+                yaw = (0.12 - m * 0.26) * segScale * coilTight;
+              }
+              api.rot(tail[k], pitch + wave * 0.6, yaw + wave, wave * 0.25);
+            }
+
+            // Mega Rayquaza's iconic flowing golden ribbons: graceful sinuous S-arcs draping alongside the coiled dragon!
+            const animRibbon = (chain, side, amp, style) => {
+              const n = chain.length;
+              if (!n) return;
+              const rScale = 14 / Math.max(n, 8);
+              for (let k = 0; k < n; k++) {
+                const u = k / Math.max(n - 1, 1);
+                const rWave = Math.sin(w * 2 - k * 0.44 + side * 0.7) * amp * (0.28 + u * 0.85) * (1 + roar * 1.1 + surge * 1.3);
+                let archPitch = 0, archYaw = 0;
+                if (style === 'jaw') {
+                  // Sweeps gracefully outward -> curls downward along the dragon's S-coil -> flicks up at the golden tips!
+                  if (u < 0.22) {
+                    archPitch = -0.09 * rScale;
+                    archYaw = side * 0.14 * rScale;
+                  } else if (u < 0.62) {
+                    archPitch = -0.14 * rScale;
+                    archYaw = -side * 0.12 * rScale;
+                  } else {
+                    archPitch = 0.16 * rScale;
+                    archYaw = side * 0.08 * rScale;
+                  }
+                } else {
+                  // Streamer B / C: soft billowing S-curve trailing the body
+                  archPitch = (u < 0.45 ? -0.06 : 0.09) * rScale;
+                  archYaw = side * (u < 0.5 ? 0.08 : -0.07) * rScale;
+                }
+                api.rot(chain[k], archPitch + rWave * 0.7, archYaw + rWave * 0.85, side * 0.03);
+              }
+            };
+            animRibbon(lFeelA, 1, 0.055, 'jaw');
+            animRibbon(rFeelA, -1, 0.055, 'jaw');
+            animRibbon(lFeelB, 1, 0.055, 'stream');
+            animRibbon(rFeelB, -1, 0.055, 'stream');
+            animRibbon(lFeelC, 1, 0.065, 'stream');
+            animRibbon(rFeelC, -1, 0.065, 'stream');
+          };
+
+          return [
+            buildClip('雲端盤旋', 3.4, 34, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseDragon(api, w, { coilTight: 1.0 });
+              api.motion(Math.sin(w) * 0.06, Math.sin(w * 2) * 0.07, 0, Math.sin(w) * 0.04, Math.cos(w) * 0.08, Math.sin(w) * 0.04);
+            }),
+            buildClip('天空咆哮', 2.0, 28, { isOneShot: true, isSpecial: true, flare: 1.25 }, (u, api) => {
+              const roar = smoothBell(u, 0.12, 0.88);
+              const w = u * Math.PI * 4;
+              poseDragon(api, w, { roar, coilTight: 1.08 });
+              api.motion(0, roar * 0.18, -roar * 0.08, -roar * 0.14, Math.sin(u * Math.PI * 6) * roar * 0.06, 0);
+            }),
+            buildClip('畫龍點睛', 2.2, 32, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.36);
+              const strike = smoothBell(u, 0.32, 0.88);
+              const w = u * Math.PI * 6;
+              poseDragon(api, w, { roar: charge * 0.55 + strike * 0.75, surge: strike, coilTight: 1.0 + charge * 0.18 - strike * 0.16 });
+              const spiralSpin = strike > 0 ? Math.sin(((u - 0.32) / 0.56) * Math.PI) * 0.42 : 0;
+              api.motion(
+                Math.sin(u * Math.PI * 4) * strike * 0.16,
+                -charge * 0.14 + strike * 0.48,
+                -charge * 0.18 + strike * 0.32,
+                charge * 0.16 - strike * 0.28,
+                spiralSpin,
+                Math.sin(u * Math.PI * 2) * strike * 0.22
+              );
+            }),
+            buildClip('盤繞蓄力', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseDragon(api, w, { coilTight: 1.16, roar: 0.18 + Math.sin(w) * 0.08 });
+              api.motion(0, 0.14 + Math.sin(w) * 0.08, 0, -0.06 + Math.sin(w) * 0.04, Math.sin(w) * 0.12, 0);
+            })
+          ];
+        }
+
+        // ==================== 2. ARCEUS (CREATOR POKÉMON) ====================
+        if (dexId === 'arceus') {
+          const hips = find('Hips');
+          const spine1 = find('Spine1');
+          const spine2 = find('Spine2');
+          const necks = findChain(/^Neck(\d+)$/i);
+          const head = find('Head');
+          const plume = findChain(/^Feeler(\d+)$/i);
+          const tail = findChain(/^Tail(\d+)$/i);
+          const lArm = find('LArm'), lFore = find('LForeArm'), lHand = find('LHand');
+          const rArm = find('RArm'), rFore = find('RForeArm'), rHand = find('RHand');
+          const lThigh = find('LThigh'), lLeg = find('LLeg'), lFoot = find('LFoot');
+          const rThigh = find('RThigh'), rLeg = find('RLeg'), rFoot = find('RFoot');
+
+          const swayFlow = (api, w, amp = 1) => {
+            plume.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.6) * 0.08 * amp, Math.cos(w - k * 0.5) * 0.09 * amp, 0));
+            tail.forEach((b, k) => api.rot(b, 0.06 + Math.sin(w - k * 0.6) * 0.09 * amp, Math.cos(w - k * 0.5) * 0.10 * amp, 0));
+          };
+
+          return [
+            buildClip('神殿佇立', 3.2, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const b = Math.sin(w);
+              api.rot(spine2, b * 0.03, 0, 0);
+              necks.forEach((n, k) => api.rot(n, -0.03 + b * 0.025, Math.sin(w * 0.5) * 0.03, 0));
+              api.rot(head, 0.05 - b * 0.04, Math.sin(w) * 0.08, 0);
+              swayFlow(api, w, 1.0);
+              api.motion(0, b * 0.025, 0, 0, 0, 0);
+            }),
+            buildClip('神聖降臨', 3.0, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const b = Math.sin(w);
+              api.rot(spine1, -0.10 + b * 0.04, 0, 0);
+              necks.forEach(n => api.rot(n, -0.05, 0, 0));
+              api.rot(head, 0.16, Math.sin(w) * 0.07, 0);
+              // Royal celestial hover: tuck front hooves gracefully, extend hind legs
+              api.rot(lArm, -0.35 + b * 0.08, 0, 0);
+              api.rot(lFore, 0.72, 0, 0);
+              api.rot(lHand, 0.35, 0, 0);
+              api.rot(rArm, -0.22 - b * 0.08, 0, 0);
+              api.rot(rFore, 0.58, 0, 0);
+              api.rot(rHand, 0.30, 0, 0);
+              api.rot(lThigh, 0.24 + b * 0.05, 0, 0);
+              api.rot(rThigh, 0.24 - b * 0.05, 0, 0);
+              swayFlow(api, w, 1.5);
+              api.motion(0, 0.30 + b * 0.10, 0, -0.08 + b * 0.03, 0, 0);
+            }),
+            buildClip('制裁光礫', 2.2, 30, { isOneShot: true, isSpecial: true, flare: 1.5 }, (u, api) => {
+              const rear = smoothBell(u, 0.10, 0.88);
+              const apex = smoothPulse(u, 0.28, 0.74);
+              const w = u * Math.PI * 4;
+              // Majestic rearing Judgment pose!
+              api.rot(spine1, -rear * 0.24, 0, 0);
+              api.rot(spine2, -rear * 0.18, 0, 0);
+              necks.forEach(n => api.rot(n, -rear * 0.12 - apex * 0.06, 0, 0));
+              api.rot(head, -apex * 0.24, 0, 0);
+              api.rot(lArm, -rear * 0.88, 0, -rear * 0.12);
+              api.rot(lFore, rear * 0.95, 0, 0);
+              api.rot(rArm, -rear * 0.76, 0, rear * 0.12);
+              api.rot(rFore, rear * 0.85, 0, 0);
+              api.rot(lThigh, rear * 0.32, 0, 0);
+              api.rot(rThigh, rear * 0.32, 0, 0);
+              swayFlow(api, w, 2.0);
+              api.motion(0, rear * 0.26 + apex * 0.14, -rear * 0.08, -rear * 0.36, 0, 0);
+            }),
+            buildClip('神殿漫步', 1.6, 24, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const sA = Math.sin(w), sB = Math.sin(w + Math.PI);
+              api.rot(lArm, sA * 0.34, 0, 0);
+              api.rot(lFore, Math.max(0, -sA) * 0.45, 0, 0);
+              api.rot(rArm, sB * 0.34, 0, 0);
+              api.rot(rFore, Math.max(0, -sB) * 0.45, 0, 0);
+              api.rot(lThigh, sB * 0.32, 0, 0);
+              api.rot(lLeg, Math.max(0, sB) * 0.36, 0, 0);
+              api.rot(rThigh, sA * 0.32, 0, 0);
+              api.rot(rLeg, Math.max(0, sA) * 0.36, 0, 0);
+              necks.forEach(n => api.rot(n, Math.sin(w * 2) * 0.04, 0, 0));
+              api.rot(head, -Math.sin(w * 2) * 0.08, Math.sin(w) * 0.05, 0);
+              swayFlow(api, w, 1.3);
+              api.motion(0, Math.abs(Math.sin(w)) * 0.06, 0, 0, 0, Math.sin(w) * 0.03);
+            })
+          ];
+        }
+
+        // ==================== 3. MEW (PLAYFUL FLOATING CURL + ICONIC TAIL!) ====================
+        if (formId === 'mew') {
+          const hips = find('Hips');
+          const spine1 = find('Spine1'), spine2 = find('Spine2');
+          const neck = find('Neck'), head = find('Head');
+          const lEar = find('LEar'), rEar = find('REar');
+          const lArm = find('LArm'), lFore = find('LForeArm');
+          const rArm = find('RArm'), rFore = find('RForeArm');
+          const lThigh = find('LThigh'), lLeg = find('LLeg'), lFoot = find('LFoot');
+          const rThigh = find('RThigh'), rLeg = find('RLeg'), rFoot = find('RFoot');
+          const tail = findChain(/^Tail(\d+)$/i);
+
+          const poseMewBase = (api, w, opts = {}) => {
+            const b = Math.sin(w);
+            const open = opts.open || 0;
+            const curious = opts.curious || 0;
+            // Cute floating curl pose!
+            api.rot(hips, 0.14 + b * 0.06, 0, 0);
+            api.rot(spine1, 0.10 - open * 0.22, 0, curious * Math.sin(w) * 0.12);
+            api.rot(spine2, 0.08 - open * 0.16, 0, 0);
+            api.rot(neck, -0.06 - open * 0.14, 0, 0);
+            api.rot(head, -0.08 - open * 0.22, Math.sin(w) * (0.14 + curious * 0.22), 0.12 + curious * Math.sin(w) * 0.28);
+            api.rot(lEar, Math.sin(w * 2) * 0.12, 0, Math.sin(w * 2) * 0.14);
+            api.rot(rEar, Math.cos(w * 2) * 0.12, 0, -Math.cos(w * 2) * 0.14);
+
+            // Cute tucked paws (spread wide during Psychic!)
+            api.rot(lArm, 0.18 - open * 0.2, -0.58 + open * 0.85, -0.58 + open * 0.95 + b * 0.12);
+            api.rot(lFore, -0.15, -0.52 + open * 0.4, 0);
+            api.rot(rArm, 0.18 - open * 0.2, 0.58 - open * 0.85, 0.58 - open * 0.95 - b * 0.12 + curious * Math.sin(w * 2) * 0.35);
+            api.rot(rFore, -0.15, 0.52 - open * 0.4, 0);
+
+            // Cute tucked floating legs & paws
+            api.rot(lThigh, -0.46 + b * 0.10, 0.10, -0.10);
+            api.rot(lLeg, 0.64 + b * 0.08, 0, 0);
+            api.rot(lFoot, 0.35, 0, 0);
+            api.rot(rThigh, -0.34 - b * 0.10, -0.10, 0.10);
+            api.rot(rLeg, 0.52 - b * 0.08, 0, 0);
+            api.rot(rFoot, 0.35, 0, 0);
+
+            // Iconic long pink tail curled UP & softly hooked at the fluffy tip!
+            tail.forEach((tb, k) => {
+              const tNorm = k / Math.max(tail.length - 1, 1);
+              const swish = Math.sin(w - k * 0.65) * (0.11 + open * 0.12);
+              const pitchUp = (tNorm < 0.55 ? 0.38 : -0.14) + swish * 0.55;
+              const curlSide = (tNorm < 0.5 ? -0.28 : 0.22) + Math.cos(w - k * 0.55) * 0.13;
+              api.rot(tb, pitchUp, curlSide, swish * 0.25);
+            });
+          };
+
+          return [
+            buildClip('漂浮玩耍', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseMewBase(api, w);
+              api.motion(Math.sin(w) * 0.09, 0.22 + Math.sin(w * 2) * 0.08, 0, 0.06 + Math.sin(w) * 0.06, Math.sin(w) * 0.14, Math.cos(w) * 0.08);
+            }),
+            buildClip('開心翻滾', 1.6, 28, { isOneShot: true, isSpecial: true, flare: 1.15 }, (u, api) => {
+              const w = u * Math.PI * 4;
+              const flip = smoothBell(u, 0.08, 0.92);
+              poseMewBase(api, w, { open: -0.25 * flip });
+              const rotX = u >= 0.10 && u <= 0.88 ? ((u - 0.10) / 0.78) * Math.PI * 2 : 0;
+              api.motion(0, 0.22 + flip * 0.45, Math.sin(u * Math.PI) * 0.12, rotX, Math.sin(u * Math.PI) * 0.22, 0);
+            }),
+            buildClip('精神強念', 2.0, 28, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const p = smoothBell(u, 0.10, 0.90);
+              const w = u * Math.PI * 4;
+              poseMewBase(api, w, { open: p });
+              api.motion(0, 0.22 + p * 0.34, 0, -p * 0.18, Math.sin(u * Math.PI * 2) * p * 0.25, 0);
+            }),
+            buildClip('好奇歪頭', 2.6, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseMewBase(api, w, { curious: 1.0 });
+              api.motion(Math.sin(w) * 0.06, 0.24 + Math.sin(w * 2) * 0.06, 0.06, 0, Math.sin(w) * 0.18, Math.sin(w) * 0.10);
+            })
+          ];
+        }
+
+        // ==================== 4. LUCARIO & MEGA LUCARIO (SOLVES T-POSE + AURA SPHERE!) ====================
+        if (formId === 'lucario' || formId === 'lucario-mega') {
+          const spine1 = find('Spine1', 'Spine');
+          const spine2 = find('Spine2');
+          const neck = find('Neck', 'PG_Neck');
+          const head = find('Head');
+          const jaw = find('Jaw');
+          const lArm = find('LArm', 'L_UpperArm');
+          const lFore = find('LForeArm', 'L_Forearm');
+          const rArm = find('RArm', 'R_UpperArm');
+          const rFore = find('RForeArm', 'R_Forearm');
+          const tail = findChain(/^Tail(\d*)$/i);
+          const lTassel = [...findChain(/^LFeelerA(\d+)$/i), ...findChain(/^L_Tail(\d*)$/i)];
+          const rTassel = [...findChain(/^RFeelerA(\d+)$/i), ...findChain(/^R_Tail(\d*)$/i)];
+          const lTasselB = findChain(/^LFeelerB(\d+)$/i);
+          const rTasselB = findChain(/^RFeelerB(\d+)$/i);
+
+          const swayAura = (api, w, boost = 1) => {
+            lTassel.forEach((b, k) => api.rot(b, 0.12 + Math.sin(w - k * 0.5) * 0.10 * boost, Math.cos(w - k * 0.4) * 0.08 * boost, 0));
+            rTassel.forEach((b, k) => api.rot(b, 0.12 + Math.cos(w - k * 0.5) * 0.10 * boost, -Math.sin(w - k * 0.4) * 0.08 * boost, 0));
+            lTasselB.forEach((b, k) => api.rot(b, 0.10 + Math.sin(w - k * 0.5) * 0.09 * boost, 0, 0));
+            rTasselB.forEach((b, k) => api.rot(b, 0.10 + Math.cos(w - k * 0.5) * 0.09 * boost, 0, 0));
+            tail.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.5) * 0.07 * boost, Math.cos(w - k * 0.5) * 0.12 * boost, 0));
+          };
+
+          return [
+            buildClip('波導待機', 2.6, 26, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const b = Math.sin(w);
+              api.rot(spine1, 0.05 + b * 0.03, -0.14, 0);
+              api.rot(spine2, 0.04 + b * 0.03, 0, 0);
+              api.rot(head, -0.04, 0.16 + Math.sin(w) * 0.05, 0);
+              // Martial-arts ready guard (arms lowered naturally, fists raised forward in front of chest!)
+              api.rot(lArm, 0.14, -0.36, -0.78 + b * 0.05);
+              api.rot(lFore, -0.18, -0.88, 0.56);
+              api.rot(rArm, 0.12, 0.24, 0.86 - b * 0.05);
+              api.rot(rFore, -0.14, 0.78, -0.46);
+              swayAura(api, w, 1.0);
+              api.motion(0, Math.abs(b) * 0.025, 0, 0, 0, 0);
+            }),
+            buildClip('波導彈', 2.0, 30, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.48);
+              const blast = smoothBell(u, 0.44, 0.92);
+              const w = u * Math.PI * 4;
+              // Pull back to charge Aura Sphere at side -> thrust BOTH palms forward!
+              api.rot(spine1, 0.12 * charge + 0.18 * blast, -0.58 * charge + 0.24 * blast, 0);
+              api.rot(spine2, 0.08 * blast, -0.26 * charge + 0.18 * blast, 0);
+              api.rot(head, -0.06 * blast, 0.50 * charge - 0.12 * blast, 0);
+              api.rot(jaw, blast * 0.32, 0, 0);
+              api.rot(lArm, 0.14, -0.36 - charge * 0.45 - blast * 0.92, -0.78 + charge * 0.16 + blast * 0.68);
+              api.rot(lFore, -0.12, -0.88 - charge * 0.25 + blast * 0.72, 0.56 - blast * 0.45);
+              api.rot(rArm, 0.12, 0.24 + charge * 0.62 + blast * 1.04, 0.86 - charge * 0.20 - blast * 0.74);
+              api.rot(rFore, -0.12, 0.78 + charge * 0.25 - blast * 0.64, -0.46 + blast * 0.38);
+              swayAura(api, w, 1.8);
+              api.motion(0, blast * 0.06, -charge * 0.10 + blast * 0.18, 0, -charge * 0.18 + blast * 0.10, 0);
+            }),
+            buildClip('神速出拳', 1.7, 28, { isOneShot: true, isSpecial: true, flare: 1.2 }, (u, api) => {
+              const p1 = smoothBell(u, 0.06, 0.48);
+              const p2 = smoothBell(u, 0.44, 0.90);
+              const w = u * Math.PI * 4;
+              api.rot(spine1, 0.12 * (p1 + p2), -0.42 * p1 + 0.48 * p2, 0);
+              api.rot(head, -0.04, 0.32 * p1 - 0.34 * p2, 0);
+              api.rot(lArm, 0.10, -0.36 - p1 * 1.02 + p2 * 0.25, -0.78 + p1 * 0.72);
+              api.rot(lFore, -0.12, -0.88 + p1 * 0.80, 0.56 - p1 * 0.48);
+              api.rot(rArm, 0.10, 0.24 - p1 * 0.22 + p2 * 1.08, 0.86 - p2 * 0.78);
+              api.rot(rFore, -0.12, 0.78 - p2 * 0.72, -0.46 + p2 * 0.40);
+              swayAura(api, w, 1.9);
+              api.motion(0, (p1 + p2) * 0.09, (p1 + p2) * 0.14, 0, 0, 0);
+            }),
+            buildClip('威風登場', 2.8, 26, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const b = Math.sin(w);
+              api.rot(spine1, -0.05 + b * 0.03, -0.26, 0);
+              api.rot(head, -0.06, 0.28 + Math.sin(w) * 0.06, 0);
+              api.rot(lArm, 0.06, -0.88, -0.58 + b * 0.06);
+              api.rot(lFore, -0.15, -0.45, 0.32);
+              api.rot(rArm, 0.14, -0.12, 0.92 - b * 0.05);
+              api.rot(rFore, -0.18, 0.88, -0.50);
+              swayAura(api, w, 1.3);
+              api.motion(0, b * 0.025, 0, 0, 0, 0);
+            })
+          ];
+        }
+
+        // ==================== 5. GARDEVOIR & MEGA GARDEVOIR (SOLVES T-POSE + MOONBLAST!) ====================
+        if (formId === 'gardevoir' || formId === 'gardevoir-mega') {
+          const spine1 = find('Spine1', 'Spine');
+          const spine2 = find('Spine2');
+          const neck = find('Neck', 'PG_Neck');
+          const head = find('Head');
+          const lArm = find('LArm', 'L_UpperArm');
+          const lFore = find('LForeArm', 'L_Forearm');
+          const rArm = find('RArm', 'R_UpperArm');
+          const rFore = find('RForeArm', 'R_Forearm');
+          const lHair = findChain(/^LHair(\d+)$/i);
+          const rHair = findChain(/^RHair(\d+)$/i);
+          const gown = nodes.filter(n => /^(L|R)Feeler[ABC]\d+$/i.test(n.name) || /^Pelvis_ex\d+$/i.test(n.name));
+
+          const swayElegance = (api, w, amp = 1) => {
+            lHair.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.5) * 0.06 * amp, 0, Math.cos(w) * 0.05 * amp));
+            rHair.forEach((b, k) => api.rot(b, Math.cos(w - k * 0.5) * 0.06 * amp, 0, -Math.sin(w) * 0.05 * amp));
+            gown.forEach((b, idx) => {
+              const phase = w - (idx % 6) * 0.55;
+              api.rot(b, Math.sin(phase) * 0.065 * amp, 0, Math.cos(phase) * 0.055 * amp);
+            });
+          };
+
+          const isMegaGard = (formId === 'gardevoir-mega');
+          const armDrop = isMegaGard ? 0.56 : 1.14;
+          const foreDrop = isMegaGard ? -0.22 : 0.22;
+
+          return [
+            buildClip('優雅浮空', 3.4, 30, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const b = Math.sin(w);
+              api.rot(spine1, -0.02 + b * 0.03, Math.sin(w) * 0.06, 0);
+              api.rot(head, 0.04, Math.sin(w) * 0.08, Math.cos(w) * 0.05);
+              // Graceful relaxed fairy arms (Mega keeps arms elegantly poised above puffy ballgown!)
+              api.rot(lArm, 0.06, -0.22, -armDrop + b * 0.07);
+              api.rot(lFore, -0.08, -0.28, foreDrop);
+              api.rot(rArm, 0.06, 0.22, armDrop - b * 0.07);
+              api.rot(rFore, -0.08, 0.28, -foreDrop);
+              swayElegance(api, w, 1.0);
+              api.motion(0, 0.08 + b * 0.06, 0, 0, 0, Math.sin(w) * 0.02);
+            }),
+            buildClip('月亮之力', 2.2, 30, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const p = smoothBell(u, 0.08, 0.90);
+              const w = u * Math.PI * 4;
+              api.rot(spine1, -p * 0.14, 0, 0);
+              api.rot(head, -p * 0.22, 0, 0);
+              // Raises both arms gracefully skyward to summon Moonblast!
+              api.rot(lArm, -p * 0.18, -0.22 - p * 0.25, -armDrop + p * (armDrop + 0.78));
+              api.rot(lFore, -0.08, -0.28 - p * 0.35, foreDrop + p * 0.25);
+              api.rot(rArm, -p * 0.18, 0.22 + p * 0.25, armDrop - p * (armDrop + 0.78));
+              api.rot(rFore, -0.08, 0.28 + p * 0.35, -foreDrop - p * 0.25);
+              swayElegance(api, w, 1.8);
+              api.motion(0, 0.08 + p * 0.30, 0, -p * 0.06, Math.sin(u * Math.PI) * 0.18, 0);
+            }),
+            buildClip('優雅行禮', 2.0, 28, { isOneShot: true, isSpecial: false, flare: 0.7 }, (u, api) => {
+              const bow = smoothBell(u, 0.12, 0.88);
+              const w = u * Math.PI * 2;
+              api.rot(spine1, bow * 0.30, 0, 0);
+              api.rot(spine2, bow * 0.14, 0, 0);
+              api.rot(head, bow * 0.22, 0, bow * 0.08);
+              api.rot(lArm, 0.08, -0.22 - bow * 0.55, -armDrop + bow * 0.28);
+              api.rot(lFore, -0.10, -0.28 - bow * 0.55, foreDrop);
+              api.rot(rArm, 0.06, 0.22 - bow * 0.18, armDrop - bow * 0.24);
+              api.rot(rFore, -0.06, 0.28, -foreDrop);
+              swayElegance(api, w, 1.2);
+              api.motion(0, 0.06 - bow * 0.04, 0, 0, 0, 0);
+            }),
+            buildClip('星光圓舞', 3.0, 32, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              api.rot(spine1, -0.05, 0, 0.06);
+              api.rot(head, -0.04, 0, -0.06);
+              api.rot(lArm, 0.05, -0.30, -0.36 + Math.sin(w) * 0.14);
+              api.rot(lFore, -0.08, -0.45, 0.22);
+              api.rot(rArm, 0.05, 0.30, 0.52 - Math.sin(w) * 0.14);
+              api.rot(rFore, -0.08, 0.48, -0.20);
+              swayElegance(api, w * 2, 1.6);
+              api.motion(0, 0.14 + Math.sin(w * 2) * 0.07, 0, 0, w, 0.04);
+            })
+          ];
+        }
+
+        // ==================== 6. SHINY MEGA GARDEVOIR (DRESS FRILLS + GRACEFUL MOTION) ====================
+        if (formId === 'gardevoir-mega-shiny') {
+          const frills = nodes.filter(n => /^Dress Frills /i.test(n.name) && !/_end_/i.test(n.name));
+          const swayFrills = (api, w, amp = 1) => {
+            frills.forEach((b, idx) => {
+              if (idx % 2 !== 0) return; // animate every 2nd frill segment for crisp 60fps & silky flow
+              const ph = w - (idx % 7) * 0.5;
+              api.rot(b, Math.sin(ph) * 0.06 * amp, 0, Math.cos(ph) * 0.05 * amp);
+            });
+          };
+          return [
+            buildClip('優雅浮空', 3.2, 26, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              swayFrills(api, w, 1.0);
+              api.motion(0, 0.06 + Math.sin(w) * 0.06, 0, Math.sin(w) * 0.02, Math.sin(w) * 0.08, Math.cos(w) * 0.025);
+            }),
+            buildClip('月亮之力', 2.0, 26, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const p = smoothBell(u, 0.08, 0.90);
+              swayFrills(api, u * Math.PI * 4, 2.0);
+              api.motion(0, 0.06 + p * 0.34, 0, -p * 0.10, Math.sin(u * Math.PI) * 0.25, 0);
+            }),
+            buildClip('星光圓舞', 3.0, 30, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              swayFrills(api, w * 2, 1.6);
+              api.motion(0, 0.12 + Math.sin(w * 2) * 0.06, 0, 0.03, w, 0.04);
+            })
+          ];
+        }
+
+        // ==================== 7. LATIAS & MEGA LATIAS (JET FLIGHT + MIST BALL!) ====================
+        if (formId === 'latias' || formId === 'latias-mega') {
+          const spine = find('Spine');
+          const necks = [find('Neck1', 'PG_Neck'), find('Neck2'), find('Neck3')].filter(Boolean);
+          const head = find('Head');
+          const lWing = find('L_Wing', 'LFeeler1');
+          const rWing = find('R_Wing', 'RFeeler1');
+          const lArm = find('LArm', 'L_UpperArm');
+          const rArm = find('RArm', 'R_UpperArm');
+          const tail = find('Tail');
+
+          const poseLatias = (api, w, p = {}) => {
+            const b = Math.sin(w);
+            const lift = p.lift || 0;
+            const sweep = p.sweep || 0;
+            api.rot(spine, -0.08 - lift * 0.12 + b * 0.04, 0, 0);
+            necks.forEach((n, k) => api.rot(n, (-0.10 - lift * 0.10) / Math.max(necks.length, 1), Math.sin(w) * 0.04, 0));
+            api.rot(head, 0.12 - lift * 0.12, Math.sin(w) * 0.10, Math.cos(w) * 0.08);
+            // Gentle wing & fin flex
+            api.rot(lWing, 0, sweep * 0.25, b * 0.12 - sweep * 0.16);
+            api.rot(rWing, 0, -sweep * 0.25, -b * 0.12 + sweep * 0.16);
+            api.rot(lArm, 0.10, sweep * 0.26, -0.06 + b * 0.10);
+            api.rot(rArm, 0.10, -sweep * 0.26, 0.06 - b * 0.10);
+            api.rot(tail, Math.sin(w) * 0.12, Math.cos(w) * 0.10, 0);
+          };
+
+          return [
+            buildClip('晴空滑翔', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseLatias(api, w);
+              api.motion(Math.sin(w) * 0.12, 0.18 + Math.sin(w * 2) * 0.07, 0, Math.sin(w * 2) * 0.05, Math.sin(w) * 0.10, -Math.cos(w) * 0.14);
+            }),
+            buildClip('薄霧球', 2.0, 28, { isOneShot: true, isSpecial: true, flare: 1.4 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.45);
+              const fire = smoothBell(u, 0.42, 0.92);
+              const w = u * Math.PI * 4;
+              poseLatias(api, w, { lift: charge * 0.8 + fire * 0.3, sweep: fire * 0.6 });
+              api.motion(0, 0.18 + charge * 0.16 + fire * 0.08, -charge * 0.18 + fire * 0.26, -charge * 0.24 + fire * 0.10, 0, 0);
+            }),
+            buildClip('超音速俯衝', 1.8, 30, { isOneShot: true, isSpecial: true, flare: 1.3 }, (u, api) => {
+              const p = smoothBell(u, 0.05, 0.95);
+              poseLatias(api, u * Math.PI * 4, { sweep: p * 1.1 });
+              const roll = u >= 0.12 && u <= 0.88 ? ((u - 0.12) / 0.76) * Math.PI * 2 : 0;
+              api.motion(Math.sin(u * Math.PI * 2) * 0.18, 0.18 + p * 0.24, p * 0.24, -p * 0.16, 0, roll);
+            }),
+            buildClip('開心轉圈', 2.8, 30, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseLatias(api, w * 2, { lift: 0.25 });
+              api.motion(Math.sin(w) * 0.18, 0.20 + Math.sin(w * 2) * 0.08, Math.cos(w) * 0.08, Math.sin(w) * 0.08, w, -0.22);
+            })
+          ];
+        }
+
+        // ==================== 8. MIRAIDON (KEEP NATIVE CRUISE + ADD 3 EXTRA ACTIONS!) ====================
+        if (dexId === 'miraidon') {
+          const waist = find(/^waist_/i);
+          const spines = findChain(/^spine_0?(\d+)_/i);
+          const necks = findChain(/^neck_0?(\d+)_/i);
+          const head = find(/^head_/i);
+          const jaw = find(/^jaw_/i);
+          const tail = findChain(/^tail_b_0?(\d+)_/i);
+          const lAnt = findChain(/^left_feeler_b_0?(\d+)_\d+$/i);
+          const rAnt = findChain(/^right_feeler_b_0?(\d+)_\d+$/i);
+
+          const extra = [
+            buildClip('強子引擎', 2.0, 28, { isOneShot: true, isSpecial: true, flare: 1.5 }, (u, api) => {
+              const roar = smoothBell(u, 0.10, 0.88);
+              const w = u * Math.PI * 4;
+              api.rot(waist, -roar * 0.12, 0, 0);
+              spines.forEach(s => api.rot(s, -roar * 0.08, 0, 0));
+              necks.forEach(n => api.rot(n, -roar * 0.16, 0, 0));
+              api.rot(head, -roar * 0.18, Math.sin(w) * roar * 0.06, 0);
+              api.rot(jaw, roar * 0.56, 0, 0);
+              lAnt.forEach((b, k) => api.rot(b, -roar * 0.08, roar * 0.10, Math.sin(w - k * 0.5) * 0.08));
+              rAnt.forEach((b, k) => api.rot(b, -roar * 0.08, -roar * 0.10, -Math.sin(w - k * 0.5) * 0.08));
+              tail.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.5) * 0.10, Math.cos(w - k * 0.5) * 0.10, 0));
+              api.motion(0, roar * 0.18, 0, 0, 0, 0);
+            }),
+            buildClip('閃電猛衝', 1.8, 28, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.35);
+              const dash = smoothBell(u, 0.32, 0.90);
+              const w = u * Math.PI * 6;
+              api.rot(waist, charge * 0.10 - dash * 0.14, 0, 0);
+              necks.forEach(n => api.rot(n, charge * 0.12 - dash * 0.08, 0, 0));
+              api.rot(jaw, dash * 0.32, 0, 0);
+              tail.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.5) * 0.12 * dash, 0, 0));
+              // Dash forward along Miraidon's facing direction (-X)!
+              const fwd = -charge * 0.14 + dash * 0.30;
+              api.motion(Math.sin(yawOffset) * fwd, dash * 0.22 - charge * 0.05, Math.cos(yawOffset) * fwd, 0, Math.sin(u * Math.PI * 4) * dash * 0.14, -dash * 0.10);
+            }),
+            buildClip('漂浮轉向', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              const bank = Math.sin(w);
+              necks.forEach(n => api.rot(n, 0, bank * 0.10, 0));
+              api.rot(head, Math.sin(w * 2) * 0.05, bank * 0.18, bank * 0.08);
+              tail.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.4) * 0.06, -bank * 0.09, 0));
+              lAnt.forEach((b, k) => api.rot(b, Math.sin(w - k * 0.4) * 0.06, 0, 0));
+              rAnt.forEach((b, k) => api.rot(b, Math.cos(w - k * 0.4) * 0.06, 0, 0));
+              api.motion(0, 0.14 + Math.sin(w * 2) * 0.06, bank * 0.14, bank * 0.14, bank * 0.12, 0);
+            })
+          ];
+          return [...(existingClips || []), ...extra];
+        }
+
+        // ==================== 9. RIGID SCULPTED FORMS (TOGEKISS / SHINY FORMS) ====================
+        if (dexId === 'togekiss') {
+          return [
+            buildClip('祝福滑翔', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              api.motion(Math.sin(w) * 0.12, 0.16 + Math.sin(w * 2) * 0.07, 0, Math.sin(w * 2) * 0.06, Math.sin(w) * 0.12, -Math.cos(w) * 0.15);
+            }),
+            buildClip('空氣斬', 1.8, 28, { isOneShot: true, isSpecial: true, flare: 1.35 }, (u, api) => {
+              const p = smoothBell(u, 0.08, 0.90);
+              const w = u * Math.PI * 4;
+              api.motion(Math.sin(w) * p * 0.22, 0.16 + p * 0.24, p * 0.22, -p * 0.18, Math.sin(w) * p * 0.28, Math.cos(w) * p * 0.35);
+            }),
+            buildClip('幸運翻飛', 1.7, 28, { isOneShot: true, isSpecial: true, flare: 1.25 }, (u, api) => {
+              const p = smoothBell(u, 0.06, 0.94);
+              const roll = u >= 0.10 && u <= 0.88 ? ((u - 0.10) / 0.78) * Math.PI * 2 : 0;
+              api.motion(0, 0.16 + p * 0.32, 0, -p * 0.12, 0, roll);
+            })
+          ];
+        }
+
+        if (formId === 'rayquaza-mega-shiny') {
+          return [
+            buildClip('雲端盤旋', 3.2, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              api.motion(Math.sin(w) * 0.07, 0.08 + Math.sin(w * 2) * 0.07, 0, Math.sin(w) * 0.04, Math.cos(w) * 0.10, Math.sin(w) * 0.04);
+            }),
+            buildClip('畫龍點睛', 2.0, 30, { isOneShot: true, isSpecial: true, flare: 1.5 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.34);
+              const strike = smoothBell(u, 0.30, 0.90);
+              const spin = u >= 0.30 && u <= 0.88 ? ((u - 0.30) / 0.58) * Math.PI * 2 : 0;
+              api.motion(0, 0.08 - charge * 0.10 + strike * 0.42, strike * 0.16, charge * 0.12 - strike * 0.18, spin, 0);
+            }),
+            buildClip('黑龍威壓', 2.2, 26, { isOneShot: true, isSpecial: true, flare: 1.3 }, (u, api) => {
+              const p = smoothBell(u, 0.10, 0.90);
+              api.motion(0, 0.08 + p * 0.24, 0, -p * 0.16, Math.sin(u * Math.PI * 2) * p * 0.16, 0);
+            })
+          ];
+        }
+
+        if (formId === 'mew-shiny') {
+          return [
+            buildClip('漂浮玩耍', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              api.motion(Math.sin(w) * 0.09, 0.18 + Math.sin(w * 2) * 0.08, 0, Math.sin(w) * 0.06, Math.sin(w) * 0.18, Math.cos(w) * 0.09);
+            }),
+            buildClip('開心翻滾', 1.6, 28, { isOneShot: true, isSpecial: true, flare: 1.2 }, (u, api) => {
+              const p = smoothBell(u, 0.08, 0.92);
+              const rotX = u >= 0.10 && u <= 0.88 ? ((u - 0.10) / 0.78) * Math.PI * 2 : 0;
+              api.motion(0, 0.18 + p * 0.42, 0, rotX, Math.sin(u * Math.PI) * 0.20, 0);
+            }),
+            buildClip('精神強念', 2.0, 26, { isOneShot: true, isSpecial: true, flare: 1.4 }, (u, api) => {
+              const p = smoothBell(u, 0.10, 0.90);
+              api.motion(0, 0.18 + p * 0.34, 0, -p * 0.18, Math.sin(u * Math.PI * 2) * p * 0.24, 0);
+            })
+          ];
+        }
+
+        if (formId === 'lucario-shiny') {
+          return [
+            buildClip('波導待機', 2.6, 24, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              api.motion(0, Math.abs(Math.sin(w)) * 0.04, 0, Math.sin(w) * 0.03, Math.sin(w) * 0.08, 0);
+            }),
+            buildClip('波導彈', 1.9, 26, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.44);
+              const blast = smoothBell(u, 0.40, 0.90);
+              api.motion(0, blast * 0.10, -charge * 0.12 + blast * 0.24, blast * 0.08, -charge * 0.30 + blast * 0.14, 0);
+            }),
+            buildClip('威風躍擊', 1.7, 28, { isOneShot: true, isSpecial: true, flare: 1.25 }, (u, api) => {
+              const p = smoothBell(u, 0.08, 0.92);
+              const spin = u >= 0.12 && u <= 0.86 ? ((u - 0.12) / 0.74) * Math.PI * 2 : 0;
+              api.motion(0, p * 0.38, p * 0.14, p * 0.10, spin, 0);
+            })
+          ];
+        }
+
+        return existingClips || [];
+      }
+
       function playClipByIndex(idx) {
         if (!mixer || !activeClips[idx]) return;
+        if (activeFinishHandler) {
+          mixer.removeEventListener('finished', activeFinishHandler);
+          activeFinishHandler = null;
+        }
         const clip = activeClips[idx];
         const nextAct = mixer.clipAction(clip);
         nextAct.reset();
         nextAct.enabled = true;
-        const isOneShot = /咆哮|近戰|遠程|登場/.test(clip.name);
+        const isOneShot = (clip.userData && typeof clip.userData.isOneShot === 'boolean')
+          ? clip.userData.isOneShot
+          : /咆哮|近戰|遠程|登場/.test(clip.name);
         if (isOneShot && activeClips.length > 1) {
           nextAct.setLoop(window.Pokedex3DEngine.THREE.LoopOnce, 1);
           nextAct.clampWhenFinished = false;
@@ -3249,11 +4126,11 @@
           nextAct.setLoop(window.Pokedex3DEngine.THREE.LoopRepeat, Infinity);
         }
         if (activeAction && activeAction !== nextAct) {
-          nextAct.crossFadeFrom(activeAction, 0.22, false);
+          nextAct.crossFadeFrom(activeAction, 0.24, false);
         }
         nextAct.play();
         activeAction = nextAct;
-        if (isOneShot) triggerVisualFlare(1.0);
+        if (isOneShot) triggerVisualFlare((clip.userData && clip.userData.flare) || 1.0);
 
         clipsBtns.querySelectorAll('.clip-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
 
@@ -3261,9 +4138,11 @@
           const onFinish = (ev) => {
             if (ev.action === nextAct) {
               mixer.removeEventListener('finished', onFinish);
+              if (activeFinishHandler === onFinish) activeFinishHandler = null;
               playClipByIndex(0);
             }
           };
+          activeFinishHandler = onFinish;
           mixer.addEventListener('finished', onFinish);
         }
       }
@@ -3302,6 +4181,7 @@
             clearActiveModel();
 
             const root = new THREE.Group();
+            const motionGroup = new THREE.Group();
             const model = gltf.scene;
             model.traverse(obj => {
               if (!obj.isMesh && !obj.isSkinnedMesh) return;
@@ -3438,38 +4318,58 @@
 
               obj.material = Array.isArray(obj.material) ? obj.material.map(upgradeMat) : upgradeMat(obj.material);
             });
-            root.add(model);
+            motionGroup.add(model);
+            root.add(motionGroup);
 
-            // Bind animations first so bounding box measures actual idle pose
-            if (gltf.animations && gltf.animations.length > 0) {
-              mixer = new THREE.AnimationMixer(model);
-              activeClips = gltf.animations;
+            // Build procedural skeletal / flight clips (fixes Rayquaza stick pose, T-poses & gives all Pokémon action buttons!)
+            const allClips = buildProceduralClips(THREE, form.id, dexId, model, motionGroup, gltf.animations || []);
+
+            // Bind animations first so bounding box measures actual coiled / idle pose!
+            if (allClips.length > 0) {
+              mixer = new THREE.AnimationMixer(motionGroup);
+              activeClips = allClips;
               const firstAct = mixer.clipAction(activeClips[0]);
               firstAct.play();
               activeAction = firstAct;
               mixer.update(0.016);
-              model.updateMatrixWorld(true);
+              motionGroup.updateMatrixWorld(true);
             }
 
+            // Recompute skinned bounding boxes from the posed skeleton!
+            const computePosedBox = (target) => {
+              target.updateMatrixWorld(true);
+              target.traverse(o => {
+                if (o.isSkinnedMesh && o.skeleton) {
+                  o.skeleton.update();
+                  o.boundingBox = null;
+                }
+              });
+              return new THREE.Box3().setFromObject(target);
+            };
+
             // Normalize scale & center cleanly on pedestal (y = 0)
-            const box = new THREE.Box3().setFromObject(model);
+            const box = computePosedBox(model);
             const size = box.getSize(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z, 0.001);
             const isLongSoarer = size.z > size.y * 2.4 && size.z > size.x * 1.4;
-            const scale = (isLongSoarer ? 3.1 : 2.15) / maxDim;
+            const isCoiledRay = (form.id === 'rayquaza' || form.id === 'rayquaza-mega');
+            const scale = (isLongSoarer ? 3.1 : (form.id === 'rayquaza-mega' ? 2.75 : (isCoiledRay ? 2.55 : 2.15))) / maxDim;
             model.scale.setScalar(scale);
             if (isLongSoarer) {
               model.rotation.y = Math.PI * 0.28;
               model.rotation.x = -0.22;
+            } else if (isCoiledRay) {
+              model.rotation.y = -0.18;
             }
             model.updateMatrixWorld(true);
 
-            const scaledBox = new THREE.Box3().setFromObject(model);
+            const scaledBox = computePosedBox(model);
             const center = scaledBox.getCenter(new THREE.Vector3());
             model.position.x -= center.x;
             model.position.z -= center.z;
             model.position.y -= scaledBox.min.y;
             if (isLongSoarer) model.position.y += 0.26;
+            else if (isCoiledRay) model.position.y += 0.16;
             baseModelY = 0;
 
             scene.add(root);
@@ -3483,7 +4383,7 @@
             const fitH = (finalH * 1.48) / (2 * Math.tan(fovRad / 2));
             const fitW = (finalW * (isLongSoarer ? 1.15 : 1.42)) / (2 * Math.tan(fovRad / 2) * aspect);
             const dist = Math.max(fitH, fitW, isLongSoarer ? 3.1 : 3.6);
-            const targetY = finalH * 0.44 + (isLongSoarer ? 0.24 : 0);
+            const targetY = finalH * 0.46 + (isLongSoarer ? 0.24 : (isCoiledRay ? 0.12 : 0));
             defaultTarget = new THREE.Vector3(0, targetY, 0);
             defaultCamPos = new THREE.Vector3(dist * 0.14, targetY + dist * 0.16, dist);
             camera.position.copy(defaultCamPos);
@@ -3618,7 +4518,7 @@
       cheerBtn.addEventListener('click', () => {
         triggerVisualFlare(1.2);
         if (activeClips.length > 1) {
-          const specialIdx = activeClips.findIndex(c => /登場|咆哮|遠程|近戰/.test(c.name));
+          const specialIdx = activeClips.findIndex(c => (c.userData && c.userData.isSpecial) || /登場|咆哮|遠程|近戰/.test(c.name));
           playClipByIndex(specialIdx >= 0 ? specialIdx : 1);
         } else {
           cheerTimer = 0.72;
