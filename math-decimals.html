@@ -704,7 +704,7 @@
       color: var(--primary);
       margin-bottom: 8px;
     }
-    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #dcfce7; color: #15803d; }
     .wiz-title { margin: 0 0 8px; font-size: 1.16rem; font-weight: 900; color: var(--ink); line-height: 1.44; }
     .wiz-prompt { margin: 0 0 12px; font-size: 1.02rem; font-weight: 800; line-height: 1.62; color: var(--ink); }
     .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -737,6 +737,67 @@
     .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
     .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
     .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .wiz-kicker-row .wiz-kicker { margin-bottom: 0; }
+    .wiz-kicker.adv { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border: 1.5px solid #f59e0b; }
+    .wiz-kicker.retry-tag { background: #e0f2fe; color: #0369a1; border: 1.5px solid #38bdf8; }
+    .wiz-hint-row { margin: -4px 0 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hint-toggle-btn {
+      border: 1.5px dashed #a78bfa;
+      background: rgba(139, 92, 246, 0.08);
+      color: var(--primary-2, var(--primary));
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s;
+    }
+    .hint-toggle-btn:hover { background: rgba(139, 92, 246, 0.16); border-color: var(--primary); transform: translateY(-1px); }
+    .wiz-hint-box {
+      display: none;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .wiz-hint-box.show { display: block; animation: cardIn 0.2s ease both; }
+    .quiz-retry-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .retry-fresh-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+      transition: transform 0.12s, filter 0.14s;
+    }
+    .retry-fresh-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .retry-next-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .retry-next-btn:hover { border-color: var(--primary); color: var(--ink); }
     .wiz-substep { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed #86efac; display: none; }
     .wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
     .wiz-helper-row { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1139,14 +1200,21 @@
     [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
     [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #ecfdf5; }
     [data-theme="dark"] .calc-pill { background: #57340c; color: #fef08a; border-color: #d97706; }
-    [data-theme="dark"] .beat-dot { background: #264844; }
+    [data-theme="dark"] .beat-dot:not(.on):not(.done) { background: #264844; }
     [data-theme="dark"] .wiz-panel { border-color: #16654f; }
     [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
     [data-theme="dark"] .wiz-opt-btn { border-color: #22544b; }
+    [data-theme="dark"] .wiz-opt-btn, [data-theme="dark"] .wiz-opt-btn:disabled { background: var(--card); color: var(--ink); }
     [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
     [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
     [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note, [data-theme="dark"] .lore-reply.ok { color: #bbf7d0; background: #0f291e; }
     [data-theme="dark"] .wiz-fb.try, [data-theme="dark"] .lore-reply.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #14532d; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-kicker.adv { background: #451a03; color: #fde68a; border-color: #d97706; }
+    [data-theme="dark"] .wiz-kicker.retry-tag { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
+    [data-theme="dark"] .hint-toggle-btn { background: rgba(167, 139, 250, 0.14); border-color: #8b5cf6; color: #ddd6fe; }
+    [data-theme="dark"] .wiz-hint-box { background: #0f2544; border-color: #2563eb; color: #dbeafe; }
+    [data-theme="dark"] .retry-next-btn { background: #1e293b; border-color: #475569; color: #cbd5e1; }
     [data-theme="dark"] .journal-card { background: #102422; border-color: #16654f; }
     [data-theme="dark"] .journal-tag { background: #0e3d30; color: #6ee7b7; }
     [data-theme="dark"] .lore-card { background: #0f2233; border-color: #1e4d7a; }
@@ -1254,7 +1322,7 @@
           <button type="button" class="rail-item" data-step="story-4"><span>✨ 5. 終章：超級基格爾德</span></button>
           <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
           <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
-          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 修復任務（6 題）</span><span class="rail-check" id="railQuizStatus">0/6</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 修復任務（8 題）</span><span class="rail-check" id="railQuizStatus">0/8</span></button>
         </nav>
       </div>
 
@@ -1481,25 +1549,41 @@
         stagesDone: 0,
         stagesTotal: 3,
         loreSolved: [false, false, false],
+        quizVer: 2,
         quizPicks: {},
+        quizVariants: {},
+        quizRetried: {},
         quizAnswered: 0,
         quizScore: 0,
-        quizTotal: 6
+        quizTotal: 8
       };
+      let _hadSavedUnit = false, _rawQuizVer = 2;
+      try {
+        const _rawUnit = localStorage.getItem(UNIT_KEY);
+        if (_rawUnit) { _hadSavedUnit = true; _rawQuizVer = JSON.parse(_rawUnit).quizVer; }
+      } catch (e) {}
       let state = loadJSON(UNIT_KEY, defaultUnit);
       if (!Array.isArray(state.scenesVisited)) state.scenesVisited = [];
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
       if (!Array.isArray(state.loreSolved) || state.loreSolved.length !== 3) state.loreSolved = [false, false, false];
+      if (_hadSavedUnit && _rawQuizVer !== 2) {
+        state.quizVer = 2;
+        state.quizPicks = {};
+        state.quizVariants = {};
+        state.quizRetried = {};
+        state.quizAnswered = 0;
+        state.quizScore = 0;
+        state.quizTotal = 8;
+        saveJSON(UNIT_KEY, state);
+      }
       if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+      if (!state.quizVariants || typeof state.quizVariants !== 'object') state.quizVariants = {};
+      if (!state.quizRetried || typeof state.quizRetried !== 'object') state.quizRetried = {};
 
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
         state.stagesTotal = 3;
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         state.quizAnswered = ansCount;
         state.quizScore = score;
         state.quizTotal = QUIZ.length;
@@ -1649,105 +1733,431 @@
         }
       ];
 
-      // 3. Quiz Data (Connected Lumiose Restoration Epilogue: 6 Life Decimal Missions!)
+      // 3. Quiz Data (5 Core + 3 Advanced Challenges = 8 Missions, each with 2 fresh-number retry variants!)
       const QUIZ = [
         {
-          id: 'q1',
-          q: '1. 【野生特區清點】淨化後，小語和基格爾德 10% 在草地找到 2 整塊完整能量板和 6 顆單獨小細胞（每顆是 0.01）。合起來記成小數是多少？',
-          opts: ['2.6', '2.06', '2.60', '0.26'],
-          ans: 1,
-          exp: '長條（十分位）是 0 條要記得寫 0 佔位，小細胞（百分位）是 6 顆 ➔ 2.06！基格爾德 10% 開心地甩了甩六角圍巾稱讚你沒漏寫 0！',
-          comp: {
-            who: '🌿 基格爾德 10%',
-            ep: '野生特區巡邏中',
-            vid: 'assets/anim/dec-s1-loop.mp4',
-            poster: 'assets/dec-story-1-place.jpg',
-            ask: '「汪嗚！剛剛石桌上那盤算完後，我們又在草地新找到 2 整塊能量板和 6 顆單獨小細胞，中間沒有長條時要怎麼寫呢？」',
-            ok: '「汪嗚～太準了！十分位補 0 就是 2.06，一顆小細胞都沒算錯！」',
-            try: '「汪嗚，別灰心！沒有長條代表十分位是 0，所以要記成 2.06 喔！」'
-          }
+          "id": "q1",
+          "tier": "core",
+          "comp": {
+            "who": "🌿 基格爾德 10%",
+            "ep": "野生特區・第 1 關",
+            "vid": "assets/anim/dec-s1-loop.mp4",
+            "poster": "assets/dec-story-1-place.jpg",
+            "ask": "「汪嗚！我們在草地新找到幾塊完整能量板和單獨小細胞，中間沒有長條時要怎麼寫呢？」",
+            "ok": "「汪嗚～太準了！沒有長條時記得在十分位寫 0 佔位，一顆小細胞都沒算錯！」",
+            "try": "「汪嗚，別灰心！沒有長條代表十分位是 0，要把 0 寫出來佔住十分位喔！」"
+          },
+          "q": "1. 【野生特區清點】淨化後，小語和基格爾德 10% 在草地找到 2 整塊完整能量板和 6 顆單獨小細胞（每顆是 0.01）。合起來記成小數是多少？",
+          "hint": "整塊（個位）有 2、長條（十分位）是 0 條、小細胞（百分位）有 6 顆！中間沒有長條時，十分位要記得寫 0 佔位！",
+          "opts": [
+            "2.6",
+            "2.06",
+            "2.60",
+            "0.26"
+          ],
+          "ans": 1,
+          "exp": "長條（十分位）是 0 條要寫 0 佔位，小細胞（百分位）是 6 顆 ➔ 2.06！只要記得把 0 寫進十分位，就絕對不會漏掉囉！",
+          "variants": [
+            {
+              "q": "1. 【野生特區清點・換數字挑戰】小語和基格爾德 10% 又在花叢找到 3 整塊完整能量板和 4 顆單獨小細胞（每顆是 0.01）。合起來記成小數是多少？",
+              "hint": "個位是 3、十分位（長條）是 0、百分位（小細胞）是 4！別忘了寫 0 佔位喔！",
+              "opts": [
+                "3.4",
+                "0.34",
+                "3.04",
+                "3.40"
+              ],
+              "ans": 2,
+              "exp": "個位 3、十分位補 0、百分位 4 ➔ 3.04！"
+            },
+            {
+              "q": "1. 【野生特區清點・換數字挑戰】在公園石階旁找到 1 整塊完整能量板和 9 顆單獨小細胞（每顆是 0.01），合起來記成小數是多少？",
+              "hint": "1 整塊在個位，沒有長條所以十分位寫 0，9 顆小細胞在百分位！",
+              "opts": [
+                "1.09",
+                "1.9",
+                "1.90",
+                "0.19"
+              ],
+              "ans": 0,
+              "exp": "沒有長條要在十分位寫 0 佔位，合起來是 1.09！"
+            }
+          ]
         },
         {
-          id: 'q2',
-          q: '2. 【🐾 小小獸醫・幫兔兔量體重】回到密阿雷市動物醫院，小語幫垂耳兔量體重：原本重 1.8 公斤，這一個月健康長大了 0.45 公斤，現在重幾公斤？（算式：1.8 ＋ 0.45）',
-          opts: ['1.25 公斤', '1.845 公斤', '2.15 公斤', '2.25 公斤'],
-          ans: 3,
-          exp: '小數點對齊！把 1.8 看成 1.80，十分位 8＋4＝12 進位成 1 公斤多 0.2 公斤（十分位寫 2），百分位 0＋5＝5 ➔ 1.80 ＋ 0.45 ＝ 2.25（公斤）！',
-          comp: {
-            who: '🐉 基格爾德 50%',
-            ep: '屋頂花園＆動物醫院連線',
-            vid: 'assets/anim/dec-s2-before-loop.mp4',
-            poster: 'assets/dec-story-2-before.jpg',
-            ask: '「小語獸醫請準備！垂耳兔原本 1.8 公斤、長大 0.45 公斤，對齊小數點加加看～」',
-            ok: '「太穩了！1.80 ＋ 0.45 ＝ 2.25（公斤），垂耳兔在你照顧下超健康！」',
-            try: '「差一點點！把 1.8 看成 1.80，十分位 8＋4＝12 要進 1 到個位變 2.25 喔！」'
-          }
+          "id": "q2",
+          "tier": "core",
+          "comp": {
+            "who": "🐉 基格爾德 50%",
+            "ep": "動物醫院連線・第 2 關",
+            "vid": "assets/anim/dec-s2-before-loop.mp4",
+            "poster": "assets/dec-story-2-before.jpg",
+            "ask": "「小語獸醫請準備！幫動物醫院的毛小孩記錄這一個月長大的體重，記得對齊小數點再加喔～」",
+            "ok": "「太穩了！小數點對齊＋十分位滿 10 進位全對，毛小孩在你照顧下超健康！」",
+            "try": "「差一點點！先把一位小數後面補 0 對齊小數點，十分位滿 10 記得要進 1 到個位喔！」"
+          },
+          "q": "2. 【🐾 小小獸醫・幫兔兔量體重】回到密阿雷市動物醫院，小語幫垂耳兔量體重：原本重 1.8 公斤，這一個月健康長大了 0.45 公斤，現在重幾公斤？",
+          "hint": "列式：1.8 ＋ 0.45。把 1.8 想成 1.80，小數點上下對齊再加，注意十分位 8 ＋ 4 ＝ 12 要進 1 到個位喔！",
+          "opts": [
+            "1.25 公斤",
+            "1.845 公斤",
+            "2.15 公斤",
+            "2.25 公斤"
+          ],
+          "ans": 3,
+          "exp": "列式：1.8 ＋ 0.45 ＝ 1.80 ＋ 0.45。十分位 8＋4＝12 進 1 寫 2，百分位 0＋5＝5 ➔ 2.25（公斤）！",
+          "variants": [
+            {
+              "q": "2. 【🐾 小小獸醫・換數字挑戰】小語幫三花小貓量體重：原本重 1.7 公斤，這一個月長大了 0.55 公斤，現在重幾公斤？",
+              "hint": "列式：1.7 ＋ 0.55。把 1.7 看成 1.70，小數點對齊，十分位 7 ＋ 5 ＝ 12 記得進 1！",
+              "opts": [
+                "2.25 公斤",
+                "1.755 公斤",
+                "2.15 公斤",
+                "1.25 公斤"
+              ],
+              "ans": 0,
+              "exp": "列式：1.70 ＋ 0.55 ＝ 2.25（公斤）！"
+            },
+            {
+              "q": "2. 【🐾 小小獸醫・換數字挑戰】小語幫小柴犬量體重：原本重 2.6 公斤，頭好壯壯又長大了 0.65 公斤，現在重幾公斤？",
+              "hint": "列式：2.6 ＋ 0.65。把 2.6 看成 2.60，小數點上下對齊再加，十分位滿 10 記得進 1 到個位喔！",
+              "opts": [
+                "2.665 公斤",
+                "3.25 公斤",
+                "3.15 公斤",
+                "2.25 公斤"
+              ],
+              "ans": 1,
+              "exp": "列式：2.60 ＋ 0.65 ＝ 3.25（公斤）！"
+            }
+          ]
         },
         {
-          id: 'q3',
-          q: '3. 【⚡ 帕底亞雲海補給】密勒頓載著小語飛回帕底亞送水，出發時帶了 3 公升純淨露水，沿路分給小鳥們 0.65 公升，還剩幾公升？（算式：3 − 0.65）',
-          opts: ['2.35 公升', '2.45 公升', '3.65 公升', '1.35 公升'],
-          ans: 0,
-          exp: '把 3 想成 3.00，拆 1 公升成 100 個 0.01，100 − 65 ＝ 35，剩 35 個 0.01（也就是 0.35 公升），加上沒動的 2 公升 ➔ 2.35（公升）！密勒頓開心地「阿嘎斯」一聲加速衝過彩虹雲！',
-          comp: {
-            who: '⚡ 密勒頓',
-            ep: '帕底亞雲海巡航中',
-            vid: 'assets/anim/dec-s3-after-loop.mp4',
-            poster: 'assets/dec-story-3-after.jpg',
-            ask: '「阿嘎斯！我帶了 3 公升露水飛上雲海，分給小鳥 0.65 公升後還剩多少呢？」',
-            ok: '「阿嘎斯！把 3 想成 3.00，減掉 0.65 剩 2.35 公升，我們繼續衝過彩虹雲！」',
-            try: '「雲海風大別急～把 3 公升拆 1 公升成 100 個 0.01，減 65 剩 35，所以是 2.35 公升喔！」'
-          }
+          "id": "q3",
+          "tier": "core",
+          "comp": {
+            "who": "🛡️ 完全體 100%",
+            "ep": "棱鏡塔廣場・第 3 關",
+            "vid": "assets/anim/dec-s4-after-loop.mp4",
+            "poster": "assets/dec-story-4-after.jpg",
+            "ask": "「北上鄉的厄鬼椪寄來漂亮彩帶祝賀密阿雷市復活！剪下一段後還剩多長？小心連續借位喔！」",
+            "ok": "「漂亮！連續兩次借位都超清楚，剪好的彩帶作品真好看！」",
+            "try": "「這題有連續借位小機關！先把一位小數後面補 0，十分位借給百分位後記得要少 1 喔！」"
+          },
+          "q": "3. 【🍃 北上鄉厄鬼椪彩帶】北上鄉的厄鬼椪寄來一條 2.1 公尺的翠綠彩帶！小語剪下 0.75 公尺幫小柴犬打領結，彩帶還剩幾公尺？",
+          "hint": "列式：2.1 − 0.75。先把 2.1 看成 2.10 對齊小數點，十分位借 1 給百分位後會少 1，不夠減再向個位借喔！",
+          "opts": [
+            "1.45 公尺",
+            "2.65 公尺",
+            "1.35 公尺",
+            "1.25 公尺"
+          ],
+          "ans": 2,
+          "exp": "列式：2.10 − 0.75 ＝ 1.35（公尺）！直式中十分位的 1 借給百分位後剩 0，再向個位借變 10 − 7 ＝ 3，小心別誤算成 1.45 喔！小語笑說：「厄鬼椪換 4 種面具就能變屬性，彩帶也超百變！」",
+          "variants": [
+            {
+              "q": "3. 【🍃 北上鄉厄鬼椪彩帶・換數字挑戰】厄鬼椪又寄來一條 3.2 公尺的淡藍彩帶，小語剪下 0.85 公尺綁禮物，彩帶還剩幾公尺？",
+              "hint": "列式：3.2 − 0.85。先把 3.2 看成 3.20，十分位借 1 給百分位後會少 1，不夠減記得再向個位借！",
+              "opts": [
+                "2.45 公尺",
+                "2.25 公尺",
+                "3.65 公尺",
+                "2.35 公尺"
+              ],
+              "ans": 3,
+              "exp": "列式：3.20 − 0.85 ＝ 2.35（公尺）！也可以想成 320 − 85 ＝ 235 個 0.01 ➔ 2.35 公尺！"
+            },
+            {
+              "q": "3. 【🍃 北上鄉厄鬼椪彩帶・換數字挑戰】一條 4.1 公尺的緞帶，小語剪下 1.65 公尺幫兔兔佈置小窩，還剩幾公尺？",
+              "hint": "列式：4.1 − 1.65。看成 4.10 − 1.65（410 − 165 個 0.01），小心十分位借走 1 後剩 0！",
+              "opts": [
+                "2.45 公尺",
+                "2.55 公尺",
+                "3.55 公尺",
+                "2.35 公尺"
+              ],
+              "ans": 0,
+              "exp": "列式：4.10 − 1.65 ＝ 2.45（公尺）！"
+            }
+          ]
         },
         {
-          id: 'q4',
-          q: '4. 【🍃 北上鄉訪客・彩帶減法】北上鄉的厄鬼椪特地寄來一條 2.1 公尺的翠綠彩帶祝賀密阿雷市復活！小語剪下 0.75 公尺幫小柴犬打領結，彩帶還剩幾公尺？（算式：2.1 − 0.75）',
-          opts: ['1.45 公尺', '2.65 公尺', '1.35 公尺', '1.25 公尺'],
-          ans: 2,
-          exp: '把 2.1 想成 2.10（210 個 0.01），剪掉 0.75（75 個 0.01），210 − 75 ＝ 135，剩 135 個 0.01 就是 1.35（公尺）！直式中十分位的 1 先借給百分位後剩 0，再向個位借變 10 − 7 ＝ 3，小心別誤算成 1.45 喔！小語笑說：「厄鬼椪換 4 種面具就能變屬性，彩帶也超百變！」',
-          comp: {
-            who: '🛡️ 完全體 100%',
-            ep: '棱鏡塔廣場守護中',
-            vid: 'assets/anim/dec-s4-after-loop.mp4',
-            poster: 'assets/dec-story-4-after.jpg',
-            ask: '「厄鬼椪寄來的 2.1 公尺翠綠彩帶要剪掉 0.75 公尺，記得先看成 2.10 再一步步借位喔！」',
-            ok: '「漂亮！連續兩次借位都超清楚，剩下 1.35 公尺彩帶，小柴犬戴起來真好看！」',
-            try: '「這題有連續借位小機關！十分位的 1 先借給百分位後剩 0，再向個位借變 10 − 7 ＝ 3，是 1.35 公尺喔！」'
-          }
+          "id": "q4",
+          "tier": "core",
+          "comp": {
+            "who": "⚡ 密勒頓",
+            "ep": "藍莓學園暖身・第 4 關",
+            "vid": "assets/anim/dec-s3-before-loop.mp4",
+            "poster": "assets/dec-story-3-before.jpg",
+            "ask": "「下一話我們就要飛去藍莓學園生態巨蛋囉！算算看這幾天一共要幫小海龜準備幾公斤海藻吧！」",
+            "ok": "「阿嘎斯！把小數想成幾個 0.1 再乘起來，小數點最後的 0 省略掉超俐落！」",
+            "try": "「想想看：每天準備幾個 0.1，乘上天數後每 10 個 0.1 就能換成 1 公斤喔！」"
+          },
+          "q": "4. 【🐢 藍莓學園生態巨蛋】小語受邀到藍莓學園生態巨蛋當小小獸醫志工，每天幫小海龜準備 0.8 公斤的海藻點心，連續準備 5 天一共需要幾公斤？",
+          "hint": "列式：0.8 × 5。把 0.8 想成 8 個 0.1，先算 5 天一共是幾個 0.1，再想每 10 個 0.1 會換成 1 公斤！",
+          "opts": [
+            "4 公斤",
+            "0.4 公斤",
+            "40 公斤",
+            "3.5 公斤"
+          ],
+          "ans": 0,
+          "exp": "列式：0.8 × 5。8 × 5 ＝ 40 個 0.1，就是 4.0 ＝ 4（公斤），小數點最後的 0 可以省略！連路過的星晶太樂巴戈斯都閃著星光幫你鼓掌！",
+          "variants": [
+            {
+              "q": "4. 【🐢 藍莓學園生態巨蛋・換數字挑戰】小語每天幫小海龜準備 0.6 公斤的海藻點心，連續準備 5 天一共需要幾公斤？",
+              "hint": "列式：0.6 × 5。把 0.6 想成 6 個 0.1，先算出 5 天共有幾個 0.1，再換成整數公斤！",
+              "opts": [
+                "0.3 公斤",
+                "3 公斤",
+                "30 公斤",
+                "2.5 公斤"
+              ],
+              "ans": 1,
+              "exp": "列式：0.6 × 5 ＝ 3.0 ＝ 3（公斤）！30 個 0.1 剛好滿 3 整公斤！"
+            },
+            {
+              "q": "4. 【🐢 藍莓學園生態巨蛋・換數字挑戰】小語每天幫大海龜準備 1.5 公斤的新鮮海草，連續準備 4 天一共需要幾公斤？",
+              "hint": "列式：1.5 × 4。把 1.5 想成 15 個 0.1（或拆成 1 和 0.5 分開乘 4），算完記得滿 10 個 0.1 換 1 公斤！",
+              "opts": [
+                "0.6 公斤",
+                "4.5 公斤",
+                "6 公斤",
+                "60 公斤"
+              ],
+              "ans": 2,
+              "exp": "列式：1.5 × 4 ＝ 6.0 ＝ 6（公斤）！"
+            }
+          ]
         },
         {
-          id: 'q5',
-          q: '5. 【🐢 藍莓學園生態巨蛋・自己列式】小語受邀到藍莓學園生態巨蛋當小小獸醫志工，每天幫小海龜準備 0.8 公斤的海藻點心，連續準備 5 天一共需要幾公斤？',
-          opts: ['4 公斤', '0.4 公斤', '40 公斤', '3.5 公斤'],
-          ans: 0,
-          exp: '列式：0.8 × 5！0.8 是 8 個 0.1，8 × 5 ＝ 40，5 天一共有 40 個 0.1，也就是 0.8 × 5 ＝ 4.0 ＝ 4（公斤），小數點最後的 0 可以省略！連路過的星晶太樂巴戈斯都閃著星光幫你鼓掌！',
-          comp: {
-            who: '⚡ 密勒頓',
-            ep: '前往第 5 話藍莓學園暖身',
-            vid: 'assets/anim/dec-s3-before-loop.mp4',
-            poster: 'assets/dec-story-3-before.jpg',
-            ask: '「下一話我們就要飛去藍莓學園生態巨蛋囉！每天 0.8 公斤海藻、連續 5 天一共要準備幾公斤？」',
-            ok: '「阿嘎斯！8 × 5 ＝ 40，40 個 0.1 就是 4 公斤！小海龜和太樂巴戈斯一定超開心！」',
-            try: '「想想看：0.8 是 8 個 0.1，5 天有 40 個 0.1，每 10 個換 1 公斤，剛好是 4 公斤喔！」'
-          }
+          "id": "q5",
+          "tier": "core",
+          "comp": {
+            "who": "✨ 超級基格爾德",
+            "ep": "棱鏡塔晴空・第 5 關",
+            "vid": "assets/anim/dec-s5-loop.mp4",
+            "poster": "assets/dec-story-5-mega.jpg",
+            "ask": "「超級基格爾德啟動花海復原！這題是二位小數乘以整數，算算看一共點亮了幾公里的花海吧！」",
+            "ok": "「光輝滿點！二位小數乘以整數對你來說已經完全沒問題囉！」",
+            "try": "「別怕二位小數！可以拆成整數和小數分開乘再合起來，也可以先想成幾個 0.01 再乘喔！」"
+          },
+          "q": "5. 【✨ 超級基格爾德・花海復原】超級基格爾德在棱鏡塔上空啟動花海復原！每組六角水晶能恢復 1.25 公里的花海，一共啟動 4 組，總共能恢復幾公里的花海？",
+          "hint": "列式：1.25 × 4。可以把 1.25 想成 125 個 0.01 再乘 4，也可以拆成 4 個 1 加上 4 個 0.25 喔！",
+          "opts": [
+            "4.25 公里",
+            "4.8 公里",
+            "50 公里",
+            "5 公里"
+          ],
+          "ans": 3,
+          "exp": "列式：1.25 × 4 ＝ 5.00 ＝ 5（公里）！125 × 4 ＝ 500 個 0.01，每 100 個 0.01 是 1，剛好是 5 公里！",
+          "variants": [
+            {
+              "q": "5. 【✨ 超級基格爾德・換數字挑戰】每組六角水晶能恢復 0.75 公里的花海，超級基格爾德一共啟動 4 組，總共能恢復幾公里的花海？",
+              "hint": "列式：0.75 × 4。把 0.75 想成 75 個 0.01，先算 75 × 4 共有幾個 0.01，每 100 個 0.01 就是 1 公里！",
+              "opts": [
+                "3 公里",
+                "30 公里",
+                "2.8 公里",
+                "3.5 公里"
+              ],
+              "ans": 0,
+              "exp": "列式：0.75 × 4 ＝ 3.00 ＝ 3（公里）！75 × 4 ＝ 300 個 0.01 剛好湊滿 3 公里！"
+            },
+            {
+              "q": "5. 【✨ 超級基格爾德・換數字挑戰】每組六角水晶能恢復 1.25 公里的花海，這次一共啟動 8 組，總共能恢復幾公里的花海？",
+              "hint": "列式：1.25 × 8。把 1.25 想成 125 個 0.01 再乘 8，或拆成 8 個 1 加上 8 個 0.25，再算一共是幾公里！",
+              "opts": [
+                "8.25 公里",
+                "10 公里",
+                "100 公里",
+                "9.6 公里"
+              ],
+              "ans": 1,
+              "exp": "列式：1.25 × 8 ＝ 10.00 ＝ 10（公里）！"
+            }
+          ]
         },
         {
-          id: 'q6',
-          q: '6. 【✨ 超級基格爾德・壓軸花海大挑戰】超級基格爾德在棱鏡塔上空啟動最後一波花海復原！每組六角水晶能恢復 1.25 公里的花海，一共啟動 4 組，總共能恢復幾公里的花海？（小提示：可以先想 4 個 1 公里，再加上 4 個 0.25 公里喔！）',
-          opts: ['4.25 公里', '4.8 公里', '50 公里', '5 公里'],
-          ans: 3,
-          exp: '列式：1.25 × 4！1.25 就是 125 個 0.01，125 × 4 ＝ 500，4 組共有 500 個 0.01；每 100 個 0.01 是 1，所以 1.25 × 4 ＝ 5.00 ＝ 5（公里）！也可以想成 1 × 4 ＝ 4，加上 4 個 0.25 剛好湊成 1 ➔ 4 ＋ 1 ＝ 5（公里）！超級基格爾德成功守護了整座城市！',
-          comp: {
-            who: '✨ 超級基格爾德',
-            ep: '棱鏡塔晴空最終守護',
-            vid: 'assets/anim/dec-s5-loop.mp4',
-            poster: 'assets/dec-story-5-mega.jpg',
-            ask: '「最後一波花海復原！每組水晶恢復 1.25 公里，一共啟動 4 組，我們一起點亮整座密阿雷市吧！」',
-            ok: '「光輝滿點！4 個 1 加上 4 個 0.25 剛好是 5 公里——密阿雷市的花海全開滿花囉！」',
-            try: '「別怕二位小數！4 個 1 是 4，而 0.25 是 25 個 0.01，25 × 4 ＝ 100（100 個 0.01 剛好湊成 1），4 ＋ 1 ＝ 5（公里）喔！」'
-          }
+          "id": "q6",
+          "tier": "adv",
+          "advIdx": 1,
+          "comp": {
+            "who": "⚡ 密勒頓",
+            "ep": "雲海兩步補給",
+            "vid": "assets/anim/dec-s3-after-loop.mp4",
+            "poster": "assets/dec-story-3-after.jpg",
+            "ask": "「阿嘎斯！進階挑戰來了！我帶了一大桶露水飛過帕底亞雲海，沿路分給 3 隻口渴的飛行夥伴，算算我還剩多少露水吧！」",
+            "ok": "「阿嘎斯！先乘算出分掉多少，再用整數補 .00 去減，我們全速衝過彩虹雲！」",
+            "try": "「這題有兩步喔！先用乘法算出 3 隻飛行夥伴一共分掉多少公升，再從原本帶的露水減掉！」"
+          },
+          "q": "6. 【帕底亞雲海補給】密勒頓帶了 5 公升純淨露水飛過帕底亞雲海，沿路遇到 3 隻口渴的音波龍，每隻分給牠 1.35 公升露水，分完後密勒頓還剩幾公升露水？",
+          "hint": "兩步驟思考：先算 3 隻音波龍一共分掉幾公升（1.35 × 3），再把原本的 5 公升想成 5.00 去減掉分掉的露水！",
+          "opts": [
+            "1.05 公升",
+            "0.95 公升",
+            "1.95 公升",
+            "4.05 公升"
+          ],
+          "ans": 1,
+          "exp": "第 1 步分掉：1.35 × 3 ＝ 4.05（公升）。第 2 步剩下：5.00 − 4.05 ＝ 0.95（公升）！小心題目問的是「還剩幾公升」，不是分掉的 4.05 公升喔！",
+          "variants": [
+            {
+              "q": "6. 【換數字挑戰】密勒頓帶了 6 公升純淨露水，沿路分給 3 隻烈箭鷹，每隻分到 1.45 公升，分完後密勒頓還剩幾公升露水？",
+              "hint": "兩步驟思考：先用乘法算 3 隻一共分掉幾公升（1.45 × 3），再把 6 公升看成 6.00 減掉它！",
+              "opts": [
+                "1.75 公升",
+                "4.35 公升",
+                "1.65 公升",
+                "2.65 公升"
+              ],
+              "ans": 2,
+              "exp": "先算分掉：1.45 × 3 ＝ 4.35（公升），再算剩下：6.00 − 4.35 ＝ 1.65（公升）！"
+            },
+            {
+              "q": "6. 【換數字挑戰】密勒頓帶了 4 公升純淨露水，沿路分給 3 隻鋼鎧鴉，每隻分到 1.15 公升，分完後密勒頓還剩幾公升露水？",
+              "hint": "兩步驟思考：先算 3 隻一共分掉幾公升（1.15 × 3），再從 4.00 公升減掉它！",
+              "opts": [
+                "0.65 公升",
+                "3.45 公升",
+                "1.55 公升",
+                "0.55 公升"
+              ],
+              "ans": 3,
+              "exp": "先算分掉：1.15 × 3 ＝ 3.45（公升），再算剩下：4.00 − 3.45 ＝ 0.55（公升）！"
+            }
+          ]
+        },
+        {
+          "id": "q7",
+          "tier": "adv",
+          "advIdx": 2,
+          "comp": {
+            "who": "🌿 基格爾德 10%",
+            "ep": "小數點偵探",
+            "vid": "assets/anim/dec-s1-loop.mp4",
+            "poster": "assets/dec-story-1-place.jpg",
+            "ask": "「汪嗚！動物醫院發生『看錯小數點』事件！不用知道原本幾公斤，也能算出多加了多少喔，動動腦！」",
+            "ok": "「汪嗚～太聰明了！直接拿多加的數減掉本來該加的數，一眼破案！」",
+            "try": "「想想看：本來只該加小數，卻不小心加了大 10 倍的數，兩個相減就是多算了多少喔！」"
+          },
+          "q": "7. 【看錯小數點偵探】小晴幫小柴犬記錄體重增加時，原本應該加上 0.35 公斤，卻不小心把小數點看錯、加成了 3.5 公斤！請問小晴算出的結果比正確答案「多算了」幾公斤？",
+          "hint": "不需要知道小柴犬原本多重！直接比較「不小心加的 3.5」和「原本該加的 0.35」相差多少（列式：3.5 − 0.35）！",
+          "opts": [
+            "多算了 3.15 公斤",
+            "多算了 3.25 公斤",
+            "多算了 2.15 公斤",
+            "多算了 3.85 公斤"
+          ],
+          "ans": 0,
+          "exp": "列式：3.5 − 0.35 ＝ 3.50 − 0.35 ＝ 3.15（公斤）！把 3.5 看成 3.50 對齊小數點一減就破案囉！",
+          "variants": [
+            {
+              "q": "7. 【換數字挑戰】小晴幫垂耳兔記錄體重增加時，原本應該加上 0.45 公斤，卻把小數點看錯、加成了 4.5 公斤！她算出的結果比正確答案「多算了」幾公斤？",
+              "hint": "拿「看錯加的 4.5」減掉「本來該加的 0.45」：把 4.5 看成 4.50 再減 0.45！",
+              "opts": [
+                "多算了 4.15 公斤",
+                "多算了 4.05 公斤",
+                "多算了 3.95 公斤",
+                "多算了 4.95 公斤"
+              ],
+              "ans": 1,
+              "exp": "列式：4.50 − 0.45 ＝ 4.05（公斤）！"
+            },
+            {
+              "q": "7. 【換數字挑戰】小晴幫小倉鼠記錄飼料庫存時，原本應該加上 0.25 公斤，卻把小數點看錯、加成了 2.5 公斤！她比正確答案「多算了」幾公斤？",
+              "hint": "直接算 2.5 − 0.25，把 2.5 寫成 2.50 對齊小數點再相減！",
+              "opts": [
+                "多算了 2.35 公斤",
+                "多算了 2.75 公斤",
+                "多算了 2.25 公斤",
+                "多算了 1.25 公斤"
+              ],
+              "ans": 2,
+              "exp": "列式：2.50 − 0.25 ＝ 2.25（公斤）！"
+            }
+          ]
+        },
+        {
+          "id": "q8",
+          "tier": "adv",
+          "advIdx": 3,
+          "comp": {
+            "who": "✨ 超級基格爾德",
+            "ep": "壓軸能量接力",
+            "vid": "assets/anim/dec-s5-loop.mp4",
+            "poster": "assets/dec-story-5-mega.jpg",
+            "ask": "「壓軸大挑戰！要把兩條亮晶晶能量緞帶綁成一條，但中間打結會重疊變短一點點，算算最後有多長吧！」",
+            "ok": "「太神了小語！先對齊相加再扣掉重疊、還能漂亮把尾數 0 省掉，密阿雷市以你為榮！」",
+            "try": "「兩條接起來時，中間重疊打結的部分會讓總長度縮短，記得先加起來再減掉重疊長度喔！」"
+          },
+          "q": "8. 【壓軸緞帶接力】小語有兩條亮晶晶能量緞帶，一條長 1.65 公尺、另一條長 1.8 公尺。把兩條接起來時，中間打結重疊用掉了 0.25 公尺，接完後整條緞帶有多長？",
+          "hint": "分兩步驟：先把兩條緞帶接起來相加（1.65 ＋ 1.80），再把中間重疊用掉的 0.25 公尺減掉！",
+          "opts": [
+            "3.45 公尺",
+            "3.7 公尺",
+            "3.2 公尺",
+            "3.15 公尺"
+          ],
+          "ans": 2,
+          "exp": "第 1 步先相加：1.65 ＋ 1.80 ＝ 3.45（公尺）。第 2 步扣掉重疊：3.45 − 0.25 ＝ 3.20 ＝ 3.2（公尺）！",
+          "variants": [
+            {
+              "q": "8. 【換數字挑戰】小語有兩條能量緞帶，一條長 1.45 公尺、另一條長 1.9 公尺。中間打結重疊用掉 0.35 公尺，接完後整條緞帶有多長？",
+              "hint": "兩步驟：先把兩條緞帶接起來相加（1.45 ＋ 1.90），再減掉中間重疊用掉的 0.35 公尺！",
+              "opts": [
+                "3.35 公尺",
+                "3.7 公尺",
+                "2.9 公尺",
+                "3 公尺"
+              ],
+              "ans": 3,
+              "exp": "先相加：1.45 ＋ 1.90 ＝ 3.35（公尺），再扣掉重疊：3.35 − 0.35 ＝ 3.00 ＝ 3（公尺）！"
+            },
+            {
+              "q": "8. 【換數字挑戰】小語有兩條能量緞帶，一條長 2.35 公尺、另一條長 1.4 公尺。中間打結重疊用掉 0.15 公尺，接完後整條緞帶有多長？",
+              "hint": "兩步驟：先把兩條緞帶相加（2.35 ＋ 1.40），再扣掉中間重疊用掉的 0.15 公尺！",
+              "opts": [
+                "3.6 公尺",
+                "3.75 公尺",
+                "3.9 公尺",
+                "3.5 公尺"
+              ],
+              "ans": 0,
+              "exp": "先相加：2.35 ＋ 1.40 ＝ 3.75（公尺），再扣掉重疊：3.75 − 0.15 ＝ 3.60 ＝ 3.6（公尺）！"
+            }
+          ]
         }
       ];
+
+      let hintOpenMap = {};
+      function getActiveQuizItem(item) {
+        const v = (state.quizVariants && state.quizVariants[item.id]) || 0;
+        if (v > 0 && Array.isArray(item.variants) && item.variants.length > 0) {
+          const vd = item.variants[(v - 1) % item.variants.length];
+          return Object.assign({}, item, vd, { _vIdx: v });
+        }
+        return Object.assign({}, item, { _vIdx: 0 });
+      }
+      function renderHintBlock(key, hintText) {
+        if (!hintText) return '';
+        const open = Boolean(hintOpenMap[key]);
+        return `<div class="wiz-hint-row">
+          <button type="button" class="hint-toggle-btn" data-hint-key="${key}" aria-expanded="${open ? 'true' : 'false'}">${open ? '🙈 收起小提示' : '💡 卡住了？點我看小提示'}</button>
+          <div class="wiz-hint-box${open ? ' show' : ''}" data-hint-box="${key}">💡 小提示：${hintText}</div>
+        </div>`;
+      }
+      function getQuizStats() {
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === cur.ans) score++; }
+        });
+        return { ansCount, score };
+      }
 
       // ============================================================
       // WIZARD STATE MACHINE
@@ -2045,11 +2455,7 @@
         const wDone = state.stages.filter(Boolean).length;
         const wEl = document.getElementById('railWarmupStatus');
         if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
-        let qAns = 0, qOk = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
-        });
+        const { ansCount: qAns, score: qOk } = getQuizStats();
         const qEl = document.getElementById('railQuizStatus');
         if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
       }
@@ -2339,7 +2745,8 @@
               : (tryMsg ? '「小心別靠右對齊囉！把 2.4 想成 2.40 再加一次看看～」' : '「幫小狗量體重跟排能量盤一模一樣——先把小數點上下對齊，長條對長條！」')
           };
           bodyHtml = `<span class="wiz-kicker">🐾 小暖身 2 / 3：小數點對齊（不計分）</span>
-            <p class="wiz-prompt">小語在動物醫院幫小狗量體重：剛來時重 <strong>2.4 公斤</strong>，吃得頭好壯壯又長大了 <strong>0.35 公斤</strong>（算式：2.4 ＋ 0.35）。現在重幾公斤？</p>
+            <p class="wiz-prompt">小語在動物醫院幫小狗量體重：剛來時重 <strong>2.4 公斤</strong>，吃得頭好壯壯又長大了 <strong>0.35 公斤</strong>。現在重幾公斤？</p>
+            ${!solved ? renderHintBlock('w-1', '列式是 2.4 ＋ 0.35！把 2.4 想成 2.40，小數點上下對齊再加喔！') : ''}
             <div class="wiz-opts cols-3">
               <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>2.39 公斤</button>
               <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>2.75 公斤</button>
@@ -2417,11 +2824,7 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
 
         mountWizardCard({
           solved: false,
@@ -2430,16 +2833,16 @@
             ep: '密阿雷市晴空・準備巡邏',
             vid: 'assets/anim/dec-s5-loop.mp4',
             poster: 'assets/dec-story-5-mega.jpg',
-            line: '「密阿雷市的花園已經甦醒！接下來我們一起去巡視野生特區、動物醫院和帕底亞雲海吧！」'
+            line: '「密阿雷市的花園已經甦醒！接下來有 5 關基礎修復 ＋ 3 關 ⚡ 進階挑戰（共 8 關），一起出發巡視吧！」'
           },
           bodyHtml: `<span class="wiz-kicker">🎉 喚醒超級基格爾德大成功！</span>
             <h2 class="wiz-title">密阿雷市亮起來了！小數的祕密全都看懂囉！</h2>
             <p class="wiz-prompt" style="margin-bottom:8px;">
-              接下來是 <strong>6 關密阿雷市修復任務</strong>（有垂耳兔量體重、厄鬼椪送彩帶、藍莓學園小海龜，夥伴會全程陪你一題一題慢慢玩）。準備出發了嗎？
+              接下來是 <strong>5 關基礎修復 ＋ 3 關 ⚡ 進階挑戰</strong>（共 8 關，卡住可按小提示，答錯也能換個數字再挑戰！）。準備出發了嗎？
               ${ansCount > 0 ? `<br /><span style="color:var(--primary);font-size:0.92rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關</span>` : ''}
             </p>
             <div class="gate-actions">
-              <button type="button" class="next-btn" id="startQuizBtn">🌟 出發！開始 6 關修復任務 (→) ▶</button>
+              <button type="button" class="next-btn" id="startQuizBtn">🌟 出發！開始 8 關修復任務 (→) ▶</button>
               <button type="button" class="action-pill" id="gateOpenLoreBtn">⚡ 先玩冒險手札＆秘密任務</button>
               <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
             </div>`
@@ -2449,7 +2852,7 @@
         wizPrevBtn.textContent = '◀ 回小暖身';
         renderDots(1, 0);
         wizNextBtn.classList.remove('done', 'soft-skip');
-        wizNextBtn.textContent = '開始 6 關修復任務 (→) ▶';
+        wizNextBtn.textContent = '開始 8 關修復任務 (→) ▶';
       }
 
       function renderQuizSlide(qIdx) {
@@ -2460,11 +2863,22 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        const item = QUIZ[qIdx];
+        const item = getActiveQuizItem(QUIZ[qIdx]);
         const picked = state.quizPicks[item.id];
         const answered = typeof picked === 'number';
         const isCorrect = answered && picked === item.ans;
+        const wasRetried = Boolean(state.quizRetried && state.quizRetried[item.id]);
+        const isAdv = item.tier === 'adv';
         const c = item.comp;
+
+        const fbLead = isCorrect
+          ? (wasRetried ? '🌟 換數字挑戰成功！剛才的小陷阱完全破解啦！' : '🎉 答對了！')
+          : `💭 差一點點！正確答案是 ${String.fromCharCode(65 + item.ans)}。`;
+
+        const retryHtml = (answered && !isCorrect) ? `<div class="quiz-retry-row">
+          <button type="button" class="retry-fresh-btn" data-retry-qid="${item.id}">🔄 換個數字再挑戰一次！</button>
+          <button type="button" class="retry-next-btn" data-retry-next="1">▶ ${qIdx < QUIZ.length - 1 ? '先看下一關' : '先看本次成績'}</button>
+        </div>` : '';
 
         mountWizardCard({
           solved: isCorrect,
@@ -2475,8 +2889,13 @@
             poster: c.poster,
             line: !answered ? c.ask : (isCorrect ? c.ok : c.try)
           },
-          bodyHtml: `<span class="wiz-kicker">🌟 密阿雷市修復任務 第 ${qIdx + 1} / ${QUIZ.length} 關</span>
+          bodyHtml: `<div class="wiz-kicker-row">
+              <span class="wiz-kicker">🌟 密阿雷市修復任務 第 ${qIdx + 1} / ${QUIZ.length} 關</span>
+              ${isAdv ? `<span class="wiz-kicker adv">⚡ 進階挑戰 ${item.advIdx}/3</span>` : ''}
+              ${item._vIdx > 0 ? (isCorrect ? '<span class="wiz-kicker retry-tag">🌟 換數字已破解</span>' : '<span class="wiz-kicker retry-tag">🔄 換數字挑戰中</span>') : ''}
+            </div>
             <p class="wiz-prompt">${item.q}</p>
+            ${!answered ? renderHintBlock(item.id, item.hint) : ''}
             <div class="wiz-opts">
               ${item.opts.map((opt, idx) => {
                 let cls = 'wiz-opt-btn';
@@ -2488,7 +2907,8 @@
               }).join('')}
             </div>
             <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
-              ${answered ? ((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+              ${answered ? (fbLead + item.exp) : ''}
+              ${retryHtml}
             </div>`
         });
 
@@ -2510,17 +2930,18 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         const allDone = ansCount >= QUIZ.length;
         const remain = QUIZ.length - ansCount;
+        const wrongIdx = QUIZ.findIndex(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          return typeof p === 'number' && p !== cur.ans;
+        });
 
         const headline = score === QUIZ.length
           ? `🏆 太強了！${score} / ${QUIZ.length} 關全部過關！`
-          : (ansCount === 0 ? '🌟 還沒作答喔，完成全部 6 關就能收服夥伴！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
+          : (ansCount === 0 ? '🌟 還沒作答喔，完成全部 8 關就能收服夥伴！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
 
         mountWizardCard({
           solved: score === QUIZ.length,
@@ -2530,7 +2951,7 @@
             vid: 'assets/anim/dec-s5-loop.mp4',
             poster: 'assets/dec-story-5-mega.jpg',
             line: allDone
-              ? '「小語，謝謝你完成全部 6 關守護了密阿雷市！我們的徽章已經加進你的星光寶可夢圖鑑囉！」'
+              ? '「小語，謝謝你完成全部 8 關守護了密阿雷市！我們的徽章已經加進你的星光寶可夢圖鑑囉！」'
               : `「小語加油！把剩下的 ${remain} 關修復任務也完成，我們就能正式加入你的星光寶可夢圖鑑囉！」`
           },
           bodyHtml: `<span class="wiz-kicker">${allDone ? '🎊 第 4 話・密阿雷市天空冒險完成！' : `🔒 還差 ${remain} 關就能點亮寶可夢圖鑑`}</span>
@@ -2551,15 +2972,16 @@
               ${allDone
                 ? '<a class="next-btn done" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🌟 回故事屋看寶可夢圖鑑 ▶</a>'
                 : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 關點亮夥伴 ▶</button>`}
+              ${wrongIdx >= 0 ? '<button type="button" class="retry-fresh-btn" id="summaryRetryWrongBtn">🔄 把答錯的關卡換數字再挑戰！</button>' : ''}
               <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
-              <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
+              <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 關</button>
               <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
               ${allDone ? '' : '<a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 先回故事屋</a>'}
             </div>`
         });
 
         wizPrevBtn.disabled = false;
-        wizPrevBtn.textContent = '◀ 回第 6 關';
+        wizPrevBtn.textContent = '◀ 回第 8 關';
         renderDots(1, 0);
         wizNextBtn.classList.remove('soft-skip');
         wizNextBtn.classList.add('done');
@@ -2710,9 +3132,39 @@
           return;
         }
 
+        const hintBtn = e.target.closest('.hint-toggle-btn[data-hint-key]');
+        if (hintBtn) {
+          const hk = hintBtn.dataset.hintKey;
+          const nextOpen = !hintOpenMap[hk];
+          hintOpenMap[hk] = nextOpen;
+          hintBtn.textContent = nextOpen ? '🙈 收起小提示' : '💡 卡住了？點我看小提示';
+          hintBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          const box = wizardCardView.querySelector(`[data-hint-box="${hk}"]`);
+          if (box) box.classList.toggle('show', nextOpen);
+          hintBtn.blur();
+          return;
+        }
+        const retryBtn = e.target.closest('.retry-fresh-btn[data-retry-qid]');
+        if (retryBtn) {
+          const qid = retryBtn.dataset.retryQid;
+          const item = QUIZ.find(q => q.id === qid);
+          const totalV = 1 + ((item && item.variants) ? item.variants.length : 0);
+          state.quizVariants[qid] = (((state.quizVariants[qid] || 0) + 1) % totalV);
+          delete state.quizPicks[qid];
+          state.quizRetried[qid] = true;
+          hintOpenMap[qid] = false;
+          persistUnit();
+          renderWizard();
+          return;
+        }
+        if (e.target.closest('.retry-next-btn[data-retry-next]')) {
+          stepForward();
+          return;
+        }
         const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
         if (qBtn && !qBtn.disabled) {
           state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          hintOpenMap[qBtn.dataset.qid] = false;
           persistUnit();
           renderWizard();
           qBtn.blur();
@@ -2737,8 +3189,30 @@
           return;
         }
         if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
+        if (e.target.closest('#summaryRetryWrongBtn')) {
+          const wi = QUIZ.findIndex(q => {
+            const cur = getActiveQuizItem(q);
+            const p = state.quizPicks[q.id];
+            return typeof p === 'number' && p !== cur.ans;
+          });
+          if (wi >= 0) {
+            const item = QUIZ[wi];
+            const totalV = 1 + (item.variants ? item.variants.length : 0);
+            state.quizVariants[item.id] = (((state.quizVariants[item.id] || 0) + 1) % totalV);
+            delete state.quizPicks[item.id];
+            state.quizRetried[item.id] = true;
+            hintOpenMap[item.id] = false;
+            persistUnit();
+            wizStep = QUIZ_START_STEP + wi;
+            renderWizard();
+          }
+          return;
+        }
         if (e.target.closest('#summaryResetQuizBtn')) {
           state.quizPicks = {};
+          state.quizVariants = {};
+          state.quizRetried = {};
+          hintOpenMap = {};
           persistUnit();
           wizStep = QUIZ_START_STEP;
           renderWizard();
@@ -2884,6 +3358,7 @@
         if (!confirm('確定要重玩這一本故事、把暖身和修復任務清成全新的嗎？（晴天／星空背景不會變喔）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
+        hintOpenMap = {};
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
         wizStep = 0;
@@ -2920,7 +3395,7 @@
           return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
         }
         if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
-        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 6 關修復任務';
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 8 關修復任務';
         if (wizStep < QUIZ_END_STEP) return `密阿雷市修復任務 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 關`;
         return '密阿雷市天空冒險完成頁';
       }
@@ -2937,7 +3412,7 @@
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
-          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          const wrongs = QUIZ.map(getActiveQuizItem).filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
           if (wrongs.length > 0) {
             lines.push('【我剛才修復任務想錯的題目】');
             wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });

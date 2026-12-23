@@ -567,7 +567,7 @@
       color: var(--primary-2);
       margin-bottom: 12px;
     }
-    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #dcfce7; color: #15803d; }
     .wiz-title {
       margin: 0 0 12px;
       font-size: 1.22rem;
@@ -627,6 +627,67 @@
     .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
     .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
     .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .wiz-kicker-row .wiz-kicker { margin-bottom: 0; }
+    .wiz-kicker.adv { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border: 1.5px solid #f59e0b; }
+    .wiz-kicker.retry-tag { background: #e0f2fe; color: #0369a1; border: 1.5px solid #38bdf8; }
+    .wiz-hint-row { margin: -4px 0 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hint-toggle-btn {
+      border: 1.5px dashed #a78bfa;
+      background: rgba(139, 92, 246, 0.08);
+      color: var(--primary-2, var(--primary));
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s;
+    }
+    .hint-toggle-btn:hover { background: rgba(139, 92, 246, 0.16); border-color: var(--primary); transform: translateY(-1px); }
+    .wiz-hint-box {
+      display: none;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .wiz-hint-box.show { display: block; animation: cardIn 0.2s ease both; }
+    .quiz-retry-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .retry-fresh-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+      transition: transform 0.12s, filter 0.14s;
+    }
+    .retry-fresh-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .retry-next-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .retry-next-btn:hover { border-color: var(--primary); color: var(--ink); }
     .wiz-helper-row {
       margin-top: 13px;
       display: flex;
@@ -980,12 +1041,19 @@
     [data-theme="dark"] .align-row.row-check .align-life-cell,
     [data-theme="dark"] .align-row.row-check .align-math-cell { background: #2e220d; border-color: #f59e0b; color: #fde68a; }
     [data-theme="dark"] .calc-pill { background: #452809; color: #fde68a; border-color: #b45309; }
-    [data-theme="dark"] .beat-dot { background: #3b265e; }
+    [data-theme="dark"] .beat-dot:not(.on):not(.done) { background: #3b265e; }
     [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .wiz-opt-btn, [data-theme="dark"] .wiz-opt-btn:disabled { background: var(--card); color: var(--ink); }
     [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
     [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
     [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note { color: #bbf7d0; background: #0f291e; }
     [data-theme="dark"] .wiz-fb.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #14532d; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-kicker.adv { background: #451a03; color: #fde68a; border-color: #d97706; }
+    [data-theme="dark"] .wiz-kicker.retry-tag { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
+    [data-theme="dark"] .hint-toggle-btn { background: rgba(167, 139, 250, 0.14); border-color: #8b5cf6; color: #ddd6fe; }
+    [data-theme="dark"] .wiz-hint-box { background: #0f2544; border-color: #2563eb; color: #dbeafe; }
+    [data-theme="dark"] .retry-next-btn { background: #1e293b; border-color: #475569; color: #cbd5e1; }
     [data-theme="dark"] .skip-card, [data-theme="dark"] .formula-item { background: #141124; }
     [data-theme="dark"] .cloze { background: #4a1533; color: #fbcfe8; border-color: #f472b6; }
     [data-theme="dark"] .cloze.masked { background: #8b5cf6; color: transparent; border-color: #8b5cf6; }
@@ -1252,23 +1320,39 @@
         stages: [false, false, false],
         stagesDone: 0,
         stagesTotal: 3,
+        quizVer: 2,
         quizPicks: {},
+        quizVariants: {},
+        quizRetried: {},
         quizAnswered: 0,
         quizScore: 0,
         quizTotal: 8
       };
+      let _hadSavedUnit = false, _rawQuizVer = 2;
+      try {
+        const _rawUnit = localStorage.getItem(UNIT_KEY);
+        if (_rawUnit) { _hadSavedUnit = true; _rawQuizVer = JSON.parse(_rawUnit).quizVer; }
+      } catch (e) {}
       let state = loadJSON(UNIT_KEY, defaultUnit);
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
+      if (_hadSavedUnit && _rawQuizVer !== 2) {
+        state.quizVer = 2;
+        state.quizPicks = {};
+        state.quizVariants = {};
+        state.quizRetried = {};
+        state.quizAnswered = 0;
+        state.quizScore = 0;
+        state.quizTotal = 8;
+        saveJSON(UNIT_KEY, state);
+      }
       if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+      if (!state.quizVariants || typeof state.quizVariants !== 'object') state.quizVariants = {};
+      if (!state.quizRetried || typeof state.quizRetried !== 'object') state.quizRetried = {};
 
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
         state.stagesTotal = 3;
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         state.quizAnswered = ansCount;
         state.quizScore = score;
         state.quizTotal = QUIZ.length;
@@ -1392,67 +1476,398 @@
         }
       ];
 
-      // 3. Quiz Data (8 verified progressive questions — evenly balanced A/B/C/D = 2/2/2/2 + Xiaoyu's little-vet themes!)
+      // 3. Quiz Data (5 Core + 3 Advanced Challenges = 8 Questions, each with 2 fresh-number retry variants!)
       const QUIZ = [
         {
-          id: 'q1',
-          q: '1. 【馬卡龍篇】一盒馬卡龍有 12 顆，小語吃了 3/4 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？',
-          opts: ['吃了 6 顆（6/12 盒）', '吃了 8 顆（8/12 盒）', '吃了 9 顆（9/12 盒）', '吃了 4 顆（4/12 盒）'],
-          ans: 2,
-          exp: '上下同乘 3：3/4 ＝ 9/12 盒！或是把 12 顆分成 4 份，每份 3 顆，吃 3 份就是 3 × 3 ＝ 9 顆喔！'
+          "id": "q1",
+          "tier": "core",
+          "q": "1. 【馬卡龍篇】一盒馬卡龍有 12 顆，小語吃了 3/4 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？",
+          "hint": "先把 12 顆馬卡龍平分成 4 份，想一想 1 份有幾顆，再算 3 份；也可以把 3/4 的分母和分子同時乘 3 變成分母 12！",
+          "opts": [
+            "吃了 6 顆（6/12 盒）",
+            "吃了 8 顆（8/12 盒）",
+            "吃了 9 顆（9/12 盒）",
+            "吃了 4 顆（4/12 盒）"
+          ],
+          "ans": 2,
+          "exp": "上下同乘 3：3/4 ＝ 9/12 盒！或是把 12 顆分成 4 份，每份 3 顆，吃 3 份就是 3 × 3 ＝ 9 顆喔！",
+          "variants": [
+            {
+              "q": "1. 【馬卡龍篇・換數字挑戰】一盒馬卡龍有 12 顆，小晴吃了 2/3 盒，請問她吃了幾顆？這也等於「十二分之幾」盒？",
+              "hint": "把 12 顆平分成 3 份，先看 1 份有幾顆，再算 2 份；或者把 2/3 上下同乘 4！",
+              "opts": [
+                "吃了 8 顆（8/12 盒）",
+                "吃了 6 顆（6/12 盒）",
+                "吃了 9 顆（9/12 盒）",
+                "吃了 4 顆（4/12 盒）"
+              ],
+              "ans": 0,
+              "exp": "把 12 顆分成 3 份，每份 4 顆，2 份就是 4 × 2 ＝ 8 顆！上下同乘 4 也是 2/3 ＝ 8/12 盒喔！"
+            },
+            {
+              "q": "1. 【馬卡龍篇・換數字挑戰】一盒手工餅乾有 15 塊，小語分享給同學 3/5 盒，請問她分享了幾塊？這也等於「十五分之幾」盒？",
+              "hint": "把 15 塊平分成 5 份，先算 1 份有幾塊，再算 3 份；也可以把 3/5 上下同乘 3！",
+              "opts": [
+                "分享了 6 塊（6/15 盒）",
+                "分享了 10 塊（10/15 盒）",
+                "分享了 12 塊（12/15 盒）",
+                "分享了 9 塊（9/15 盒）"
+              ],
+              "ans": 3,
+              "exp": "把 15 塊分成 5 份，每份 3 塊，3 份就是 3 × 3 ＝ 9 塊！上下同乘 3 也是 3/5 ＝ 9/15 盒！"
+            }
+          ]
         },
         {
-          id: 'q2',
-          q: '2. 【阿爾宙斯緞帶篇】粉紅緞帶長 3/4 公尺，紫色緞帶長 5/8 公尺，哪一條緞帶比較長？',
-          opts: ['粉紅緞帶（3/4 公尺）比較長', '紫色緞帶（5/8 公尺）比較長', '兩條一樣長', '沒辦法比較'],
-          ans: 0,
-          exp: '分母不同先變一樣：把 3/4 上下同乘 2 變成 6/8。因為 6/8 ＞ 5/8，所以粉紅緞帶比較長！'
+          "id": "q2",
+          "tier": "core",
+          "q": "2. 【阿爾宙斯緞帶篇】粉紅緞帶長 3/4 公尺，紫色緞帶長 5/8 公尺，哪一條緞帶比較長？",
+          "hint": "兩條的分母 4 和 8 不一樣大！先把 3/4 的分母和分子同時乘 2，變成分母 8 再比分子誰比較大。",
+          "opts": [
+            "粉紅緞帶（3/4 公尺）比較長",
+            "紫色緞帶（5/8 公尺）比較長",
+            "兩條一樣長",
+            "沒辦法比較"
+          ],
+          "ans": 0,
+          "exp": "分母不同先變一樣：把 3/4 上下同乘 2 變成 6/8。因為 6/8 ＞ 5/8，所以粉紅緞帶比較長！",
+          "variants": [
+            {
+              "q": "2. 【阿爾宙斯緞帶篇・換數字挑戰】薄荷綠緞帶長 2/3 公尺，星空藍緞帶長 5/6 公尺，哪一條緞帶比較長？",
+              "hint": "分母 3 和 6 不一樣，先把 2/3 上下同乘 2，變成分母 6 再來比較分子！",
+              "opts": [
+                "薄荷綠緞帶（2/3 公尺）比較長",
+                "星空藍緞帶（5/6 公尺）比較長",
+                "兩條一樣長",
+                "沒辦法比較"
+              ],
+              "ans": 1,
+              "exp": "把 2/3 上下同乘 2 變成 4/6。因為 5/6 ＞ 4/6，所以星空藍緞帶比較長！"
+            },
+            {
+              "q": "2. 【阿爾宙斯緞帶篇・換數字挑戰】鵝黃緞帶長 4/5 公尺，櫻花粉緞帶長 7/10 公尺，哪一條緞帶比較長？",
+              "hint": "把分母 5 變成分母 10：將 4/5 上下同乘 2，再跟 7/10 比大小！",
+              "opts": [
+                "櫻花粉緞帶（7/10 公尺）比較長",
+                "兩條一樣長",
+                "鵝黃緞帶（4/5 公尺）比較長",
+                "沒辦法比較"
+              ],
+              "ans": 2,
+              "exp": "把 4/5 上下同乘 2 變成 8/10。因為 8/10 ＞ 7/10，所以鵝黃緞帶比較長！"
+            }
+          ]
         },
         {
-          id: 'q3',
-          q: '3. 【🐾 小小獸醫・防粗心】動物醫院幫迷你小倉鼠量身長，量出來剛好是 7/100 公尺（7 公分），換成小數是多少公尺？',
-          opts: ['0.7 公尺', '0.007 公尺', '7.1 公尺', '0.07 公尺'],
-          ans: 3,
-          exp: '分母 100 是二位小數，十分位沒有要補 0！7/100 只有 7 小格，所以是 0.07 公尺（0.7 是 7/10 ＝ 70/100 喔！）。'
+          "id": "q3",
+          "tier": "core",
+          "q": "3. 【🐾 小小獸醫・量身長】動物醫院幫迷你小倉鼠量身長，量出來剛好是 7/100 公尺（7 公分），換成小數是多少公尺？",
+          "hint": "分母 100 代表「二位小數」（小數點後面有兩格）。只有 7 小格時，小數點後第一位要記得補 0 喔！",
+          "opts": [
+            "0.7 公尺",
+            "0.007 公尺",
+            "7.1 公尺",
+            "0.07 公尺"
+          ],
+          "ans": 3,
+          "exp": "分母 100 是二位小數，十分位沒有要補 0！7/100 只有 7 小格，所以是 0.07 公尺（0.7 是 7/10 ＝ 70/100 喔！）。",
+          "variants": [
+            {
+              "q": "3. 【🐾 小小獸醫・換數字挑戰】動物醫院幫小天竺鼠量最愛的小紅蘿蔔條長度，量出來是 9/100 公尺（9 公分），換成小數是多少公尺？",
+              "hint": "分母是 100（二位小數），分子只有 9，別忘了在十分位補 0！",
+              "opts": [
+                "0.9 公尺",
+                "0.09 公尺",
+                "0.009 公尺",
+                "9.1 公尺"
+              ],
+              "ans": 1,
+              "exp": "分母 100 代表二位小數，9/100 在十分位補 0 就是 0.09 公尺（0.9 是 90/100 喔！）。"
+            },
+            {
+              "q": "3. 【🐾 小小獸醫・換數字挑戰】小語幫剛出生的小海龜量背甲寬度，是 5/100 公尺（5 公分），寫成小數是多少公尺？",
+              "hint": "分母 100 是二位小數，5 小格還沒滿 10 小格（0.1），要怎麼在十分位佔位呢？",
+              "opts": [
+                "0.05 公尺",
+                "0.5 公尺",
+                "0.005 公尺",
+                "5.01 公尺"
+              ],
+              "ans": 0,
+              "exp": "5/100 只有 5 小格，十分位是 0，寫成二位小數就是 0.05 公尺！"
+            }
+          ]
         },
         {
-          id: 'q4',
-          q: '4. 【阿爾宙斯緞帶篇】美勞課需要一條 3/4 公尺長的包裝緞帶，如果在標籤上改用小數寫，會是多少公尺？',
-          opts: ['0.34 公尺', '0.75 公尺', '0.6 公尺', '0.85 公尺'],
-          ans: 1,
-          exp: '4 配 25 湊 100：3/4 上下同乘 25 是 75/100，寫成小數就是 0.75 公尺！千萬別直接把 3 和 4 寫成 0.34 喔！'
+          "id": "q4",
+          "tier": "core",
+          "q": "4. 【阿爾宙斯緞帶篇】美勞課需要一條 3/4 公尺長的包裝緞帶，如果在標籤上改用小數寫，會是多少公尺？",
+          "hint": "想把分母 4 變成 100，想想看 4 乘以多少會等於 100（4 × 25 ＝ 100）？分子 3 也要跟著乘 25！",
+          "opts": [
+            "0.34 公尺",
+            "0.75 公尺",
+            "0.6 公尺",
+            "0.85 公尺"
+          ],
+          "ans": 1,
+          "exp": "4 配 25 湊 100：3/4 上下同乘 25 是 75/100，寫成小數就是 0.75 公尺！千萬別直接把 3 和 4 寫成 0.34 喔！",
+          "variants": [
+            {
+              "q": "4. 【阿爾宙斯緞帶篇・換數字挑戰】小語剪了一段 1/4 公尺長的金色絲帶綁在阿爾宙斯的筆記本上，改用小數寫是多少公尺？",
+              "hint": "把 1/4 的分母 4 和分子 1 同時乘 25，變成分母 100 再換成二位小數！",
+              "opts": [
+                "0.14 公尺",
+                "0.4 公尺",
+                "0.25 公尺",
+                "0.5 公尺"
+              ],
+              "ans": 2,
+              "exp": "1/4 上下同乘 25 ＝ 25/100 ＝ 0.25 公尺！也可以想成 1/2（0.5）再對折一半就是 0.25！"
+            },
+            {
+              "q": "4. 【阿爾宙斯緞帶篇・換數字挑戰】小晴拿了一條 3/5 公尺長的淺藍緞帶，改用小數記在標籤上會是多少公尺？",
+              "hint": "分母 5 只要乘以 2 就會變成 10 喔！分子 3 也要跟著乘以 2！",
+              "opts": [
+                "0.35 公尺",
+                "0.53 公尺",
+                "0.75 公尺",
+                "0.6 公尺"
+              ],
+              "ans": 3,
+              "exp": "5 配 2 湊 10：3/5 上下同乘 2 是 6/10，寫成小數就是 0.6 公尺！"
+            }
+          ]
         },
         {
-          id: 'q5',
-          q: '5. 【⭐ 數線小挑戰】在數線上，每 1 大格（0 到 1、1 到 2）都平分成 5 小格（提示：每 1 小格代表 1/5 喔！）。從 0 往右數第 7 小格的位置，代表下面哪一個數？',
-          opts: ['1.2', '1.7', '1.4', '0.7'],
-          ans: 2,
-          exp: '每 1 小格是 1/5（＝ 0.2），往右數 7 格是 7/5 ＝ 1又2/5；把 2/5 上下同乘 2 變成 4/10 ＝ 0.4，合起來就是 1.4！'
+          "id": "q5",
+          "tier": "core",
+          "q": "5. 【披薩防騙陷阱】小語喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？",
+          "hint": "先別急著只看兩個分數都是 1/2！比比看兩個人原本的「1 整瓶鮮奶」一樣大嗎？",
+          "opts": [
+            "小語喝得比較多",
+            "兩個人都喝 1/2，所以一樣多",
+            "小晴喝得比較多",
+            "題目沒寫幾毫升，沒辦法比較"
+          ],
+          "ans": 0,
+          "exp": "跟大披薩 vs 迷你披薩一樣！兩瓶鮮奶原本的「1 整瓶」不一樣大，所以家庭號大瓶的一半當然比小瓶的一半多！",
+          "variants": [
+            {
+              "q": "5. 【披薩防騙陷阱・換情境挑戰】點心時間，小語吃了「12 吋派對大披薩」的 1/4，小晴吃了「6 吋個人迷你披薩」的 1/4，誰吃得比較多？",
+              "hint": "先看看兩個披薩原本的「1 整個」是不是一樣大，再比較各自的一份（1/4）！",
+              "opts": [
+                "兩個人都吃 1/4，一樣多",
+                "小晴吃得比較多",
+                "小語吃得比較多",
+                "切法不同不能比"
+              ],
+              "ans": 2,
+              "exp": "12 吋大披薩的 1 整個比 6 吋迷你披薩大很多，所以同樣取 1/4 時，小語吃得比較多！"
+            },
+            {
+              "q": "5. 【披薩防騙陷阱・換情境挑戰】烘焙課烤了兩條麵包，小語拿了「家庭長條吐司」的 1/2，小晴拿了「掌心迷你餐包」的 1/2，誰拿到的麵包比較多？",
+              "hint": "兩個雖然都是「一半（1/2）」，但要看「是誰的一半」喔！",
+              "opts": [
+                "小晴拿得比較多",
+                "小語拿得比較多",
+                "一樣多，因為都是 1/2",
+                "沒秤重量不能比"
+              ],
+              "ans": 1,
+              "exp": "家庭長條吐司原本就比掌心餐包大很多，所以大麵包的一半一定比小餐包的一半多！"
+            }
+          ]
         },
         {
-          id: 'q6',
-          q: '6. 【披薩防騙陷阱】小語喝了「家庭號大瓶鮮奶」的 1/2，小晴喝了「早餐小瓶鮮奶」的 1/2，誰喝得比較多？',
-          opts: ['小語喝得比較多', '兩個人都喝 1/2，所以一樣多', '小晴喝得比較多', '題目沒寫幾毫升，沒辦法比較'],
-          ans: 0,
-          exp: '跟大披薩 vs 迷你披薩一樣！兩瓶鮮奶原本的「1 整瓶」不一樣大，所以家庭號大瓶的一半當然比小瓶的一半多！'
+          "id": "q6",
+          "tier": "adv",
+          "advIdx": 1,
+          "q": "6. 【數線大偵探】在數線上，每 1 大格（0 到 1、1 到 2）都平分成 5 小格。從 0 往右數第 7 小格的位置，代表下面哪一個小數？",
+          "hint": "先想每 1 小格代表幾分之幾（平分成 5 格 → 每格 1/5 ＝ 0.2），數到第 5 格剛好是 1，再多往右 2 小格是多少呢？",
+          "opts": [
+            "1.2",
+            "1.7",
+            "1.4",
+            "0.7"
+          ],
+          "ans": 2,
+          "exp": "每 1 小格是 1/5（＝ 0.2），往右數 7 格是 7/5 ＝ 1又2/5；把 2/5 上下同乘 2 變成 4/10 ＝ 0.4，合起來就是 1.4！",
+          "variants": [
+            {
+              "q": "6. 【換數字挑戰】在數線上，每 1 大格（0 到 1、1 到 2）都平分成 5 小格。從 0 往右數第 9 小格的位置，代表下面哪一個小數？",
+              "hint": "每 1 小格是 1/5（＝ 0.2）。第 5 小格是 1，第 9 小格就是 1 又多了幾小格？把 4/5 換成小數看看！",
+              "opts": [
+                "1.4",
+                "1.8",
+                "1.9",
+                "0.9"
+              ],
+              "ans": 1,
+              "exp": "每 1 小格是 1/5 ＝ 0.2，第 9 小格是 9/5 ＝ 1又4/5；把 4/5 上下同乘 2 ＝ 8/10 ＝ 0.8，合起來就是 1.8！"
+            },
+            {
+              "q": "6. 【換數字挑戰】在數線上，每 1 大格（0 到 1、1 到 2）都平分成 4 小格。從 0 往右數第 7 小格的位置，代表下面哪一個小數？",
+              "hint": "平分成 4 小格，每 1 小格是 1/4（＝ 0.25）。第 4 小格是 1，再多 3 小格是 1又3/4，換成小數是多少呢？",
+              "opts": [
+                "1.75",
+                "1.3",
+                "1.7",
+                "1.25"
+              ],
+              "ans": 0,
+              "exp": "每 1 小格是 1/4 ＝ 0.25，第 7 小格是 7/4 ＝ 1又3/4；而 3/4 ＝ 75/100 ＝ 0.75，所以合起來是 1.75！"
+            }
+          ]
         },
         {
-          id: 'q7',
-          hasTable: true,
-          q: '7. 【🐾 小小獸醫義賣 (1)】愛心園遊會賣迷你寵物造型餅乾盒（每盒 20 片）。看下表，哪一種口味賣出最多？',
-          opts: ['🐶 狗狗骨頭餅乾', '🐰 兔兔胡蘿蔔餅乾', '狗狗和貓咪一樣多', '🐱 貓咪魚魚餅乾'],
-          ans: 3,
-          exp: '全部換成小數比超快：狗狗 3/4 盒 ＝ 0.75 盒、貓咪 0.8 盒（＝ 0.80 盒）、兔兔 7/10 盒 ＝ 0.7 盒（＝ 0.70 盒）。0.80 ＞ 0.75 ＞ 0.70，所以貓咪魚魚餅乾賣最多！'
+          "id": "q7",
+          "tier": "adv",
+          "advIdx": 2,
+          "table": {
+            "head": [
+              "🐶 狗狗骨頭",
+              "🐱 貓咪魚魚",
+              "🐰 兔兔胡蘿蔔"
+            ],
+            "cells": [
+              "3/4 盒",
+              "0.8 盒",
+              "7/10 盒"
+            ],
+            "unit": "每盒 20 片"
+          },
+          "q": "7. 【小小獸醫義賣】愛心園遊會賣迷你寵物造型餅乾盒。看下表，哪一種口味賣出最多？",
+          "hint": "分數和小數混在一起不好比！試著把 3/4 盒和 7/10 盒都換成「小數」，三位就能一眼排大小囉！",
+          "opts": [
+            "🐶 狗狗骨頭餅乾",
+            "🐰 兔兔胡蘿蔔餅乾",
+            "狗狗和貓咪一樣多",
+            "🐱 貓咪魚魚餅乾"
+          ],
+          "ans": 3,
+          "exp": "全部換成小數比超快：狗狗 3/4 盒 ＝ 0.75 盒、貓咪 0.8 盒（＝ 0.80 盒）、兔兔 7/10 盒 ＝ 0.7 盒（＝ 0.70 盒）。0.80 ＞ 0.75 ＞ 0.70，所以貓咪魚魚餅乾賣最多！",
+          "variants": [
+            {
+              "table": {
+                "head": [
+                  "🐶 狗狗骨頭",
+                  "🐱 貓咪魚魚",
+                  "🐰 兔兔胡蘿蔔"
+                ],
+                "cells": [
+                  "4/5 盒",
+                  "0.75 盒",
+                  "9/10 盒"
+                ],
+                "unit": "每盒 20 片"
+              },
+              "q": "7. 【換數字挑戰】愛心園遊會第二天開賣！看下表，這一天哪一種口味賣出最多？",
+              "hint": "分數和小數混在一起不好比！試著把 4/5 盒和 9/10 盒都換成「小數」，再跟 0.75 盒排大小！",
+              "opts": [
+                "🐶 狗狗骨頭餅乾",
+                "🐱 貓咪魚魚餅乾",
+                "🐰 兔兔胡蘿蔔餅乾",
+                "狗狗和兔兔一樣多"
+              ],
+              "ans": 2,
+              "exp": "全部換成小數：狗狗 4/5 ＝ 8/10 ＝ 0.80 盒、貓咪 0.75 盒、兔兔 9/10 ＝ 0.90 盒。0.90 ＞ 0.80 ＞ 0.75，所以兔兔胡蘿蔔餅乾賣最多！"
+            },
+            {
+              "table": {
+                "head": [
+                  "🐶 狗狗骨頭",
+                  "🐱 貓咪魚魚",
+                  "🐰 兔兔胡蘿蔔"
+                ],
+                "cells": [
+                  "3/4 盒",
+                  "0.65 盒",
+                  "3/5 盒"
+                ],
+                "unit": "每盒 20 片"
+              },
+              "q": "7. 【換數字挑戰】愛心園遊會第三天開賣！看下表，這一天哪一種口味賣出最多？",
+              "hint": "試著把 3/4 盒和 3/5 盒都先換成「小數」，三位用一樣的寫法就能一眼比大小囉！",
+              "opts": [
+                "🐶 狗狗骨頭餅乾",
+                "🐱 貓咪魚魚餅乾",
+                "🐰 兔兔胡蘿蔔餅乾",
+                "貓咪和兔兔一樣多"
+              ],
+              "ans": 0,
+              "exp": "換成小數比大小：狗狗 3/4 ＝ 0.75 盒、貓咪 0.65 盒、兔兔 3/5 ＝ 0.60 盒。0.75 ＞ 0.65 ＞ 0.60，所以狗狗骨頭餅乾賣最多！"
+            }
+          ]
         },
         {
-          id: 'q8',
-          hasTable: true,
-          q: '8. 【🐾 小小獸醫義賣 (2)】承上題，狗狗骨頭餅乾 1 盒有 20 片，已經賣出 3/4 盒，請問盒裡還「剩下」幾片？（小心看題目問什麼！）',
-          opts: ['剩下 15 片', '剩下 5 片', '剩下 4 片', '剩下 12 片'],
-          ans: 1,
-          exp: '先算賣出：20 ÷ 4 ＝ 5 片（1 份），賣出 3 份是 15 片。題目問的是「還剩下幾片」，所以 20 − 15 ＝ 5 片（或直接算剩下 1/4 盒就是 5 片）！'
+          "id": "q8",
+          "tier": "adv",
+          "advIdx": 3,
+          "q": "8. 【小心看題目】狗狗骨頭餅乾 1 盒有 20 片，已經賣出 3/4 盒，請問盒裡還「剩下」幾片？",
+          "hint": "兩步驟思考：先把 20 片平分成 4 份，算出已經賣出 3 份是幾片，最後再算盒裡還「剩下」幾片！（或者直接算剩下的 1/4 盒有幾片！）",
+          "opts": [
+            "剩下 15 片",
+            "剩下 5 片",
+            "剩下 4 片",
+            "剩下 12 片"
+          ],
+          "ans": 1,
+          "exp": "先算賣出：20 ÷ 4 ＝ 5 片（1 份），賣出 3 份是 15 片。題目問的是「還剩下幾片」，所以 20 − 15 ＝ 5 片（或直接算剩下 1/4 盒就是 5 片）！",
+          "variants": [
+            {
+              "q": "8. 【換數字挑戰】貓咪魚魚餅乾 1 盒有 24 片，已經賣出 5/6 盒，請問盒裡還「剩下」幾片？",
+              "hint": "把 24 片平分成 6 份，1 份有幾片？賣出 5 份後，盒裡還剩下 1 份（1/6 盒）喔！",
+              "opts": [
+                "剩下 20 片",
+                "剩下 6 片",
+                "剩下 4 片",
+                "剩下 8 片"
+              ],
+              "ans": 2,
+              "exp": "把 24 片分成 6 份，每份 24 ÷ 6 ＝ 4 片。賣出 5 份是 20 片，還剩下 24 − 20 ＝ 4 片（也就是剩下的 1/6 盒）！"
+            },
+            {
+              "q": "8. 【換數字挑戰】兔兔胡蘿蔔餅乾 1 盒有 25 片，已經賣出 3/5 盒，請問盒裡還「剩下」幾片？",
+              "hint": "先算 25 片平分成 5 份、1 份有幾片；賣出 3 份後，還剩下 2 份（2/5 盒）是幾片呢？",
+              "opts": [
+                "剩下 15 片",
+                "剩下 5 片",
+                "剩下 8 片",
+                "剩下 10 片"
+              ],
+              "ans": 3,
+              "exp": "25 ÷ 5 ＝ 5 片（1 份），賣出 3 份是 15 片，還剩下 25 − 15 ＝ 10 片（也就是剩下的 2 份：5 × 2 ＝ 10 片）！"
+            }
+          ]
         }
       ];
+
+      let hintOpenMap = {};
+      function getActiveQuizItem(item) {
+        const v = (state.quizVariants && state.quizVariants[item.id]) || 0;
+        if (v > 0 && Array.isArray(item.variants) && item.variants.length > 0) {
+          const vd = item.variants[(v - 1) % item.variants.length];
+          return Object.assign({}, item, vd, { _vIdx: v });
+        }
+        return Object.assign({}, item, { _vIdx: 0 });
+      }
+      function renderHintBlock(key, hintText) {
+        if (!hintText) return '';
+        const open = Boolean(hintOpenMap[key]);
+        return `<div class="wiz-hint-row">
+          <button type="button" class="hint-toggle-btn" data-hint-key="${key}" aria-expanded="${open ? 'true' : 'false'}">${open ? '🙈 收起小提示' : '💡 卡住了？點我看小提示'}</button>
+          <div class="wiz-hint-box${open ? ' show' : ''}" data-hint-box="${key}">💡 小提示：${richFrac(hintText)}</div>
+        </div>`;
+      }
+      function getQuizStats() {
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === cur.ans) score++; }
+        });
+        return { ansCount, score };
+      }
 
       // ============================================================
       // WIZARD STATE MACHINE (Steps 0..24)
@@ -1499,11 +1914,7 @@
         const wDone = state.stages.filter(Boolean).length;
         const wEl = document.getElementById('railWarmupStatus');
         if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
-        let qAns = 0, qOk = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
-        });
+        const { ansCount: qAns, score: qOk } = getQuizStats();
         const qEl = document.getElementById('railQuizStatus');
         if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
       }
@@ -1682,7 +2093,8 @@
             : (t ? richFrac('💭 差一點點！分母 100 是二位小數，分子只有 3，十分位（小數點後第一位）沒有，要補 0 喔！') : '');
           html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
             <span class="wiz-kicker">✨ 小暖身 3 / 3：分數變小數防粗心（不計分）</span>
-            <p class="wiz-prompt">阿爾宙斯考考你：一條 1 公尺緞帶平分成 100 小段，取其中 3 小段（${fracHtml(3, 100)} 公尺），寫成小數是多少公尺？（提示：分母 100 代表二位小數喔！）</p>
+            <p class="wiz-prompt">阿爾宙斯考考你：一條 1 公尺緞帶平分成 100 小段，取其中 3 小段（${fracHtml(3, 100)} 公尺），寫成小數是多少公尺？</p>
+            ${!solved ? renderHintBlock('w-2', '分母 100 代表二位小數（小數點後有兩格），分子只有 3 時，十分位沒有要補 0 喔！') : ''}
             <div class="wiz-opts cols-3">
               <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="2" data-ans="ok" ${solved ? 'disabled' : ''}>0.03 公尺</button>
               <button type="button" class="wiz-opt-btn ${!solved && t === 'a' ? 'try' : ''}" data-w="2" data-ans="a" ${solved ? 'disabled' : ''}>0.3 公尺</button>
@@ -1714,17 +2126,13 @@
         renderedStoryScene = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
 
         wizardCardView.innerHTML = `<div class="wiz-panel">
           <span class="wiz-kicker">🎉 故事與暖身大破關！</span>
           <h2 class="wiz-title">太棒了！等值分數、比大小跟變小數都看懂囉！</h2>
           <p class="wiz-prompt" style="margin-bottom:8px;">
-            接下來有 <strong>8 題生活小練習</strong>（一次只出現 1 題、慢慢想不用急）。準備好了嗎？
+            接下來有 <strong>5 題生活基礎題 ＋ 3 題 ⚡ 進階挑戰</strong>（共 8 題，一次 1 題慢慢想；卡住可點小提示，答錯也能換個數字再挑戰！）。準備好了嗎？
             ${ansCount > 0 ? `<br /><span style="color:var(--primary-2);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
           </p>
           <div class="gate-actions">
@@ -1747,20 +2155,36 @@
         renderedStoryScene = -1;
         renderedUnifiedScene = -1;
 
-        const item = QUIZ[qIdx];
+        const item = getActiveQuizItem(QUIZ[qIdx]);
         const picked = state.quizPicks[item.id];
         const answered = typeof picked === 'number';
         const isCorrect = answered && picked === item.ans;
+        const wasRetried = Boolean(state.quizRetried && state.quizRetried[item.id]);
+        const isAdv = item.tier === 'adv';
 
-        const tableHtml = item.hasTable ? `<table class="mini-table" aria-label="愛心園遊會餅乾盒賣出紀錄">
-          <thead><tr><th>餅乾口味（每盒 20 片）</th><th>🐶 狗狗骨頭</th><th>🐱 貓咪魚魚</th><th>🐰 兔兔胡蘿蔔</th></tr></thead>
-          <tbody><tr><td>已賣出數量</td><td>${fracHtml(3, 4)} 盒</td><td>0.8 盒</td><td>${fracHtml(7, 10)} 盒</td></tr></tbody>
+        const tableHtml = item.table ? `<table class="mini-table" aria-label="愛心園遊會餅乾盒賣出紀錄">
+          <thead><tr><th>餅乾口味（${item.table.unit}）</th>${item.table.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody><tr><td>已賣出數量</td>${item.table.cells.map(c => `<td>${richFrac(c)}</td>`).join('')}</tr></tbody>
         </table>` : '';
 
+        const fbLead = isCorrect
+          ? (wasRetried ? '🌟 換數字挑戰成功！剛才的小陷阱完全破解啦！' : '🎉 答對了！')
+          : `💭 差一點點！正確答案是 ${String.fromCharCode(65 + item.ans)}。`;
+
+        const retryHtml = (answered && !isCorrect) ? `<div class="quiz-retry-row">
+          <button type="button" class="retry-fresh-btn" data-retry-qid="${item.id}">🔄 換個數字再挑戰一次！</button>
+          <button type="button" class="retry-next-btn" data-retry-next="1">▶ ${qIdx < QUIZ.length - 1 ? '先看下一題' : '先看本次成績'}</button>
+        </div>` : '';
+
         wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
-          <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+          <div class="wiz-kicker-row">
+            <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+            ${isAdv ? `<span class="wiz-kicker adv">⚡ 進階挑戰 ${item.advIdx}/3</span>` : ''}
+            ${item._vIdx > 0 ? (isCorrect ? '<span class="wiz-kicker retry-tag">🌟 換數字已破解</span>' : '<span class="wiz-kicker retry-tag">🔄 換數字挑戰中</span>') : ''}
+          </div>
           <p class="wiz-prompt">${richFrac(item.q)}</p>
           ${tableHtml}
+          ${!answered ? renderHintBlock(item.id, item.hint) : ''}
           <div class="wiz-opts">
             ${item.opts.map((opt, idx) => {
               let cls = 'wiz-opt-btn';
@@ -1772,7 +2196,8 @@
             }).join('')}
           </div>
           <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
-            ${answered ? richFrac((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+            ${answered ? richFrac(fbLead + item.exp) : ''}
+            ${retryHtml}
           </div>
         </div>`;
 
@@ -1792,13 +2217,14 @@
         renderedStoryScene = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         const allDone = ansCount >= QUIZ.length;
         const remain = QUIZ.length - ansCount;
+        const wrongIdx = QUIZ.findIndex(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          return typeof p === 'number' && p !== cur.ans;
+        });
 
         const headline = score === QUIZ.length
           ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
@@ -1808,12 +2234,13 @@
           <span class="wiz-kicker">${allDone ? '🎊 星光獸醫旅團・第 1 話通關！' : `🔒 還差 ${remain} 題就能點亮夥伴圖鑑`}</span>
           <h2 class="wiz-title">${headline}</h2>
           <p class="wiz-prompt">${allDone
-            ? '太棒了小語！8 題全部完成，創世神「阿爾宙斯」正式點亮加入你的星光寶可夢圖鑑囉！下一站，夢幻和天空霸主烈空座帶著熱騰騰的披薩與格子鬆餅在露臺等你！'
+            ? '太棒了小語！8 題（含 3 題進階挑戰）全部完成，創世神「阿爾宙斯」正式點亮加入你的星光寶可夢圖鑑囉！下一站，夢幻和天空霸主烈空座帶著熱騰騰的披薩與格子鬆餅在露臺等你！'
             : `把剩下的 ${remain} 題也做完，就能在故事屋首頁點亮「阿爾宙斯」的寶可夢圖鑑喔！`}</p>
           <div class="gate-actions">
             ${allDone
               ? '<a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 2 話：夢幻、烈空座與披薩借 1 →</a>'
               : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 題點亮夥伴 ▶</button>`}
+            ${wrongIdx >= 0 ? '<button type="button" class="retry-fresh-btn" id="summaryRetryWrongBtn">🔄 把答錯的題目換數字再挑戰！</button>' : ''}
             <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
             <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
             <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
@@ -1874,7 +2301,7 @@
           const fb = wizardCardView.querySelector('.wiz-fb');
           if (fb && !fb.classList.contains('show')) {
             fb.className = 'wiz-fb show try';
-            fb.textContent = '💡 先選一個答案試試看，或直接用滑鼠點右下角「先跳過這題」喔！';
+            fb.textContent = '💡 先選一個答案試試看，或點下方「先跳過這題」喔！';
           }
           return;
         }
@@ -1945,9 +2372,39 @@
           wBtn.blur();
           return;
         }
+        const hintBtn = e.target.closest('.hint-toggle-btn[data-hint-key]');
+        if (hintBtn) {
+          const hk = hintBtn.dataset.hintKey;
+          const nextOpen = !hintOpenMap[hk];
+          hintOpenMap[hk] = nextOpen;
+          hintBtn.textContent = nextOpen ? '🙈 收起小提示' : '💡 卡住了？點我看小提示';
+          hintBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          const box = wizardCardView.querySelector(`[data-hint-box="${hk}"]`);
+          if (box) box.classList.toggle('show', nextOpen);
+          hintBtn.blur();
+          return;
+        }
+        const retryBtn = e.target.closest('.retry-fresh-btn[data-retry-qid]');
+        if (retryBtn) {
+          const qid = retryBtn.dataset.retryQid;
+          const item = QUIZ.find(q => q.id === qid);
+          const totalV = 1 + ((item && item.variants) ? item.variants.length : 0);
+          state.quizVariants[qid] = (((state.quizVariants[qid] || 0) + 1) % totalV);
+          delete state.quizPicks[qid];
+          state.quizRetried[qid] = true;
+          hintOpenMap[qid] = false;
+          persistUnit();
+          renderWizard();
+          return;
+        }
+        if (e.target.closest('.retry-next-btn[data-retry-next]')) {
+          stepForward();
+          return;
+        }
         const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
         if (qBtn && !qBtn.disabled) {
           state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          hintOpenMap[qBtn.dataset.qid] = false;
           persistUnit();
           renderWizard();
           qBtn.blur();
@@ -1966,8 +2423,30 @@
           renderWizard();
           return;
         }
+        if (e.target.closest('#summaryRetryWrongBtn')) {
+          const wi = QUIZ.findIndex(q => {
+            const cur = getActiveQuizItem(q);
+            const p = state.quizPicks[q.id];
+            return typeof p === 'number' && p !== cur.ans;
+          });
+          if (wi >= 0) {
+            const item = QUIZ[wi];
+            const totalV = 1 + (item.variants ? item.variants.length : 0);
+            state.quizVariants[item.id] = (((state.quizVariants[item.id] || 0) + 1) % totalV);
+            delete state.quizPicks[item.id];
+            state.quizRetried[item.id] = true;
+            hintOpenMap[item.id] = false;
+            persistUnit();
+            wizStep = QUIZ_START_STEP + wi;
+            renderWizard();
+          }
+          return;
+        }
         if (e.target.closest('#summaryResetQuizBtn')) {
           state.quizPicks = {};
+          state.quizVariants = {};
+          state.quizRetried = {};
+          hintOpenMap = {};
           persistUnit();
           wizStep = QUIZ_START_STEP;
           renderWizard();
@@ -2036,6 +2515,7 @@
         if (!confirm('確定要重玩這一本故事、把暖身和小練習清成全新的嗎？（晴天／星空背景不會變喔）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (err) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
+        hintOpenMap = {};
         warmupLastTry = { 0: null, 1: null, 2: null };
         wizStep = 0;
         setImmersion(window.innerWidth <= 759);
@@ -2087,7 +2567,7 @@
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
-          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          const wrongs = QUIZ.map(getActiveQuizItem).filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
           if (wrongs.length > 0) {
             lines.push('【我剛才小練習想錯的題目】');
             wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });

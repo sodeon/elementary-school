@@ -705,7 +705,7 @@
       color: var(--primary);
       margin-bottom: 8px;
     }
-    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #dcfce7; color: #15803d; }
     .wiz-title { margin: 0 0 8px; font-size: 1.16rem; font-weight: 900; color: var(--ink); line-height: 1.44; }
     .wiz-prompt { margin: 0 0 12px; font-size: 1.02rem; font-weight: 800; line-height: 1.62; color: var(--ink); }
     .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
@@ -738,6 +738,67 @@
     .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
     .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
     .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+    .wiz-kicker-row .wiz-kicker { margin-bottom: 0; }
+    .wiz-kicker.adv { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border: 1.5px solid #f59e0b; }
+    .wiz-kicker.retry-tag { background: #e0f2fe; color: #0369a1; border: 1.5px solid #38bdf8; }
+    .wiz-hint-row { margin: -4px 0 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hint-toggle-btn {
+      border: 1.5px dashed #a78bfa;
+      background: rgba(139, 92, 246, 0.08);
+      color: var(--primary-2, var(--primary));
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.12s;
+    }
+    .hint-toggle-btn:hover { background: rgba(139, 92, 246, 0.16); border-color: var(--primary); transform: translateY(-1px); }
+    .wiz-hint-box {
+      display: none;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .wiz-hint-box.show { display: block; animation: cardIn 0.2s ease both; }
+    .quiz-retry-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .retry-fresh-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+      transition: transform 0.12s, filter 0.14s;
+    }
+    .retry-fresh-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .retry-next-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .retry-next-btn:hover { border-color: var(--primary); color: var(--ink); }
     .wiz-substep { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed #86efac; display: none; }
     .wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
     .wiz-helper-row { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1140,14 +1201,21 @@
     [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
     [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #f1f5ff; }
     [data-theme="dark"] .calc-pill { background: #57340c; color: #fef08a; border-color: #d97706; }
-    [data-theme="dark"] .beat-dot { background: #334155; }
+    [data-theme="dark"] .beat-dot:not(.on):not(.done) { background: #334155; }
     [data-theme="dark"] .wiz-panel { border-color: #1e4d7a; }
     [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
     [data-theme="dark"] .wiz-opt-btn { border-color: #29466e; }
+    [data-theme="dark"] .wiz-opt-btn, [data-theme="dark"] .wiz-opt-btn:disabled { background: var(--card); color: var(--ink); }
     [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
     [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
     [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note, [data-theme="dark"] .lore-reply.ok { color: #bbf7d0; background: #0f291e; }
     [data-theme="dark"] .wiz-fb.try, [data-theme="dark"] .lore-reply.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .wiz-panel.solved .wiz-kicker:not(.adv):not(.retry-tag) { background: #14532d; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-kicker.adv { background: #451a03; color: #fde68a; border-color: #d97706; }
+    [data-theme="dark"] .wiz-kicker.retry-tag { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
+    [data-theme="dark"] .hint-toggle-btn { background: rgba(167, 139, 250, 0.14); border-color: #8b5cf6; color: #ddd6fe; }
+    [data-theme="dark"] .wiz-hint-box { background: #0f2544; border-color: #2563eb; color: #dbeafe; }
+    [data-theme="dark"] .retry-next-btn { background: #1e293b; border-color: #475569; color: #cbd5e1; }
     [data-theme="dark"] .journal-card { background: #131c31; border-color: #1e4d7a; }
     [data-theme="dark"] .journal-tag { background: #123654; color: #7dd3fc; }
     [data-theme="dark"] .lore-card { background: #191834; border-color: #4338ca; }
@@ -1266,7 +1334,7 @@
           <button type="button" class="rail-item" data-step="story-4"><span>🥕 5. 溫馨照護室：波克基斯</span></button>
           <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
           <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
-          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 巡診任務（6 關）</span><span class="rail-check" id="railQuizStatus">0/6</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 巡診任務（8 關）</span><span class="rail-check" id="railQuizStatus">0/8</span></button>
         </nav>
       </div>
 
@@ -1495,25 +1563,41 @@
         stagesDone: 0,
         stagesTotal: 3,
         loreSolved: [false, false, false],
+        quizVer: 2,
         quizPicks: {},
+        quizVariants: {},
+        quizRetried: {},
         quizAnswered: 0,
         quizScore: 0,
-        quizTotal: 6
+        quizTotal: 8
       };
+      let _hadSavedUnit = false, _rawQuizVer = 2;
+      try {
+        const _rawUnit = localStorage.getItem(UNIT_KEY);
+        if (_rawUnit) { _hadSavedUnit = true; _rawQuizVer = JSON.parse(_rawUnit).quizVer; }
+      } catch (e) {}
       let state = loadJSON(UNIT_KEY, defaultUnit);
       if (!Array.isArray(state.scenesVisited)) state.scenesVisited = [];
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
       if (!Array.isArray(state.loreSolved) || state.loreSolved.length !== 3) state.loreSolved = [false, false, false];
+      if (_hadSavedUnit && _rawQuizVer !== 2) {
+        state.quizVer = 2;
+        state.quizPicks = {};
+        state.quizVariants = {};
+        state.quizRetried = {};
+        state.quizAnswered = 0;
+        state.quizScore = 0;
+        state.quizTotal = 8;
+        saveJSON(UNIT_KEY, state);
+      }
       if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+      if (!state.quizVariants || typeof state.quizVariants !== 'object') state.quizVariants = {};
+      if (!state.quizRetried || typeof state.quizRetried !== 'object') state.quizRetried = {};
 
       function persistUnit() {
         state.stagesDone = state.stages.filter(Boolean).length;
         state.stagesTotal = 3;
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         state.quizAnswered = ansCount;
         state.quizScore = score;
         state.quizTotal = QUIZ.length;
@@ -1663,105 +1747,431 @@
         }
       ];
 
-      // 3. Practice Missions (6 Vet Rounds Missions with Live Partner Companion Stage!)
+      // 3. Practice Missions (5 Core + 3 Advanced Challenges = 8 Missions, each with 2 fresh-number retry variants!)
       const QUIZ = [
         {
-          id: 'q1',
-          comp: {
-            who: '💙 路卡利歐 ＆ 小柴犬',
-            ep: '陽光診間・第 1 關',
-            vid: 'assets/anim/four-s1-after-loop.mp4',
-            poster: 'assets/four-story-1-after.jpg',
-            ask: '「小語獸醫，診間點心櫃剛分出去一批又補貨囉！只有減和加時，順著時間先後算算看現在有幾塊！」',
-            ok: '「波導完全命中！120 − 45 ＝ 75，75 ＋ 30 ＝ 105（塊），小柴犬開心地搖尾巴啦！」',
-            try: '「別急～只有加減時要由左往右，先算上午分完 120 − 45 剩幾塊，再加上下午補貨的 30 塊喔！」'
+          "id": "q1",
+          "tier": "core",
+          "comp": {
+            "who": "💙 路卡利歐 ＆ 小柴犬",
+            "ep": "陽光診間・第 1 關",
+            "vid": "assets/anim/four-s1-after-loop.mp4",
+            "poster": "assets/four-story-1-after.jpg",
+            "ask": "「小語獸醫，診間點心櫃剛分出去一批又補貨囉！想一想先後順序，算算看現在有幾塊吧！」",
+            "ok": "「波導完全命中！順著由左而右的順序算就對了，小柴犬開心地搖尾巴啦！」",
+            "try": "「別急～只有加減時要由左往右，先算分完剩幾塊，再加上補貨的數量喔！」"
           },
-          q: '1. 【路卡利歐點心庫存】動物醫院原有 120 塊小狗肉乾，上午分給狗狗們 45 塊，下午路卡利歐又幫忙補貨 30 塊。現在庫存有幾塊？（算式：120 − 45 ＋ 30）',
-          opts: ['45 塊', '95 塊', '105 塊', '135 塊'],
-          ans: 2,
-          exp: '只有加減要由左而右！先算 120 − 45 ＝ 75，再加補貨的 30 ➔ 75 ＋ 30 ＝ 105（塊）。就像路卡利歐的必中招式「波導彈」一樣，照順序算絕不會偏掉喔！'
+          "q": "1. 【路卡利歐點心庫存】動物醫院原有 120 塊小狗肉乾，上午分給狗狗們 45 塊，下午路卡利歐又幫忙補貨 30 塊。現在庫存有幾塊？",
+          "hint": "可以併成一個算式：120 − 45 ＋ 30。只有加減的時候，照發生的順序「由左而右」先減再加！",
+          "opts": [
+            "45 塊",
+            "95 塊",
+            "105 塊",
+            "135 塊"
+          ],
+          "ans": 2,
+          "exp": "列式：120 − 45 ＋ 30。只有加減要由左而右：先算 120 − 45 ＝ 75，再加補貨 30 ➔ 75 ＋ 30 ＝ 105（塊）！就像路卡利歐必中的「波導彈」一樣準！",
+          "variants": [
+            {
+              "q": "1. 【路卡利歐點心庫存・換數字挑戰】動物醫院原有 150 塊小狗肉乾，上午分給狗狗們 65 塊，下午路卡利歐又補貨 40 塊。現在庫存有幾塊？",
+              "hint": "列式：150 − 65 ＋ 40。只有加減要由左而右，先算 150 − 65，再加上 40！",
+              "opts": [
+                "125 塊",
+                "45 塊",
+                "115 塊",
+                "135 塊"
+              ],
+              "ans": 0,
+              "exp": "列式：150 − 65 ＋ 40 ＝ 85 ＋ 40 ＝ 125（塊）！照順序先減再加就不會出錯囉！"
+            },
+            {
+              "q": "1. 【路卡利歐點心庫存・換數字挑戰】動物醫院原有 200 塊潔牙餅乾，上午發出去 85 塊，下午又補貨 35 塊。現在庫存有幾塊？",
+              "hint": "列式：200 − 85 ＋ 35。由左而右先算 200 − 85，再加上下午補貨的 35 塊！",
+              "opts": [
+                "80 塊",
+                "150 塊",
+                "140 塊",
+                "160 塊"
+              ],
+              "ans": 1,
+              "exp": "列式：200 − 85 ＋ 35 ＝ 115 ＋ 35 ＝ 150（塊）！"
+            }
+          ]
         },
         {
-          id: 'q2',
-          comp: {
-            who: '🌿 沙奈朵 ＆ 垂耳兔',
-            ep: '陽光草地・第 2 關',
-            vid: 'assets/anim/four-s2-loop.mp4',
-            poster: 'assets/four-story-2-apples.jpg',
-            ask: '「幫貓咪病房採買 4 包貓砂囉！先算成組的 4 包一共多少元，再從 500 元扣掉找零吧～」',
-            ok: '「太優雅了！85 × 4 ＝ 340，500 − 340 ＝ 160（元），帳目一塊錢都不差！」',
-            try: '「小心別先算 500 − 85 喔！4 包每包 85 元是一組的，先算 85 × 4 再從 500 元減掉～」'
+          "id": "q2",
+          "tier": "core",
+          "comp": {
+            "who": "🌿 沙奈朵 ＆ 垂耳兔",
+            "ep": "陽光草地・第 2 關",
+            "vid": "assets/anim/four-s2-loop.mp4",
+            "poster": "assets/four-story-2-apples.jpg",
+            "ask": "「幫動物醫院採買用品囉！先想想哪一部分是成組要一起算的，再算出老闆要找回多少元～」",
+            "ok": "「太優雅了！先乘後減完全正確，動物醫院的帳目一塊錢都不差！」",
+            "try": "「小心別拿付出去的錢直接去減 1 包的價錢喔！先把買的幾包乘起來，再從付的錢減掉～」"
           },
-          q: '2. 【沙奈朵動物醫院結帳】小語拿 500 元跟超級沙奈朵一起買 4 包貓砂，每包 85 元，老闆要找回多少元？（算式：500 − 85 × 4）',
-          opts: ['160 元', '180 元', '260 元', '340 元'],
-          ans: 0,
-          exp: '先乘後減！先算 4 包貓砂：85 × 4 ＝ 340，再算 500 − 340 ＝ 160（元）！小彩蛋：超級沙奈朵的特性「妖精皮膚」會把一般屬性招式轉成妖精屬性，配巨聲超帥！'
+          "q": "2. 【沙奈朵動物醫院結帳】小語拿 500 元跟超級沙奈朵一起買 4 包貓砂，每包 85 元，老闆要找回多少元？",
+          "hint": "列式：500 − 85 × 4。有乘有減要「先乘後減」：先算 4 包貓砂一共多少元（85 × 4），再從 500 元扣掉！",
+          "opts": [
+            "160 元",
+            "180 元",
+            "260 元",
+            "340 元"
+          ],
+          "ans": 0,
+          "exp": "列式：500 − 85 × 4。先算 4 包貓砂 85 × 4 ＝ 340，再算 500 − 340 ＝ 160（元）！小彩蛋：超級沙奈朵的特性「妖精皮膚」會把一般屬性招式轉成妖精屬性喔！",
+          "variants": [
+            {
+              "q": "2. 【沙奈朵動物醫院結帳・換數字挑戰】小語拿 500 元買 4 包牧草，每包 75 元，老闆要找回多少元？",
+              "hint": "列式：500 − 75 × 4。先乘後減：先算出 4 包牧草一共多少元（75 × 4），再從 500 元減掉！",
+              "opts": [
+                "300 元",
+                "180 元",
+                "200 元",
+                "220 元"
+              ],
+              "ans": 2,
+              "exp": "列式：500 − 75 × 4 ＝ 500 − 300 ＝ 200（元）！"
+            },
+            {
+              "q": "2. 【沙奈朵動物醫院結帳・換數字挑戰】小語拿 600 元買 5 包貓砂，每包 95 元，老闆要找回多少元？",
+              "hint": "列式：600 − 95 × 5。記得先算 5 包貓砂 95 × 5 是多少元，再從 600 元扣掉！",
+              "opts": [
+                "475 元",
+                "135 元",
+                "115 元",
+                "125 元"
+              ],
+              "ans": 3,
+              "exp": "列式：600 − 95 × 5 ＝ 600 − 475 ＝ 125（元）！"
+            }
+          ]
         },
         {
-          id: 'q3',
-          comp: {
-            who: '💚 小晴 ＆ 三花小貓',
-            ep: '烘焙小廚房・第 3 關',
-            vid: 'assets/anim/four-s3-loop.mp4',
-            poster: 'assets/four-story-3-boxes.jpg',
-            ask: '「喵～新到的 48 罐小貓主食罐平分裝進 6 箱，我們只搬 1 箱上架，要先算哪一步呢？」',
-            ok: '「太棒啦！先除算出 1 箱有 48 ÷ 6 ＝ 8 罐，再加原本 12 罐就是 20 罐，三花小貓超開心！」',
-            try: '「想想看～如果先算 12 ＋ 48 再 ÷ 6 變 10 罐，比原本架上 12 罐還少就怪怪的囉！先算 48 ÷ 6！」'
+          "id": "q3",
+          "tier": "core",
+          "comp": {
+            "who": "💚 小晴 ＆ 三花小貓",
+            "ep": "烘焙小廚房・第 3 關",
+            "vid": "assets/anim/four-s3-loop.mp4",
+            "poster": "assets/four-story-3-boxes.jpg",
+            "ask": "「喵～新到的寵物罐頭平分裝進好幾個箱子，我們只搬 1 箱上架，要先算哪一步呢？」",
+            "ok": "「太棒啦！先除算出 1 箱有幾罐，再加原本架上的罐數，毛小孩都開心等開飯啦！」",
+            "try": "「想想看～如果先把原本架上的罐數拿去一起平分，算出來還會比原本架上更少就怪怪的囉！先除後加！」"
           },
-          q: '3. 【🐾 小小獸醫・先除後加】動物醫院的架上原本有 12 罐小貓主食罐。今天新到 48 罐平分放進 6 個箱子裡，小語搬了其中 1 箱放到架上，現在架上共有幾罐？（算式：12 ＋ 48 ÷ 6）',
-          opts: ['10 罐', '18 罐', '24 罐', '20 罐'],
-          ans: 3,
-          exp: '先除後加！先算出 1 箱有幾罐：48 ÷ 6 ＝ 8，再加原本架上的 12 罐 ➔ 12 ＋ 8 ＝ 20（罐）！（如果先算 12 ＋ 48 再 ÷ 6 變 10 罐，比原本 12 罐還少就不合理囉！）'
+          "q": "3. 【🐾 小小獸醫・主食罐補貨】動物醫院架上原有 12 罐小貓主食罐。今天新到 48 罐平分放進 6 個箱子裡，小語搬了其中 1 箱放到架上，現在架上共有幾罐？",
+          "hint": "列式：12 ＋ 48 ÷ 6。有除有加要「先除後加」：先算出 1 箱有幾罐（48 ÷ 6），再加原本架上的 12 罐！",
+          "opts": [
+            "10 罐",
+            "18 罐",
+            "24 罐",
+            "20 罐"
+          ],
+          "ans": 3,
+          "exp": "列式：12 ＋ 48 ÷ 6。先除算出 1 箱有 48 ÷ 6 ＝ 8 罐，再加原本的 12 罐 ➔ 12 ＋ 8 ＝ 20（罐）！",
+          "variants": [
+            {
+              "q": "3. 【🐾 小小獸醫・換數字挑戰】動物醫院架上原有 15 罐小貓主食罐。新到 56 罐平分裝進 7 箱，小語搬了 1 箱上架，現在架上共有幾罐？",
+              "hint": "列式：15 ＋ 56 ÷ 7。先算 1 箱有幾罐（56 ÷ 7），再加原本的 15 罐！",
+              "opts": [
+                "23 罐",
+                "10 罐",
+                "22 罐",
+                "24 罐"
+              ],
+              "ans": 0,
+              "exp": "列式：15 ＋ 56 ÷ 7 ＝ 15 ＋ 8 ＝ 23（罐）！"
+            },
+            {
+              "q": "3. 【🐾 小小獸醫・換數字挑戰】動物醫院架上原有 18 罐小狗肉泥。新到 72 罐平分裝進 8 箱，小語搬了 1 箱上架，現在架上共有幾罐？",
+              "hint": "列式：18 ＋ 72 ÷ 8。先除後加，先算出 72 ÷ 8 是 1 箱幾罐，再加 18！",
+              "opts": [
+                "11 罐",
+                "27 罐",
+                "26 罐",
+                "29 罐"
+              ],
+              "ans": 1,
+              "exp": "列式：18 ＋ 72 ÷ 8 ＝ 18 ＋ 9 ＝ 27（罐）！"
+            }
+          ]
         },
         {
-          id: 'q4',
-          comp: {
-            who: '❤️ 拉帝亞斯 ＆ 小水獺',
-            ep: '海邊保育站・第 4 關',
-            vid: 'assets/anim/four-s4-after-loop.mp4',
-            poster: 'assets/four-story-4-after.jpg',
-            ask: '「海邊保育站加烤了一大盤 48 塊小魚餅乾！跟剛剛一樣先平分裝盤、再端走 2 盤，別踩到先乘後除陷阱喔！」',
-            ok: '「咻～完美起飛！48 ÷ 6 ＝ 8（每盤 8 塊），端走 2 盤 8 × 2 ＝ 16（塊），小水獺拍手歡呼啦！」',
-            try: '「乘和除一樣大，要由左往右先算 48 ÷ 6 算出 1 盤幾塊，再 × 2 算出 2 盤幾塊喔！」'
+          "id": "q4",
+          "tier": "core",
+          "comp": {
+            "who": "❤️ 拉帝亞斯 ＆ 小水獺",
+            "ep": "海邊保育站・第 4 關",
+            "vid": "assets/anim/four-s4-after-loop.mp4",
+            "poster": "assets/four-story-4-after.jpg",
+            "ask": "「海邊保育站剛烤好一大盤點心餅乾！先平分裝盤、再端走幾盤給小夥伴，別踩到運算順序陷阱喔！」",
+            "ok": "「咻～完美起飛！乘除一樣大由左而右算，保育站的小夥伴都在拍手歡呼啦！」",
+            "try": "「乘和除一樣大，要由左往右先平分算出 1 盤有幾塊，再乘以端走的盤數喔！」"
           },
-          q: '4. 【拉帝亞斯海洋保育站】保育站烤了 48 塊小魚餅乾平分成 6 盤，拉帝亞斯幫忙浮空端走其中 2 盤給小水獺，一共端走幾塊？（算式：48 ÷ 6 × 2）',
-          opts: ['4 塊', '16 塊', '12 塊', '24 塊'],
-          ans: 1,
-          exp: '乘和除一樣大，要由左而右！先平分 48 ÷ 6 ＝ 8（每盤 8 塊），再算 2 盤：8 × 2 ＝ 16（塊），千萬別錯算成 48 ÷ 12 ＝ 4 喔！小彩蛋：拉帝亞斯專屬招式「薄霧球」還有 50% 機率降對手特攻呢！'
+          "q": "4. 【拉帝亞斯海洋保育站】保育站烤了 48 塊小魚餅乾平分成 6 盤，拉帝亞斯幫忙浮空端走其中 2 盤給小水獺，一共端走幾塊？",
+          "hint": "列式：48 ÷ 6 × 2。乘和除一樣大，要「由左而右」先算 48 ÷ 6 算出每盤幾塊，再 × 2！千萬別先算 6 × 2 喔！",
+          "opts": [
+            "4 塊",
+            "16 塊",
+            "12 塊",
+            "24 塊"
+          ],
+          "ans": 1,
+          "exp": "列式：48 ÷ 6 × 2。由左而右先平分 48 ÷ 6 ＝ 8（每盤 8 塊），再算 2 盤 8 × 2 ＝ 16（塊）！小彩蛋：拉帝亞斯專屬招式「薄霧球」還有 50% 機率降對手特攻呢！",
+          "variants": [
+            {
+              "q": "4. 【拉帝亞斯海洋保育站・換數字挑戰】保育站烤了 54 塊小魚餅乾平分成 9 盤，拉帝亞斯端走其中 3 盤給小水獺，一共端走幾塊？",
+              "hint": "列式：54 ÷ 9 × 3。乘和除一樣大，要由左而右先平分（54 ÷ 9）算出每盤幾塊，再乘以 3 盤！",
+              "opts": [
+                "2 塊",
+                "15 塊",
+                "18 塊",
+                "21 塊"
+              ],
+              "ans": 2,
+              "exp": "列式：54 ÷ 9 × 3 ＝ 6 × 3 ＝ 18（塊）！千萬別錯算成 54 ÷ 27 ＝ 2 喔！"
+            },
+            {
+              "q": "4. 【拉帝亞斯海洋保育站・換數字挑戰】保育站烤了 64 塊海藻餅乾平分成 8 盤，拉帝亞斯端走其中 3 盤給小海龜，一共端走幾塊？",
+              "hint": "列式：64 ÷ 8 × 3。乘除一樣大由左往右，先算每盤有幾塊，再乘 3 盤！",
+              "opts": [
+                "24 塊",
+                "16 塊",
+                "21 塊",
+                "32 塊"
+              ],
+              "ans": 0,
+              "exp": "列式：64 ÷ 8 × 3 ＝ 8 × 3 ＝ 24（塊）！"
+            }
+          ]
         },
         {
-          id: 'q5',
-          comp: {
-            who: '💙 路卡利歐 ＆ 小柴犬',
-            ep: '陽光診間・第 5 關',
-            vid: 'assets/anim/four-s1-before-loop.mp4',
-            poster: 'assets/four-story-1-before.jpg',
-            ask: '「幫小柴犬一次買牽繩和飼料碗兩樣裝備，像第 5 站分紅蘿蔔一樣把兩樣戴上括號合起來結帳吧！」',
-            ok: '「太穩了！300 − (125 ＋ 75) ＝ 300 − 200 ＝ 100（元），小柴犬迫不及待想去散步囉！」',
-            try: '「先把 125 元牽繩和 75 元飼料碗用括號加起來（125 ＋ 75），再從 300 元扣掉試試看～」'
+          "id": "q5",
+          "tier": "core",
+          "comp": {
+            "who": "✨ 波克基斯 ＆ 兔兔天竺鼠",
+            "ep": "溫馨照護室・第 5 關",
+            "vid": "assets/anim/four-s5-after-loop.mp4",
+            "poster": "assets/four-story-5-after.jpg",
+            "ask": "「波克～每份點心禮盒都裝了兩種點心，一次買好幾份的時候，要怎麼把每份先算清楚呢？」",
+            "ok": "「波克～算得好快！先算 1 份禮盒再乘上份數，連我的天恩空氣斬都追不上你！」",
+            "try": "「先把 1 份禮盒裡的兩種點心加起來（記得用括號框住），再乘以買的份數試試看喔！」"
           },
-          q: '5. 【🐾 小小獸醫・自己列式找零】小語帶了 300 元幫小柴犬買 1 條 125 元的牽繩和 1 個 75 元的飼料碗，把兩樣合起來結帳後，還剩多少元？',
-          opts: ['100 元', '150 元', '200 元', '250 元'],
-          ans: 0,
-          exp: '把兩樣合起來扣掉，記得戴括號寫成 300 − (125 ＋ 75)！先算括號裡面 125 ＋ 75 ＝ 200，再算 300 − 200 ＝ 100（元）！'
+          "q": "5. 【波克基斯慶祝禮盒】每份慶祝禮盒有 1 包 35 元的貓草餅乾和 1 包 25 元的小魚餅乾，小語和波克基斯一共買了 4 份禮盒，總共要付多少元？",
+          "hint": "先把 1 份禮盒用括號框起來：(35 ＋ 25) × 4！先算括號裡面 1 份多少元，再乘 4 份！",
+          "opts": [
+            "135 元",
+            "165 元",
+            "240 元",
+            "200 元"
+          ],
+          "ans": 2,
+          "exp": "列式：(35 ＋ 25) × 4。先算括號內 1 份禮盒 35 ＋ 25 ＝ 60 元，買 4 份 ➔ 60 × 4 ＝ 240（元）！",
+          "variants": [
+            {
+              "q": "5. 【波克基斯慶祝禮盒・換數字挑戰】每份點心禮盒有 1 包 42 元的兔兔牧草餅和 1 包 18 元的胡蘿蔔乾，小語買了 5 份禮盒，總共要付多少元？",
+              "hint": "列式：(42 ＋ 18) × 5。先算 1 份禮盒 42 ＋ 18 是幾元，再乘 5 份！",
+              "opts": [
+                "132 元",
+                "228 元",
+                "280 元",
+                "300 元"
+              ],
+              "ans": 3,
+              "exp": "列式：(42 ＋ 18) × 5 ＝ 60 × 5 ＝ 300（元）！"
+            },
+            {
+              "q": "5. 【波克基斯慶祝禮盒・換數字挑戰】每份點心禮盒有 1 包 28 元的雞肉乾和 1 包 32 元的起司條，小語買了 6 份禮盒，總共要付多少元？",
+              "hint": "列式：(28 ＋ 32) × 6。先算括號裡面的 28 ＋ 32，再乘以 6 份！",
+              "opts": [
+                "360 元",
+                "220 元",
+                "200 元",
+                "320 元"
+              ],
+              "ans": 0,
+              "exp": "列式：(28 ＋ 32) × 6 ＝ 60 × 6 ＝ 360（元）！"
+            }
+          ]
         },
         {
-          id: 'q6',
-          comp: {
-            who: '✨ 波克基斯 ＆ 兔兔天竺鼠',
-            ep: '溫馨照護室・最終關',
-            vid: 'assets/anim/four-s5-after-loop.mp4',
-            poster: 'assets/four-story-5-after.jpg',
-            ask: '「波克～巡診最後一關！先把 1 份慶祝禮盒裡的兩包餅乾用括號框起來，再買 4 份要多少元呢？」',
-            ok: '「波克～大滿貫！(35 ＋ 25) × 4 ＝ 60 × 4 ＝ 240（元），動物醫院的大家都在為你鼓掌！」',
-            try: '「記得先用括號算出 1 份禮盒 (35 ＋ 25) 是多少元，再乘以 4 份喔！」'
+          "id": "q6",
+          "tier": "adv",
+          "advIdx": 1,
+          "comp": {
+            "who": "💙 路卡利歐 ＆ 小柴犬",
+            "ep": "併式大偵探",
+            "vid": "assets/anim/four-s1-before-loop.mp4",
+            "poster": "assets/four-story-1-before.jpg",
+            "ask": "「進階挑戰來了！這次要幫毛小孩買兩樣用品找零，請睜大眼睛找出『併式寫對、答案也算對』的那一個！」",
+            "ok": "「太神準了！減去兩樣合起來一定要戴上括號，你的括號直覺滿分！」",
+            "try": "「小心括號陷阱喔！如果沒戴括號直接寫減第一個再加第二個，等於老闆還倒貼錢給你就不對啦！」"
           },
-          q: '6. 【✨ 波克基斯・自己列式買禮盒】每份慶祝禮盒有 1 包 35 元的貓草餅乾和 1 包 25 元的小魚餅乾，小語和波克基斯一共買了 4 份禮盒，總共要付多少元？',
-          opts: ['135 元', '165 元', '240 元', '200 元'],
-          ans: 2,
-          exp: '先把每份禮盒用括號框起來寫成 (35 ＋ 25) × 4！先算 1 份 35 ＋ 25 ＝ 60，再買 4 份 ➔ 60 × 4 ＝ 240（元）！波克基斯配「天恩＋空氣斬」畏縮連發都沒你算得快！'
+          "q": "6. 【哪個併式才正確？】小語帶 300 元幫小柴犬買 1 條 125 元的牽繩和 1 個 75 元的飼料碗，老闆要找回多少元？哪一個併式和答案都正確？",
+          "hint": "兩樣東西都要花錢，所以要先算「兩樣一共花多少元（125 ＋ 75）」，再一起從 300 元減掉——記得把要先加的兩樣戴上括號！",
+          "opts": [
+            "300 − (125 ＋ 75) ＝ 100 元",
+            "300 − 125 ＋ 75 ＝ 250 元",
+            "(300 − 125) ＋ 75 ＝ 250 元",
+            "300 − (125 − 75) ＝ 250 元"
+          ],
+          "ans": 0,
+          "exp": "要把兩樣花費合起來一起扣掉，必須戴括號寫成 300 − (125 ＋ 75) ＝ 300 − 200 ＝ 100（元）！沒戴括號變成「＋ 75」等於老闆還倒貼你 75 元就不對囉！",
+          "variants": [
+            {
+              "q": "6. 【換數字挑戰】小語帶 500 元幫小柴犬買 1 個 180 元的睡墊和 1 把 140 元的梳子，老闆要找回多少元？哪一個併式和答案都正確？",
+              "hint": "先用括號把兩樣花費 (180 ＋ 140) 加起來，再從 500 元減掉！",
+              "opts": [
+                "500 − 180 ＋ 140 ＝ 460 元",
+                "500 − (180 ＋ 140) ＝ 180 元",
+                "(500 − 180) ＋ 140 ＝ 460 元",
+                "500 − (180 − 140) ＝ 460 元"
+              ],
+              "ans": 1,
+              "exp": "兩樣合起來扣掉要寫成 500 − (180 ＋ 140) ＝ 500 − 320 ＝ 180（元）！"
+            },
+            {
+              "q": "6. 【換數字挑戰】小語帶 400 元幫垂耳兔買 1 個 135 元的提籠墊和 1 個 115 元的水瓶，老闆要找回多少元？哪一個併式和答案都正確？",
+              "hint": "把 135 元和 115 元放進括號裡先加，再一起從 400 元扣掉！",
+              "opts": [
+                "400 − 135 ＋ 115 ＝ 380 元",
+                "400 − (135 − 115) ＝ 380 元",
+                "400 − (135 ＋ 115) ＝ 150 元",
+                "(400 − 135) ＋ 115 ＝ 380 元"
+              ],
+              "ans": 2,
+              "exp": "正確併式為 400 − (135 ＋ 115) ＝ 400 − 250 ＝ 150（元）！"
+            }
+          ]
+        },
+        {
+          "id": "q7",
+          "tier": "adv",
+          "advIdx": 2,
+          "comp": {
+            "who": "🌿 沙奈朵 ＆ 垂耳兔",
+            "ep": "精明比價小獸醫",
+            "vid": "assets/anim/four-s2-loop.mp4",
+            "poster": "assets/four-story-2-apples.jpg",
+            "ask": "「動物醫院採購比價挑戰！A 店單買、B 店整組特價，你能算出 B 店平均每份便宜幾元嗎？」",
+            "ok": "「太會精打細算了！先除算出 B 店平均單價，再跟 A 店相減，動物醫院省下好多預算！」",
+            "try": "「先用除法算出 B 店平均 1 份多少元，再拿 A 店單買的價錢去減它就能比出來囉！」"
+          },
+          "q": "7. 【誰比較划算？】動物醫院要買小貓肉泥：A 店單買每罐 45 元；B 店特價「6 罐一組只要 228 元」。在 B 店買 1 罐平均比 A 店便宜幾元？",
+          "hint": "兩步驟思考：先算 B 店 1 罐平均多少元（228 ÷ 6），再用 A 店的 45 元減掉它！併式是 45 − 228 ÷ 6。",
+          "opts": [
+            "便宜 5 元",
+            "便宜 7 元",
+            "便宜 9 元",
+            "便宜 38 元"
+          ],
+          "ans": 1,
+          "exp": "列式：45 − 228 ÷ 6。先除算出 B 店平均每罐 228 ÷ 6 ＝ 38 元，再比價 45 − 38 ＝ 7（元），所以每罐便宜 7 元！",
+          "variants": [
+            {
+              "q": "7. 【換數字挑戰】要幫狗狗買肉乾：A 店單買每包 52 元；B 店特價「5 包一組只要 225 元」。在 B 店買 1 包平均比 A 店便宜幾元？",
+              "hint": "先算 B 店 1 包平均幾元（225 ÷ 5），再從 A 店每包 52 元扣掉它！併式是 52 − 225 ÷ 5。",
+              "opts": [
+                "便宜 45 元",
+                "便宜 9 元",
+                "便宜 5 元",
+                "便宜 7 元"
+              ],
+              "ans": 3,
+              "exp": "列式：52 − 225 ÷ 5 ＝ 52 − 45 ＝ 7（元）！"
+            },
+            {
+              "q": "7. 【換數字挑戰】要幫小狗買潔牙棒：A 店單買每條 35 元；B 店特價「8 條一組只要 216 元」。在 B 店買 1 條平均比 A 店便宜幾元？",
+              "hint": "先用 216 ÷ 8 算出 B 店平均每條幾元，再用 A 店的 35 元去減！併式是 35 − 216 ÷ 8。",
+              "opts": [
+                "便宜 8 元",
+                "便宜 27 元",
+                "便宜 6 元",
+                "便宜 9 元"
+              ],
+              "ans": 0,
+              "exp": "列式：35 − 216 ÷ 8 ＝ 35 − 27 ＝ 8（元）！"
+            }
+          ]
+        },
+        {
+          "id": "q8",
+          "tier": "adv",
+          "advIdx": 3,
+          "comp": {
+            "who": "❤️ 拉帝亞斯 ＆ 波克基斯",
+            "ep": "壓軸括號平分",
+            "vid": "assets/anim/four-s4-after-loop.mp4",
+            "poster": "assets/four-story-4-after.jpg",
+            "ask": "「壓軸大挑戰！先留下一部分備用、剩下的才要平分給大家，小心這題需要先減再除喔！」",
+            "ok": "「大滿貫通關！先減再除一定要記得括號，陽光動物醫院全體夥伴起立為你鼓掌！」",
+            "try": "「要先扣掉先留下來的數量，剩下來的才平分喔！用括號把減法包起來再做除法試試看～」"
+          },
+          "q": "8. 【壓軸平分任務】海邊保育站準備了 150 條小魚乾，先留 24 條給明天當早餐，剩下的平分給 6 隻小水獺，每隻小水獺分到幾條？",
+          "hint": "要先算出「扣掉早餐後剩下幾條（150 − 24）」，再平分給 6 隻小水獺！列式要戴括號：(150 − 24) ÷ 6。",
+          "opts": [
+            "146 條",
+            "25 條",
+            "19 條",
+            "21 條"
+          ],
+          "ans": 3,
+          "exp": "列式：(150 − 24) ÷ 6。先算括號內剩下 150 − 24 ＝ 126 條，再平分 126 ÷ 6 ＝ 21（條）！（如果忘記括號寫成 150 − 24 ÷ 6 ＝ 146 條就鬧笑話囉！）",
+          "variants": [
+            {
+              "q": "8. 【換數字挑戰】動物醫院切了 180 顆紅蘿蔔丁，先留 36 顆給明天早上，剩下的平分給 8 隻垂耳兔，每隻垂耳兔分到幾顆？",
+              "hint": "列式：(180 − 36) ÷ 8。先算扣掉 36 顆後剩下幾顆，再除以 8 隻垂耳兔！",
+              "opts": [
+                "18 顆",
+                "175 顆",
+                "22 顆",
+                "16 顆"
+              ],
+              "ans": 0,
+              "exp": "列式：(180 − 36) ÷ 8 ＝ 144 ÷ 8 ＝ 18（顆）！"
+            },
+            {
+              "q": "8. 【換數字挑戰】動物醫院烤了 140 塊小狗肉乾，先留 28 塊給晚班值班，剩下的平分給 7 隻小狗，每隻小狗分到幾塊？",
+              "hint": "列式：(140 − 28) ÷ 7。先把 140 − 28 算出來，再平分給 7 隻小狗！",
+              "opts": [
+                "136 塊",
+                "16 塊",
+                "20 塊",
+                "14 塊"
+              ],
+              "ans": 1,
+              "exp": "列式：(140 − 28) ÷ 7 ＝ 112 ÷ 7 ＝ 16（塊）！"
+            }
+          ]
         }
       ];
+
+      let hintOpenMap = {};
+      function getActiveQuizItem(item) {
+        const v = (state.quizVariants && state.quizVariants[item.id]) || 0;
+        if (v > 0 && Array.isArray(item.variants) && item.variants.length > 0) {
+          const vd = item.variants[(v - 1) % item.variants.length];
+          return Object.assign({}, item, vd, { _vIdx: v });
+        }
+        return Object.assign({}, item, { _vIdx: 0 });
+      }
+      function renderHintBlock(key, hintText) {
+        if (!hintText) return '';
+        const open = Boolean(hintOpenMap[key]);
+        return `<div class="wiz-hint-row">
+          <button type="button" class="hint-toggle-btn" data-hint-key="${key}" aria-expanded="${open ? 'true' : 'false'}">${open ? '🙈 收起小提示' : '💡 卡住了？點我看小提示'}</button>
+          <div class="wiz-hint-box${open ? ' show' : ''}" data-hint-box="${key}">💡 小提示：${hintText}</div>
+        </div>`;
+      }
+      function getQuizStats() {
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === cur.ans) score++; }
+        });
+        return { ansCount, score };
+      }
 
       // ============================================================
       // WIZARD STATE MACHINE + ZERO-FLICKER DOUBLE-BUFFERED VIDEO STAGE
@@ -2051,11 +2461,7 @@
         const wDone = state.stages.filter(Boolean).length;
         const wEl = document.getElementById('railWarmupStatus');
         if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
-        let qAns = 0, qOk = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
-        });
+        const { ansCount: qAns, score: qOk } = getQuizStats();
         const qEl = document.getElementById('railQuizStatus');
         if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
       }
@@ -2321,7 +2727,8 @@
               : (tryMsg ? '「別把單獨 1 個的項圈也乘了 3 倍喔～先算 20 × 3 再加 50 試試看！」' : '「剛剛白盤蘋果跟 2 個小竹籃你已經會了——幫小狗買 1 個項圈加 3 包潔牙棒也是一樣的道理喔！」')
           };
           bodyHtml = `<span class="wiz-kicker">✨ 小暖身 1 / 3：先乘後加（不計分）</span>
-            <p class="wiz-prompt">小語在動物醫院幫小狗買 <strong>1 個 50 元的小項圈</strong>，和 <strong>3 包每包 20 元的潔牙棒</strong>（50 ＋ 20 × 3）。一共要付多少元？</p>
+            <p class="wiz-prompt">小語在動物醫院幫小狗買 <strong>1 個 50 元的小項圈</strong>，和 <strong>3 包每包 20 元的潔牙棒</strong>。一共要付多少元？</p>
+            ${!solved ? renderHintBlock('w-0', '列式是 50 ＋ 20 × 3！記得先算出 3 包成組的潔牙棒（20 × 3），再加 1 個項圈 50 元喔！') : ''}
             <div class="wiz-opts">
               <button type="button" class="wiz-opt-btn ${!solved && warmupLastTry[0] === 'try' ? 'try' : ''}" data-w="0" data-ans="try" ${solved ? 'disabled' : ''}>210 元</button>
               <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>110 元</button>
@@ -2344,7 +2751,8 @@
               : (tryMsg ? '「記得我剛剛怎麼端盤子嗎？先平分裝盤（24 ÷ 4），再端走 3 盤（× 3）喔！」' : '「這次木板上有 24 塊小魚餅乾，先平分到 4 盤、我再端走 3 盤，照順序算算看吧！」')
           };
           bodyHtml = `<span class="wiz-kicker">🦦 小暖身 2 / 3：乘除由左而右（不計分）</span>
-            <p class="wiz-prompt">海邊保育站有 <strong>24 塊</strong>小魚餅乾，平分成 <strong>4 盤</strong>，拉帝亞斯幫小水獺端走其中 <strong>3 盤</strong>（24 ÷ 4 × 3）。一共端走幾塊？</p>
+            <p class="wiz-prompt">海邊保育站有 <strong>24 塊</strong>小魚餅乾，平分成 <strong>4 盤</strong>，拉帝亞斯幫小水獺端走其中 <strong>3 盤</strong>。一共端走幾塊？</p>
+            ${!solved ? renderHintBlock('w-1', '列式是 24 ÷ 4 × 3！乘和除一樣大，要由左往右先平分（24 ÷ 4），再乘以 3 盤喔！') : ''}
             <div class="wiz-opts cols-3">
               <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>2 塊</button>
               <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>18 塊</button>
@@ -2369,7 +2777,7 @@
             poster: 'assets/four-story-3-boxes.jpg',
             line: solved
               ? '「大成功！(45 ＋ 25) × 3 ＝ 70 × 3 ＝ 210（元），三花小貓也在椅子上喵喵叫幫你拍手！」'
-              : (stepADone ? '「列式 100 分！接著先算括號裡面的 45 ＋ 25，再乘以 3 組是多少元呢？」' : '「像剛剛裝粉紅禮盒一樣，先把每組裡的肉泥和點心棒用括號 ( ) 框在一起吧！」')
+              : (stepADone ? '「列式 100 分！接著先算括號裡面的 45 ＋ 25，再乘以 3 組是多少元呢？」' : '「像剛剛裝粉紅禮盒一樣，想想看要怎麼寫，才能先算完 1 組再一起乘 3？」')
           };
           bodyHtml = `<span class="wiz-kicker">🐱 小暖身 3 / 3：分兩步練習括號併式！</span>
             <p class="wiz-prompt" style="margin-bottom:8px;">
@@ -2422,11 +2830,7 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
 
         mountWizardCard({
           solved: false,
@@ -2435,16 +2839,16 @@
             ep: '陽光動物醫院・準備巡診',
             vid: 'assets/anim/four-s1-after-loop.mp4',
             poster: 'assets/four-story-1-after.jpg',
-            line: '「早班點心都分好囉！接下來有 6 關動物醫院與海邊保育站的巡診任務，完成全部 6 關就能把我們 4 位夥伴收進旅團圖鑑！」'
+            line: '「早班點心都分好囉！接下來有 5 關基礎巡診 ＋ 3 關 ⚡ 進階挑戰（共 8 關），完成全部 8 關就能把我們 4 位夥伴收進旅團圖鑑！」'
           },
           bodyHtml: `<span class="wiz-kicker">🎉 故事與暖身大破關！</span>
             <h2 class="wiz-title">太棒了！動物醫院的四則計算祕密全看懂囉！</h2>
             <p class="wiz-prompt" style="margin-bottom:8px;">
-              接下來是 <strong>6 關陽光醫院巡診任務</strong>（一次只出現 1 關，路卡利歐、沙奈朵、拉帝亞斯和波克基斯會全程陪你慢慢想）。準備出發了嗎？
+              接下來是 <strong>5 關基礎任務 ＋ 3 關 ⚡ 進階挑戰</strong>（共 8 關，卡住可按小提示，答錯也能換個數字再挑戰！）。準備出發了嗎？
               ${ansCount > 0 ? `<br /><span style="color:var(--primary);font-size:0.92rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關</span>` : ''}
             </p>
             <div class="gate-actions">
-              <button type="button" class="next-btn" id="startQuizBtn">🌟 出發！開始 6 關巡診任務 (→) ▶</button>
+              <button type="button" class="next-btn" id="startQuizBtn">🌟 出發！開始 8 關巡診任務 (→) ▶</button>
               <button type="button" class="action-pill" id="gateOpenLoreBtn">⚡ 先玩巡診手札＆秘密任務</button>
               <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
             </div>`
@@ -2454,7 +2858,7 @@
         wizPrevBtn.textContent = '◀ 回小暖身';
         renderDots(1, 0);
         wizNextBtn.classList.remove('done', 'soft-skip');
-        wizNextBtn.textContent = '開始 6 關巡診任務 (→) ▶';
+        wizNextBtn.textContent = '開始 8 關巡診任務 (→) ▶';
       }
 
       function renderQuizSlide(qIdx) {
@@ -2465,11 +2869,22 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        const item = QUIZ[qIdx];
+        const item = getActiveQuizItem(QUIZ[qIdx]);
         const picked = state.quizPicks[item.id];
         const answered = typeof picked === 'number';
         const isCorrect = answered && picked === item.ans;
+        const wasRetried = Boolean(state.quizRetried && state.quizRetried[item.id]);
+        const isAdv = item.tier === 'adv';
         const c = item.comp;
+
+        const fbLead = isCorrect
+          ? (wasRetried ? '🌟 換數字挑戰成功！剛才的小陷阱完全破解啦！' : '🎉 答對了！')
+          : `💭 差一點點！正確答案是 ${String.fromCharCode(65 + item.ans)}。`;
+
+        const retryHtml = (answered && !isCorrect) ? `<div class="quiz-retry-row">
+          <button type="button" class="retry-fresh-btn" data-retry-qid="${item.id}">🔄 換個數字再挑戰一次！</button>
+          <button type="button" class="retry-next-btn" data-retry-next="1">▶ ${qIdx < QUIZ.length - 1 ? '先看下一關' : '先看本次成績'}</button>
+        </div>` : '';
 
         mountWizardCard({
           solved: isCorrect,
@@ -2480,8 +2895,13 @@
             poster: c.poster,
             line: !answered ? c.ask : (isCorrect ? c.ok : c.try)
           },
-          bodyHtml: `<span class="wiz-kicker">🌟 陽光醫院巡診任務 第 ${qIdx + 1} / ${QUIZ.length} 關</span>
+          bodyHtml: `<div class="wiz-kicker-row">
+              <span class="wiz-kicker">🌟 陽光醫院巡診任務 第 ${qIdx + 1} / ${QUIZ.length} 關</span>
+              ${isAdv ? `<span class="wiz-kicker adv">⚡ 進階挑戰 ${item.advIdx}/3</span>` : ''}
+              ${item._vIdx > 0 ? (isCorrect ? '<span class="wiz-kicker retry-tag">🌟 換數字已破解</span>' : '<span class="wiz-kicker retry-tag">🔄 換數字挑戰中</span>') : ''}
+            </div>
             <p class="wiz-prompt">${item.q}</p>
+            ${!answered ? renderHintBlock(item.id, item.hint) : ''}
             <div class="wiz-opts">
               ${item.opts.map((opt, idx) => {
                 let cls = 'wiz-opt-btn';
@@ -2493,7 +2913,8 @@
               }).join('')}
             </div>
             <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
-              ${answered ? ((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+              ${answered ? (fbLead + item.exp) : ''}
+              ${retryHtml}
             </div>`
         });
 
@@ -2515,12 +2936,13 @@
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
-        let ansCount = 0, score = 0;
-        QUIZ.forEach(q => {
-          const p = state.quizPicks[q.id];
-          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
-        });
+        const { ansCount, score } = getQuizStats();
         const allAnswered = ansCount >= QUIZ.length;
+        const wrongIdx = QUIZ.findIndex(q => {
+          const cur = getActiveQuizItem(q);
+          const p = state.quizPicks[q.id];
+          return typeof p === 'number' && p !== cur.ans;
+        });
 
         const headline = score === QUIZ.length
           ? `🏆 太強了！${score} / ${QUIZ.length} 關全部過關！`
@@ -2541,14 +2963,14 @@
               ? '「謝謝小語獸醫把小柴犬、兔兔、三花貓、小水獺和天竺鼠照顧得這麼好！快看剛飛來的密阿雷市求救信！」'
               : '「小語加油！還有幾關巡診任務沒選答案，點下面按鈕回去完成就能收服我們 4 個的圖鑑徽章囉！」'
           },
-          bodyHtml: `<span class="wiz-kicker">🎊 第 3 話・陽光動物醫院巡診完成！</span>
+          bodyHtml: `<span class="wiz-kicker">${allAnswered ? '🎊 第 3 話・陽光動物醫院巡診完成！' : `🔒 還差 ${QUIZ.length - ansCount} 關就能點亮寶可夢圖鑑`}</span>
             <h2 class="wiz-title">${headline}</h2>
             <div class="unlock-strip">
               <span class="unlock-avs">
-                <img src="assets/avatar-lucario.jpg" alt="路卡利歐" />
-                <img src="assets/avatar-gardevoir.jpg" alt="沙奈朵" />
-                <img src="assets/avatar-latias.jpg" alt="拉帝亞斯" />
-                <img src="assets/avatar-togekiss.jpg" alt="波克基斯" />
+                <img src="assets/avatar-lucario.jpg" alt="路卡利歐" style="${allAnswered ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
+                <img src="assets/avatar-gardevoir.jpg" alt="沙奈朵" style="${allAnswered ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
+                <img src="assets/avatar-latias.jpg" alt="拉帝亞斯" style="${allAnswered ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
+                <img src="assets/avatar-togekiss.jpg" alt="波克基斯" style="${allAnswered ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
               </span>
               ${unlockHtml}
             </div>
@@ -2557,15 +2979,16 @@
             </div>
             <div class="gate-actions">
               ${!allAnswered ? '<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 回去完成還沒寫的關卡 ▶</button>' : ''}
+              ${wrongIdx >= 0 ? '<button type="button" class="retry-fresh-btn" id="summaryRetryWrongBtn">🔄 把答錯的關卡換數字再挑戰！</button>' : ''}
               <a class="next-btn done" href="math-decimals.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 4 話：喚醒超級基格爾德 ▶</a>
               <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
-              <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
+              <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 關</button>
               <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
             </div>`
         });
 
         wizPrevBtn.disabled = false;
-        wizPrevBtn.textContent = '◀ 回第 6 關';
+        wizPrevBtn.textContent = '◀ 回第 8 關';
         renderDots(1, 0);
         wizNextBtn.classList.remove('soft-skip');
         wizNextBtn.classList.add('done');
@@ -2716,9 +3139,39 @@
           return;
         }
 
+        const hintBtn = e.target.closest('.hint-toggle-btn[data-hint-key]');
+        if (hintBtn) {
+          const hk = hintBtn.dataset.hintKey;
+          const nextOpen = !hintOpenMap[hk];
+          hintOpenMap[hk] = nextOpen;
+          hintBtn.textContent = nextOpen ? '🙈 收起小提示' : '💡 卡住了？點我看小提示';
+          hintBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          const box = wizardCardView.querySelector(`[data-hint-box="${hk}"]`);
+          if (box) box.classList.toggle('show', nextOpen);
+          hintBtn.blur();
+          return;
+        }
+        const retryBtn = e.target.closest('.retry-fresh-btn[data-retry-qid]');
+        if (retryBtn) {
+          const qid = retryBtn.dataset.retryQid;
+          const item = QUIZ.find(q => q.id === qid);
+          const totalV = 1 + ((item && item.variants) ? item.variants.length : 0);
+          state.quizVariants[qid] = (((state.quizVariants[qid] || 0) + 1) % totalV);
+          delete state.quizPicks[qid];
+          state.quizRetried[qid] = true;
+          hintOpenMap[qid] = false;
+          persistUnit();
+          renderWizard();
+          return;
+        }
+        if (e.target.closest('.retry-next-btn[data-retry-next]')) {
+          stepForward();
+          return;
+        }
         const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
         if (qBtn && !qBtn.disabled) {
           state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          hintOpenMap[qBtn.dataset.qid] = false;
           persistUnit();
           renderWizard();
           qBtn.blur();
@@ -2743,8 +3196,30 @@
           return;
         }
         if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
+        if (e.target.closest('#summaryRetryWrongBtn')) {
+          const wi = QUIZ.findIndex(q => {
+            const cur = getActiveQuizItem(q);
+            const p = state.quizPicks[q.id];
+            return typeof p === 'number' && p !== cur.ans;
+          });
+          if (wi >= 0) {
+            const item = QUIZ[wi];
+            const totalV = 1 + (item.variants ? item.variants.length : 0);
+            state.quizVariants[item.id] = (((state.quizVariants[item.id] || 0) + 1) % totalV);
+            delete state.quizPicks[item.id];
+            state.quizRetried[item.id] = true;
+            hintOpenMap[item.id] = false;
+            persistUnit();
+            wizStep = QUIZ_START_STEP + wi;
+            renderWizard();
+          }
+          return;
+        }
         if (e.target.closest('#summaryResetQuizBtn')) {
           state.quizPicks = {};
+          state.quizVariants = {};
+          state.quizRetried = {};
+          hintOpenMap = {};
           persistUnit();
           wizStep = QUIZ_START_STEP;
           renderWizard();
@@ -2891,6 +3366,7 @@
         if (!confirm('確定要重玩這一本故事、把暖身和巡診任務清成全新的嗎？（晴天／星空背景不會變喔）')) return;
         try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
+        hintOpenMap = {};
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
         wizStep = 0;
@@ -2927,7 +3403,7 @@
           return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
         }
         if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
-        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 6 關陽光醫院巡診任務';
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 8 關陽光醫院巡診任務';
         if (wizStep < QUIZ_END_STEP) return `陽光醫院巡診任務 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 關`;
         return '陽光動物醫院巡診完成頁';
       }
@@ -2944,7 +3420,7 @@
           lines.push('');
         }
         if (document.getElementById('askIncWrong').checked) {
-          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          const wrongs = QUIZ.map(getActiveQuizItem).filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
           if (wrongs.length > 0) {
             lines.push('【我剛才巡診任務想錯的題目】');
             wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });

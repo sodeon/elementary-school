@@ -1334,35 +1334,35 @@
           <span class="codex-av-wrap"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">阿爾宙斯</span>
         </a>
-        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="mew" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
+        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="mew" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-mew.jpg" alt="夢幻" /><span class="codex-star">？</span></span>
           <span class="codex-name">夢幻</span>
         </a>
-        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="rayquaza" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
+        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="rayquaza" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" /><span class="codex-star">？</span></span>
           <span class="codex-name">烈空座</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-dex-id="lucario" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="lucario" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-lucario.jpg" alt="路卡利歐" /><span class="codex-star">？</span></span>
           <span class="codex-name">路卡利歐</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-dex-id="gardevoir" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="gardevoir" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-gardevoir.jpg" alt="沙奈朵" /><span class="codex-star">？</span></span>
           <span class="codex-name">沙奈朵</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-dex-id="latias" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="latias" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-latias.jpg" alt="拉帝亞斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">拉帝亞斯</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-dex-id="togekiss" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="togekiss" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-togekiss.jpg" alt="波克基斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">波克基斯</span>
         </a>
-        <a class="codex-item" href="math-decimals.html" data-dex-id="zygarde" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
+        <a class="codex-item" href="math-decimals.html" data-dex-id="zygarde" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" /><span class="codex-star">？</span></span>
           <span class="codex-name">超級基格爾德</span>
         </a>
-        <a class="codex-item" href="math-decimals.html" data-dex-id="miraidon" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
+        <a class="codex-item" href="math-decimals.html" data-dex-id="miraidon" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-miraidon.jpg" alt="密勒頓" /><span class="codex-star">？</span></span>
           <span class="codex-name">密勒頓</span>
         </a>
@@ -1721,7 +1721,7 @@
         const storyDone = Boolean(u.storyFinished) || (seen >= sTotal && sTotal > 0);
         const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
         const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 3);
-        const qTot = u.quizTotal || (key === 'el_unit_math_fractions_v1' ? 8 : 6);
+        const qTot = u.quizTotal || 8;
         const qAns = typeof u.quizAnswered === 'number' ? u.quizAnswered : (u.quizPicks ? Object.keys(u.quizPicks).length : 0);
         const qScore = typeof u.quizScore === 'number' ? u.quizScore : 0;
 
@@ -1748,7 +1748,7 @@
         const key = item.dataset.codexUnit;
         let u = null;
         try { const raw = localStorage.getItem(key); if (raw) u = JSON.parse(raw); } catch (e) {}
-        const qTot = (u && u.quizTotal) || Number(item.dataset.quizTotal) || (key === 'el_unit_math_fractions_v1' ? 8 : 6);
+        const qTot = (u && u.quizTotal) || Number(item.dataset.quizTotal) || 8;
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
         const isUnlocked = Boolean(u && qTot > 0 && qAns >= qTot);
         item.classList.toggle('unlocked', isUnlocked);
@@ -2404,7 +2404,7 @@
         mew: {
           no: 'No.0151', name: '夢幻', en: 'Mew', cat: '新種寶可夢',
           ep: 2, epUrl: 'math-fraction-ops.html', epName: '第 2 話・夢幻與烈空座',
-          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-mew.jpg',
           glow: '#fbcfe8', bg: '#a34887', glowDark: '#4c1d3e',
           types: ['超能力'],
@@ -2423,7 +2423,7 @@
         rayquaza: {
           no: 'No.0384', name: '烈空座', en: 'Rayquaza', cat: '天空寶可夢',
           ep: 2, epUrl: 'math-fraction-ops.html', epName: '第 2 話・夢幻與烈空座',
-          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-rayquaza.jpg',
           glow: '#a7f3d0', bg: '#1e765f', glowDark: '#124636',
           types: ['龍', '飛行'],
@@ -2443,7 +2443,7 @@
         lucario: {
           no: 'No.0448', name: '路卡利歐', en: 'Lucario', cat: '波導寶可夢',
           ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
-          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-lucario.jpg',
           glow: '#bae6fd', bg: '#325ea8', glowDark: '#1d316b',
           types: ['格鬥', '鋼'],
@@ -2464,7 +2464,7 @@
         gardevoir: {
           no: 'No.0282', name: '沙奈朵', en: 'Gardevoir', cat: '包容寶可夢',
           ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
-          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-gardevoir.jpg',
           glow: '#bbf7d0', bg: '#2c805d', glowDark: '#184730',
           types: ['超能力', '妖精'],
@@ -2484,7 +2484,7 @@
         latias: {
           no: 'No.0380', name: '拉帝亞斯', en: 'Latias', cat: '無限寶可夢',
           ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
-          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-latias.jpg',
           glow: '#fecdd3', bg: '#a33c5a', glowDark: '#52182b',
           types: ['龍', '超能力'],
@@ -2503,7 +2503,7 @@
         togekiss: {
           no: 'No.0468', name: '波克基斯', en: 'Togekiss', cat: '祝福寶可夢',
           ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
-          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 8,
           avatar: 'assets/avatar-togekiss.jpg',
           glow: '#bfdbfe', bg: '#3b72ba', glowDark: '#1e3a57',
           types: ['妖精', '飛行'],
@@ -2521,7 +2521,7 @@
         zygarde: {
           no: 'No.0718', name: '超級基格爾德', en: 'Zygarde', cat: '秩序寶可夢',
           ep: 4, epUrl: 'math-decimals.html', epName: '第 4 話・喚醒超級基格爾德',
-          unitKey: 'el_unit_math_decimals_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_decimals_v1', quizTotal: 8,
           avatar: 'assets/avatar-megazygarde.jpg',
           glow: '#99f6e4', bg: '#1d6f5d', glowDark: '#104030',
           types: ['龍', '地面'],
@@ -2542,7 +2542,7 @@
         miraidon: {
           no: 'No.1008', name: '密勒頓', en: 'Miraidon', cat: '悖謬寶可夢',
           ep: 4, epUrl: 'math-decimals.html', epName: '第 4 話・喚醒超級基格爾德',
-          unitKey: 'el_unit_math_decimals_v1', quizTotal: 6,
+          unitKey: 'el_unit_math_decimals_v1', quizTotal: 8,
           avatar: 'assets/avatar-miraidon.jpg',
           glow: '#c7d2fe', bg: '#48409e', glowDark: '#272363',
           types: ['電', '龍'],
@@ -2643,7 +2643,7 @@
 
       function getUnlockStatus(dexId) {
         const d = DEX_DATA[dexId];
-        if (!d) return { unlocked: false, qAns: 0, qTot: 6 };
+        if (!d) return { unlocked: false, qAns: 0, qTot: 8 };
         let u = null;
         try { const raw = localStorage.getItem(d.unitKey); if (raw) u = JSON.parse(raw); } catch (e) {}
         const qTot = (u && u.quizTotal) || d.quizTotal;
@@ -3605,9 +3605,11 @@
 - 我們是**理解型**、不是記憶型教材！每幕第 3 拍底列絕不寫「💡 記住這句就好：…」或濃縮公式口訣，一律用**小語自己的大頭貼與 10 歲自然口氣說出恍然大悟的一句話**，把畫面裡的因果輕輕點破。
 - 選單輔助彈窗升級為**有故事感的冒險手札與互動小知識問答**（延續本單元劇情喚醒理解，不用枯燥條列或遮字硬背）與「**😌 哪些現在還不用急？**」。
 
-### 7. 段考實戰闖關與避雷區（預設折疊收合，零壓迫感！）
-- **預設折疊收合（`<details class="section-fold">`）**：實戰闖關區（`#stage4`）與安心避雷區（`#skipZone`）**預設一律收合**，讓孩子先安心看繪本小劇場、不被滿版考題嚇到；準備好再自己點開（點進度列連結或避雷篩選鈕會自動展開）。
-- **6 題精選單題 ＋ 1 組素養題組**：從基本題到常見粗心陷阱（例如 $\frac{7}{100}$ 寫成 $0.7$、一盒有幾顆的離散量），點擊立即回饋對錯、對應口訣白話解析與鼓勵評語。
+### 7. 生活小練習與精熟挑戰（一題一幕、零劇透、換數字再戰！）
+- **先看繪本、自己決定進練習**：小暖身與練習題一律採「一題一幕」溫柔漸進，先安心看完繪本小劇場再自己決定開始闖關，絕不被滿版考題嚇到。
+- **每話 5 題基礎生活題 ＋ 3 題 `⚡ 進階挑戰` ＝ 8 題**：第 1～5 題鞏固本話核心生活應用，第 6～8 題升級為嚴守該年級 108 課綱範圍的趣味思辨與兩步驟進階挑戰（如反推原本數量、併式偵探、比價差額、重疊長度、數線混合比大小等）。
+- **題目零劇透 ＋ 點按展開「💡 卡住了？點我看小提示」**：題目裡絕不直接寫出 `（算式：…）` 或 `（小提示：…）`，改放預設收合的小按鈕，讓小語先自己想怎麼列式，需要時再自己點開看提示。
+- **答錯「🔄 換個數字再挑戰一次！」精熟重做**：每題預先準備 2 組同概念的全新數字變題（含獨立驗算答案與詳解）。答錯時先看白話解析，再可按「🔄 換個數字再挑戰一次！」用新數字真正算懂雪恥（算對即計分並給鼓勵），同時保留「▶ 先看下一題」讓小語永遠零壓力。
 
 ### 8. 每單元專屬活潑背景、跨頁深／淺色主題與 `localStorage` 持久化
 - **每單元專屬「活潑不干擾」環境背景**：每個單元各自設計獨一無二、與本單元插圖和小語興趣（真實小動物腳印／獸醫愛心、該單元登場寶可夢意象、該單元食物或生活道具簡筆插畫）相呼應的柔和漸層＋外圍靜態 SVG 裝飾，嚴格守在畫面四角與左右留白區、低透明度不移動、不干擾中央大圖與文字閱讀，且淺色／星空深色主題皆和諧耐看。
@@ -3691,7 +3693,7 @@ elementary/
 - **國語／英語／社會（四下後半）**
   - [ ] 國語｜修辭小偵探（譬喻、擬人、排比、誇飾）與閱讀抓重點（`chinese-rhetoric.html`）
   - [ ] 社會｜家鄉的交通、產業與文化變遷（`social-hometown.html`）
-</script>
+  </script>
   <script type="text/markdown" id="embedded-agents">
 # 國小互動教學專案規範（小四下後半適用）
 
@@ -3737,8 +3739,10 @@ elementary/
 5. **100% 理解型教材（嚴禁「記住這句就好」與死背口訣！）**：
    - 我們做的是**理解型**、不是記憶型教材！每幕第 3 拍收尾一律用**小語自己的頭像與口氣恍然大悟**（例：`小語：「喔～原來小晴只是把蛋糕多切了一刀，我們拿的一模一樣大耶！」`），徹底讓老師說教退場、點破畫面裡的因果，**嚴禁寫成「💡 記住這句就好：…」或塞入補習班濃縮公式口訣**。
    - 輔助回顧彈窗採「**📖 故事化冒險手札／互動小知識**」（延續本單元冒險主線、用故事與可點互動小問答喚醒理解，不用枯燥條列或遮字硬背），搭配「**😌 哪些現在還不用急？**」讓小語安心放鬆。
-6. **低壓迫感單題節奏 ＋ 15～20 分鐘輕鬆完食**：
-   - 小暖身與生活小練習一律採「一題一幕」溫柔漸進，先看完繪本小劇場再由小語自己決定翻進小練習。
+6. **互動練習題三大黃金標準（低壓迫感單題節奏 ＋ 15～20 分鐘輕鬆完食）**：
+   - **題目零算式／提示劇透 ＋ 點按展開「💡 卡住了？點我看小提示」**：小暖身與生活練習題幹**嚴禁直接把算式（如 `（算式：120 − 45 ＋ 30）`）或解題提示直接寫在題目後面爆雷**；改在題幹下方放置預設收合的按鈕 **`💡 卡住了？點我看小提示`**，讓小語先自己動腦列式，真的卡住再主動點開看思考／列式引導（答題後自動收起）。
+   - **答錯「🔄 換個數字再挑戰一次！」精熟重做機制**：每題預先準備至少 **2 組同概念、全新數字與重排選項的變題（`variants`）**。若答錯，先給溫柔白話詳解，再顯示主按鈕 **`🔄 換個數字再挑戰一次！`**（換成新數字立刻再戰、算對即計分並顯示 `🌟 換數字挑戰成功！`）與低壓力次按鈕 **`▶ 先看下一題`**（絕不強迫卡關，結尾成績頁也提供一鍵把錯題換數字再挑戰）。
+   - **每話「5 題基礎生活題 ＋ 3 題 ⚡ 進階挑戰 ＝ 8 題」**：一律採「一題一幕」溫柔漸進，先看完繪本小劇場再由小語自己決定翻進小練習；其中第 6～8 題為嚴守該年級 108 課綱範圍（絕不超綱）的 **`⚡ 進階挑戰 1/3 ～ 3/3`**（例如反推原量、併式思辨、比價差額、兩步驟生活應用、重疊／餘量推理），讓聰明的小語越算越有成就感。
 
 ## 幕後 108 課綱範圍把關（只作設計與審查基準，不印段考標籤在給小語的頁面上）
 - **核心範圍（必懂）**：嚴格對齊台灣 108 課綱該學期核心觀念與生活應用，由 `curriculum-auditor` 在幕後逐題把關。
@@ -3774,7 +3778,7 @@ elementary/
 ## Git 版本控管規範（自動 Commit）
 - 每次新增單元教材、改版優化、或調整專案規則並驗證無誤後，**一律自動執行 `git add` 與 `git commit`**，使用簡明繁體中文 commit message。
 - 僅自動 commit 本機紀錄；除非使用者明確指示，否則不要自行 `git push`。
-</script>
+  </script>
   <script type="text/markdown" id="embedded-story-bible">
 # 《小語的星光獸醫旅團》連載故事設定集 ＆ Live Animation 規範（STORY BIBLE）
 
