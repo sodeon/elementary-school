@@ -847,23 +847,8 @@
       .md-scroll { padding: 16px 16px 32px; }
     }
 
-    /* ==================== 3D POKÉDEX MODAL ==================== */
+    /* ==================== STARLIGHT POKÉDEX MODAL ==================== */
     .codex-item { cursor: pointer; }
-    .codex-item.unlocked .codex-av-wrap::after {
-      content: '3D';
-      position: absolute;
-      left: -3px;
-      top: -3px;
-      padding: 1px 4px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
-      color: #fff;
-      font-size: 0.54rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      border: 1.5px solid var(--card);
-      line-height: 1.1;
-    }
 
     .dex-modal {
       position: fixed;
@@ -1535,7 +1520,7 @@
             </div>
             <div class="dex-loading-overlay" id="dexLoading">
               <span class="dex-spinner" aria-hidden="true"></span>
-              <span id="dexLoadingText">正在召喚 3D 寶可夢…</span>
+              <span id="dexLoadingText">正在召喚寶可夢…</span>
             </div>
             <div class="dex-locked-overlay" id="dexLockedOverlay">
               <div class="dex-locked-sil">
@@ -1770,21 +1755,21 @@
         const pName = nameEl ? nameEl.textContent : '夥伴';
         const epNum = item.dataset.ep || '';
         item.title = parentPreviewMode
-          ? `${pName}（驗收預覽中！點我打開 3D 寶可夢圖鑑）`
+          ? `${pName}（驗收預覽中！點我打開寶可夢圖鑑）`
           : (isUnlocked
-              ? `${pName}（已收服！點我打開 3D 寶可夢圖鑑）`
-              : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的 3D 圖鑑！（目前已完成 ${qAns}/${qTot} 題）`);
+              ? `${pName}（已收服！點我打開寶可夢圖鑑）`
+              : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的星光圖鑑！（目前已完成 ${qAns}/${qTot} 題）`);
         if (isUnlocked) unlockedPartners++;
       });
       const codexCountEl = document.getElementById('codexCountPill');
       if (codexCountEl) {
         codexCountEl.textContent = parentPreviewMode
-          ? `👁️ 驗收預覽：全部 ${codexItems.length} 隻 3D 圖鑑暫時開放（不影響小語紀錄）`
+          ? `👁️ 驗收預覽：全部 ${codexItems.length} 隻寶可夢圖鑑暫時開放（不影響小語紀錄）`
           : (unlockedPartners === codexItems.length
-              ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看 3D 圖鑑`
+              ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看寶可夢圖鑑`
               : (unlockedPartners > 0
-                  ? `已收服 ${unlockedPartners} / ${codexItems.length} 隻（點亮即可點開 3D 圖鑑！）`
-                  : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮 3D 圖鑑）`));
+                  ? `已收服 ${unlockedPartners} / ${codexItems.length} 隻（點亮即可點開圖鑑！）`
+                  : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮圖鑑）`));
       }
     }
     refreshUnitProgress();
@@ -4647,14 +4632,14 @@
             if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
             clipsRow.classList.remove('is-loading');
             loadingEl.classList.add('show');
-            loadingText.textContent = '無法讀取 3D 模型資料';
+            loadingText.textContent = '無法讀取寶可夢模型資料';
           });
         }).catch(() => {
           if (myToken !== loadToken) return;
           if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
           clipsRow.classList.remove('is-loading');
           loadingEl.classList.add('show');
-          loadingText.textContent = '本機未安裝此 3D 模型檔（assets/models/）';
+          loadingText.textContent = '本機未安裝此寶可夢模型檔（assets/models/）';
         });
       }
 
@@ -4709,7 +4694,7 @@
           gestureHint.style.display = 'none';
           lockedImg.src = d.avatar;
           lockedTitle.textContent = `🔒 還沒收服「${d.name}」喔！`;
-          lockedDesc.textContent = `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的 3D 圖鑑正式點亮並 360° 轉動欣賞！`;
+          lockedDesc.textContent = `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的星光圖鑑正式點亮並自由轉動欣賞！`;
           lockedGoBtn.href = d.epUrl;
           lockedGoBtn.textContent = `📖 去第 ${d.ep} 話收服 ${d.name} →`;
           lockedEl.classList.add('show');
