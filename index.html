@@ -971,6 +971,7 @@
       overflow: hidden;
       background: radial-gradient(circle at 50% 42%, var(--dex-glow, #38bdf8) 0%, var(--dex-bg, #1e3a5f) 80%);
       touch-action: none;
+      overscroll-behavior: none;
       cursor: grab;
     }
     .dex-canvas-wrap:active { cursor: grabbing; }
@@ -987,6 +988,7 @@
       position: absolute;
       left: 10px;
       top: 10px;
+      max-width: calc(100% - 20px);
       pointer-events: none;
       padding: 4px 10px;
       border-radius: 999px;
@@ -1520,7 +1522,7 @@
       <div class="dex-body">
         <div class="dex-stage-col">
           <div class="dex-canvas-wrap" id="dexCanvasWrap">
-            <span class="dex-gesture-hint" id="dexGestureHint">🖱️ 拖曳旋轉・滾輪縮放・右鍵平移</span>
+            <span class="dex-gesture-hint" id="dexGestureHint">🖱️ 拖曳旋轉・雙指滑動平移・捏合／滾輪縮放</span>
             <div class="dex-stage-tools" id="dexStageTools">
               <button type="button" class="dex-tool-btn active" id="dexAutoRotBtn">🔄 自動旋轉</button>
               <button type="button" class="dex-tool-btn" id="dexLightModeBtn">💡 影棚光</button>
@@ -2628,6 +2630,7 @@
       let shadowCatcherMat = null;
       let rafId = 0;
       let resizeObs = null;
+      let cleanupTrackpadGestures = null;
       let activeRoot = null;
       let pedestalRing = null;
       let mixer = null;
@@ -2734,10 +2737,17 @@
         }
       }
 
+      function setAutoRotate(nextVal) {
+        autoRotate = Boolean(nextVal);
+        autoRotBtn.classList.toggle('active', autoRotate);
+        autoRotBtn.textContent = autoRotate ? '🔄 自動旋轉' : '⏸️ 暫停旋轉';
+      }
+
       function teardown3D() {
         loadToken++;
         if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         if (resizeObs) { resizeObs.disconnect(); resizeObs = null; }
+        if (cleanupTrackpadGestures) { cleanupTrackpadGestures(); cleanupTrackpadGestures = null; }
         clearActiveModel();
         if (pedestalRing && scene) {
           scene.remove(pedestalRing);
@@ -3028,11 +3038,110 @@
         controls.enableRotate = true;
         controls.enableZoom = true;
         controls.enablePan = true;
+        controls.screenSpacePanning = true;
         controls.minDistance = 1.4;
         controls.maxDistance = 9.5;
         controls.maxPolarAngle = Math.PI * 0.88;
         controls.autoRotate = autoRotate;
         controls.autoRotateSpeed = 1.4;
+
+        // Trackpad-friendly two-finger pan (screen-space) + two-finger pinch zoom (preserve discrete mouse wheel zoom)
+        const stageDom = renderer.domElement;
+        const panRight = new THREE.Vector3();
+        const panUp = new THREE.Vector3();
+        const panDelta = new THREE.Vector3();
+        const clampedTarget = new THREE.Vector3();
+        const zoomOffset = new THREE.Vector3();
+        let trackpadActiveUntil = 0;
+        let lastPinchWheelTs = 0;
+        let gestureLastScale = 1;
+
+        const applyZoomFactor = (scale) => {
+          if (!camera || !controls) return;
+          zoomOffset.copy(camera.position).sub(controls.target);
+          const curDist = zoomOffset.length();
+          if (curDist < 1e-4) return;
+          const nextDist = THREE.MathUtils.clamp(curDist * scale, controls.minDistance, controls.maxDistance);
+          zoomOffset.multiplyScalar(nextDist / curDist);
+          camera.position.copy(controls.target).add(zoomOffset);
+        };
+
+        const applyScreenPan = (dxPx, dyPx) => {
+          if (!camera || !controls) return;
+          const viewH = Math.max(stageDom.clientHeight || 360, 1);
+          const dist = camera.position.distanceTo(controls.target);
+          const worldPerPx = (2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5))) / viewH;
+          camera.updateMatrix();
+          panRight.setFromMatrixColumn(camera.matrix, 0);
+          panUp.setFromMatrixColumn(camera.matrix, 1);
+          panDelta.set(0, 0, 0)
+            .addScaledVector(panRight, dxPx * worldPerPx)
+            .addScaledVector(panUp, -dyPx * worldPerPx);
+
+          const baseX = defaultTarget ? defaultTarget.x : 0;
+          const baseY = defaultTarget ? defaultTarget.y : 1.0;
+          const baseZ = defaultTarget ? defaultTarget.z : 0;
+          clampedTarget.copy(controls.target).add(panDelta);
+          clampedTarget.x = THREE.MathUtils.clamp(clampedTarget.x, baseX - 2.1, baseX + 2.1);
+          clampedTarget.y = THREE.MathUtils.clamp(clampedTarget.y, Math.max(-0.6, baseY - 1.5), baseY + 1.9);
+          clampedTarget.z = THREE.MathUtils.clamp(clampedTarget.z, baseZ - 2.1, baseZ + 2.1);
+
+          panDelta.copy(clampedTarget).sub(controls.target);
+          if (panDelta.lengthSq() > 1e-10) {
+            controls.target.add(panDelta);
+            camera.position.add(panDelta);
+            if (autoRotate) setAutoRotate(false);
+          }
+        };
+
+        const onTrackpadWheel = (e) => {
+          if (!camera || !controls) return;
+          const now = performance.now();
+          if (e.ctrlKey) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            lastPinchWheelTs = now;
+            const dy = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
+            const zoomScale = Math.exp(THREE.MathUtils.clamp(dy, -80, 80) * 0.011);
+            applyZoomFactor(zoomScale);
+            return;
+          }
+          const absX = Math.abs(e.deltaX);
+          const absY = Math.abs(e.deltaY);
+          const isDiscreteNotch = e.deltaMode !== 0 || (
+            absX === 0 && absY >= 50 && (absY % 100 === 0 || absY % 120 === 0 || absY % 53 === 0)
+          );
+          const isTrackpad = (e.deltaMode === 0 && (absX > 0 || !Number.isInteger(e.deltaY) || !isDiscreteNotch))
+            || (now < trackpadActiveUntil && e.deltaMode === 0);
+          if (isTrackpad) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            trackpadActiveUntil = now + 380;
+            applyScreenPan(e.deltaX, e.deltaY);
+          }
+        };
+
+        const onGestureStart = (e) => {
+          e.preventDefault();
+          gestureLastScale = e.scale || 1;
+        };
+        const onGestureChange = (e) => {
+          e.preventDefault();
+          const sc = e.scale || 1;
+          if (performance.now() - lastPinchWheelTs > 60 && gestureLastScale > 0 && sc > 0) {
+            applyZoomFactor(THREE.MathUtils.clamp(gestureLastScale / sc, 0.7, 1.4));
+          }
+          gestureLastScale = sc;
+        };
+
+        stageDom.addEventListener('wheel', onTrackpadWheel, { passive: false, capture: true });
+        stageDom.addEventListener('gesturestart', onGestureStart, { passive: false });
+        stageDom.addEventListener('gesturechange', onGestureChange, { passive: false });
+        cleanupTrackpadGestures = () => {
+          stageDom.removeEventListener('wheel', onTrackpadWheel, { capture: true });
+          stageDom.removeEventListener('gesturestart', onGestureStart);
+          stageDom.removeEventListener('gesturechange', onGestureChange);
+        };
 
         clock = new THREE.Clock();
 
@@ -3486,9 +3595,7 @@
       });
 
       autoRotBtn.addEventListener('click', () => {
-        autoRotate = !autoRotate;
-        autoRotBtn.classList.toggle('active', autoRotate);
-        autoRotBtn.textContent = autoRotate ? '🔄 自動旋轉' : '⏸️ 暫停旋轉';
+        setAutoRotate(!autoRotate);
       });
 
       if (lightModeBtn) {
@@ -3535,6 +3642,12 @@
       });
 
       window.__openPokedex3D = openDexModal;
+      window.__getPokedex3DCam = () => (camera && controls ? {
+        pos: camera.position.toArray(),
+        target: controls.target.toArray(),
+        dist: camera.position.distanceTo(controls.target),
+        autoRotate
+      } : null);
     })();
   </script>
 
