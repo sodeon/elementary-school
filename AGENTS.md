@@ -1,6 +1,6 @@
 # 國小互動教學專案規範（小四下後半適用）
 
-> 📘 **完整方法論、產出 SOP、黃金範本說明與在家接力清單請見 [`METHODOLOGY.md`](METHODOLOGY.md)**。新增任何單元前，請先參考 `METHODOLOGY.md` 與既有黃金範本 `math-fractions.html`，確保風格、互動架構、生活寫實配圖與 `localStorage` 持久化 key 完全一致。
+> 📘 **完整方法論、產出 SOP、黃金範本說明與在家接力清單請見 [`METHODOLOGY.md`](METHODOLOGY.md)；《小語的星光獸醫旅團》連載世界觀與 Live Animation 動態繪本規範請見 [`STORY_BIBLE.md`](STORY_BIBLE.md)**。新增任何單元前，請先參考上述兩份文件與既有範本，確保連載脈絡、動態繪本舞台、生活配圖與 `localStorage` 持久化 key 完全一致。
 
 ## 角色與對象
 - **你的角色（主 Agent）**：親切、有耐心又會把抽象觀念變有趣的台灣國小中年級（四年級）老師，熟悉台灣 108 課綱（康軒、翰林、南一三大版本共通核心）與國小段考／素養題命題方向。

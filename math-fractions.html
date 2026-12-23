@@ -1803,13 +1803,14 @@
           : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
 
         wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
-          <span class="wiz-kicker">🎊 本單元練習完成</span>
+          <span class="wiz-kicker">🎊 星光獸醫旅團・第 1 話通關！</span>
           <h2 class="wiz-title">${headline}</h2>
-          <p class="wiz-prompt">太棒了小語！你已經看懂蛋糕多切幾刀大小不變、馬卡龍怎麼換成同分母比大小，連阿爾宙斯的緞帶小數也完全看懂囉！</p>
+          <p class="wiz-prompt">太棒了小語！阿爾宙斯和小晴都正式加入你的星光旅團圖鑑囉！下一站，夢幻和天空霸主烈空座帶著熱騰騰的披薩與格子鬆餅在露臺等你！</p>
           <div class="gate-actions">
-            <a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🍕 翻開下一本：夢幻、烈空座與披薩借 1 →</a>
+            <a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 2 話：夢幻、烈空座與披薩借 1 →</a>
             <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
             <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
+            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
           </div>
         </div>`;
 

@@ -185,6 +185,126 @@
     .theme-btn.accent:hover { background: rgba(255, 255, 255, 0.32); }
     .hero-sub-clean { margin: 4px 0 0; }
 
+    /* Serialized Partner Codex Strip (100% spoken to Xiaoyu!) */
+    .codex-bar {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .codex-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .codex-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .codex-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .codex-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+    }
+    .codex-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--muted);
+      min-width: 64px;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .codex-item:hover { transform: translateY(-2px); color: var(--primary); }
+    .codex-av-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--line);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .codex-av-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.55) opacity(0.72);
+      transition: filter 0.2s;
+    }
+    .codex-star {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 0.66rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--card);
+    }
+    .codex-item.unlocked { color: var(--ink); }
+    .codex-item.unlocked .codex-av-wrap {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 55%, #10b981 100%);
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.24);
+    }
+    .codex-item.unlocked .codex-av-wrap img { filter: none; }
+    .codex-item.unlocked .codex-star { background: #fef08a; color: #b45309; }
+    .codex-name { font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+    }
+    .teaser-banner {
+      margin-top: 16px;
+      border: 1.5px dashed var(--primary-2);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, rgba(167, 243, 208, 0.22) 100%);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .teaser-banner strong { color: var(--primary-2); }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -774,8 +894,8 @@
         <div class="hero-brand">
           <img class="hero-avatar" src="assets/avatar-xiaomei.jpg" alt="小語的繪本頭像" />
           <div class="hero-title-wrap">
-            <h1>✨ 嗨，小語！今天想翻哪一本故事？</h1>
-            <p>小晴、阿爾宙斯、烈空座、基格爾德、密勒頓和動物醫院的夥伴都準備好了——挑一本翻開，按 → 就能開始玩！</p>
+            <h1>✨ 嗨，小語！《星光獸醫旅團》今天去哪一站？</h1>
+            <p>每一話都會照顧可愛小動物、結交新的傳說夥伴——翻開故事、點亮你的旅團圖鑑吧！</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -784,17 +904,67 @@
       </div>
     </header>
 
+    <!-- Serialized Partner Collection Codex -->
+    <section class="codex-bar" aria-label="小語的星光旅團夥伴圖鑑">
+      <div class="codex-head">
+        <span class="codex-title">🌟 小語的星光旅團夥伴圖鑑</span>
+        <span class="codex-count" id="codexCountPill">已點亮 0 / 10 位夥伴</span>
+      </div>
+      <div class="codex-list" id="codexList">
+        <a class="codex-item" href="math-fractions.html" data-codex-unit="el_unit_math_fractions_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" /><span class="codex-star">★</span></span>
+          <span class="codex-name">小晴</span>
+        </a>
+        <a class="codex-item" href="math-fractions.html" data-codex-unit="el_unit_math_fractions_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" /><span class="codex-star">★</span></span>
+          <span class="codex-name">阿爾宙斯</span>
+        </a>
+        <a class="codex-item" href="math-fraction-ops.html" data-codex-unit="el_unit_math_fraction_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-mew.jpg" alt="夢幻" /><span class="codex-star">★</span></span>
+          <span class="codex-name">夢幻</span>
+        </a>
+        <a class="codex-item" href="math-fraction-ops.html" data-codex-unit="el_unit_math_fraction_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" /><span class="codex-star">★</span></span>
+          <span class="codex-name">烈空座</span>
+        </a>
+        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-lucario.jpg" alt="路卡利歐" /><span class="codex-star">★</span></span>
+          <span class="codex-name">路卡利歐</span>
+        </a>
+        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-gardevoir.jpg" alt="沙奈朵" /><span class="codex-star">★</span></span>
+          <span class="codex-name">沙奈朵</span>
+        </a>
+        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-latias.jpg" alt="拉帝亞斯" /><span class="codex-star">★</span></span>
+          <span class="codex-name">拉帝亞斯</span>
+        </a>
+        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-togekiss.jpg" alt="波克基斯" /><span class="codex-star">★</span></span>
+          <span class="codex-name">波克基斯</span>
+        </a>
+        <a class="codex-item" href="math-decimals.html" data-codex-unit="el_unit_math_decimals_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" /><span class="codex-star">★</span></span>
+          <span class="codex-name">超級基格爾德</span>
+        </a>
+        <a class="codex-item" href="math-decimals.html" data-codex-unit="el_unit_math_decimals_v1">
+          <span class="codex-av-wrap"><img src="assets/avatar-miraidon.jpg" alt="密勒頓" /><span class="codex-star">★</span></span>
+          <span class="codex-name">密勒頓</span>
+        </a>
+      </div>
+    </section>
+
     <nav class="filter-bar" aria-label="挑選故事分類">
-      <button class="subj-btn active" data-subj="all">✨ 全部故事</button>
-      <button class="subj-btn" data-subj="math">🔢 數學故事 (4)</button>
-      <button class="subj-btn" data-subj="science">🌿 自然（準備中）</button>
-      <button class="subj-btn" data-subj="chinese">📖 國語（準備中）</button>
+      <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
+      <button class="subj-btn" data-subj="math">📖 第 1 季：星光獸醫旅團 (4 話)</button>
+      <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
+      <button class="subj-btn" data-subj="chinese">📖 國語篇（準備中）</button>
     </nav>
 
     <!-- Math -->
     <section class="subject-block" data-subj="math">
       <div class="subject-title">
-        <span>📚 數學繪本故事</span>
+        <span>📚 《小語的星光獸醫旅團》第 1 季（可順著追番，也可挑任何一話直接玩！）</span>
       </div>
 
       <div class="grade-group" data-grade="4b">
@@ -803,11 +973,11 @@
             <div>
               <img class="unit-cover" src="assets/frac-story-3-ribbon.jpg" alt="小語與阿爾宙斯對折 1 公尺緞帶繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">✨ 故事 1</span>
-                <span>🍰 甜點・緞帶・小小獸醫</span>
+                <span class="sem-pill sem-4b">📖 第 1 話・啟程篇</span>
+                <span>🍰 甜點・緞帶・旅團出發</span>
               </div>
               <h2>草莓蛋糕、馬卡龍與阿爾宙斯</h2>
-              <p class="unit-desc">切 4 塊拿 2 塊真的比切 2 塊拿 1 塊多嗎？來和小晴比 12 顆馬卡龍、幫阿爾宙斯量 1 公尺緞帶，再一起去動物醫院幫忙！</p>
+              <p class="unit-desc">切 4 塊拿 2 塊真的比切 2 塊拿 1 塊多嗎？來和小晴比 12 顆馬卡龍、幫阿爾宙斯量 1 公尺緞帶，開啟星光獸醫旅團第一站！</p>
               <div class="tags">
                 <span class="topic-chip">🍰 等值分數</span>
                 <span class="topic-chip alt">🧁 比大小</span>
@@ -816,7 +986,7 @@
             </div>
             <div class="tier-links">
               <div class="tier-btn">
-                <span class="tier-title">🍰 翻開這本故事 →</span>
+                <span class="tier-title">🍰 翻開第 1 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -826,11 +996,11 @@
             <div>
               <img class="unit-cover" src="assets/ops-story-4-waffle.jpg" alt="小語與烈空座吃格子鬆餅繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">🐉 故事 2</span>
-                <span>🍕 披薩・鬆餅・小小獸醫</span>
+                <span class="sem-pill sem-4b">📖 第 2 話・天空露臺篇</span>
+                <span>🍕 披薩・鬆餅・烈空座</span>
               </div>
               <h2>夢幻、烈空座與披薩借 1 大作戰</h2>
-              <p class="unit-desc">白盤上只有 1 片披薩，怎麼分 3 片給小晴？快跟夢幻數披薩、看烈空座吃鬆餅，親眼看懂分數怎麼拆開來減！</p>
+              <p class="unit-desc">白盤上只有 1 片披薩，怎麼分 3 片給小晴？快跟夢幻數披薩、看天空霸主烈空座吃鬆餅，親眼看懂分數怎麼拆開來減！</p>
               <div class="tags">
                 <span class="topic-chip">🩷 同分母加減</span>
                 <span class="topic-chip alt">🐉 整數減分數</span>
@@ -839,7 +1009,7 @@
             </div>
             <div class="tier-links">
               <div class="tier-btn">
-                <span class="tier-title">🍕 翻開這本故事 →</span>
+                <span class="tier-title">🍕 翻開第 2 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -849,11 +1019,11 @@
             <div>
               <img class="unit-cover" src="assets/four-story-1-before.jpg" alt="小語與路卡利歐在動物醫院幫小柴犬分餅乾繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">🩺 故事 3</span>
-                <span>🐾 動物醫院・點心分裝・海邊站</span>
+                <span class="sem-pill sem-4b">📖 第 3 話・陽光醫院篇</span>
+                <span>🐾 動物醫院・海邊保育站</span>
               </div>
               <h2>路卡利歐、沙奈朵與動物醫院大點名</h2>
-              <p class="unit-desc">為什麼 3 ＋ 4 × 2 要先算乘法？什麼時候一定要加括號？快來動物醫院和路卡利歐、沙奈朵、拉帝亞斯、波克基斯一起分點心！</p>
+              <p class="unit-desc">為什麼 3 ＋ 4 × 2 要先算乘法？什麼時候一定要加括號？快回旅團動物醫院和路卡利歐、沙奈朵、拉帝亞斯、波克基斯一起分點心！</p>
               <div class="tags">
                 <span class="topic-chip">🐾 由左而右</span>
                 <span class="topic-chip alt">🍎 先乘除後加減</span>
@@ -862,7 +1032,7 @@
             </div>
             <div class="tier-links">
               <div class="tier-btn">
-                <span class="tier-title">🩺 翻開這本故事 →</span>
+                <span class="tier-title">🩺 翻開第 3 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -872,11 +1042,11 @@
             <div>
               <img class="unit-cover" src="assets/dec-story-5-mega.jpg" alt="小語與超級基格爾德在密阿雷市晴空上方的繪本封面" />
               <div class="unit-meta">
-                <span class="sem-pill sem-4b">💎 故事 4</span>
-                <span>🏙️ 密阿雷市・帕底亞雲海・小數冒險</span>
+                <span class="live-pill">🎬 第 4 話・會動的繪本！</span>
+                <span>🏙️ 密阿雷市・帕底亞雲海</span>
               </div>
               <h2>喚醒超級基格爾德！密阿雷市小數天空冒險</h2>
-              <p class="unit-desc">跟著基格爾德從 10%、50%、完全體一路進化成超級基格爾德，搭密勒頓衝上帕底亞雲海，親眼看懂 0.01、小數點對齊與小數乘整數！</p>
+              <p class="unit-desc">繪本真的動起來了！跟基格爾德從 10%、50%、完全體一路進化成超級基格爾德，搭密勒頓衝上雲海，親眼看能量塊拆開與合體！</p>
               <div class="tags">
                 <span class="topic-chip">🌿 0.1 與 0.01</span>
                 <span class="topic-chip alt">☁️ 小數點對齊加減</span>
@@ -885,11 +1055,15 @@
             </div>
             <div class="tier-links">
               <div class="tier-btn">
-                <span class="tier-title">💎 翻開這本故事 →</span>
+                <span class="tier-title">🎬 翻開第 4 話（動態版）→</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
           </a>
+        </div>
+
+        <div class="teaser-banner">
+          <span>🎬 <strong>下集預告（第 5 話準備中）：</strong>《藍莓學園生態巨蛋：星晶太樂巴戈斯與小海龜的新家》——小語將飛往海底生態巨蛋幫綠蠵龜寶寶圍出最舒服的沙灘練習周長與面積！</span>
         </div>
       </div>
     </section>
@@ -906,6 +1080,7 @@
       <span>⚙️ 給大人的工具：</span>
       <button class="parent-link-btn" type="button" id="openMethodologyBtn">📘 設計方法論</button>
       <button class="parent-link-btn" type="button" id="openAgentsBtn">⚙️ 專案規範</button>
+      <button class="parent-link-btn" type="button" id="openStoryBibleBtn">📖 連載設定集</button>
       <button class="parent-link-btn" type="button" id="openLocalMdBtn">📂 開啟 .md</button>
       <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
     </footer>
@@ -922,6 +1097,7 @@
         <div class="md-toolbar">
           <button class="md-tool-btn" type="button" id="mdSwitchMethodologyBtn" title="切換至 METHODOLOGY.md">📘 方法論</button>
           <button class="md-tool-btn" type="button" id="mdSwitchAgentsBtn" title="切換至 AGENTS.md">⚙️ 規範</button>
+          <button class="md-tool-btn" type="button" id="mdSwitchStoryBibleBtn" title="切換至 STORY_BIBLE.md">📖 連載設定</button>
           <button class="md-tool-btn" type="button" id="mdOpenOtherBtn" title="從本機開啟其他 .md 檔案">📂 開啟 .md</button>
           <button class="md-tool-btn" type="button" id="mdToggleTocBtn" title="顯示或隱藏目錄">📑 目錄</button>
           <button class="md-tool-btn" type="button" id="mdFontDownBtn" title="縮小字體">A-</button>
@@ -1049,6 +1225,29 @@
           slot.textContent = '還沒翻過';
         }
       });
+
+      // Update Serialized Partner Codex Badges!
+      let unlockedPartners = 0;
+      const codexItems = document.querySelectorAll('[data-codex-unit]');
+      codexItems.forEach(item => {
+        const key = item.dataset.codexUnit;
+        let u = null;
+        try { const raw = localStorage.getItem(key); if (raw) u = JSON.parse(raw); } catch (e) {}
+        const seen = u && typeof u.storyScenesSeen === 'number' ? u.storyScenesSeen : 0;
+        const sTotal = (u && u.storyTotal) || 4;
+        const qTot = (u && u.quizTotal) || 6;
+        const isUnlocked = Boolean(u && (u.storyFinished || seen >= sTotal || (u.stagesDone >= (u.stagesTotal || 3)) || (u.quizAnswered >= qTot && u.quizScore > 0)));
+        item.classList.toggle('unlocked', isUnlocked);
+        const star = item.querySelector('.codex-star');
+        if (star) star.textContent = isUnlocked ? '★' : '？';
+        if (isUnlocked) unlockedPartners++;
+      });
+      const codexCountEl = document.getElementById('codexCountPill');
+      if (codexCountEl) {
+        codexCountEl.textContent = unlockedPartners === codexItems.length
+          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 位旅團夥伴！`
+          : `已點亮 ${unlockedPartners} / ${codexItems.length} 位夥伴`;
+      }
     }
     refreshUnitProgress();
     window.addEventListener('pageshow', refreshUnitProgress);
@@ -1075,9 +1274,11 @@
       const btnHeroOpen = document.getElementById('heroMethodologyBtn');
       const btnCardMethod = document.getElementById('openMethodologyBtn');
       const btnCardAgents = document.getElementById('openAgentsBtn');
+      const btnCardStoryBible = document.getElementById('openStoryBibleBtn');
       const btnCardLocal = document.getElementById('openLocalMdBtn');
       const btnSwitchMethod = document.getElementById('mdSwitchMethodologyBtn');
       const btnSwitchAgents = document.getElementById('mdSwitchAgentsBtn');
+      const btnSwitchStoryBible = document.getElementById('mdSwitchStoryBibleBtn');
       const btnOpenOther = document.getElementById('mdOpenOtherBtn');
       const btnToggleToc = document.getElementById('mdToggleTocBtn');
       const btnFontDown = document.getElementById('mdFontDownBtn');
@@ -1088,7 +1289,8 @@
 
       const EMBEDDED_MAP = {
         'METHODOLOGY.md': 'embedded-methodology',
-        'AGENTS.md': 'embedded-agents'
+        'AGENTS.md': 'embedded-agents',
+        'STORY_BIBLE.md': 'embedded-story-bible'
       };
 
       const FONT_SIZES = ['sm', 'md', 'lg'];
@@ -1427,6 +1629,7 @@
       function updateActiveSwitchButtons(fileName) {
         btnSwitchMethod.classList.toggle('active', fileName === 'METHODOLOGY.md');
         btnSwitchAgents.classList.toggle('active', fileName === 'AGENTS.md');
+        if (btnSwitchStoryBible) btnSwitchStoryBible.classList.toggle('active', fileName === 'STORY_BIBLE.md');
       }
       function showNotice(message, showPick) {
         if (!message) { noticeBar.classList.remove('show'); return; }
@@ -1546,9 +1749,11 @@
       if (btnHeroOpen) btnHeroOpen.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
       btnCardMethod.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
       btnCardAgents.addEventListener('click', () => openRepoMd('AGENTS.md'));
+      if (btnCardStoryBible) btnCardStoryBible.addEventListener('click', () => openRepoMd('STORY_BIBLE.md'));
       btnCardLocal.addEventListener('click', () => fileInput.click());
       btnSwitchMethod.addEventListener('click', () => openRepoMd('METHODOLOGY.md'));
       btnSwitchAgents.addEventListener('click', () => openRepoMd('AGENTS.md'));
+      if (btnSwitchStoryBible) btnSwitchStoryBible.addEventListener('click', () => openRepoMd('STORY_BIBLE.md'));
       btnOpenOther.addEventListener('click', () => fileInput.click());
       noticePickBtn.addEventListener('click', () => fileInput.click());
       btnClose.addEventListener('click', closeModal);
@@ -1685,7 +1890,9 @@
   - **全螢幕零捲動精靈（Wizard）＋ 首按右鍵沉浸模式 ＋ 彈性閉環**：採左側劇幕欄＋`100dvh` 零捲動主舞台（圖片尺寸鎖死不跳動，右下角常駐「💬 問 Gemini 老師」隨時可發問），按下第一個 `→` / `空白鍵` 即隱藏左側欄進入純淨沉浸模式；全程用鍵盤 **`→` / `空白鍵` / `←`** 步進，將左欄生活句 ━━➔ 右欄數學翻譯一對一水平對齊。預設遵循「① 生活對話 ➔ ② 翻譯成數學＋為什麼 ➔ ③ 算一算 ➔ ④ 答案回到生活」4 步閉環，但**當描述已經完全充分（completely sufficient）時，只要具備明確充分的教學或體驗理由（sufficient reason to break），即可彈性精簡或合併其中 1～2 步（例如採「第 3 列原地變身解題」合併 ③ 與 ④，消除重複列式與畫面裁切），絕不為了湊步驟而硬湊內容**。
   - **實作前必做「小四日常」雙重檢查（嚴禁量杯／理化感道具！）**：舉例上架前務必 double check 是台灣小四生真正會碰到的生活情境（派對切塊披薩、天生 4 塊的圓形格子鬆餅、美勞課 1 公尺包裝緞帶對折、草莓蛋糕、12 顆馬卡龍盒、1 小時鐘面、小小獸醫照護寵物點心／體重等）；**嚴禁硬掰量詞**（如「$3\frac{1}{2}$ 條巧克力」），也**嚴禁使用像「量杯刻度」這種小學生不會碰、像高中理化教材混進來的道具**。
   - **跨場景／跨單元「鏡位與視角多樣化」鐵則（避免視覺疲乏！）**：**禁止每一幕、每一單元都重複「正面坐木桌前、人物一左一右」的同一個鏡頭角度**！除了**同一動作變化題的前態➔後態連續幀**內要像素級鎖鏡之外，不同獨立場景與新單元之間必須刻意輪換**俯拍桌面特寫（Top-Down）**、**斜側 3/4 或過肩視角（Over-the-Shoulder）**、**戶外低角度廣角探險景**、**側面互動構圖**，並切換到動物醫院診間、陽光草地野餐墊、烘焙小廚房、校園生態池等多元明亮場域（同時確保數學數量一眼清楚好數）。
-  - **同情境「定格鎖鏡」前態➔後態轉場（跨幕零穿幫鐵則）**：動作變化題（如烈空座吃鬆餅、小語小晴分披薩）必須**由上一幀直接編輯產生下一幀**，將鏡頭、背景、人物位置與盤子／木板／托盤尺寸座標**像素級鎖定**，第 1～2 拍顯示前態圖（零劇透）、第 3 拍平滑轉場為後態圖，讓孩子按 `→` / `←` 親眼看見食物片數搬移與總量守恆；若是靜態數數題（如夢幻數披薩）則維持單張圖，不為了多圖而硬湊多圖。
+  - **同情境「定格鎖鏡」前態➔後態轉場 ＆「先 2D 精算 ➔ 首尾幀鎖定 Live Animation 動態繪本」**：
+    - 動作變化題必須**由上一幀 2D 圖直接編輯產生下一幀**，將鏡頭、背景、人物位置與盤子／托盤座標**像素級鎖定**。
+    - 製作 **Live Animation 動態繪本**時，追求最高視覺品質與數學精準度，一律採 **「先 2D 精算關鍵幀並逐片驗收 ➔ 再以 `Gemini Omni 1.2 Flash` 首尾雙幀（`--first-frame` + `--last-frame`）鎖定生成無音軌 720p H.264 短片」**：平時播首尾同幀的**待機微呼吸 Loop**（前景數學道具靜止好數、角色與雲海自然律動），解題瞬間播 Before➔After **因果搬移轉場短片**；前端採 **DOM 最多 2 個 `<video playsinline muted>` 的雙緩衝舞台＋2D `poster` 秒開保底**，並在暖身／練習關卡保留 **夥伴動態陪伴小舞台**（徹底消除「故事結束變寫考卷」與跨集割裂感，詳見 [`STORY_BIBLE.md`](STORY_BIBLE.md)）。
   - **圖文數量 100% 嚴格一致（放大逐片清點鐵則）**：目視驗收每張圖時必須**放大細看每一道切割線、每一格空位與每一條刻度線**（散裝切片務必分開留間距，避免緊貼導致多畫一條切線），確保圖片與文字、對話、算式完全一致；只要差一片就立刻重畫，絕不讓小學生混淆。
   - **100% 標準數學表示法（嚴禁自創寫法）**：口語白話歸白話、數學算式歸數學算式，嚴禁自創如 `1 片「1/4」＋ 2 片「1/4」` 或在等號算式中間塞入非數學符號膠囊；所有算式須 100% 符合台灣 108 課綱國小課本標準寫法，並由 `study-buddy` 試讀代理把關。
 
@@ -1787,7 +1994,7 @@ elementary/
   <script type="text/markdown" id="embedded-agents">
 # 國小互動教學專案規範（小四下後半適用）
 
-> 📘 **完整方法論、產出 SOP、黃金範本說明與在家接力清單請見 [`METHODOLOGY.md`](METHODOLOGY.md)**。新增任何單元前，請先參考 `METHODOLOGY.md` 與既有黃金範本 `math-fractions.html`，確保風格、互動架構、生活寫實配圖與 `localStorage` 持久化 key 完全一致。
+> 📘 **完整方法論、產出 SOP、黃金範本說明與在家接力清單請見 [`METHODOLOGY.md`](METHODOLOGY.md)；《小語的星光獸醫旅團》連載世界觀與 Live Animation 動態繪本規範請見 [`STORY_BIBLE.md`](STORY_BIBLE.md)**。新增任何單元前，請先參考上述兩份文件與既有範本，確保連載脈絡、動態繪本舞台、生活配圖與 `localStorage` 持久化 key 完全一致。
 
 ## 角色與對象
 - **你的角色（主 Agent）**：親切、有耐心又會把抽象觀念變有趣的台灣國小中年級（四年級）老師，熟悉台灣 108 課綱（康軒、翰林、南一三大版本共通核心）與國小段考／素養題命題方向。
@@ -1866,6 +2073,47 @@ elementary/
 ## Git 版本控管規範（自動 Commit）
 - 每次新增單元教材、改版優化、或調整專案規則並驗證無誤後，**一律自動執行 `git add` 與 `git commit`**，使用簡明繁體中文 commit message。
 - 僅自動 commit 本機紀錄；除非使用者明確指示，否則不要自行 `git push`。
+</script>
+  <script type="text/markdown" id="embedded-story-bible">
+# 《小語的星光獸醫旅團》連載故事設定集 ＆ Live Animation 規範（STORY BIBLE）
+
+> 本文件定義專為小語（惠語）打造的長篇奇幻連載學習繪本世界觀、固定角色設定、各話時間線與「2D 精算關鍵幀 ➔ 首尾雙幀鎖定 Live Animation」製作規格，確保跨單元零矛盾、零割裂感。
+
+---
+
+## 一、核心世界觀與主角設定（為什麼要連載？）
+
+- **連載總標題**：**《小語的星光獸醫旅團》**
+- **主角身分**：**小語**——能聽懂真實小動物與寶可夢心聲的「見習星光小獸醫」，隨身帶著粉藍髮圈綁起的高馬尾、薄荷綠小獸醫探險背心與薰衣草紫上衣。
+- **敘事結構——「大主線收集夥伴 ＋ 單集數學完全獨立（Episodic Serialization）」**：
+  - 就像《寶可夢》動畫一樣，每一話（＝1 個單元）都有**獨立完整的生活事件與數學觀念**——就算配合學校進度跳著翻開任何一話，也 **100% 零門檻看懂學會**！
+  - 但順著看（或每破完一話回到故事屋首頁），小語會在首頁 **「🌟 星光旅團夥伴圖鑑」** 點亮該話結交的傳說寶可夢與可愛動物徽章，且每話開頭有 **1 句溫馨前情提要**、通關頁有 **「🎬 下集預告（To Be Continued…）」**，徹底消滅單集斷裂感！
+
+---
+
+## 二、第 1 季連載章節時間線（目前已上線第 1～4 話）
+
+| 話數 | 故事標題與檔案 | 舞台場域 | 結交夥伴（圖鑑點亮） | 幕後核心數學（不印給小語看） |
+| :---: | :--- | :--- | :--- | :--- |
+| **第 1 話** | **草莓蛋糕、馬卡龍與阿爾宙斯**<br/>[`math-fractions.html`](math-fractions.html) | 陽光甜點屋 ➔ 創世神殿緞帶台 ➔ 旅團動物醫院初登場 | **阿爾宙斯**、好友**小晴**、醫院小狗與兔兔 | 等值分數、簡單異分母比較、分數小數互換 |
+| **第 2 話** | **夢幻、烈空座與披薩借 1 大作戰**<br/>[`math-fraction-ops.html`](math-fraction-ops.html) | 派對木桌 ➔ 晴空鬆餅露臺 | **夢幻**、**烈空座** | 同分母分數加減、整數減分數、帶分數借 1 拆盤 |
+| **第 3 話** | **路卡利歐、沙奈朵與動物醫院大點名**<br/>[`math-four-ops.html`](math-four-ops.html) | 陽光動物醫院 ➔ 草地野餐墊 ➔ 烘焙小廚房 ➔ 海邊保育站 | **路卡利歐**、**沙奈朵**、**拉帝亞斯**、**波克基斯**、小柴犬／垂耳兔／三花貓／小水獺／天竺鼠 | 整數四則兩步驟併式、由左而右、先乘除後加減、括號先算 |
+| **第 4 話**<br/>*(動態繪本首發)* | **喚醒超級基格爾德！密阿雷市小數天空冒險**<br/>[`math-decimals.html`](math-decimals.html) | 《傳說 Z-A》密阿雷市野生特區 ➔ 屋頂花園 ➔《朱／紫》帕底亞雲海 ➔ 棱鏡塔晴空 | **基格爾德（10%／50%／完全體／超級基格爾德）**、小核心**小軟**、**密勒頓**（客串：厄鬼椪、太樂巴戈斯） | 二位小數（0.1 vs 0.01）、小數點對齊加減、借位減法、小數乘以整數 |
+| **第 5 話**<br/>*(下集預告)* | **藍莓學園生態巨蛋：太樂巴戈斯與小海龜的新家**<br/>*(預定 `math-area-perimeter.html`)* | 《朱／紫》藍莓學園海底／空中生態巨蛋 | **太樂巴戈斯（星晶形態）**、綠蠵龜寶寶 | 周長與面積、長方形／正方形複合圖形 |
+
+---
+
+## 三、消除四大「割裂感」的標準互動規範
+
+1. **雙態動態繪本（Two-State Living Picturebook）——消除「畫面死板靜止」割裂感**：
+   - **製作鐵則（效果最佳流程）**：一律 **先以 Nano Banana 3 生成 2D 精算關鍵幀並放大逐片驗收 100% 數量無誤** ➔ 再以 `Gemini Omni 1.2 Flash` 鎖定 `--first-frame` 與 `--last-frame` 生成短片：
+     - **待機微呼吸 Loop（3～4 秒，首尾同幀）**：前景桌面與數學物品 **100% 鎖定靜止好數**，僅讓寶可夢自然律動（呼吸、尾巴／圍巾微擺、浮空引擎閃爍、核心發光）、小語眨眼微笑、雲海樹葉微動。
+     - **解題因果轉場（3 秒，Before 首幀 ➔ After 末幀）**：按下 Beat 3「算一算＋看變化」瞬間單次播放，真正把「拆開 1 整塊成 10 條／搬移進接收盤」演出來，末幀 100% 停在已驗收的 `after.jpg` 並無縫接上 `after-loop.mp4`！
+   - **跨裝置 WebKit 雙緩衝效能鐵則**：DOM 內永遠只保留 **2 個共用 `<video playsinline muted>` 節點**（避免踩中 iPhone Safari 硬體解碼器上限），綁定原 2D `.jpg` 為 `poster` 確保 0 毫秒秒開不黑屏，並提供「🎞️ 動態／🖼️ 靜態」一鍵切換；所有短片以 `ffmpeg` 壓為無音軌 `1280x720 24fps H.264 -crf 24 -an -movflags +faststart`。
+2. **Beat 1 ➔ Beat 2 保留故事脈絡微膠囊——消除「對話瞬間消失變表格」割裂感**：
+   - 進入 Beat 2「翻譯成數學」時，上方保留一行溫柔的「💬 剛剛的故事任務」摘要條，讓三列對照表像是小語拿出探險翻譯鏡把對話自然照出數學算式。
+3. **暖身與練習關卡採「夥伴動態陪伴舞台（Companion Stage）」——徹底消滅「故事結束變寫考卷」割裂感！**
+   - 進入暖身挑戰與 6 關任務時，**絕不把畫面收成純白考卷卡**！上方保留精巧的 **16:9 動態夥伴陪伴視窗＋即時劇情對話氣泡**，每答對一題夥伴就在畫面上開心回應推進劇情，最後在通關頁接上溫馨的「🎬 下集預告」！
 </script>
 </body>
 </html>

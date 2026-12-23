@@ -1819,14 +1819,14 @@
           : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
 
         wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
-          <span class="wiz-kicker">🎊 這一本故事全部通關！</span>
+          <span class="wiz-kicker">🎊 星光獸醫旅團・第 3 話通關！</span>
           <h2 class="wiz-title">${headline}</h2>
-          <p class="wiz-prompt">太棒了小語！你已經真正看懂「括號先框起來算、成組的乘除先算、只有加減或只有乘除就照故事由左往右算」，以後幫動物醫院算點心跟結帳都超穩！</p>
+          <p class="wiz-prompt">太棒了小語！路卡利歐、沙奈朵、拉帝亞斯和波克基斯全都加入你的星光旅團圖鑑囉！下一話是會動的動態繪本——密阿雷市傳來緊急求救，基格爾德與密勒頓正等著你喚醒超級基格爾德！</p>
           <div class="gate-actions">
-            <button type="button" class="next-btn done" id="summaryRestartStoryBtn">🔁 從第 1 幕再看一次故事</button>
+            <a class="next-btn done" href="math-decimals.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 4 話（動態繪本）：喚醒超級基格爾德 →</a>
+            <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
             <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 題</button>
-            <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
-            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋挑下一本</a>
+            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
           </div>
         </div>`;
 
