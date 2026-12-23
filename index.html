@@ -1523,6 +1523,7 @@
             <span class="dex-gesture-hint" id="dexGestureHint">🖱️ 拖曳旋轉・滾輪縮放・右鍵平移</span>
             <div class="dex-stage-tools" id="dexStageTools">
               <button type="button" class="dex-tool-btn active" id="dexAutoRotBtn">🔄 自動旋轉</button>
+              <button type="button" class="dex-tool-btn" id="dexLightModeBtn">💡 影棚光</button>
               <button type="button" class="dex-tool-btn" id="dexResetCamBtn">🎯 重置視角</button>
               <button type="button" class="dex-tool-btn" id="dexCheerBtn">✨ 打招呼！</button>
             </div>
@@ -2575,11 +2576,24 @@
       const clipsRow = document.getElementById('dexClipsRow');
       const clipsBtns = document.getElementById('dexClipsBtns');
       const autoRotBtn = document.getElementById('dexAutoRotBtn');
+      const lightModeBtn = document.getElementById('dexLightModeBtn');
       const resetCamBtn = document.getElementById('dexResetCamBtn');
       const cheerBtn = document.getElementById('dexCheerBtn');
       const prevBtn = document.getElementById('dexPrevBtn');
       const nextBtn = document.getElementById('dexNextBtn');
       const closeBtn = document.getElementById('dexCloseBtn');
+
+      const PBR_STAGE_PROFILE = {
+        arceus:    { rim: 0xfde68a, ring: 0xf59e0b, clearcoat: 0.28, sheen: 0.0,  envMul: 1.25, emisMul: 0.8 },
+        mew:       { rim: 0xf9a8d4, ring: 0xf472b6, clearcoat: 0.08, sheen: 0.45, envMul: 0.95, emisMul: 0.8 },
+        rayquaza:  { rim: 0x34d399, ring: 0x10b981, clearcoat: 0.48, sheen: 0.0,  envMul: 1.28, emisMul: 1.15 },
+        lucario:   { rim: 0x38bdf8, ring: 0x0ea5e9, clearcoat: 0.14, sheen: 0.35, envMul: 1.08, emisMul: 1.15 },
+        gardevoir: { rim: 0x86efac, ring: 0x22c55e, clearcoat: 0.12, sheen: 0.42, envMul: 1.0,  emisMul: 0.9 },
+        latias:    { rim: 0xfda4af, ring: 0xf43f5e, clearcoat: 0.42, sheen: 0.15, envMul: 1.18, emisMul: 0.9 },
+        togekiss:  { rim: 0x93c5fd, ring: 0x38bdf8, clearcoat: 0.12, sheen: 0.48, envMul: 0.98, emisMul: 0.8 },
+        zygarde:   { rim: 0x4ade80, ring: 0x10b981, clearcoat: 0.32, sheen: 0.0,  envMul: 1.18, emisMul: 1.35 },
+        miraidon:  { rim: 0x818cf8, ring: 0x6366f1, clearcoat: 0.65, sheen: 0.0,  envMul: 1.35, emisMul: 1.3 }
+      };
 
       let currentDexId = 'arceus';
       let currentFormIdx = 0;
@@ -2592,6 +2606,14 @@
       let scene = null;
       let camera = null;
       let controls = null;
+      let envRT = null;
+      let hemiLight = null;
+      let keyLight = null;
+      let fillLight = null;
+      let rimLight = null;
+      let pedOuterMat = null;
+      let pedTickGroup = null;
+      let shadowCatcherMat = null;
       let rafId = 0;
       let resizeObs = null;
       let activeRoot = null;
@@ -2601,6 +2623,7 @@
       let activeClips = [];
       let clock = null;
       let autoRotate = true;
+      let spotlightMode = false;
       let cheerTimer = 0;
       let baseModelY = 0;
       let defaultCamPos = null;
@@ -2709,6 +2732,11 @@
           disposeObject3D(pedestalRing);
           pedestalRing = null;
         }
+        pedOuterMat = null;
+        pedTickGroup = null;
+        shadowCatcherMat = null;
+        hemiLight = null; keyLight = null; fillLight = null; rimLight = null;
+        if (envRT) { envRT.dispose(); envRT = null; }
         if (controls) { controls.dispose(); controls = null; }
         if (renderer) {
           const dom = renderer.domElement;
@@ -2721,9 +2749,32 @@
         clock = null;
       }
 
+      function applyStageLighting(dexId) {
+        if (!scene || !hemiLight || !keyLight || !fillLight || !rimLight) return;
+        const prof = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        rimLight.color.setHex(prof.rim);
+        if (pedOuterMat) pedOuterMat.color.setHex(prof.ring);
+        if (spotlightMode) {
+          hemiLight.intensity = 0.24;
+          keyLight.intensity = 2.65;
+          fillLight.intensity = 0.32;
+          rimLight.intensity = 2.15;
+          scene.environmentIntensity = 0.92;
+          if (shadowCatcherMat) shadowCatcherMat.opacity = 0.42;
+        } else {
+          hemiLight.intensity = isDark ? 0.36 : 0.48;
+          keyLight.intensity = isDark ? 2.25 : 2.35;
+          fillLight.intensity = isDark ? 0.56 : 0.68;
+          rimLight.intensity = isDark ? 1.85 : 1.55;
+          scene.environmentIntensity = isDark ? 0.95 : 0.85;
+          if (shadowCatcherMat) shadowCatcherMat.opacity = isDark ? 0.38 : 0.26;
+        }
+      }
+
       function ensureStage3D(eng) {
         if (renderer && scene && camera && controls) return;
-        const { THREE, OrbitControls } = eng;
+        const { THREE, OrbitControls, RoomEnvironment } = eng;
 
         const w = Math.max(canvasWrap.clientWidth || 480, 260);
         const h = Math.max(canvasWrap.clientHeight || 360, 240);
@@ -2733,39 +2784,96 @@
         renderer.setSize(w, h, false);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.06;
+        renderer.toneMappingExposure = 1.04;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         canvasWrap.insertBefore(renderer.domElement, canvasWrap.firstChild);
 
         scene = new THREE.Scene();
+
+        // Studio Softbox IBL via PMREMGenerator + RoomEnvironment (real specular & metallic reflections!)
+        if (RoomEnvironment) {
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const roomEnv = new RoomEnvironment();
+          envRT = pmrem.fromScene(roomEnv, 0.04);
+          scene.environment = envRT.texture;
+          scene.environmentIntensity = 0.88;
+          roomEnv.dispose();
+          pmrem.dispose();
+        }
+
         camera = new THREE.PerspectiveCamera(36, w / h, 0.05, 100);
         camera.position.set(0, 1.35, 4.1);
 
-        // Bright 3-point studio lighting so both PBR & unlit Pokémon models look vibrant
-        const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.55);
-        scene.add(hemi);
-        const key = new THREE.DirectionalLight(0xfffbeb, 1.5);
-        key.position.set(3.5, 6.5, 4.8);
-        scene.add(key);
-        const fill = new THREE.DirectionalLight(0xe0f2fe, 0.9);
-        fill.position.set(-4.5, 2.8, -2.5);
-        scene.add(fill);
-        const rim = new THREE.DirectionalLight(0xfce7f3, 0.7);
-        rim.position.set(0, 3.8, -5.5);
-        scene.add(rim);
+        // Sculptural 3-Point Studio Lighting + Real-Time Soft Contact Shadows
+        hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x263248, 0.45);
+        scene.add(hemiLight);
 
-        // Subtle Starlight Pokédex Hologram Pedestal Ring at y = 0
+        keyLight = new THREE.DirectionalLight(0xfff7ed, 2.35);
+        keyLight.position.set(4.0, 7.2, 4.6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 1.0;
+        keyLight.shadow.camera.far = 20.0;
+        const sCam = 2.7;
+        keyLight.shadow.camera.left = -sCam;
+        keyLight.shadow.camera.right = sCam;
+        keyLight.shadow.camera.top = sCam;
+        keyLight.shadow.camera.bottom = -sCam;
+        keyLight.shadow.bias = -0.0005;
+        keyLight.shadow.normalBias = 0.025;
+        keyLight.shadow.radius = 3.5;
+        scene.add(keyLight);
+
+        fillLight = new THREE.DirectionalLight(0xbae6fd, 0.65);
+        fillLight.position.set(-4.8, 2.4, 2.4);
+        scene.add(fillLight);
+
+        rimLight = new THREE.DirectionalLight(0x38bdf8, 1.65);
+        rimLight.position.set(-1.5, 4.2, -5.2);
+        scene.add(rimLight);
+
+        // Grounded Contact Shadow Catcher + Dual Starlight Hologram Pedestal at y = 0
         const pedGroup = new THREE.Group();
-        const outerRing = new THREE.Mesh(
-          new THREE.RingGeometry(1.06, 1.18, 64),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
-        );
+
+        shadowCatcherMat = new THREE.ShadowMaterial({ opacity: 0.28 });
+        const shadowPlane = new THREE.Mesh(new THREE.CircleGeometry(2.4, 48), shadowCatcherMat);
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = 0.001;
+        shadowPlane.receiveShadow = true;
+        pedGroup.add(shadowPlane);
+
+        pedOuterMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.56, side: THREE.DoubleSide });
+        const outerRing = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.20, 72), pedOuterMat);
         outerRing.rotation.x = -Math.PI / 2;
         outerRing.position.y = 0.005;
         pedGroup.add(outerRing);
 
+        const innerRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.92, 0.95, 64),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
+        );
+        innerRing.rotation.x = -Math.PI / 2;
+        innerRing.position.y = 0.004;
+        pedGroup.add(innerRing);
+
+        // Subtle rotating hologram ticks around outer rim
+        pedTickGroup = new THREE.Group();
+        const tickGeo = new THREE.PlaneGeometry(0.05, 0.14);
+        const tickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2;
+          const tk = new THREE.Mesh(tickGeo, tickMat);
+          tk.rotation.x = -Math.PI / 2;
+          tk.rotation.z = -ang;
+          tk.position.set(Math.sin(ang) * 1.28, 0.006, Math.cos(ang) * 1.28);
+          pedTickGroup.add(tk);
+        }
+        pedGroup.add(pedTickGroup);
+
         const innerDisk = new THREE.Mesh(
-          new THREE.CircleGeometry(1.05, 48),
-          new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+          new THREE.CircleGeometry(1.11, 48),
+          new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.08, side: THREE.DoubleSide })
         );
         innerDisk.rotation.x = -Math.PI / 2;
         innerDisk.position.y = 0.002;
@@ -2783,7 +2891,7 @@
         controls.maxDistance = 9.5;
         controls.maxPolarAngle = Math.PI * 0.88;
         controls.autoRotate = autoRotate;
-        controls.autoRotateSpeed = 1.5;
+        controls.autoRotateSpeed = 1.4;
 
         clock = new THREE.Clock();
 
@@ -2807,11 +2915,13 @@
           const dt = Math.min(clock.getDelta(), 0.05);
           const elapsed = clock.elapsedTime;
 
+          if (pedTickGroup) pedTickGroup.rotation.y = elapsed * 0.16;
+
           if (mixer) {
             mixer.update(dt);
           } else if (activeRoot) {
             // Gentle playful idle hover for static 3D Pokémon
-            activeRoot.position.y = baseModelY + Math.sin(elapsed * 2.2) * 0.045;
+            activeRoot.position.y = baseModelY + Math.sin(elapsed * 2.2) * 0.04;
           }
 
           if (cheerTimer > 0 && activeRoot) {
@@ -2820,7 +2930,7 @@
             const hop = Math.sin(p * Math.PI) * 0.34;
             activeRoot.position.y = baseModelY + hop;
             activeRoot.rotation.y = p * Math.PI * 2;
-            if (pedestalRing) pedestalRing.scale.setScalar(1 + Math.sin(p * Math.PI) * 0.14);
+            if (pedestalRing) pedestalRing.scale.setScalar(1 + Math.sin(p * Math.PI) * 0.12);
             if (cheerTimer === 0) {
               activeRoot.rotation.y = 0;
               if (pedestalRing) pedestalRing.scale.setScalar(1);
@@ -2888,8 +2998,11 @@
         Promise.all([ensureEngine(), loadModelBuffer(form.id)]).then(([eng, arrayBuf]) => {
           if (myToken !== loadToken || !modal.classList.contains('open')) return;
           ensureStage3D(eng);
-          const { THREE, GLTFLoader } = eng;
+          applyStageLighting(dexId);
+          const { THREE, GLTFLoader, mergeVertices } = eng;
           const loader = new GLTFLoader();
+          const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
+          const prof = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
 
           loader.parse(arrayBuf.slice(0), '', (gltf) => {
             if (myToken !== loadToken || !modal.classList.contains('open')) {
@@ -2901,9 +3014,96 @@
             const root = new THREE.Group();
             const model = gltf.scene;
             model.traverse(obj => {
-              if (obj.isMesh || obj.isSkinnedMesh) {
-                obj.frustumCulled = false;
+              if (!obj.isMesh && !obj.isSkinnedMesh) return;
+              obj.frustumCulled = false;
+              obj.castShadow = true;
+              obj.receiveShadow = true;
+
+              // Fix missing vertex normals (Z-A / SV rips) and smooth faceted low-poly non-skinned meshes (e.g. Togekiss)
+              if (obj.geometry) {
+                if (!obj.isSkinnedMesh && mergeVertices && (!obj.geometry.index || form.id === 'togekiss')) {
+                  try {
+                    const gNoNorm = obj.geometry.clone();
+                    gNoNorm.deleteAttribute('normal');
+                    const welded = mergeVertices(gNoNorm, 1e-4);
+                    welded.computeVertexNormals();
+                    obj.geometry.dispose();
+                    gNoNorm.dispose();
+                    obj.geometry = welded;
+                  } catch (e) {
+                    obj.geometry.computeVertexNormals();
+                  }
+                } else if (!obj.geometry.attributes.normal) {
+                  obj.geometry.computeVertexNormals();
+                }
               }
+
+              // Upgrade materials to calibrated MeshPhysicalMaterial + sharp anisotropic PBR textures
+              const upgradeMat = (m) => {
+                if (!m) return m;
+                let mat = m;
+                if (m.isMeshBasicMaterial) {
+                  mat = new THREE.MeshPhysicalMaterial({
+                    name: m.name,
+                    color: m.color ? m.color.clone() : new THREE.Color(0xffffff),
+                    map: m.map || null,
+                    transparent: m.transparent,
+                    opacity: m.opacity,
+                    alphaTest: m.alphaTest,
+                    side: m.side,
+                    roughness: 0.46,
+                    metalness: 0.12
+                  });
+                  m.dispose();
+                } else if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial) {
+                  mat = new THREE.MeshPhysicalMaterial({
+                    name: m.name,
+                    color: m.color ? m.color.clone() : new THREE.Color(0xffffff),
+                    map: m.map || null,
+                    normalMap: m.normalMap || null,
+                    normalScale: m.normalScale ? m.normalScale.clone() : new THREE.Vector2(0.95, 0.95),
+                    roughnessMap: m.roughnessMap || null,
+                    metalnessMap: m.metalnessMap || null,
+                    aoMap: m.aoMap || null,
+                    aoMapIntensity: m.aoMapIntensity || 0.45,
+                    emissive: m.emissive ? m.emissive.clone() : new THREE.Color(0x000000),
+                    emissiveMap: m.emissiveMap || null,
+                    emissiveIntensity: m.emissiveMap ? prof.emisMul : 0,
+                    roughness: m.roughness,
+                    metalness: m.metalness,
+                    transparent: m.transparent,
+                    opacity: m.opacity,
+                    alphaTest: m.alphaTest,
+                    vertexColors: m.vertexColors,
+                    side: m.side
+                  });
+                  m.dispose();
+                }
+
+                const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '');
+                mat.envMapIntensity = prof.envMul;
+                if (mat.isMeshPhysicalMaterial) {
+                  mat.clearcoat = isEye ? 0.85 : prof.clearcoat;
+                  mat.clearcoatRoughness = isEye ? 0.1 : 0.24;
+                  if (!isEye && prof.sheen > 0) {
+                    mat.sheen = prof.sheen;
+                    mat.sheenRoughness = 0.6;
+                    mat.sheenColor = new THREE.Color(0xffffff);
+                  }
+                }
+                if (mat.emissiveMap) mat.emissiveIntensity = prof.emisMul;
+
+                ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(slot => {
+                  if (mat[slot]) {
+                    mat[slot].anisotropy = maxAniso;
+                    mat[slot].needsUpdate = true;
+                  }
+                });
+                mat.needsUpdate = true;
+                return mat;
+              };
+
+              obj.material = Array.isArray(obj.material) ? obj.material.map(upgradeMat) : upgradeMat(obj.material);
             });
             root.add(model);
 
@@ -2922,8 +3122,13 @@
             const box = new THREE.Box3().setFromObject(model);
             const size = box.getSize(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z, 0.001);
-            const scale = 2.15 / maxDim;
+            const isLongSoarer = size.z > size.y * 2.4 && size.z > size.x * 1.4;
+            const scale = (isLongSoarer ? 3.1 : 2.15) / maxDim;
             model.scale.setScalar(scale);
+            if (isLongSoarer) {
+              model.rotation.y = Math.PI * 0.28;
+              model.rotation.x = -0.22;
+            }
             model.updateMatrixWorld(true);
 
             const scaledBox = new THREE.Box3().setFromObject(model);
@@ -2931,6 +3136,7 @@
             model.position.x -= center.x;
             model.position.z -= center.z;
             model.position.y -= scaledBox.min.y;
+            if (isLongSoarer) model.position.y += 0.26;
             baseModelY = 0;
 
             scene.add(root);
@@ -2942,9 +3148,9 @@
             const fovRad = THREE.MathUtils.degToRad(camera.fov);
             const aspect = Math.max(camera.aspect || 1.2, 0.75);
             const fitH = (finalH * 1.48) / (2 * Math.tan(fovRad / 2));
-            const fitW = (finalW * 1.42) / (2 * Math.tan(fovRad / 2) * aspect);
-            const dist = Math.max(fitH, fitW, 3.6);
-            const targetY = finalH * 0.44;
+            const fitW = (finalW * (isLongSoarer ? 1.15 : 1.42)) / (2 * Math.tan(fovRad / 2) * aspect);
+            const dist = Math.max(fitH, fitW, isLongSoarer ? 3.1 : 3.6);
+            const targetY = finalH * 0.44 + (isLongSoarer ? 0.24 : 0);
             defaultTarget = new THREE.Vector3(0, targetY, 0);
             defaultCamPos = new THREE.Vector3(dist * 0.14, targetY + dist * 0.16, dist);
             camera.position.copy(defaultCamPos);
@@ -3059,6 +3265,15 @@
         autoRotBtn.classList.toggle('active', autoRotate);
         autoRotBtn.textContent = autoRotate ? '🔄 自動旋轉' : '⏸️ 暫停旋轉';
       });
+
+      if (lightModeBtn) {
+        lightModeBtn.addEventListener('click', () => {
+          spotlightMode = !spotlightMode;
+          lightModeBtn.classList.toggle('active', spotlightMode);
+          lightModeBtn.textContent = spotlightMode ? '🔦 聚光燈' : '💡 影棚光';
+          applyStageLighting(currentDexId);
+        });
+      }
 
       resetCamBtn.addEventListener('click', () => {
         if (camera && controls && defaultCamPos && defaultTarget) {
