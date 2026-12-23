@@ -2584,15 +2584,15 @@
       const closeBtn = document.getElementById('dexCloseBtn');
 
       const PBR_STAGE_PROFILE = {
-        arceus:    { rim: 0xfde68a, ring: 0xf59e0b, clearcoat: 0.28, sheen: 0.0,  envMul: 1.25, emisMul: 0.8 },
-        mew:       { rim: 0xf9a8d4, ring: 0xf472b6, clearcoat: 0.08, sheen: 0.45, envMul: 0.95, emisMul: 0.8 },
-        rayquaza:  { rim: 0x34d399, ring: 0x10b981, clearcoat: 0.48, sheen: 0.0,  envMul: 1.28, emisMul: 1.15 },
-        lucario:   { rim: 0x38bdf8, ring: 0x0ea5e9, clearcoat: 0.14, sheen: 0.35, envMul: 1.08, emisMul: 1.15 },
-        gardevoir: { rim: 0x86efac, ring: 0x22c55e, clearcoat: 0.12, sheen: 0.42, envMul: 1.0,  emisMul: 0.9 },
-        latias:    { rim: 0xfda4af, ring: 0xf43f5e, clearcoat: 0.42, sheen: 0.15, envMul: 1.18, emisMul: 0.9 },
-        togekiss:  { rim: 0x93c5fd, ring: 0x38bdf8, clearcoat: 0.12, sheen: 0.48, envMul: 0.98, emisMul: 0.8 },
-        zygarde:   { rim: 0x4ade80, ring: 0x10b981, clearcoat: 0.32, sheen: 0.0,  envMul: 1.18, emisMul: 1.35 },
-        miraidon:  { rim: 0x818cf8, ring: 0x6366f1, clearcoat: 0.65, sheen: 0.0,  envMul: 1.35, emisMul: 1.3 }
+        arceus:    { rim: 0xfde68a, ring: 0xf59e0b, clearcoat: 0.0,  sheen: 0.22, envMul: 0.62, emisMul: 0.7 },
+        mew:       { rim: 0xf9a8d4, ring: 0xf472b6, clearcoat: 0.0,  sheen: 0.58, envMul: 0.36, emisMul: 0.6 },
+        rayquaza:  { rim: 0x34d399, ring: 0x10b981, clearcoat: 0.0,  sheen: 0.18, envMul: 0.56, emisMul: 1.0 },
+        lucario:   { rim: 0x38bdf8, ring: 0x0ea5e9, clearcoat: 0.0,  sheen: 0.62, envMul: 0.38, emisMul: 1.0 },
+        gardevoir: { rim: 0x86efac, ring: 0x22c55e, clearcoat: 0.0,  sheen: 0.55, envMul: 0.38, emisMul: 0.7 },
+        latias:    { rim: 0xfda4af, ring: 0xf43f5e, clearcoat: 0.0,  sheen: 0.35, envMul: 0.48, emisMul: 0.7 },
+        togekiss:  { rim: 0x93c5fd, ring: 0x38bdf8, clearcoat: 0.0,  sheen: 0.64, envMul: 0.36, emisMul: 0.6 },
+        zygarde:   { rim: 0x4ade80, ring: 0x10b981, clearcoat: 0.0,  sheen: 0.16, envMul: 0.48, emisMul: 1.25 },
+        miraidon:  { rim: 0x818cf8, ring: 0x6366f1, clearcoat: 0.12, sheen: 0.0,  envMul: 0.72, emisMul: 1.2 }
       };
 
       let currentDexId = 'arceus';
@@ -2756,19 +2756,19 @@
         rimLight.color.setHex(prof.rim);
         if (pedOuterMat) pedOuterMat.color.setHex(prof.ring);
         if (spotlightMode) {
-          hemiLight.intensity = 0.24;
-          keyLight.intensity = 2.65;
-          fillLight.intensity = 0.32;
-          rimLight.intensity = 2.15;
-          scene.environmentIntensity = 0.92;
-          if (shadowCatcherMat) shadowCatcherMat.opacity = 0.42;
+          hemiLight.intensity = 0.34;
+          keyLight.intensity = 2.15;
+          fillLight.intensity = 0.34;
+          rimLight.intensity = 1.65;
+          scene.environmentIntensity = 0.58;
+          if (shadowCatcherMat) shadowCatcherMat.opacity = 0.38;
         } else {
-          hemiLight.intensity = isDark ? 0.36 : 0.48;
-          keyLight.intensity = isDark ? 2.25 : 2.35;
-          fillLight.intensity = isDark ? 0.56 : 0.68;
-          rimLight.intensity = isDark ? 1.85 : 1.55;
-          scene.environmentIntensity = isDark ? 0.95 : 0.85;
-          if (shadowCatcherMat) shadowCatcherMat.opacity = isDark ? 0.38 : 0.26;
+          hemiLight.intensity = isDark ? 0.46 : 0.62;
+          keyLight.intensity = isDark ? 1.85 : 1.95;
+          fillLight.intensity = isDark ? 0.52 : 0.64;
+          rimLight.intensity = isDark ? 1.35 : 1.10;
+          scene.environmentIntensity = isDark ? 0.58 : 0.52;
+          if (shadowCatcherMat) shadowCatcherMat.opacity = isDark ? 0.34 : 0.24;
         }
       }
 
@@ -2791,13 +2791,13 @@
 
         scene = new THREE.Scene();
 
-        // Studio Softbox IBL via PMREMGenerator + RoomEnvironment (real specular & metallic reflections!)
+        // Soft diffused IBL via PMREMGenerator + RoomEnvironment (sigma 0.09 kills harsh plastic softbox hotspots!)
         if (RoomEnvironment) {
           const pmrem = new THREE.PMREMGenerator(renderer);
           const roomEnv = new RoomEnvironment();
-          envRT = pmrem.fromScene(roomEnv, 0.04);
+          envRT = pmrem.fromScene(roomEnv, 0.09);
           scene.environment = envRT.texture;
-          scene.environmentIntensity = 0.88;
+          scene.environmentIntensity = 0.55;
           roomEnv.dispose();
           pmrem.dispose();
         }
@@ -3081,16 +3081,19 @@
                 }
 
                 const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '');
-                mat.envMapIntensity = prof.envMul;
+                mat.envMapIntensity = isEye ? 0.9 : prof.envMul;
                 if (mat.isMeshPhysicalMaterial) {
-                  mat.clearcoat = isEye ? 0.85 : prof.clearcoat;
-                  mat.clearcoatRoughness = isEye ? 0.1 : 0.24;
+                  // Only eyes & cybernetic armor get clearcoat; organic fur/skin stays velvet-matte (zero plastic toy glare!)
+                  mat.clearcoat = isEye ? 0.65 : prof.clearcoat;
+                  mat.clearcoatRoughness = isEye ? 0.14 : 0.42;
+                  mat.specularIntensity = isEye ? 0.9 : 0.35;
                   if (!isEye && prof.sheen > 0) {
                     mat.sheen = prof.sheen;
-                    mat.sheenRoughness = 0.6;
-                    mat.sheenColor = new THREE.Color(0xffffff);
+                    mat.sheenRoughness = 0.85;
+                    mat.sheenColor = new THREE.Color(0xf8fafc);
                   }
                 }
+                if (mat.normalScale) mat.normalScale.set(0.48, 0.48);
                 if (mat.emissiveMap) mat.emissiveIntensity = prof.emisMul;
 
                 ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'].forEach(slot => {
