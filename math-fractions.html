@@ -41,7 +41,7 @@
       --warm-bg: #fef3c7;
       --warm-border: #fcd34d;
       --shadow: 0 8px 26px rgba(124, 58, 237, 0.08);
-      --img-h: clamp(235px, calc(100dvh - 345px), 420px);
+      --img-h: clamp(215px, calc(100dvh - 368px), 410px);
     }
 
     * { box-sizing: border-box; }
@@ -175,6 +175,7 @@
       background: var(--card);
       border: 1.5px solid var(--line);
     }
+    .ep-chip { display: inline-block; font-size: 0.72rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: var(--violet-soft); color: var(--primary-2); margin-bottom: 5px; }
     .unit-badge h1 {
       margin: 0;
       font-size: 0.94rem;
@@ -345,6 +346,11 @@
       object-fit: contain;
       display: block;
     }
+    .st-stage-frame img.st-img-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; }
+    .st-stage-frame img.st-img-after.show { opacity: 1; }
+    .st-stage-frame video.st-live-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; z-index: 2; will-change: opacity; }
+    .st-stage-frame video.st-live-vid.top-vid { z-index: 3; }
+    .st-stage-frame video.st-live-vid.show { opacity: 1; }
     .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     .info-deck {
@@ -396,9 +402,18 @@
     .speaker-arceus .chat-bubble { border-color: #fcd34d; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #fffbeb; }
 
     /* Beat 2 & Beat 3: ONE UNIFIED BLOCK (Beat 3 solves Row 3 IN PLACE!) */
+    .story-bridge-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 5px; padding: 0 2px;
+      font-size: 0.77rem; font-weight: 900; color: var(--primary-2);
+    }
+    .story-bridge-head .bridge-ep {
+      font-size: 0.71rem; font-weight: 800; padding: 1px 8px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.12); color: var(--primary-2); flex-shrink: 0;
+    }
     .unified-box {
       border-radius: 17px;
-      padding: 10px 13px;
+      padding: 7px 12px 8px;
       background: linear-gradient(135deg, #fffafd 0%, #f5f3ff 100%);
       border: 2px solid #d8b4fe;
       box-shadow: var(--shadow);
@@ -545,14 +560,48 @@
 
     .wiz-panel {
       width: 100%;
-      max-width: 740px;
+      max-width: 760px;
       margin: auto;
       background: var(--card);
       border: 2px solid #e9d5ff;
       border-radius: 22px;
-      padding: 20px 24px;
+      padding: 12px 20px;
       box-shadow: var(--shadow);
       animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .companion-stage {
+      display: flex; align-items: center; gap: 12px;
+      padding: 6px 11px; margin-bottom: 8px; border-radius: 15px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%);
+      border: 1.5px solid #e9d5ff;
+    }
+    .wiz-panel.solved .companion-stage {
+      background: linear-gradient(135deg, #dcfce7 0%, #ecfdf5 100%);
+      border-color: #86efac;
+    }
+    .comp-media-wrap {
+      width: 138px; aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 10px; overflow: hidden;
+      border: 1.8px solid #d8b4fe; background: #f3e8ff; position: relative;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.14);
+    }
+    .comp-media-wrap video, .comp-media-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .comp-talk { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .comp-who-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .comp-who-pill { font-size: 0.73rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; background: #ede9fe; color: #6d28d9; }
+    .comp-ep-tag { font-size: 0.71rem; font-weight: 800; color: var(--muted); }
+    .comp-line { margin: 0; font-size: 0.88rem; font-weight: 800; line-height: 1.42; color: var(--ink); }
+    .unlock-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 8px 13px; margin: 0 0 9px; border-radius: 14px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fffbeb 100%);
+      border: 1.5px solid #d8b4fe; font-size: 0.88rem; font-weight: 900; color: #5b21b6;
+    }
+    .unlock-avs { display: inline-flex; align-items: center; gap: 6px; }
+    .unlock-avs img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b; background: #fff; }
+    .next-ep-box {
+      padding: 9px 13px; margin: 0 0 10px; border-radius: 14px;
+      background: #fdf2f8; border: 1.5px dashed #f472b6;
+      font-size: 0.87rem; font-weight: 800; line-height: 1.48; color: #831843;
     }
     .wiz-panel.solved { border-color: #4ade80; background: #f0fdf4; }
     .wiz-kicker {
@@ -576,24 +625,24 @@
       line-height: 1.5;
     }
     .wiz-prompt {
-      margin: 0 0 15px;
-      font-size: 1.06rem;
+      margin: 0 0 10px;
+      font-size: 1.02rem;
       font-weight: 800;
-      line-height: 1.7;
+      line-height: 1.56;
       color: var(--ink);
     }
     .mini-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 0 0 14px;
-      font-size: 0.94rem;
+      margin: 0 0 8px;
+      font-size: 0.9rem;
       font-weight: 800;
       border-radius: 12px;
       overflow: hidden;
       border: 1.5px solid var(--line);
     }
     .mini-table th, .mini-table td {
-      padding: 7px 12px;
+      padding: 4px 10px;
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
@@ -604,9 +653,9 @@
       border: 2px solid #d8b4fe;
       background: var(--card);
       color: var(--ink);
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 1rem;
+      padding: 9px 14px;
+      border-radius: 13px;
+      font-size: 0.97rem;
       font-weight: 900;
       cursor: pointer;
       text-align: center;
@@ -1043,6 +1092,14 @@
     [data-theme="dark"] .calc-pill { background: #452809; color: #fde68a; border-color: #b45309; }
     [data-theme="dark"] .beat-dot:not(.on):not(.done) { background: #3b265e; }
     [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .story-bridge-head { color: #d8b4fe; }
+    [data-theme="dark"] .story-bridge-head .bridge-ep { background: rgba(167, 139, 250, 0.2); color: #ede9fe; }
+    [data-theme="dark"] .companion-stage { background: linear-gradient(135deg, #211534 0%, #171630 100%); border-color: #5b21b6; }
+    [data-theme="dark"] .wiz-panel.solved .companion-stage { background: linear-gradient(135deg, #0f291e 0%, #102a24 100%); border-color: #166534; }
+    [data-theme="dark"] .comp-media-wrap { border-color: #7c3aed; background: #1e1b4b; }
+    [data-theme="dark"] .comp-who-pill { background: #3b0764; color: #f3e8ff; }
+    [data-theme="dark"] .unlock-strip { background: linear-gradient(135deg, #231538 0%, #2a200d 100%); border-color: #7c3aed; color: #f3e8ff; }
+    [data-theme="dark"] .next-ep-box { background: #2a1226; border-color: #db2777; color: #fbcfe8; }
     [data-theme="dark"] .wiz-opt-btn, [data-theme="dark"] .wiz-opt-btn:disabled { background: var(--card); color: var(--ink); }
     [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
     [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
@@ -1161,8 +1218,9 @@
         </div>
 
         <div class="unit-badge">
+          <span class="ep-chip">🌟 星光獸醫旅團・第 1 話</span>
           <h1>🍰 等值分數＆變小數</h1>
-          <p>按 → / 空白鍵 專心看故事</p>
+          <p>草莓蛋糕・馬卡龍・阿爾宙斯緞帶</p>
         </div>
 
         <div class="rail-group-label">故事小劇場（共 4 幕）</div>
@@ -1178,6 +1236,7 @@
       </div>
 
       <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openFormulaModalBtn">💡 4 個一看就懂的小發現</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
@@ -1193,6 +1252,9 @@
           <div class="img-stage-slot">
             <div class="st-stage-frame" id="storyStageFrame">
               <img id="storyImg" src="assets/frac-story-1-cake.jpg" decoding="sync" alt="等值分數與小數繪本故事圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/frac-story-1-cake.jpg" decoding="sync" alt="" aria-hidden="true" />
+              <video id="stageVidA" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+              <video id="stageVidB" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
             </div>
           </div>
           <div class="info-deck" id="storyStageBox"></div>
@@ -1312,7 +1374,12 @@
         try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
       }
 
-      const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
+      const reducedMotionDefault = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefs = loadJSON(PREFS_KEY, {
+        theme: document.documentElement.getAttribute('data-theme') || 'light',
+        liveAnim: !reducedMotionDefault
+      });
+      let liveAnim = typeof prefs.liveAnim === 'boolean' ? prefs.liveAnim : !reducedMotionDefault;
       const defaultUnit = {
         storyScenesSeen: 0,
         storyTotal: 4,
@@ -1399,6 +1466,7 @@
       const STORY_SCENES = [
         {
           img: 'assets/frac-story-1-cake.jpg',
+          vidBeforeLoop: 'assets/anim/frac-s1-loop.mp4',
           title: '第 1 幕：草莓蛋糕一樣大？（等值分數）',
           step3Btn: '③ 算一算＋看回大圖 (→) ▶',
           calcPill: '🧮 算一算',
@@ -1418,6 +1486,7 @@
         },
         {
           img: 'assets/frac-story-2-macarons.jpg',
+          vidBeforeLoop: 'assets/anim/frac-s2-loop.mp4',
           title: '第 2 幕：12 顆馬卡龍 PK（異分母比大小）',
           step3Btn: '③ 算一算＋看回大圖 (→) ▶',
           calcPill: '🧮 算一算',
@@ -1437,6 +1506,7 @@
         },
         {
           img: 'assets/frac-story-3-ribbon.jpg',
+          vidBeforeLoop: 'assets/anim/frac-s3-loop.mp4',
           title: '第 3 幕：阿爾宙斯折緞帶（分數變小數）',
           step3Btn: '③ 算一算＋看回大圖 (→) ▶',
           calcPill: '🧮 算一算',
@@ -1456,6 +1526,7 @@
         },
         {
           img: 'assets/frac-story-4-trap.jpg',
+          vidBeforeLoop: 'assets/anim/frac-s4-loop.mp4',
           title: '第 4 幕：大小披薩防騙陷阱（整體不同不能比！）',
           step3Btn: '③ 檢查看看一樣多嗎 (→) ▶',
           calcPill: '🔍 先檢查',
@@ -1842,6 +1913,40 @@
         }
       ];
 
+      const EP1_QUIZ_COMP = {
+        q1: { who: '💚 小晴 ＆ 甜點禮盒', ep: '甜點禮盒・第 1 題', vid: 'assets/anim/frac-s2-loop.mp4', poster: 'assets/frac-story-2-macarons.jpg',
+          ask: '「甜點禮盒開箱囉！小語算算看拿走的是多少，也等於幾分之幾盒吧！」',
+          ok: '「太準了！上下同乘變成分母一樣，馬上看出拿走了多少！」',
+          try: '「先把整盒平分成和分母一樣多的份數，看看 1 份有多少再數幾份喔！」' },
+        q2: { who: '✨ 阿爾宙斯', ep: '創世神殿緞帶台・第 2 題', vid: 'assets/anim/frac-s3-loop.mp4', poster: 'assets/frac-story-3-ribbon.jpg',
+          ask: '「兩條亮晶晶的彩色緞帶排好囉！小語比比看哪一條比較長吧！」',
+          ok: '「優雅精準！分母一樣大之後，一眼就能看出哪一條比較長！」',
+          try: '「分母不同別急著比分子喔！先把較小的分母放大成一樣大再比一次～」' },
+        q3: { who: '✨ 阿爾宙斯 ＆ 小獸醫', ep: '動物醫院量尺・第 3 題', vid: 'assets/anim/frac-s3-loop.mp4', poster: 'assets/frac-story-3-ribbon.jpg',
+          ask: '「動物醫院的健檢量尺要改記成小數囉！小語幫忙把紀錄填上去吧！」',
+          ok: '「完美零粗心！十分位補 0 寫成二位小數，連小動物健檢紀錄都超專業！」',
+          try: '「小心分母 100 是二位小數喔！分子不到 10 時，十分位要記得補 0 佔位！」' },
+        q4: { who: '✨ 阿爾宙斯', ep: '創世神殿緞帶台・第 4 題', vid: 'assets/anim/frac-s3-loop.mp4', poster: 'assets/frac-story-3-ribbon.jpg',
+          ask: '「這條緞帶的長度要印在小數標籤上，小語想想看會寫成多少公尺呢？」',
+          ok: '「光輝滿點！把分母變成 10 或 100，分數馬上就能變身漂亮小數！」',
+          try: '「別直接把分子和分母拼成小數喔！把分母湊成 10 或 100 再換小數試試看～」' },
+        q5: { who: '💚 小晴 ＆ 派對桌', ep: '防騙小偵探・第 5 題', vid: 'assets/anim/frac-s4-loop.mp4', poster: 'assets/frac-story-4-trap.jpg',
+          ask: '「咦～兩個人都拿了一樣的分數，到底誰比較多呢？小語幫我看看有沒有藏陷阱！」',
+          ok: '「哈哈完全沒被騙！比較分數前一定先確認原本的整體大小！」',
+          try: '「還記得剛剛大披薩跟迷你披薩嗎？先想想原本的兩個東西一樣大嗎！」' },
+        q6: { who: '✨ 阿爾宙斯', ep: '⚡ 進階挑戰 1/3・數線大偵探', vid: 'assets/anim/frac-s3-loop.mp4', poster: 'assets/frac-story-3-ribbon.jpg',
+          ask: '「進階挑戰來囉！這題考驗小語的數線推理力，找出那個神祕位置的小數吧！」',
+          ok: '「超強數線感！帶分數轉小數一氣呵成，阿爾宙斯為你閃耀金光！」',
+          try: '「先看 1 大格平分成幾小格，超過 1 之後多出來的幾小格再換成小數看看！」' },
+        q7: { who: '💚 小晴 ＆ 義賣攤位', ep: '⚡ 進階挑戰 2/3・小小獸醫義賣', vid: 'assets/anim/frac-s1-loop.mp4', poster: 'assets/frac-story-1-cake.jpg',
+          ask: '「愛心園遊會三種餅乾都賣超好！小語幫忙比比看哪一種人氣最高吧！」',
+          ok: '「愛心義賣大成功！把分數都換成小數排大小超俐落！」',
+          try: '「先把表格裡的分數都換成小數，三種口味對齊比比看就清楚囉！」' },
+        q8: { who: '✨ 阿爾宙斯 ＆ 小晴', ep: '⚡ 進階挑戰 3/3・壓軸剩餘挑戰', vid: 'assets/anim/frac-s2-loop.mp4', poster: 'assets/frac-story-2-macarons.jpg',
+          ask: '「壓軸大挑戰登場！仔細讀清楚題目，幫義賣攤位點清楚餅乾盒裡的情況吧！」',
+          ok: '「第 1 話大滿貫！沒有掉進『賣出 vs 剩下』的陷阱，阿爾宙斯正式加入旅團！」',
+          try: '「小心看題目問的是『還剩下幾片』喔！把整盒片數減掉賣出的，或直接算剩下的幾分之幾！」' }
+      };
       let hintOpenMap = {};
       function getActiveQuizItem(item) {
         const v = (state.quizVariants && state.quizVariants[item.id]) || 0;
@@ -1886,6 +1991,7 @@
       let wizStep = 0;
       let immersion = false;
       let renderedStoryScene = -1;
+      let renderedStoryBeat = -1;
       let renderedUnifiedScene = -1;
       let sceneAnimRaf1 = 0;
       let sceneAnimRaf2 = 0;
@@ -1895,6 +2001,11 @@
       const wizardCardView = document.getElementById('wizardCardView');
       const storyStageFrame = document.getElementById('storyStageFrame');
       const storyImg = document.getElementById('storyImg');
+      const storyImgAfter = document.getElementById('storyImgAfter');
+      const stageVids = [document.getElementById('stageVidA'), document.getElementById('stageVidB')];
+      let activeVidSlot = 0;
+      let videoReqToken = 0;
+      const liveAnimToggleBtn = document.getElementById('liveAnimToggleBtn');
       const storyStageBox = document.getElementById('storyStageBox');
       const wizPrevBtn = document.getElementById('wizPrevBtn');
       const wizNextBtn = document.getElementById('wizNextBtn');
@@ -1902,6 +2013,302 @@
       const kbdHint = document.getElementById('kbdHint');
       const railItems = document.querySelectorAll('.rail-item');
       const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+
+      function updateLiveToggleUI() {
+        if (liveAnimToggleBtn) {
+          liveAnimToggleBtn.textContent = liveAnim
+            ? '🖼️ 改看靜態圖片'
+            : '🖼️ 目前為靜態圖（點我恢復）';
+        }
+      }
+
+      function cleanupVidListeners(v) {
+        if (v && typeof v._cleanupReveal === 'function') {
+          v._cleanupReveal();
+          v._cleanupReveal = null;
+        }
+      }
+
+      function releaseVideoEl(v) {
+        if (!v) return;
+        cleanupVidListeners(v);
+        v.onended = null;
+        v.classList.remove('show', 'top-vid');
+        try { v.pause(); } catch (e) {}
+        if (v.hasAttribute('src') || v.dataset.clip) {
+          delete v.dataset.clip;
+          v.removeAttribute('src');
+          try { v.load(); } catch (e) {}
+        }
+      }
+
+      function pauseStageVideos(releaseDecoders) {
+        videoReqToken++;
+        stageVids.forEach(v => {
+          if (!v) return;
+          v.classList.remove('top-vid');
+          if (releaseDecoders) {
+            releaseVideoEl(v);
+          } else {
+            cleanupVidListeners(v);
+            v.onended = null;
+            v.classList.remove('show');
+            try { v.pause(); } catch (e) {}
+          }
+        });
+      }
+
+      function clearCompanionMedia() {
+        const oldVid = wizardCardView.querySelector('video.comp-vid');
+        if (oldVid) releaseVideoEl(oldVid);
+      }
+
+      function warmStandbyClip(slotIdx, clipUrl, loopFlag) {
+        const v = stageVids[slotIdx];
+        if (!v || !clipUrl) return;
+        if (v.dataset.clip === clipUrl) {
+          v.loop = Boolean(loopFlag);
+          return;
+        }
+        cleanupVidListeners(v);
+        v.onended = null;
+        v.classList.remove('show', 'top-vid');
+        try { v.pause(); } catch (e) {}
+        v.dataset.clip = clipUrl;
+        v.preload = 'auto';
+        v.loop = Boolean(loopFlag);
+        v.muted = true;
+        v.src = clipUrl;
+        try { v.load(); } catch (e) {}
+      }
+
+      function playClipInStage(desiredClip, desiredLoop, chainAfterClip, preloadNextClip, hooks) {
+        if (!liveAnim || !desiredClip) {
+          pauseStageVideos(true);
+          return;
+        }
+        const curVid = stageVids[activeVidSlot];
+        const otherSlot = 1 - activeVidSlot;
+        const otherVid = stageVids[otherSlot];
+
+        if (desiredLoop && curVid.dataset.clip === desiredClip && curVid.classList.contains('show') && !curVid.paused) {
+          curVid.loop = true;
+          curVid.onended = null;
+          if (preloadNextClip && preloadNextClip !== desiredClip) {
+            warmStandbyClip(otherSlot, preloadNextClip, preloadNextClip !== chainAfterClip && !preloadNextClip.endsWith('-trans.mp4'));
+          }
+          return;
+        }
+
+        let targetSlot = activeVidSlot;
+        if (otherVid.dataset.clip === desiredClip) {
+          targetSlot = otherSlot;
+        } else if (curVid.dataset.clip === desiredClip && !curVid.classList.contains('show')) {
+          targetSlot = activeVidSlot;
+        } else if (curVid.classList.contains('show')) {
+          targetSlot = otherSlot;
+        }
+        activeVidSlot = targetSlot;
+        const nextVid = stageVids[targetSlot];
+        const prevSlot = 1 - targetSlot;
+        const prevVid = stageVids[prevSlot];
+        const tok = ++videoReqToken;
+
+        cleanupVidListeners(nextVid);
+        nextVid.onended = null;
+        nextVid.loop = Boolean(desiredLoop);
+        nextVid.muted = true;
+
+        nextVid.classList.add('top-vid');
+        if (prevVid && prevVid !== nextVid) prevVid.classList.remove('top-vid');
+
+        if (nextVid.dataset.clip !== desiredClip) {
+          nextVid.classList.remove('show');
+          nextVid.dataset.clip = desiredClip;
+          nextVid.preload = 'auto';
+          nextVid.src = desiredClip;
+          try { nextVid.load(); } catch (e) {}
+        } else if (!desiredLoop && nextVid.currentTime > 0.02) {
+          try { nextVid.currentTime = 0; } catch (e) {}
+        }
+
+        const reveal = () => {
+          if (tok !== videoReqToken || nextVid.paused) return;
+          nextVid.classList.add('show');
+          requestAnimationFrame(() => {
+            if (tok !== videoReqToken) return;
+            if (prevVid && prevVid !== nextVid) {
+              cleanupVidListeners(prevVid);
+              prevVid.classList.remove('show', 'top-vid');
+              prevVid.onended = null;
+              try { prevVid.pause(); } catch (e) {}
+            }
+            if (preloadNextClip && preloadNextClip !== desiredClip) {
+              warmStandbyClip(prevSlot, preloadNextClip, !preloadNextClip.endsWith('-trans.mp4'));
+            }
+          });
+        };
+
+        if (!desiredLoop && chainAfterClip) {
+          nextVid.onended = () => {
+            if (tok !== videoReqToken) return;
+            if (hooks && typeof hooks.onTransEnded === 'function') hooks.onTransEnded();
+            playClipInStage(chainAfterClip, true, null, null);
+          };
+        }
+
+        let revealed = false;
+        let rvfcId = 0;
+        const finishReveal = () => {
+          if (revealed) return;
+          revealed = true;
+          cleanupVidListeners(nextVid);
+          reveal();
+        };
+        const waitFirstPaintedFrame = () => {
+          if (revealed || tok !== videoReqToken) return;
+          if (typeof nextVid.requestVideoFrameCallback === 'function') {
+            rvfcId = nextVid.requestVideoFrameCallback(() => {
+              rvfcId = 0;
+              finishReveal();
+            });
+          } else {
+            requestAnimationFrame(finishReveal);
+          }
+        };
+        const onPlaying = () => { waitFirstPaintedFrame(); };
+        nextVid._cleanupReveal = () => {
+          nextVid.removeEventListener('playing', onPlaying);
+          if (rvfcId && typeof nextVid.cancelVideoFrameCallback === 'function') {
+            try { nextVid.cancelVideoFrameCallback(rvfcId); } catch (e) {}
+            rvfcId = 0;
+          }
+        };
+        nextVid.addEventListener('playing', onPlaying);
+
+        const p = nextVid.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (!nextVid.paused) waitFirstPaintedFrame();
+          }).catch(() => {
+            cleanupVidListeners(nextVid);
+            if (tok === videoReqToken) {
+              if (hooks && typeof hooks.onFallback2D === 'function') hooks.onFallback2D();
+              pauseStageVideos(false);
+            }
+          });
+        }
+      }
+
+      function syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2) {
+        if (!liveAnim) {
+          pauseStageVideos(true);
+          return;
+        }
+        const curVid = stageVids[activeVidSlot];
+        if (beat <= 2) {
+          playClipInStage(sc.vidBeforeLoop, true, null, sc.vidTrans || null);
+        } else {
+          if (steppedFromBeat2 && sc.vidTrans) {
+            playClipInStage(sc.vidTrans, false, sc.vidAfterLoop || sc.vidBeforeLoop, sc.vidAfterLoop || null, {
+              onTransEnded: () => {
+                if (sc.imgAfter && storyImgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              },
+              onFallback2D: () => {
+                if (sc.imgAfter && storyImgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              }
+            });
+          } else if (sc.vidTrans && curVid.dataset.clip === sc.vidTrans && curVid.classList.contains('show') && !curVid.paused && !curVid.ended) {
+            return;
+          } else {
+            if (sc.imgAfter && storyImgAfter) storyImgAfter.classList.add('show');
+            playClipInStage(sc.vidAfterLoop || sc.vidBeforeLoop, true, null, null);
+          }
+        }
+      }
+
+      function setLiveAnim(on) {
+        liveAnim = Boolean(on);
+        prefs.liveAnim = liveAnim;
+        saveJSON(PREFS_KEY, prefs);
+        updateLiveToggleUI();
+        if (!liveAnim) pauseStageVideos(true);
+        const panel = wizardCardView.querySelector('.wiz-panel');
+        if (panel) panel.removeAttribute('data-comp-mode');
+        renderWizard();
+      }
+      if (liveAnimToggleBtn) {
+        liveAnimToggleBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveAnimToggleBtn.blur(); });
+      }
+
+      function mountWizardCard(opts) {
+        const comp = opts.companion;
+        const modeTag = liveAnim ? 'vid' : 'img';
+        const existingPanel = wizardCardView.querySelector('.wiz-panel');
+
+        if (existingPanel && existingPanel.getAttribute('data-comp-mode') === modeTag) {
+          existingPanel.className = `wiz-panel${opts.solved ? ' solved' : ''}`;
+          const whoEl = existingPanel.querySelector('.comp-who-pill');
+          const epEl = existingPanel.querySelector('.comp-ep-tag');
+          const lineEl = existingPanel.querySelector('.comp-line');
+          const bodyEl = existingPanel.querySelector('.wiz-card-body');
+          if (whoEl) whoEl.textContent = comp.who;
+          if (epEl) epEl.textContent = comp.ep || '星光獸醫旅團・第 1 話';
+          if (lineEl) lineEl.textContent = comp.line;
+          if (bodyEl) bodyEl.innerHTML = opts.bodyHtml;
+
+          if (liveAnim) {
+            const v = existingPanel.querySelector('video.comp-vid');
+            if (v) {
+              if (v.dataset.clip !== comp.vid) {
+                v.dataset.clip = comp.vid;
+                v.poster = comp.poster;
+                v.src = comp.vid;
+                try { v.load(); } catch (e) {}
+              }
+              if (v.paused) {
+                const p = v.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+              }
+            }
+          } else {
+            const im = existingPanel.querySelector('.comp-media-wrap img');
+            if (im && im.getAttribute('src') !== comp.poster) {
+              im.setAttribute('src', comp.poster);
+              im.setAttribute('alt', comp.who);
+            }
+          }
+          return;
+        }
+
+        clearCompanionMedia();
+        const mediaHtml = liveAnim
+          ? `<video class="comp-vid" data-clip="${comp.vid}" src="${comp.vid}" poster="${comp.poster}" muted loop playsinline webkit-playsinline autoplay preload="auto" aria-hidden="true"></video>`
+          : `<img src="${comp.poster}" alt="${comp.who}" />`;
+
+        wizardCardView.innerHTML = `<div class="wiz-panel${opts.solved ? ' solved' : ''}" data-comp-mode="${modeTag}">
+          <div class="companion-stage">
+            <div class="comp-media-wrap">${mediaHtml}</div>
+            <div class="comp-talk">
+              <div class="comp-who-row">
+                <span class="comp-who-pill">${comp.who}</span>
+                <span class="comp-ep-tag">${comp.ep || '星光獸醫旅團・第 1 話'}</span>
+              </div>
+              <p class="comp-line">${comp.line}</p>
+            </div>
+          </div>
+          <div class="wiz-card-body">${opts.bodyHtml}</div>
+        </div>`;
+        const newVid = wizardCardView.querySelector('video.comp-vid');
+        if (newVid && liveAnim) {
+          const p = newVid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      }
 
       function setImmersion(on) {
         immersion = Boolean(on);
@@ -1940,10 +2347,16 @@
         const av = AVATARS[r3.who];
         const row3El = unifiedEl.querySelector('#alignRow3');
         const stripEl = unifiedEl.querySelector('#unifiedStrip');
+        const bridgeTitleEl = unifiedEl.querySelector('#bridgeHeadTitle');
         const modeCls = sc.isCheckBeat ? 'row-check' : 'row-solved';
         const stripCls = sc.isCheckBeat ? 'check-strip' : 'solved-strip';
 
         unifiedEl.classList.toggle('solved-mode', isSolved);
+        if (bridgeTitleEl) {
+          bridgeTitleEl.textContent = isSolved
+            ? '✨ 解答揭曉！對照上方畫面看算式怎麼想'
+            : '🔍 小語的星光翻譯鏡：把甜點、緞帶與披薩照成分數算式';
+        }
         if (row3El) {
           row3El.className = `align-row ${r3.tone}${isSolved ? ' ' + modeCls : ''}`;
           if (isSolved) {
@@ -1970,11 +2383,20 @@
       }
 
       function renderStoryStep(sceneIdx, beat) {
+        if (!wizardCardView.classList.contains('hidden')) {
+          clearCompanionMedia();
+          wizardCardView.innerHTML = '';
+        }
         storyView.classList.remove('hidden');
         wizardCardView.classList.add('hidden');
 
         const sc = STORY_SCENES[sceneIdx];
-        if (renderedStoryScene !== sceneIdx) {
+        const sceneChanged = (renderedStoryScene !== sceneIdx);
+        const steppedFromBeat2 = (!sceneChanged && renderedStoryBeat === 2 && beat === 3);
+        renderedStoryBeat = beat;
+
+        if (sceneChanged) {
+          if (liveAnim) pauseStageVideos(false);
           const prevScene = renderedStoryScene;
           renderedStoryScene = sceneIdx;
           renderedUnifiedScene = -1;
@@ -1982,12 +2404,18 @@
           if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
           storyStageFrame.classList.remove('anim-scene-in');
           storyImg.src = sc.img;
+          if (storyImgAfter) {
+            storyImgAfter.classList.remove('show');
+            storyImgAfter.style.display = 'none';
+          }
           if (prevScene !== -1) {
             sceneAnimRaf1 = requestAnimationFrame(() => {
               sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
             });
           }
         }
+
+        syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2);
 
         if (beat === 1) {
           renderedUnifiedScene = -1;
@@ -2018,6 +2446,10 @@
               </div>`;
             }).join('');
             storyStageBox.innerHTML = `<div class="unified-box">
+              <div class="story-bridge-head">
+                <span id="bridgeHeadTitle">🔍 小語的星光翻譯鏡：把甜點、緞帶與披薩照成分數算式</span>
+                <span class="bridge-ep">第 1 話・第 ${sceneIdx + 1} / ${STORY_SCENES.length} 幕</span>
+              </div>
               <div class="align-rows">${rowsHtml}</div>
               <div class="why-strip" id="unifiedStrip">${sc.why()}</div>
             </div>`;
@@ -2048,19 +2480,30 @@
       }
 
       function renderWarmupSlide(wIdx) {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
+        renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
         const solved = state.stages[wIdx];
-        let html = '';
+        let bodyHtml = '';
+        let companion = null;
 
         if (wIdx === 0) {
           const t = warmupLastTry[0];
           const tryMsg = t ? richFrac('💭 小提醒：把 1/3 的分母 3 乘 3 變成 9，分子 1 也要一起乘 3 喔！再試一次～') : '';
-          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
-            <span class="wiz-kicker">🍰 小暖身 1 / 3：等值分數（不計分）</span>
+          companion = {
+            who: '💚 小晴 ＆ 草莓蛋糕',
+            ep: '甜點屋・小暖身陪練中',
+            vid: 'assets/anim/frac-s1-loop.mp4',
+            poster: 'assets/frac-story-1-cake.jpg',
+            line: solved
+              ? '「太棒了！分母和分子一起乘 3，蛋糕一樣大只是切細了而已！」'
+              : (tryMsg ? '「記得把分母和分子同時乘以一樣的數喔，再試一次看看～」' : '「剛剛的草莓蛋糕 1/2 ＝ 2/4 你已經懂了！換成切 3 塊再細切，來試試看吧！」')
+          };
+          bodyHtml = `<span class="wiz-kicker">🍰 小暖身 1 / 3：等值分數（不計分）</span>
             <p class="wiz-prompt">一個草莓蛋糕原本切 3 塊拿了 ${fracHtml(1, 3)} 個；如果每塊再切成 3 小塊（總共變 9 小塊），跟 ${fracHtml(1, 3)} 一樣大的是幾分之幾？</p>
             <div class="wiz-opts cols-3">
               <button type="button" class="wiz-opt-btn ${!solved && t === 'a' ? 'try' : ''}" data-w="0" data-ans="a" ${solved ? 'disabled' : ''}>${fracHtml(1, 9)} 個</button>
@@ -2069,13 +2512,20 @@
             </div>
             <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
               ${solved ? richFrac('🎉 答對了！上下同時乘 3，1/3 ＝ 3/9，大小一模一樣！按 → 繼續下一題～') : tryMsg}
-            </div>
-          </div>`;
+            </div>`;
         } else if (wIdx === 1) {
           const t = warmupLastTry[1];
           const tryMsg = t ? richFrac('💭 小提醒：把 1/2 上下同乘 4 變成 4/8，再跟 3/8 比分子誰比較大喔！') : '';
-          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
-            <span class="wiz-kicker">🐾 小暖身 2 / 3：分母不同先變一樣（不計分）</span>
+          companion = {
+            who: '💚 小晴 ＆ 馬卡龍盒',
+            ep: '甜點屋・小暖身陪練中',
+            vid: 'assets/anim/frac-s2-loop.mp4',
+            poster: 'assets/frac-story-2-macarons.jpg',
+            line: solved
+              ? '「耶！先把分母變成一樣的 8，馬上一眼看出小白吃比較多！」'
+              : (tryMsg ? '「先把 1/2 換成分母是 8 的等值分數，再跟 3/8 比比看喔！」' : '「像剛才比馬卡龍一樣，遇到分母不一樣時，先把兩個換成同一把尺再比！」')
+          };
+          bodyHtml = `<span class="wiz-kicker">🐾 小暖身 2 / 3：分母不同先變一樣（不計分）</span>
             <p class="wiz-prompt">動物醫院幫兩隻小狗準備一樣大的肉乾餅：小白吃了 ${fracHtml(1, 2)} 塊，小黑吃了 ${fracHtml(3, 8)} 塊。哪一隻小狗吃得比較多？</p>
             <div class="wiz-opts cols-3">
               <button type="button" class="wiz-opt-btn ${!solved && t === 'b' ? 'try' : ''}" data-w="1" data-ans="b" ${solved ? 'disabled' : ''}>小黑（${fracHtml(3, 8)} 塊）</button>
@@ -2084,15 +2534,22 @@
             </div>
             <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
               ${solved ? richFrac('🎉 太棒了！1/2 ＝ 4/8，因為 4/8 ＞ 3/8，所以小白吃得比較多喔！按 → 繼續～') : tryMsg}
-            </div>
-          </div>`;
+            </div>`;
         } else {
           const t = warmupLastTry[2];
           const tryMsg = t === 'a'
             ? richFrac('💭 小心陷阱！0.3 是 3/10（＝ 30/100），分母 100 只有 3 格要寫二位小數喔！')
             : (t ? richFrac('💭 差一點點！分母 100 是二位小數，分子只有 3，十分位（小數點後第一位）沒有，要補 0 喔！') : '');
-          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
-            <span class="wiz-kicker">✨ 小暖身 3 / 3：分數變小數防粗心（不計分）</span>
+          companion = {
+            who: '✨ 阿爾宙斯',
+            ep: '創世神殿緞帶台・小暖身陪練中',
+            vid: 'assets/anim/frac-s3-loop.mp4',
+            poster: 'assets/frac-story-3-ribbon.jpg',
+            line: solved
+              ? '「金色光環閃耀！3/100 就是 0.03 公尺，小語完全沒掉進陷阱！」'
+              : (tryMsg ? '「別慌～分母 100 代表小數點後面有兩格，再看清楚十分位要寫什麼！」' : '「最後一題小暖身！把 1 公尺緞帶細分成 100 小段取 3 小段，寫成小數是多少呢？」')
+          };
+          bodyHtml = `<span class="wiz-kicker">✨ 小暖身 3 / 3：分數變小數防粗心（不計分）</span>
             <p class="wiz-prompt">阿爾宙斯考考你：一條 1 公尺緞帶平分成 100 小段，取其中 3 小段（${fracHtml(3, 100)} 公尺），寫成小數是多少公尺？</p>
             ${!solved ? renderHintBlock('w-2', '分母 100 代表二位小數（小數點後有兩格），分子只有 3 時，十分位沒有要補 0 喔！') : ''}
             <div class="wiz-opts cols-3">
@@ -2105,11 +2562,10 @@
             </div>
             <div class="wiz-helper-row">
               <button type="button" class="ghost-btn" data-open-modal="formulaModal">💡 翻開「4 個一看就懂的小發現」</button>
-            </div>
-          </div>`;
+            </div>`;
         }
 
-        wizardCardView.innerHTML = html;
+        mountWizardCard({ solved, companion, bodyHtml });
         wizPrevBtn.disabled = false;
         wizPrevBtn.textContent = '◀ 上一步';
         renderDots(3, wIdx);
@@ -2121,26 +2577,36 @@
       }
 
       function renderQuizGate() {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
+        renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
         const { ansCount, score } = getQuizStats();
 
-        wizardCardView.innerHTML = `<div class="wiz-panel">
-          <span class="wiz-kicker">🎉 故事與暖身大破關！</span>
-          <h2 class="wiz-title">太棒了！等值分數、比大小跟變小數都看懂囉！</h2>
-          <p class="wiz-prompt" style="margin-bottom:8px;">
-            接下來有 <strong>5 題生活基礎題 ＋ 3 題 ⚡ 進階挑戰</strong>（共 8 題，一次 1 題慢慢想；卡住可點小提示，答錯也能換個數字再挑戰！）。準備好了嗎？
-            ${ansCount > 0 ? `<br /><span style="color:var(--primary-2);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
-          </p>
-          <div class="gate-actions">
-            <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 8 題小練習 (→) ▶</button>
-            <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／重看小發現</button>
-            <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
-          </div>
-        </div>`;
+        mountWizardCard({
+          solved: false,
+          companion: {
+            who: '✨ 阿爾宙斯',
+            ep: '星光獸醫旅團・第 1 話起點',
+            vid: 'assets/anim/frac-s3-loop.mp4',
+            poster: 'assets/frac-story-3-ribbon.jpg',
+            line: '「等值分數、比大小跟分數變小數都看懂啦！完成 5 題基礎＋3 題 ⚡ 進階挑戰，我就正式點亮加入你的星光寶可夢圖鑑！」'
+          },
+          bodyHtml: `<span class="wiz-kicker">🎉 故事與暖身大破關！</span>
+            <h2 class="wiz-title">太棒了！等值分數、比大小跟變小數都看懂囉！</h2>
+            <p class="wiz-prompt" style="margin-bottom:8px;">
+              接下來有 <strong>5 題生活基礎題 ＋ 3 題 ⚡ 進階挑戰</strong>（共 8 題，一次 1 題慢慢想；卡住可點小提示，答錯也能換個數字再挑戰！）。準備好了嗎？
+              ${ansCount > 0 ? `<br /><span style="color:var(--primary-2);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題</span>` : ''}
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="next-btn" id="startQuizBtn">🌟 準備好了！開始 8 題小練習 (→) ▶</button>
+              <button type="button" class="action-pill" id="gateShowMenuBtn">☰ 打開選單／重看小發現</button>
+              <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
+            </div>`
+        });
 
         wizPrevBtn.disabled = false;
         wizPrevBtn.textContent = '◀ 回小暖身';
@@ -2150,9 +2616,11 @@
       }
 
       function renderQuizSlide(qIdx) {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
+        renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
         const item = getActiveQuizItem(QUIZ[qIdx]);
@@ -2161,10 +2629,11 @@
         const isCorrect = answered && picked === item.ans;
         const wasRetried = Boolean(state.quizRetried && state.quizRetried[item.id]);
         const isAdv = item.tier === 'adv';
+        const c = EP1_QUIZ_COMP[item.id];
 
         const tableHtml = item.table ? `<table class="mini-table" aria-label="愛心園遊會餅乾盒賣出紀錄">
           <thead><tr><th>餅乾口味（${item.table.unit}）</th>${item.table.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-          <tbody><tr><td>已賣出數量</td>${item.table.cells.map(c => `<td>${richFrac(c)}</td>`).join('')}</tr></tbody>
+          <tbody><tr><td>已賣出數量</td>${item.table.cells.map(cell => `<td>${richFrac(cell)}</td>`).join('')}</tr></tbody>
         </table>` : '';
 
         const fbLead = isCorrect
@@ -2176,30 +2645,38 @@
           <button type="button" class="retry-next-btn" data-retry-next="1">▶ ${qIdx < QUIZ.length - 1 ? '先看下一題' : '先看本次成績'}</button>
         </div>` : '';
 
-        wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
-          <div class="wiz-kicker-row">
-            <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
-            ${isAdv ? `<span class="wiz-kicker adv">⚡ 進階挑戰 ${item.advIdx}/3</span>` : ''}
-            ${item._vIdx > 0 ? (isCorrect ? '<span class="wiz-kicker retry-tag">🌟 換數字已破解</span>' : '<span class="wiz-kicker retry-tag">🔄 換數字挑戰中</span>') : ''}
-          </div>
-          <p class="wiz-prompt">${richFrac(item.q)}</p>
-          ${tableHtml}
-          ${!answered ? renderHintBlock(item.id, item.hint) : ''}
-          <div class="wiz-opts">
-            ${item.opts.map((opt, idx) => {
-              let cls = 'wiz-opt-btn';
-              if (answered) {
-                if (idx === item.ans) cls += ' ok';
-                else if (idx === picked) cls += ' try';
-              }
-              return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${richFrac(opt)}</button>`;
-            }).join('')}
-          </div>
-          <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
-            ${answered ? richFrac(fbLead + item.exp) : ''}
-            ${retryHtml}
-          </div>
-        </div>`;
+        mountWizardCard({
+          solved: isCorrect,
+          companion: {
+            who: c.who,
+            ep: c.ep,
+            vid: c.vid,
+            poster: c.poster,
+            line: !answered ? c.ask : (isCorrect ? c.ok : c.try)
+          },
+          bodyHtml: `<div class="wiz-kicker-row">
+              <span class="wiz-kicker">🌟 生活小練習 第 ${qIdx + 1} / ${QUIZ.length} 題</span>
+              ${isAdv ? `<span class="wiz-kicker adv">⚡ 進階挑戰 ${item.advIdx}/3</span>` : ''}
+              ${item._vIdx > 0 ? (isCorrect ? '<span class="wiz-kicker retry-tag">🌟 換數字已破解</span>' : '<span class="wiz-kicker retry-tag">🔄 換數字挑戰中</span>') : ''}
+            </div>
+            <p class="wiz-prompt">${richFrac(item.q)}</p>
+            ${tableHtml}
+            ${!answered ? renderHintBlock(item.id, item.hint) : ''}
+            <div class="wiz-opts">
+              ${item.opts.map((opt, idx) => {
+                let cls = 'wiz-opt-btn';
+                if (answered) {
+                  if (idx === item.ans) cls += ' ok';
+                  else if (idx === picked) cls += ' try';
+                }
+                return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${richFrac(opt)}</button>`;
+              }).join('')}
+            </div>
+            <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
+              ${answered ? richFrac(fbLead + item.exp) : ''}
+              ${retryHtml}
+            </div>`
+        });
 
         wizPrevBtn.disabled = false;
         wizPrevBtn.textContent = qIdx === 0 ? '◀ 回準備頁' : '◀ 上一題';
@@ -2212,9 +2689,11 @@
       }
 
       function renderQuizSummary() {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
+        renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
 
         const { ansCount, score } = getQuizStats();
@@ -2230,22 +2709,40 @@
           ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
           : (ansCount === 0 ? '🌟 還沒作答喔，做完 8 題就能點亮夥伴圖鑑！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
 
-        wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
-          <span class="wiz-kicker">${allDone ? '🎊 星光獸醫旅團・第 1 話通關！' : `🔒 還差 ${remain} 題就能點亮夥伴圖鑑`}</span>
-          <h2 class="wiz-title">${headline}</h2>
-          <p class="wiz-prompt">${allDone
-            ? '太棒了小語！8 題（含 3 題進階挑戰）全部完成，創世神「阿爾宙斯」正式點亮加入你的星光寶可夢圖鑑囉！下一站，夢幻和天空霸主烈空座帶著熱騰騰的披薩與格子鬆餅在露臺等你！'
-            : `把剩下的 ${remain} 題也做完，就能在故事屋首頁點亮「阿爾宙斯」的寶可夢圖鑑喔！`}</p>
-          <div class="gate-actions">
-            ${allDone
-              ? '<a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 2 話：夢幻、烈空座與披薩借 1 →</a>'
-              : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 題點亮夥伴 ▶</button>`}
-            ${wrongIdx >= 0 ? '<button type="button" class="retry-fresh-btn" id="summaryRetryWrongBtn">🔄 把答錯的題目換數字再挑戰！</button>' : ''}
-            <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
-            <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
-            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
-          </div>
-        </div>`;
+        mountWizardCard({
+          solved: score === QUIZ.length,
+          companion: {
+            who: '✨ 阿爾宙斯',
+            ep: allDone ? '星光獸醫旅團・第 1 話完食' : `還差 ${remain} 題即可點亮圖鑑`,
+            vid: 'assets/anim/frac-s3-loop.mp4',
+            poster: 'assets/frac-story-3-ribbon.jpg',
+            line: allDone
+              ? '「太棒了小語！我的星光徽章正式點亮在你的 3D 圖鑑裡囉！下一站夢幻和烈空座在天空露臺等你！」'
+              : `「加油小語！把剩下的 ${remain} 題也完成，就能在故事屋點亮我的寶可夢圖鑑喔！」`
+          },
+          bodyHtml: `<span class="wiz-kicker">${allDone ? '🎊 星光獸醫旅團・第 1 話通關！' : `🔒 還差 ${remain} 題就能點亮夥伴圖鑑`}</span>
+            <h2 class="wiz-title">${headline}</h2>
+            <div class="unlock-strip">
+              <span class="unlock-avs">
+                <img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" style="${allDone ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
+              </span>
+              <span>${allDone
+                ? '🌟 已點亮星光寶可夢圖鑑：<strong>阿爾宙斯</strong>！'
+                : `🔒 做完本話全部 ${QUIZ.length} 題（還剩 <strong>${remain}</strong> 題），即可點亮 <strong>阿爾宙斯</strong>！`}</span>
+            </div>
+            <div class="next-ep-box">
+              🎬 <strong>下集預告・第 2 話：</strong>《夢幻、烈空座與披薩借 1 大作戰》——下一站小語和夢幻、天空霸主烈空座在天空露臺吃鬆餅分披薩，一起揭開分數減法借 1 的祕密！
+            </div>
+            <div class="gate-actions">
+              ${allDone
+                ? '<a class="next-btn done" href="math-fraction-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 2 話：夢幻、烈空座與披薩借 1 →</a>'
+                : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 題點亮夥伴 ▶</button>`}
+              ${wrongIdx >= 0 ? '<button type="button" class="retry-fresh-btn" id="summaryRetryWrongBtn">🔄 把答錯的題目換數字再挑戰！</button>' : ''}
+              <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 8 題</button>
+              <button type="button" class="ghost-btn" id="summaryAskBtn">💬 問 Gemini 老師</button>
+              <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
+            </div>`
+        });
 
         wizPrevBtn.disabled = false;
         wizPrevBtn.textContent = '◀ 回第 8 題';
@@ -2612,8 +3109,33 @@
       document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
       askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stageVids.forEach(v => { if (v && !v.paused) { try { v.pause(); } catch (e) {} } });
+          const cv = wizardCardView.querySelector('video.comp-vid');
+          if (cv && !cv.paused) { try { cv.pause(); } catch (e) {} }
+        } else if (liveAnim) {
+          if (wizStep < TOTAL_STORY_BEATS) {
+            const cur = stageVids[activeVidSlot];
+            if (cur && cur.classList.contains('show') && cur.paused) {
+              const p = cur.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else if (cur && !cur.classList.contains('show') && renderedStoryScene >= 0) {
+              syncStageVideo(STORY_SCENES[renderedStoryScene], renderedStoryScene, renderedStoryBeat || 1, false);
+            }
+          } else {
+            const cv = wizardCardView.querySelector('video.comp-vid');
+            if (cv && cv.paused) {
+              const p = cv.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+          }
+        }
+      });
+
       // Init
       applyTheme(prefs.theme || 'light', false);
+      updateLiveToggleUI();
       if (window.innerWidth <= 759) setImmersion(true);
       updateRailBadges();
       renderWizard();
