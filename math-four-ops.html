@@ -1254,7 +1254,7 @@
         <div class="unit-badge">
           <span class="ep-chip">🌟 星光獸醫旅團・第 3 話</span>
           <h1>🩺 動物醫院大點名</h1>
-          <p>陽光醫院・海邊保育站・會動的繪本</p>
+          <p>陽光醫院・海邊保育站・點心巡診</p>
         </div>
 
         <div class="rail-group-label">連貫巡診小劇場（按 → 專心看）</div>
@@ -1271,7 +1271,7 @@
       </div>
 
       <div class="rail-bottom">
-        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🎬 動態繪本：開（點我換靜態）</button>
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 巡診手札與秘密任務</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
@@ -1312,7 +1312,6 @@
           </span>
         </div>
         <div class="wiz-foot-group">
-          <button type="button" class="live-foot-pill" id="liveFootBtn" title="切換動態或靜態繪本">🎬 動態中</button>
           <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
         </div>
       </footer>
@@ -1568,7 +1567,7 @@
             { who: 'mei', tone: 'tone-c', life: '把兩件事併成一個算式，最後木盤上有幾塊？', math: '9 − 3 ＋ 2 ＝ ？' }
           ],
           why: () => '💡 <strong>為什麼把兩步併在一起？</strong>順著事情發生的先後「由左往右」寫成一個算式，一眼就看懂先分出 3 塊、再補進 2 塊！',
-          solvedLife: () => `🎉 看上方${liveAnim ? '動畫' : '畫面'}：先分 <strong>3 塊</strong>再補 <strong>2 塊</strong>，木盤剩 <strong>8 塊</strong>`,
+          solvedLife: () => '🎉 看上方畫面：先分 <strong>3 塊</strong>再補 <strong>2 塊</strong>，木盤剩 <strong>8 塊</strong>',
           calcEq: () => '9 − 3 ＋ 2 ＝ 6 ＋ 2 ＝ <strong style="color:var(--ok);font-size:1.12rem;">8</strong>（塊）',
           solvedStrip: () => xiaoyuAha('「喔～只有加和減的時候就要照順序從左算到右！先剩 6 塊再補 2 塊變 8 塊；要是偷先算 3 ＋ 2 變 9 − 5 ＝ 4 就對不起來囉！」')
         },
@@ -1635,7 +1634,7 @@
             { who: 'mei', tone: 'tone-c', life: '想知道拉帝亞斯一共端走幾塊？', math: '6 ÷ 3 × 2 ＝ ？' }
           ],
           why: () => '💡 <strong>大陷阱提醒！</strong>乘和除一樣大，遇到 6 ÷ 3 × 2 要照故事順序「由左而右」先分盤再端 2 盤；千萬別誤以為「先乘後除」把 3 × 2 先乘起來喔！',
-          solvedLife: () => `🎉 看上方${liveAnim ? '動畫' : '畫面'}：每盤 <strong>2 塊</strong>，浮空端起 <strong>2 盤</strong>共 <strong>4 塊</strong>`,
+          solvedLife: () => '🎉 看上方畫面：每盤 <strong>2 塊</strong>，浮空端起 <strong>2 盤</strong>共 <strong>4 塊</strong>',
           calcEq: () => '6 ÷ 3 × 2 ＝ 2 × 2 ＝ <strong style="color:var(--ok);font-size:1.12rem;">4</strong>（塊）',
           solvedStrip: () => xiaoyuAha('「喔～原來『先乘除』不是先乘再除！乘和除一樣大，只有乘除時就照順序從左算到右，先分好 1 盤 2 塊、端起 2 盤就是 4 塊！」')
         },
@@ -1658,7 +1657,7 @@
             { who: 'mei', tone: 'tone-c', life: '一起拿走後，木盤裡還會剩幾根？', math: '10 − (3 ＋ 2) ＝ ？' }
           ],
           why: () => '💡 <strong>為什麼這題要加括號？</strong>如果漏掉括號寫成 10 − 3 ＋ 2，就會變成第 1 站「扣 3 又加 2」；加上 ( ) 才代表「把 3 根和 2 根一起扣掉」！',
-          solvedLife: () => `🎉 看上方${liveAnim ? '動畫' : '畫面'}：一起拿走 <strong>5 根</strong>分進兩碗，木盤剩 <strong>5 根</strong>`,
+          solvedLife: () => '🎉 看上方畫面：一起拿走 <strong>5 根</strong>分進兩碗，木盤剩 <strong>5 根</strong>',
           calcEq: () => '10 − (3 ＋ 2) ＝ 10 − 5 ＝ <strong style="color:var(--ok);font-size:1.12rem;">5</strong>（根）',
           solvedStrip: () => xiaoyuAha('「超清楚！用 10 − (3 ＋ 2) 先把分出去的 5 根合起來減，跟一個一個連減 10 − 3 − 2 都是剩 5 根——記得千萬別漏掉括號喔！」')
         }
@@ -1793,7 +1792,6 @@
       let activeVidSlot = 0;
       let videoReqToken = 0;
       const liveAnimToggleBtn = document.getElementById('liveAnimToggleBtn');
-      const liveFootBtn = document.getElementById('liveFootBtn');
       const storyStageBox = document.getElementById('storyStageBox');
       const wizPrevBtn = document.getElementById('wizPrevBtn');
       const wizNextBtn = document.getElementById('wizNextBtn');
@@ -1805,12 +1803,8 @@
       function updateLiveToggleUI() {
         if (liveAnimToggleBtn) {
           liveAnimToggleBtn.textContent = liveAnim
-            ? '🎬 動態繪本：開（點我換靜態）'
-            : '🖼️ 靜態繪本：開（點我開動態）';
-        }
-        if (liveFootBtn) {
-          liveFootBtn.textContent = liveAnim ? '🎬 動態中' : '🖼️ 靜態圖';
-          liveFootBtn.classList.toggle('off', !liveAnim);
+            ? '🖼️ 改看靜態圖片'
+            : '🖼️ 目前為靜態圖（點我恢復）';
         }
       }
 
@@ -2036,9 +2030,6 @@
       }
       if (liveAnimToggleBtn) {
         liveAnimToggleBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveAnimToggleBtn.blur(); });
-      }
-      if (liveFootBtn) {
-        liveFootBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveFootBtn.blur(); });
       }
 
       function setImmersion(on) {
@@ -2536,8 +2527,8 @@
           : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到任務慢慢玩！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
 
         const unlockHtml = allAnswered
-          ? `<span>🌟 已點亮星光旅團夥伴圖鑑：<strong>路卡利歐</strong>、<strong>沙奈朵</strong>、<strong>拉帝亞斯</strong> ＆ <strong>波克基斯</strong>！</span>`
-          : `<span>🌟 再完成剩下的 <strong>${QUIZ.length - ansCount} 關</strong>，就能在故事屋首頁正式點亮這 4 位旅團夥伴徽章喔！</span>`;
+          ? `<span>🌟 已點亮星光寶可夢圖鑑：<strong>路卡利歐</strong>、<strong>沙奈朵</strong>、<strong>拉帝亞斯</strong> ＆ <strong>波克基斯</strong>！</span>`
+          : `<span>🌟 再完成剩下的 <strong>${QUIZ.length - ansCount} 關</strong>，就能在故事屋首頁正式點亮這 4 隻寶可夢圖鑑喔！</span>`;
 
         mountWizardCard({
           solved: score === QUIZ.length,
@@ -2562,12 +2553,12 @@
               ${unlockHtml}
             </div>
             <div class="next-ep-box">
-              🎬 <strong>下集預告・第 4 話（會動的繪本）：</strong>《喚醒超級基格爾德！密阿雷市小數天空冒險》——動物醫院剛收到密阿雷市樹木枯黃的緊急求救信，基格爾德 10% 與密勒頓正等著小語出發！
+              🎬 <strong>下集預告・第 4 話：</strong>《喚醒超級基格爾德！密阿雷市小數天空冒險》——動物醫院剛收到密阿雷市樹木枯黃的緊急求救信，基格爾德 10% 與密勒頓正等著小語出發！
             </div>
             <div class="gate-actions">
               ${!allAnswered ? '<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 回去完成還沒寫的關卡 ▶</button>' : ''}
               <a class="next-btn done" href="math-decimals.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 4 話：喚醒超級基格爾德 ▶</a>
-              <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 再看一次動態繪本</button>
+              <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
               <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
               <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
             </div>`

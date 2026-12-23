@@ -763,9 +763,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 148px 0 4px;
+      padding: 0 168px 0 4px;
     }
-    @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
+    @media (min-width: 1320px) { body.immersion .wiz-footer { padding: 0 4px; } }
+    @media (min-width: 1580px) { .wiz-footer { padding: 0 4px; } }
     .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
     .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
     .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: transform 0.16s, background 0.16s; }
@@ -1241,7 +1242,7 @@
         <div class="unit-badge">
           <span class="ep-chip">🌟 星光獸醫旅團・第 4 話</span>
           <h1>💎 喚醒超級基格爾德</h1>
-          <p>密阿雷市・帕底亞雲海・會動的繪本</p>
+          <p>密阿雷市・帕底亞雲海・超級基格爾德</p>
         </div>
 
         <div class="rail-group-label">連貫冒險小劇場（按 → 專心看）</div>
@@ -1258,7 +1259,7 @@
       </div>
 
       <div class="rail-bottom">
-        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🎬 動態繪本：開（點我換靜態）</button>
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 冒險手札與秘密任務</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
@@ -1298,7 +1299,6 @@
           </span>
         </div>
         <div class="wiz-foot-group">
-          <button type="button" class="live-foot-pill" id="liveFootBtn" title="切換動態或靜態繪本">🎬 動態中</button>
           <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
         </div>
       </footer>
@@ -1780,7 +1780,6 @@
       let activeVidSlot = 0;
       let videoReqToken = 0;
       const liveAnimToggleBtn = document.getElementById('liveAnimToggleBtn');
-      const liveFootBtn = document.getElementById('liveFootBtn');
       const storyStageBox = document.getElementById('storyStageBox');
       const wizPrevBtn = document.getElementById('wizPrevBtn');
       const wizNextBtn = document.getElementById('wizNextBtn');
@@ -1791,11 +1790,9 @@
 
       function updateLiveToggleUI() {
         if (liveAnimToggleBtn) {
-          liveAnimToggleBtn.textContent = liveAnim ? '🎬 動態繪本：開（點我換靜態）' : '🖼️ 靜態繪本：開（點我開動態）';
-        }
-        if (liveFootBtn) {
-          liveFootBtn.textContent = liveAnim ? '🎬 動態中' : '🖼️ 靜態圖';
-          liveFootBtn.classList.toggle('off', !liveAnim);
+          liveAnimToggleBtn.textContent = liveAnim
+            ? '🖼️ 改看靜態圖片'
+            : '🖼️ 目前為靜態圖（點我恢復）';
         }
       }
 
@@ -2027,9 +2024,6 @@
       }
       if (liveAnimToggleBtn) {
         liveAnimToggleBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveAnimToggleBtn.blur(); });
-      }
-      if (liveFootBtn) {
-        liveFootBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveFootBtn.blur(); });
       }
 
       function setImmersion(on) {
@@ -2536,10 +2530,10 @@
             vid: 'assets/anim/dec-s5-loop.mp4',
             poster: 'assets/dec-story-5-mega.jpg',
             line: allDone
-              ? '「小語，謝謝你完成全部 6 關守護了密阿雷市！我們的徽章已經加進你的星光旅團圖鑑囉！」'
-              : `「小語加油！把剩下的 ${remain} 關修復任務也完成，我們就能正式加入你的星光旅團圖鑑囉！」`
+              ? '「小語，謝謝你完成全部 6 關守護了密阿雷市！我們的徽章已經加進你的星光寶可夢圖鑑囉！」'
+              : `「小語加油！把剩下的 ${remain} 關修復任務也完成，我們就能正式加入你的星光寶可夢圖鑑囉！」`
           },
-          bodyHtml: `<span class="wiz-kicker">${allDone ? '🎊 第 4 話・密阿雷市天空冒險完成！' : `🔒 還差 ${remain} 關就能點亮夥伴圖鑑`}</span>
+          bodyHtml: `<span class="wiz-kicker">${allDone ? '🎊 第 4 話・密阿雷市天空冒險完成！' : `🔒 還差 ${remain} 關就能點亮寶可夢圖鑑`}</span>
             <h2 class="wiz-title">${headline}</h2>
             <div class="unlock-strip">
               <span class="unlock-avs">
@@ -2547,7 +2541,7 @@
                 <img src="assets/avatar-miraidon.jpg" alt="密勒頓" style="${allDone ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
               </span>
               <span>${allDone
-                ? '🌟 已點亮星光旅團夥伴圖鑑：<strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！'
+                ? '🌟 已點亮星光寶可夢圖鑑：<strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！'
                 : `🔒 做完本話全部 ${QUIZ.length} 關問題（還剩 <strong>${remain}</strong> 關），即可點亮 <strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！`}</span>
             </div>
             <div class="next-ep-box">
@@ -2555,9 +2549,9 @@
             </div>
             <div class="gate-actions">
               ${allDone
-                ? '<a class="next-btn done" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🌟 回故事屋看旅團圖鑑 ▶</a>'
+                ? '<a class="next-btn done" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🌟 回故事屋看寶可夢圖鑑 ▶</a>'
                 : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 關點亮夥伴 ▶</button>`}
-              <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 再看一次動態繪本</button>
+              <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
               <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
               <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
               ${allDone ? '' : '<a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 先回故事屋</a>'}
