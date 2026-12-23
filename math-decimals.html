@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f5fdf9" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>💎 喚醒超級基格爾德！密阿雷市小數天空冒險｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        const raw = localStorage.getItem('el_prefs_v1');
+        const p = raw ? JSON.parse(raw) : null;
+        const t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0a1716' : '#f5fdf9');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f5fdf9;
+      --rail-bg: #ecfbf3;
+      --card: #ffffff;
+      --ink: #142826;
+      --muted: #466661;
+      --line: #cdeee0;
+      --primary: #059669;
+      --primary-2: #0284c7;
+      --primary-soft: #d1fae5;
+      --violet-soft: #e0f2fe;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --warm: #b45309;
+      --warm-bg: #fef3c7;
+      --warm-border: #fcd34d;
+      --shadow: 0 8px 26px rgba(5, 150, 105, 0.10);
+      --img-h: clamp(235px, calc(100dvh - 345px), 420px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(167, 243, 208, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(186, 230, 253, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(254, 240, 138, 0.56) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(221, 214, 254, 0.58) 0%, transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Unit 4 Signature Ambient Backdrop: Zygarde Emerald Hex Cells, 5-Color Core Hexagons, Lumiose Prism Tower Spire, Paldea Cloud Swirls & Decimal Place Doodles (Static, Outer Margins Only!) */
+    .theme-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .theme-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .theme-backdrop .bg-motif { opacity: 0.36; }
+    .theme-backdrop .bg-soft { opacity: 0.26; }
+    .theme-backdrop .bg-spark { opacity: 0.44; }
+    [data-theme="dark"] .theme-backdrop .bg-motif { opacity: 0.24; }
+    [data-theme="dark"] .theme-backdrop .bg-soft { opacity: 0.17; }
+    [data-theme="dark"] .theme-backdrop .bg-spark { opacity: 0.34; }
+
+    /* ============================================================
+       APP SHELL: Left Scenario Sidebar + Full-Viewport Wizard Stage
+       ============================================================ */
+    .app-shell {
+      display: flex;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-rail {
+      width: 242px;
+      flex-shrink: 0;
+      height: 100dvh;
+      background: rgba(236, 251, 243, 0.94);
+      border-right: 1.5px solid var(--line);
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, padding 0.28s ease, border-color 0.22s ease;
+    }
+    body.immersion .side-rail {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      opacity: 0;
+      border-right-color: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rail-top { display: flex; flex-direction: column; gap: 9px; }
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      white-space: nowrap;
+    }
+    .back-link:hover { opacity: 0.88; }
+    .theme-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--primary); }
+
+    .unit-badge {
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+    }
+    .unit-badge h1 {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .unit-badge p {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rail-group-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--muted);
+      padding: 2px 6px 0;
+      letter-spacing: 0.03em;
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-item {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+      white-space: nowrap;
+    }
+    .rail-item:hover { background: var(--card); border-color: var(--line); }
+    .rail-item.active {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.26);
+    }
+    .rail-item .rail-check { font-size: 0.76rem; opacity: 0.85; }
+
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .rail-util-btn {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rail-util-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .rail-util-btn.reset-rail { color: var(--muted); font-size: 0.74rem; }
+
+    .exit-immersion-btn {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 60;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, border-color 0.15s, color 0.15s;
+    }
+    body.immersion .exit-immersion-btn { opacity: 0.76; pointer-events: auto; }
+    body.immersion .exit-immersion-btn:hover,
+    body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var(--primary); color: var(--primary); }
+
+    @media (min-width: 760px) and (max-width: 1120px) {
+      body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
+      body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
+      .wiz-footer { padding: 0 168px 0 4px; }
+    }
+
+    .wizard-main {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
+      padding: 12px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .wizard-inner {
+      width: 100%;
+      max-width: 920px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* ---- MODE A: STORYBOOK VIEW ---- */
+    .story-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-view.hidden { display: none; }
+
+    .img-stage-slot {
+      height: var(--img-h);
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1.5px solid #a7f3d0;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .st-stage-frame {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .st-stage-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .st-stage-frame img.st-img-after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .st-stage-frame img.st-img-after.show { opacity: 1; }
+    .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .info-deck {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    .hl-a { background: #d1fae5; color: #065f46; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+    .hl-b { background: #e0f2fe; color: #075985; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+    .hl-c { background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+
+    /* Beat 1: Big-Avatar Natural Story Dialogue */
+    .chat-card {
+      border-radius: 18px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #f5fdf9 0%, #f0f9ff 100%);
+      border: 2px solid #a7f3d0;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; }
+    .chat-row { display: flex; align-items: center; gap: 13px; animation: chatIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-row.speaker-z10,
+    .chat-row.speaker-z50,
+    .chat-row.speaker-miraidon,
+    .chat-row.speaker-z100,
+    .chat-row.speaker-zmega { flex-direction: row-reverse; }
+    .chat-avatar-box { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 76px; }
+    .chat-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; box-shadow: 0 3px 9px rgba(219, 39, 119, 0.18); background: #fff; }
+    .chat-name { font-size: 0.72rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; background: #fce7f3; color: #be185d; white-space: nowrap; }
+    .chat-bubble {
+      flex: 1;
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      padding: 11px 15px;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .speaker-z10 .chat-avatar { border-color: #10b981; }
+    .speaker-z10 .chat-name { background: #d1fae5; color: #047857; }
+    .speaker-z10 .chat-bubble { border-color: #6ee7b7; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #ecfdf5; }
+
+    .speaker-z50 .chat-avatar { border-color: #059669; }
+    .speaker-z50 .chat-name { background: #a7f3d0; color: #065f46; }
+    .speaker-z50 .chat-bubble { border-color: #34d399; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #ecfdf5; }
+
+    .speaker-miraidon .chat-avatar { border-color: #7c3aed; }
+    .speaker-miraidon .chat-name { background: #ede9fe; color: #6d28d9; }
+    .speaker-miraidon .chat-bubble { border-color: #a78bfa; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f5f3ff; }
+
+    .speaker-z100 .chat-avatar { border-color: #0284c7; }
+    .speaker-z100 .chat-name { background: #e0f2fe; color: #0369a1; }
+    .speaker-z100 .chat-bubble { border-color: #38bdf8; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #f0f9ff; }
+
+    .speaker-zmega .chat-avatar { border-color: #d97706; }
+    .speaker-zmega .chat-name { background: #fef3c7; color: #b45309; }
+    .speaker-zmega .chat-bubble { border-color: #fbbf24; border-top-left-radius: 16px; border-top-right-radius: 4px; background: #fffbeb; }
+
+    /* Beat 2 & Beat 3: ONE UNIFIED BLOCK */
+    .unified-box {
+      border-radius: 17px;
+      padding: 10px 13px;
+      background: linear-gradient(135deg, #f5fdf9 0%, #f0f9ff 100%);
+      border: 2px solid #a7f3d0;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-rows { display: flex; flex-direction: column; gap: 6px; }
+    .align-row {
+      display: grid;
+      grid-template-columns: 1.14fr 44px 1.2fr;
+      gap: 6px;
+      align-items: center;
+      transition: opacity 0.22s ease;
+    }
+    .unified-box.solved-mode .align-row.tone-a,
+    .unified-box.solved-mode .align-row.tone-b { opacity: 0.86; }
+    .align-life-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.8px solid #6ee7b7;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.36;
+      color: var(--ink);
+    }
+    .align-row.tone-b .align-life-cell { border-color: #7dd3fc; }
+    .align-row.tone-c .align-life-cell { border-color: #fcd34d; }
+    .align-mini-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid #ec4899; }
+    .align-mini-av.z10, .align-mini-av.z50 { border-color: #059669; }
+    .align-mini-av.miraidon { border-color: #7c3aed; }
+    .align-mini-av.z100 { border-color: #0284c7; }
+    .align-mini-av.zmega { border-color: #d97706; }
+
+    .align-conn {
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #059669;
+      white-space: nowrap;
+      animation: alignArrowPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-math-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: #ffffff;
+      border: 1.8px solid #10b981;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #065f46;
+      animation: alignSlideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--dly, 0ms);
+    }
+    .align-row.tone-b .align-math-cell { border-color: #0284c7; color: #075985; }
+    .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #b45309; }
+
+    .align-row.row-solved .align-life-cell {
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #064e3b;
+      animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .align-row.row-solved .align-conn { color: #059669; }
+    .align-row.row-solved .align-math-cell {
+      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+      border: 2px solid #10b981;
+      color: var(--ink);
+      font-size: 1.08rem;
+      animation: alignSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .calc-pill {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .why-strip {
+      margin-top: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed #10b981;
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.44;
+      color: #134e4a;
+    }
+    .why-strip.solved-strip {
+      background: #f0fdf4;
+      border-color: #4ade80;
+      color: #14532d;
+      font-weight: 800;
+      animation: cardIn 0.24s ease both;
+    }
+    .aha-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .aha-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.8px solid #f472b6; flex-shrink: 0; }
+    .aha-who { color: #db2777; }
+
+    /* ---- MODE B: WIZARD CARDS VIEW ---- */
+    .wizard-card-view {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+    .wizard-card-view.hidden { display: none; }
+
+    .wiz-panel {
+      width: 100%;
+      max-width: 740px;
+      margin: auto;
+      background: var(--card);
+      border: 2px solid #a7f3d0;
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      animation: cardIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wiz-panel.solved { border-color: #4ade80; background: #f0fdf4; }
+    .wiz-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .wiz-panel.solved .wiz-kicker { background: #dcfce7; color: #15803d; }
+    .wiz-title { margin: 0 0 12px; font-size: 1.24rem; font-weight: 900; color: var(--ink); line-height: 1.5; }
+    .wiz-prompt { margin: 0 0 16px; font-size: 1.07rem; font-weight: 800; line-height: 1.72; color: var(--ink); }
+    .wiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .wiz-opts.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .wiz-opt-btn {
+      border: 2px solid #a7f3d0;
+      background: var(--card);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
+    }
+    .wiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+    .wiz-opt-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .wiz-opt-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .wiz-fb {
+      margin-top: 13px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.62;
+      display: none;
+    }
+    .wiz-fb.show { display: block; animation: cardIn 0.22s ease both; }
+    .wiz-fb.ok { background: var(--ok-bg); color: #14532d; border: 1.5px solid var(--ok-border); }
+    .wiz-fb.try { background: var(--warm-bg); color: #92400e; border: 1.5px solid var(--warm-border); }
+    .wiz-substep { margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed #86efac; display: none; }
+    .wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
+    .wiz-helper-row { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .ghost-btn {
+      border: 1.5px dashed #6ee7b7;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--primary-2); color: var(--primary-2); }
+    .gate-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* ---- BOTTOM WIZARD FOOTER BAR ---- */
+    .wiz-footer {
+      width: 100%;
+      max-width: 920px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 148px 0 4px;
+    }
+    @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
+    .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
+    .beat-dots { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; }
+    .beat-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; transition: transform 0.16s, background 0.16s; }
+    .beat-dot.on { background: var(--primary); transform: scale(1.28); }
+    .beat-dot.done { background: #0284c7; }
+
+    .action-pill {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .action-pill:disabled { opacity: 0.38; cursor: default; }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.26);
+    }
+    .next-btn.done { background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
+    .next-btn.soft-skip { background: var(--card); color: var(--muted); border: 1.5px solid var(--line); box-shadow: none; }
+    .next-btn.soft-skip:hover { border-color: var(--primary); color: var(--primary); }
+    .kbd-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+    /* ---- STORY-DRIVEN INTERACTIVE ADVENTURE LOG MODAL ---- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 26, 24, 0.56);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(710px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 2px solid #6ee7b7;
+      border-radius: 20px;
+      padding: 15px 20px;
+      box-shadow: 0 22px 60px rgba(10, 26, 24, 0.36);
+      animation: modalIn 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 900; }
+    .modal-close {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .modal-tab-btn {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-tab-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .modal-pane { display: none; }
+    .modal-pane.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .journal-card {
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 10px 13px;
+      background: #f5fdf9;
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+    .journal-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      margin-bottom: 5px;
+    }
+    .journal-card h3 { margin: 0 0 4px; font-size: 0.93rem; color: var(--ink); }
+    .journal-card p { margin: 0; color: var(--muted); font-weight: 700; }
+
+    .lore-list { display: flex; flex-direction: column; gap: 8px; }
+    .lore-card {
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 9px 12px;
+      background: #f8fcff;
+    }
+    .lore-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+    .lore-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; flex-shrink: 0; }
+    .lore-q { margin: 0; font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.48; }
+    .lore-opts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .lore-opt-btn {
+      border: 1.5px solid #93c5fd;
+      background: var(--card);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lore-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .lore-opt-btn.ok { background: var(--ok-bg); border-color: #22c55e; color: #14532d; }
+    .lore-opt-btn.try { background: var(--warm-bg); border-color: #f59e0b; color: #92400e; }
+    .lore-reply {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .lore-reply.show { display: block; }
+    .lore-reply.ok { background: var(--ok-bg); color: #14532d; }
+    .lore-reply.try { background: var(--warm-bg); color: #92400e; }
+
+    .skip-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #f8fafc; font-size: 0.87rem; }
+    .skip-card h3 { margin: 0 0 5px; font-size: 0.92rem; }
+    .skip-card p { margin: 0 0 7px; color: var(--muted); }
+    .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
+
+    /* Ask Gemini FAB & Drawer */
+    .ask-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 13px;
+      z-index: 95;
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ask-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(2, 132, 199, 0.38); }
+    .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #6ee7b7; border-radius: 18px; box-shadow: 0 18px 46px rgba(10, 26, 24, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
+    .ask-drawer.open { display: flex; }
+    .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #059669 0%, #0284c7 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .ask-head-title { display: flex; flex-direction: column; font-weight: 900; font-size: 0.92rem; }
+    .ask-head-sub { font-size: 0.74rem; opacity: 0.9; font-weight: 700; }
+    .ask-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 900; }
+    .ask-body { padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .ask-ctx-box { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-ctx-pill { font-size: 0.76rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .ask-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ask-quick-btn { border: 1px solid #a7f3d0; background: var(--bg); color: var(--ink); padding: 5px 9px; border-radius: 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .ask-input { width: 100%; min-height: 70px; border: 1.5px solid #6ee7b7; border-radius: 11px; padding: 8px 10px; font-family: inherit; font-size: 0.88rem; background: var(--bg); color: var(--ink); resize: vertical; }
+    .ask-actions { display: flex; gap: 8px; }
+    .ask-send-btn { flex: 1; border: none; background: linear-gradient(135deg, #059669 0%, #0284c7 100%); color: #fff; padding: 8px 12px; border-radius: 11px; font-weight: 900; font-size: 0.84rem; cursor: pointer; }
+    .ask-copy-only { border: 1.5px solid #6ee7b7; background: var(--card); color: var(--primary); padding: 8px 11px; border-radius: 11px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .ask-toast { display: none; font-size: 0.78rem; font-weight: 800; color: var(--ok); background: var(--ok-bg); padding: 6px 10px; border-radius: 9px; }
+    .ask-toast.show { display: block; }
+    .ask-fallback-box { display: none; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--muted); }
+    .ask-fallback-box.show { display: flex; }
+    .ask-fallback-box textarea { width: 100%; height: 84px; font-size: 0.76rem; border-radius: 8px; padding: 6px; }
+
+    @keyframes stFadePop { from { opacity: 0.45; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+    @keyframes modalIn { from { opacity: 0.88; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    @keyframes cardIn { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes chatIn { from { opacity: 0; transform: translate3d(0, 5px, 0) scale(0.988); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+    @keyframes alignSlideRight { from { opacity: 0; transform: translate3d(14px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes alignArrowPop { from { opacity: 0; transform: translate3d(-5px, 0, 0) scale(0.86); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+
+    /* Mobile Portrait & Short-Window Responsive Layout */
+    @media (max-width: 759px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+      .app-shell { height: auto; min-height: 100dvh; flex-direction: column; }
+      .side-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 84vw);
+        height: 100dvh;
+        z-index: 108;
+        background: var(--rail-bg);
+        border-right: 1.5px solid var(--line);
+        box-shadow: 12px 0 38px rgba(10, 26, 24, 0.34);
+        transform: translateX(0);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      }
+      body.immersion .side-rail {
+        width: min(300px, 84vw);
+        padding: 12px 12px 14px;
+        border-right: 1.5px solid var(--line);
+        transform: translateX(-108%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .exit-immersion-btn { top: 8px; left: 8px; padding: 5px 11px; font-size: 0.78rem; }
+      body.immersion .exit-immersion-btn { opacity: 0.94; }
+      .wizard-main,
+      body.immersion .wizard-main {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        padding: 46px 6px 14px;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; gap: 8px; }
+      .img-stage-slot { height: auto; width: 100%; border-radius: 14px; }
+      .st-stage-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+      .st-stage-frame img { width: 100%; height: 100%; object-fit: cover; }
+      .chat-card { padding: 10px; border-radius: 14px; }
+      .chat-row { gap: 9px; }
+      .chat-avatar-box { width: 66px; }
+      .chat-avatar { width: 42px; height: 42px; }
+      .chat-name { white-space: normal; text-align: center; line-height: 1.24; font-size: 0.68rem; padding: 2px 5px; max-width: 66px; }
+      .chat-bubble { font-size: 0.94rem; padding: 8px 11px; }
+      .unified-box { padding: 9px; border-radius: 14px; }
+      .align-row { grid-template-columns: 1fr; gap: 3px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+      .align-row:last-child { border-bottom: none; padding-bottom: 0; }
+      .align-conn {
+        animation: none;
+        transform: none;
+        font-size: 0;
+        line-height: 1;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .align-conn::after { content: "↓"; font-size: 0.96rem; font-weight: 900; line-height: 1; }
+      .align-life-cell { font-size: 0.88rem; padding: 6px 9px; }
+      .align-math-cell { font-size: 0.96rem; padding: 6px 9px; }
+      .aha-wrap { align-items: flex-start; }
+      .wiz-opts, .wiz-opts.cols-3, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .wiz-footer { height: auto; flex-wrap: nowrap; justify-content: center; padding: 2px 2px 6px; gap: 6px; }
+      .wiz-foot-group { width: 100%; justify-content: space-between; gap: 6px; }
+      .wiz-foot-group:last-child { display: none; }
+      .action-pill { white-space: nowrap; padding: 7px 10px; font-size: 0.8rem; flex-shrink: 0; }
+      .next-btn { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 12px; font-size: 0.84rem; }
+      .beat-dots { padding: 0 2px; gap: 4px; flex-shrink: 0; }
+      .kbd-mini { display: none; }
+      .ask-fab {
+        top: 6px;
+        right: 8px;
+        bottom: auto;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+      }
+      .ask-fab .ask-fab-label { display: none; }
+      .ask-drawer { top: 46px; right: 8px; bottom: auto; width: calc(100vw - 16px); max-height: calc(100dvh - 60px); }
+    }
+    @media (min-width: 760px) and (max-height: 610px) {
+      html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
+      .app-shell { height: auto; min-height: 100dvh; }
+      .wizard-main { height: auto; overflow: visible; }
+      .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .side-rail, .st-stage-frame img.st-img-after { transition: none !important; }
+      .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .align-conn, .align-math-cell, .wiz-panel, .modal-card { animation: none !important; }
+    }
+
+    /* Dark Theme (Starry Lumiose Emerald Night) */
+    [data-theme="dark"] {
+      --bg: #0a1716; --rail-bg: #0f201e; --card: #132826; --ink: #ecfdf5; --muted: #a7d7cc; --line: #21453f;
+      --primary: #34d399; --primary-2: #38bdf8; --primary-soft: #0e342a; --violet-soft: #102a42;
+      --ok: #4ade80; --ok-bg: #0f291e; --ok-border: #166534;
+      --warm: #fcd34d; --warm-bg: #2e220d; --warm-border: #92400e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.44);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(5, 150, 105, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(2, 132, 199, 0.32) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(180, 83, 9, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(109, 40, 217, 0.26) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .side-rail { background: rgba(15, 32, 30, 0.94); }
+    [data-theme="dark"] .img-stage-slot { background: #0d1d1c; border-color: #16654f; }
+    [data-theme="dark"] .exit-immersion-btn { background: rgba(19, 40, 38, 0.92); border-color: #2c5e56; }
+    [data-theme="dark"] body.immersion .exit-immersion-btn { opacity: 0.88; }
+    [data-theme="dark"] .hl-a { background: #0e3d30; color: #a7f3d0; }
+    [data-theme="dark"] .hl-b { background: #10324f; color: #bae6fd; }
+    [data-theme="dark"] .hl-c { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .chat-card { background: linear-gradient(135deg, #102624 0%, #102136 100%); border-color: #16654f; }
+    [data-theme="dark"] .chat-bubble { background: #132826; border-color: #9d174d; color: #ecfdf5; }
+    [data-theme="dark"] .speaker-z10 .chat-bubble,
+    [data-theme="dark"] .speaker-z50 .chat-bubble { background: #0c2b22; border-color: #059669; }
+    [data-theme="dark"] .speaker-miraidon .chat-bubble { background: #1f1738; border-color: #7c3aed; }
+    [data-theme="dark"] .speaker-z100 .chat-bubble { background: #0f253d; border-color: #0284c7; }
+    [data-theme="dark"] .speaker-zmega .chat-bubble { background: #2c200b; border-color: #d97706; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .speaker-z10 .chat-name,
+    [data-theme="dark"] .speaker-z50 .chat-name { background: #0d3b2c; color: #6ee7b7; }
+    [data-theme="dark"] .speaker-miraidon .chat-name { background: #2e1d5c; color: #ddd6fe; }
+    [data-theme="dark"] .speaker-z100 .chat-name { background: #123654; color: #7dd3fc; }
+    [data-theme="dark"] .speaker-zmega .chat-name { background: #452809; color: #fde68a; }
+    [data-theme="dark"] .unified-box { background: linear-gradient(135deg, #0f2623 0%, #0f2236 100%); border-color: #0f766e; }
+    [data-theme="dark"] .align-life-cell, [data-theme="dark"] .align-math-cell { background: #132826; }
+    [data-theme="dark"] .align-life-cell { border-color: #059669; color: #ecfdf5; }
+    [data-theme="dark"] .align-row.tone-b .align-life-cell { border-color: #0284c7; }
+    [data-theme="dark"] .align-row.tone-c .align-life-cell { border-color: #b45309; }
+    [data-theme="dark"] .align-math-cell { border-color: #34d399; color: #6ee7b7; }
+    [data-theme="dark"] .align-row.tone-b .align-math-cell { border-color: #38bdf8; color: #7dd3fc; }
+    [data-theme="dark"] .align-row.tone-c .align-math-cell { border-color: #f59e0b; color: #fde68a; }
+    [data-theme="dark"] .why-strip { background: rgba(19, 40, 38, 0.9); border-color: #10b981; color: #d1fae5; }
+    [data-theme="dark"] .why-strip.solved-strip { background: #0f291e; border-color: #16a34a; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-life-cell { background: #0f291e; border-color: #22c55e; color: #bbf7d0; }
+    [data-theme="dark"] .align-row.row-solved .align-math-cell { background: linear-gradient(135deg, #0d291e 0%, #241c0d 100%); border-color: #22c55e; color: #ecfdf5; }
+    [data-theme="dark"] .calc-pill { background: #57340c; color: #fef08a; border-color: #d97706; }
+    [data-theme="dark"] .beat-dot { background: #264844; }
+    [data-theme="dark"] .wiz-panel { border-color: #16654f; }
+    [data-theme="dark"] .wiz-panel.solved { background: #0f291e; border-color: #166534; }
+    [data-theme="dark"] .wiz-opt-btn { border-color: #22544b; }
+    [data-theme="dark"] .wiz-opt-btn.ok { background: #0f291e; border-color: #4ade80; color: #bbf7d0; }
+    [data-theme="dark"] .wiz-opt-btn.try { background: #2e220d; border-color: #fbbf24; color: #fde68a; }
+    [data-theme="dark"] .wiz-fb.ok, [data-theme="dark"] .skip-note, [data-theme="dark"] .lore-reply.ok { color: #bbf7d0; background: #0f291e; }
+    [data-theme="dark"] .wiz-fb.try, [data-theme="dark"] .lore-reply.try { color: #fde68a; background: #2e220d; }
+    [data-theme="dark"] .journal-card { background: #102422; border-color: #16654f; }
+    [data-theme="dark"] .journal-tag { background: #0e3d30; color: #6ee7b7; }
+    [data-theme="dark"] .lore-card { background: #0f2233; border-color: #1e4d7a; }
+    [data-theme="dark"] .lore-opt-btn { border-color: #29527a; }
+    [data-theme="dark"] .skip-card { background: #102422; }
+    [data-theme="dark"] .aha-who { color: #f472b6; }
+  </style>
+</head>
+<body>
+
+  <!-- Unit 4 Signature Thematic Backdrop: Zygarde Emerald Hexagonal Cells, 5-Color Chest Core Hexagons, Lumiose Prism Tower Spire, Paldea Cloud Swirls & Decimal Place Doodles -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Zygarde Emerald Hexagonal Cell Cluster (Positioned cleanly below ☰ button!) -->
+      <g class="bg-motif" transform="translate(80 148)">
+        <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="#6ee7b7" stroke="#059669" stroke-width="2.2"/>
+        <polygon points="36,-4 52,5 52,23 36,32 20,23 20,5" fill="#a7f3d0" stroke="#10b981" stroke-width="2"/>
+        <polygon points="-32,12 -18,20 -18,36 -32,44 -46,36 -46,20" fill="#34d399" stroke="#047857" stroke-width="1.8"/>
+      </g>
+
+      <!-- Left Margin Middle: Complete Zygarde 5-Color Core Hexagons + Cute 10% Paw Print -->
+      <g class="bg-motif">
+        <g transform="translate(62 356)">
+          <polygon points="0,-11 10,-5.5 10,5.5 0,11 -10,5.5 -10,-5.5" fill="#fb7185"/>
+          <polygon points="22,-11 32,-5.5 32,5.5 22,11 12,5.5 12,-5.5" fill="#fb923c"/>
+          <polygon points="11,8 21,13.5 21,24.5 11,30 1,24.5 1,13.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
+          <polygon points="0,27 10,32.5 10,43.5 0,49 -10,43.5 -10,32.5" fill="#38bdf8"/>
+          <polygon points="22,27 32,32.5 32,43.5 22,49 12,43.5 12,32.5" fill="#3b82f6"/>
+        </g>
+        <g transform="translate(68 532) rotate(-14)" fill="#10b981">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+
+      <!-- Bottom-Left: Decimal Blocks Doodle (1 Plate + 0.1 Bar + 0.01 Cube + Decimal Dot!) -->
+      <g class="bg-soft" transform="translate(46 734)">
+        <rect x="0" y="0" width="38" height="38" rx="6" fill="#34d399" stroke="#059669" stroke-width="2"/>
+        <circle cx="48" cy="34" r="4.5" fill="#0284c7"/>
+        <rect x="58" y="0" width="11" height="38" rx="4" fill="#6ee7b7" stroke="#059669" stroke-width="2"/>
+        <rect x="76" y="26" width="12" height="12" rx="3" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+      </g>
+
+      <!-- Top-Right: Lumiose Prism Tower Sunlit Spire Silhouette + Golden Sparkles -->
+      <g class="bg-motif" transform="translate(1352 146)">
+        <path d="M0,-62 L8,-14 L26,48 M0,-62 L-8,-14 L-26,48 M-14,12 L14,12 M-20,32 L20,32" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="0" cy="-66" r="5" fill="#fbbf24"/>
+        <path d="M-46,-26 L-43,-17 L-34,-14 L-43,-11 L-46,-2 L-49,-11 L-58,-14 L-49,-17 Z" fill="#fbbf24" class="bg-spark"/>
+      </g>
+
+      <!-- Right Margin Middle: Paldea Cloud Swirl + Miraidon Electric Spark -->
+      <g class="bg-motif">
+        <path d="M1292,356 Q1352,320 1428,354" fill="none" stroke="#8b5cf6" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M1310,382 Q1364,356 1432,384" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <polygon points="1364,458 1348,484 1362,484 1354,508 1378,476 1364,476" fill="#38bdf8"/>
+      </g>
+
+      <!-- Bottom-Right: Mega Zygarde Radiant Hex Crest + Golden Sparkle -->
+      <g class="bg-soft" transform="translate(1358 756)">
+        <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="none" stroke="#10b981" stroke-width="2.6" stroke-dasharray="8 5"/>
+        <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" fill="#6ee7b7"/>
+        <path d="M-52,10 L-49,19 L-40,22 L-49,25 L-52,34 L-55,25 L-64,22 L-55,19 Z" fill="#fbbf24"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Whisper-Quiet Escape Button when in Immersion Mode -->
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" aria-label="顯示側邊劇幕選單">☰ 選單</button>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO SIDEBAR -->
+    <aside class="side-rail" id="sideRail" aria-label="單元劇幕導覽">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
+        </div>
+
+        <div class="unit-badge">
+          <h1>💎 喚醒超級基格爾德</h1>
+          <p>密阿雷市・帕底亞雲海・小數冒險</p>
+        </div>
+
+        <div class="rail-group-label">連貫冒險小劇場（按 → 專心看）</div>
+        <nav class="rail-nav" id="railNav">
+          <button type="button" class="rail-item active" data-step="story-0"><span>🌿 1. 野生特區：10% 形態</span></button>
+          <button type="button" class="rail-item" data-step="story-1"><span>🏙️ 2. 屋頂花園：50% 形態</span></button>
+          <button type="button" class="rail-item" data-step="story-2"><span>☁️ 3. 帕底亞雲海：密勒頓</span></button>
+          <button type="button" class="rail-item" data-step="story-3"><span>🛡️ 4. 棱鏡塔：完全體 100%</span></button>
+          <button type="button" class="rail-item" data-step="story-4"><span>✨ 5. 終章：超級基格爾德</span></button>
+          <div class="rail-group-label" style="margin-top:4px;">動手試試看</div>
+          <button type="button" class="rail-item" data-step="warmup-0"><span>✨ 暖身挑戰（3 題）</span><span class="rail-check" id="railWarmupStatus">0/3</span></button>
+          <button type="button" class="rail-item" data-step="quiz-gate"><span>🌟 修復任務（6 題）</span><span class="rail-check" id="railQuizStatus">0/6</span></button>
+        </nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 冒險手札與秘密任務</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
+      </div>
+    </aside>
+
+    <!-- [備註] 互動魔法台暫時移走，目前聚焦全螢幕零捲動繪本精靈與沉浸體驗；原始魔法台保留於 Git 歷史 dd3aadd 隨時可恢復。 -->
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <!-- VIEW A: STORYBOOK VIEW -->
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/dec-story-1-place.jpg" decoding="sync" alt="小數冒險故事繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/dec-story-1-place.jpg" decoding="sync" alt="" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <!-- VIEW B: WIZARD CARDS -->
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 翻譯成數學 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true">
+            <span class="beat-dot on"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Story-Driven Adventure Journal + Interactive Advanced Pokémon Secret Missions! -->
+  <div class="modal-backdrop" id="journalModal" role="dialog" aria-modal="true" aria-label="小語的密阿雷冒險手札">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📖 小語的密阿雷冒險手札</h2>
+        <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" data-tab="log" role="tab" aria-selected="true">🗺️ 冒險手札（4 大發現）</button>
+        <button type="button" class="modal-tab-btn" data-tab="lore" role="tab" aria-selected="false">⚡ 寶可夢秘密任務（3 題互動）</button>
+      </div>
+
+      <!-- TAB 1: Story-Driven Adventure Log -->
+      <div class="modal-pane active" id="paneLog">
+        <div class="grid-2">
+          <div class="journal-card">
+            <span class="journal-tag">第 1 站・野生特區</span>
+            <h3>🌿 長條（0.1）和小細胞（0.01）差十倍！</h3>
+            <p>今天跟 10% 基格爾德發現：10 顆小細胞才湊成 1 條長條，100 顆（10 條）才湊成 1 整塊，所以 <strong>0.3</strong> 和 <strong>0.03</strong> 差超大，合起來是 <strong>0.33</strong>！</p>
+          </div>
+          <div class="journal-card">
+            <span class="journal-tag">第 2 站・屋頂花園</span>
+            <h3>🏙️ 對齊小數點，同大小站在一起！</h3>
+            <p>在全長 5 公尺的 50% 基格爾德旁邊算 <strong>1.2 ＋ 0.34</strong> 時懂了：對齊小數點就是整塊對整塊、長條對長條、小細胞對小細胞，<strong>1.2</strong> 就是 <strong>1.20</strong>！</p>
+          </div>
+          <div class="journal-card">
+            <span class="journal-tag">第 3～4 站・帕底亞雲海＆棱鏡塔</span>
+            <h3>☁️ 不夠拿？把 1 整塊拆成 10 條！</h3>
+            <p>不管是密勒頓的 <strong>2 − 0.4</strong> 還是完全體的 <strong>1.3 − 0.5</strong>，只要不夠拿就把 1 整塊拆成 10 條長條（<strong>1 ＝ 1.0</strong>），減起來超清楚！</p>
+          </div>
+          <div class="journal-card">
+            <span class="journal-tag">終章・棱鏡塔晴空</span>
+            <h3>✨ 滿 10 條就升級成 1 整塊！</h3>
+            <p>幫超級基格爾德充能 <strong>0.4 × 3</strong> 時，3 盤共有 12 條長條——滿 10 條已經湊成 1 整塊再多 2 條，所以答案是 <strong>1.2</strong>，絕不是 0.12！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Interactive Advanced Pokémon Story Missions -->
+      <div class="modal-pane" id="paneLore">
+        <div class="lore-list">
+          <div class="lore-card" data-lore="0">
+            <div class="lore-head">
+              <img class="lore-av" src="assets/avatar-zygarde100.jpg" alt="基格爾德完全體" />
+              <p class="lore-q"><strong>完全體基格爾德考考你：</strong>「我們 10% 或 50% 形態要發動特性『群聚變形』合體成 100% 完全體，對戰中 HP 要降到多少以下？」</p>
+            </div>
+            <div class="lore-opts">
+              <button type="button" class="lore-opt-btn" data-lore-q="0" data-ok="1">HP 降到一半（50%）以下</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="0" data-ok="0">HP 只要扣到一點點就會變</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="0" data-ok="0">要等全部隊友倒下才發動</button>
+            </div>
+            <div class="lore-reply" id="loreReply0"></div>
+          </div>
+
+          <div class="lore-card" data-lore="1">
+            <div class="lore-head">
+              <img class="lore-av" src="assets/avatar-miraidon.jpg" alt="密勒頓" />
+              <p class="lore-q"><strong>密勒頓笑著出題：</strong>「我一登場發動『強子引擎』展開電氣場地時，除了免疫睡眠和強化電招，我自己的哪一項能力會額外提升約 <strong>1.33 倍</strong>？」</p>
+            </div>
+            <div class="lore-opts">
+              <button type="button" class="lore-opt-btn" data-lore-q="1" data-ok="0">防禦力</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="1" data-ok="1">特攻</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="1" data-ok="0">閃避率</button>
+            </div>
+            <div class="lore-reply" id="loreReply1"></div>
+          </div>
+
+          <div class="lore-card" data-lore="2">
+            <div class="lore-head">
+              <img class="lore-av" src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" />
+              <p class="lore-q"><strong>超級基格爾德壓軸考題：</strong>「我的招牌龍招『核心懲罰』藏著特別效果——如果對手這回合已經先出過招，被我打中會發生什麼事？」</p>
+            </div>
+            <div class="lore-opts">
+              <button type="button" class="lore-opt-btn" data-lore-q="2" data-ok="0">會把天氣變成大晴天</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="2" data-ok="0">對手一定會陷入麻痺</button>
+              <button type="button" class="lore-opt-btn" data-lore-q="2" data-ok="1">對手的特性會被當場消除！</button>
+            </div>
+            <div class="lore-reply" id="loreReply2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Relaxed Scope Note -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著學">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>😌 放輕鬆！這 3 種現在還不用急著學</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="grid-3">
+        <div class="skip-card">
+          <h3>以後再學：小數乘以小數</h3>
+          <p>像 <strong>0.4 × 0.3</strong> 或 <strong>1.25 × 2.4</strong> 這種兩個都是小數相乘，等<strong>五年級</strong>再慢慢玩就好。</p>
+          <div class="skip-note">✅ 現在看懂：二位小數加減，還有小數乘以整數！</div>
+        </div>
+        <div class="skip-card">
+          <h3>以後再學：小數除以小數</h3>
+          <p>像 <strong>3.6 ÷ 0.4</strong> 這種要移動小數點的除法，以後高年級再來破關。</p>
+          <div class="skip-note">✅ 現在先把十分位（0.1）和百分位（0.01）的感覺打超穩！</div>
+        </div>
+        <div class="skip-card">
+          <h3>以後再學：三位以上超長小數</h3>
+          <p>像 <strong>0.005</strong>（千分位）或寫成百分率 <strong>%</strong> 的換算計算，等高年級再慢慢學。</p>
+          <div class="skip-note">✅ 現在看懂 0.1、0.01、對齊小數點與滿 10 進位就超厲害！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask Gemini FAB & Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜" title="問 Gemini 老師">💬<span class="ask-fab-label"> 問 Gemini 老師</span></button>
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛寫錯的練習題</label>
+      </div>
+      <div class="ask-quick">
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點不懂為什麼小數加法一定要對齊小數點，可以用基格爾德的能量長條和小細胞再講一次嗎？">💎 為什麼對齊小數點</button>
+        <button type="button" class="ask-quick-btn" data-quick="我還是有點容易把 0.4 × 3 算成 0.12，可以用超級基格爾德的能量條再慢慢帶我算一次嗎？">✨ 為什麼 0.4 × 3 不是 0.12</button>
+        <button type="button" class="ask-quick-btn" data-quick="請用密阿雷市基格爾德或小小獸醫幫動物量體重，出 1 題小四二位小數題目讓我試試看，先不要公布答案！">📝 出 1 題讓我試試看</button>
+      </div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一步還有點模糊？直接打進來，老師陪你一步步想～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'el_prefs_v1';
+      const UNIT_KEY = 'el_unit_math_decimals_v1';
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+        } catch (e) {
+          return Object.assign({}, fallback);
+        }
+      }
+      function saveJSON(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      const prefs = loadJSON(PREFS_KEY, { theme: document.documentElement.getAttribute('data-theme') || 'light' });
+      const defaultUnit = {
+        storyScenesSeen: 0,
+        storyTotal: 5,
+        storyFinished: false,
+        stages: [false, false, false],
+        stagesDone: 0,
+        stagesTotal: 3,
+        quizPicks: {},
+        quizAnswered: 0,
+        quizScore: 0,
+        quizTotal: 6
+      };
+      let state = loadJSON(UNIT_KEY, defaultUnit);
+      if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
+      if (!state.quizPicks || typeof state.quizPicks !== 'object') state.quizPicks = {};
+
+      function persistUnit() {
+        state.stagesDone = state.stages.filter(Boolean).length;
+        state.stagesTotal = 3;
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+        state.quizAnswered = ansCount;
+        state.quizScore = score;
+        state.quizTotal = QUIZ.length;
+        saveJSON(UNIT_KEY, state);
+        updateRailBadges();
+      }
+
+      function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+      // 1. Theme Sync
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0a1716' : '#f5fdf9');
+        themeBtn.textContent = t === 'dark' ? '☀️ 晴天' : '🌙 星空';
+        if (persist) { prefs.theme = t; saveJSON(PREFS_KEY, prefs); }
+      }
+      themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
+
+      // 2. Story Data (Connected 5-Chapter Lumiose & Paldea Sky Adventure!)
+      const AVATARS = {
+        mei: { name: '💜 小語', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
+        z10: { name: '🌿 基格爾德 10%', img: 'assets/avatar-zygarde10.jpg', cls: 'speaker-z10', miniCls: 'z10' },
+        z50: { name: '🐉 基格爾德 50%', img: 'assets/avatar-zygarde50.jpg', cls: 'speaker-z50', miniCls: 'z50' },
+        miraidon: { name: '⚡ 密勒頓', img: 'assets/avatar-miraidon.jpg', cls: 'speaker-miraidon', miniCls: 'miraidon' },
+        z100: { name: '🛡️ 完全體 100%', img: 'assets/avatar-zygarde100.jpg', cls: 'speaker-z100', miniCls: 'z100' },
+        zmega: { name: '✨ 超級基格爾德', img: 'assets/avatar-megazygarde.jpg', cls: 'speaker-zmega', miniCls: 'zmega' }
+      };
+      function xiaoyuAha(quote) {
+        return `<span class="aha-wrap"><img class="aha-av" src="assets/avatar-xiaomei.jpg" alt="小語" /><span><strong class="aha-who">小語：</strong>${quote}</span></span>`;
+      }
+
+      const STORY_SCENES = [
+        {
+          img: 'assets/dec-story-1-place.jpg',
+          title: '第 1 站・野生特區：基格爾德 10% 形態（0.1 和 0.01 差十倍！）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「基格爾德！聽說野生特區角落的樹葉開始枯黃了，還好你趕來找我！石桌上左盤有 <span class="hl-a">3 條長長的能量條</span>，右盤有 <span class="hl-b">3 顆小小單獨的細胞</span>！」' },
+            { who: 'z10', text: '「汪嗚！10 顆小細胞湊成 1 條長條、10 條（共 100 顆）才湊成 1 整塊能量板！這兩盤雖然都是 3 個，但長條和小細胞合起來一共是多少能量呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '左盤：<span class="hl-a">3 條長條</span>（10 條湊成 1 整塊）', math: '0.3' },
+            { who: 'z10', tone: 'tone-b', life: '右盤：<span class="hl-b">3 顆小細胞</span>（100 顆湊成 1 整塊）', math: '0.03' },
+            { who: 'mei', tone: 'tone-c', life: '想知道兩盤合起來一共是多少？', math: '0.3 ＋ 0.03 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼長條寫 0.3、小細胞寫 0.03？</strong>1 整塊分 10 條、每條是 0.1（站十分位）；分 100 顆、每顆是 0.01（站百分位），位子站清楚才不會搞混！',
+          solvedLife: () => '🎉 看回大圖：<strong>3 條長條</strong>加 <strong>3 顆小細胞</strong>，共 <strong>0.33</strong>',
+          calcEq: () => '0.3 ＋ 0.03 ＝ <strong style="color:var(--ok);font-size:1.12rem;">0.33</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「喔～雖然都是 3，但長條站在十分位（0.3）、小細胞站在百分位（0.03），大小差了十倍，合起來就是 0.33！」')
+        },
+        {
+          img: 'assets/dec-story-2-before.jpg',
+          imgAfter: 'assets/dec-story-2-after.jpg',
+          title: '第 2 站・屋頂花園：50% 形態現身（為什麼小數點要對齊？）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「哇，細胞越聚越多——全長 5 公尺的 <strong>基格爾德 50% 形態</strong> 現身在屋頂花園後面了！左盤現在有 <span class="hl-a">1 整塊和 2 條長條</span>，右盤有 <span class="hl-b">3 條長條和 4 顆小細胞</span>！」' },
+            { who: 'z50', text: '「幹得好，小語！等一下把右盤全部併進左盤，我們就能離群聚變形更近一步——併完後，左盤一共會有多少能量呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '左盤原有：<span class="hl-a">1 整塊和 2 條長條</span>（0 顆小細胞）', math: '1.2' },
+            { who: 'z50', tone: 'tone-b', life: '右盤將併進：<span class="hl-b">3 條長條和 4 顆小細胞</span>', math: '0.34' },
+            { who: 'mei', tone: 'tone-c', life: '把兩盤全部合起來一共會有多少？', math: '1.2 ＋ 0.34 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼小數加法要「小數點對齊」？</strong>對齊小數點就是「長條對長條、小細胞對小細胞」；要是靠右把 2 和 4 對一起，等於拿長條硬加小細胞，就不對囉！',
+          solvedLife: () => '🎉 圖變了！左盤排著 <strong>1 整塊</strong>、<strong>5 條長條</strong>和 <strong>4 顆小細胞</strong>',
+          calcEq: () => '1.2 ＋ 0.34 ＝ 1.20 ＋ 0.34 ＝ <strong style="color:var(--ok);font-size:1.12rem;">1.54</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「秒懂！1.2 就是 1.20，只要把小數點上下對齊，長條跟長條合變 5 條、小細胞還是 4 顆，一眼就是 1.54！」')
+        },
+        {
+          img: 'assets/dec-story-3-before.jpg',
+          imgAfter: 'assets/dec-story-3-after.jpg',
+          title: '第 3 站・帕底亞雲海：密勒頓支援（整數減小數怎麼拆？）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「為了收集備用能量，密勒頓載我們飛上帕底亞的雲海補給台！左盤有 <span class="hl-a">2 整塊完整的能量板</span>，等一下要分 <span class="hl-b">4 條長條</span>放進你前面的空水晶槽！」' },
+            { who: 'miraidon', text: '「阿嘎斯！我開了『強子引擎』展開電氣場地，雲海風再大也穩得很！不過那 2 整塊都還沒拆開，分我這 4 條長條後，左盤還會剩多少呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '左盤原有：<span class="hl-a">2 整塊完整能量板</span>', math: '2' },
+            { who: 'miraidon', tone: 'tone-b', life: '等一下要分給密勒頓：<span class="hl-b">4 條長條</span>', math: '0.4' },
+            { who: 'mei', tone: 'tone-c', life: '分走後，左盤還會剩下多少能量？', math: '2 − 0.4 ＝ ？' }
+          ],
+          why: () => '💡 <strong>兩整塊都沒零散長條可拿！</strong>把其中 1 整塊拆成 10 條長條（把 2 想成 2.0，也就是 1 和 10 條），馬上就夠拿走 4 條囉！',
+          solvedLife: () => '🎉 圖變了！密勒頓槽裡 <strong>4 條</strong>，左盤剩 <strong>1 整塊和 6 條</strong>',
+          calcEq: () => '2 − 0.4 ＝ 2.0 − 0.4 ＝ <strong style="color:var(--ok);font-size:1.12rem;">1.6</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「太直覺了！把 1 整塊拆成 10 條，拿走 4 條剩 6 條，合起來是 1.6——跟拿走的 0.4 加起來還是 2，一丁點都沒少！」')
+        },
+        {
+          img: 'assets/dec-story-4-before.jpg',
+          imgAfter: 'assets/dec-story-4-after.jpg',
+          title: '第 4 站・棱鏡塔廣場：完全體 100% 降臨（小數減法借 1！）',
+          step3Btn: '③ 算一算＋看大圖變化 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「群聚變形成功了！4.5 公尺高的 <strong>完全體基格爾德</strong> 降臨棱鏡塔廣場，胸口五色六角核心好帥！左盤有 <span class="hl-a">1 整塊和 3 條長條</span>，等一下要送 <span class="hl-b">5 條長條</span>進金色接收盤！」' },
+            { who: 'z100', text: '「一路辛苦你了，小語！可是左盤只有 3 條長條、不夠拿 5 條——如果把那 1 整塊拆成 10 條來補，送走這 5 條長條後左盤會剩多少呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '左盤原有：<span class="hl-a">1 整塊和 3 條長條</span>', math: '1.3' },
+            { who: 'z100', tone: 'tone-b', life: '等一下要送進金色接收盤：<span class="hl-b">5 條長條</span>', math: '0.5' },
+            { who: 'mei', tone: 'tone-c', life: '送走後，左盤還會剩多少能量？', math: '1.3 − 0.5 ＝ ？' }
+          ],
+          why: () => '💡 <strong>3 條不夠拿 5 條（千萬別倒著算 5 − 3！）</strong>把 1 整塊拆成 10 條長條，和原本 3 條合起來有 13 條，就能一口氣送出 5 條囉！',
+          solvedLife: () => '🎉 圖變了！金色接收盤有 <strong>5 條</strong>，左盤剛好剩 <strong>8 條</strong>',
+          calcEq: () => '1.3 − 0.5 ＝ <strong style="color:var(--ok);font-size:1.12rem;">0.8</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「喔～把 1.3 拆成 13 條長條，送走 5 條剛好剩 8 條（0.8）！原來小數不夠減跟分數借 1 一樣，都是拆 1 整個！」')
+        },
+        {
+          img: 'assets/dec-story-5-mega.jpg',
+          title: '終章・棱鏡塔晴空：超級基格爾德（為什麼 0.4 × 3 ＝ 1.2？）',
+          step3Btn: '③ 算一算＋看回大圖 (→) ▶',
+          calcPill: '🧮 算一算',
+          chats: [
+            { who: 'mei', text: '「最終章！鑰石閃耀——雲端上的 <strong>超級基格爾德</strong> 超級進化登場，連我肩膀上的另一隻小核心夥伴（小軟）也在歡呼！觀景台準備好 <span class="hl-b">3 盤</span>一樣的能量，每盤有 <span class="hl-a">4 條長條</span>！」' },
+            { who: 'zmega', text: '「小語，準備施展終極淨化，讓密阿雷市的花園重現翠綠！每盤 4 條長條、一共 3 盤，全部合起來一共充進多少能量呢？」' }
+          ],
+          alignRows: () => [
+            { who: 'mei', tone: 'tone-a', life: '每 1 盤放了：<span class="hl-a">4 條長能量條</span>', math: '0.4' },
+            { who: 'zmega', tone: 'tone-b', life: '一模一樣準備了 <span class="hl-b">3 盤</span>', math: '× 3' },
+            { who: 'mei', tone: 'tone-c', life: '3 盤合起來一共充進多少能量？', math: '0.4 × 3 ＝ ？' }
+          ],
+          why: () => '💡 <strong>為什麼要寫成 0.4 × 3？</strong>3 盤一模一樣都是 4 條長條，用乘法一次算最快——等一下算出來若超過 10 條，每 10 條就會進位湊成 1 整塊喔！',
+          solvedLife: () => '🎉 看回大圖：3 盤共 <strong>12 條</strong>，滿 1 整塊多 2 條',
+          calcEq: () => '0.4 × 3 ＝ <strong style="color:var(--ok);font-size:1.12rem;">1.2</strong>（塊）',
+          solvedStrip: () => xiaoyuAha('「大成功！每盤 4 條、3 盤一共 12 個 0.1，滿 10 條進位成 1 整塊就是 1.2（絕不是 0.12！）——密阿雷市的花園全開滿花囉！」')
+        }
+      ];
+
+      // 3. Quiz Data (Connected Lumiose Restoration Epilogue: 6 Life Decimal Missions!)
+      const QUIZ = [
+        {
+          id: 'q1',
+          q: '1. 【野生特區清點】淨化後，小語和基格爾德 10% 在草地找到 2 整塊完整能量板和 6 顆單獨小細胞（每顆是 0.01）。合起來記成小數是多少？',
+          opts: ['2.6', '2.06', '2.60', '0.26'],
+          ans: 1,
+          exp: '長條（十分位）是 0 條要記得寫 0 佔位，小細胞（百分位）是 6 顆 ➔ 2.06！基格爾德 10% 開心地甩了甩六角圍巾稱讚你沒漏寫 0！'
+        },
+        {
+          id: 'q2',
+          q: '2. 【🐾 小小獸醫・幫兔兔量體重】回到密阿雷市動物醫院，小語幫垂耳兔量體重：原本重 1.8 公斤，這一個月健康長大了 0.45 公斤，現在重幾公斤？（算式：1.8 ＋ 0.45）',
+          opts: ['1.25 公斤', '1.845 公斤', '2.15 公斤', '2.25 公斤'],
+          ans: 3,
+          exp: '小數點對齊！把 1.8 看成 1.80，十分位 8＋4＝12 進位成 1 公斤多 0.2 公斤（十分位寫 2），百分位 0＋5＝5 ➔ 1.80 ＋ 0.45 ＝ 2.25（公斤）！'
+        },
+        {
+          id: 'q3',
+          q: '3. 【⚡ 帕底亞雲海補給】密勒頓載著小語飛回帕底亞送水，出發時帶了 3 公升純淨露水，沿路分給小鳥們 0.65 公升，還剩幾公升？（算式：3 − 0.65）',
+          opts: ['2.35 公升', '2.45 公升', '3.65 公升', '1.35 公升'],
+          ans: 0,
+          exp: '把 3 想成 3.00，拆 1 公升成 100 個 0.01，100 − 65 ＝ 35，剩 35 個 0.01（也就是 0.35 公升），加上沒動的 2 公升 ➔ 2.35（公升）！密勒頓開心地「阿嘎斯」一聲加速衝過彩虹雲！'
+        },
+        {
+          id: 'q4',
+          q: '4. 【🍃 北上鄉訪客・彩帶減法】北上鄉的厄鬼椪特地寄來一條 2.1 公尺的翠綠彩帶祝賀密阿雷市復活！小語剪下 0.75 公尺幫小柴犬打領結，彩帶還剩幾公尺？（算式：2.1 − 0.75）',
+          opts: ['1.45 公尺', '2.65 公尺', '1.35 公尺', '1.25 公尺'],
+          ans: 2,
+          exp: '把 2.1 想成 2.10！百分位 0 不夠減 5，向十分位的 1 借 1 變 10 − 5 ＝ 5（此時十分位剩 0）；十分位 0 不夠減 7，再向個位 2 借 1 變 10 − 7 ＝ 3（個位剩 1）➔ 2.10 − 0.75 ＝ 1.35（公尺），小心別忘記十分位被借走而誤算成 1.45！小語笑著說：「厄鬼椪換上 4 種面具就能改變屬性和棘藤棒屬性，彩帶跟她一樣超百變！」'
+        },
+        {
+          id: 'q5',
+          q: '5. 【🐢 藍莓學園生態巨蛋・自己列式】小語受邀到藍莓學園生態巨蛋當小小獸醫志工，每天幫小海龜準備 0.8 公斤的海藻點心，連續準備 5 天一共需要幾公斤？',
+          opts: ['4 公斤', '0.4 公斤', '40 公斤', '3.5 公斤'],
+          ans: 0,
+          exp: '列式：0.8 × 5！0.8 是 8 個 0.1，5 天一共有 8 × 5 ＝ 40 個 0.1，也就是 4.0 ＝ 4（公斤），小數點最後的 0 可以省略！連路過的星晶太樂巴戈斯都閃著星光幫你鼓掌！'
+        },
+        {
+          id: 'q6',
+          q: '6. 【✨ 超級基格爾德・加分大挑戰】超級基格爾德在棱鏡塔上空啟動最後一波花海復原！每組六角水晶能恢復 1.25 公里的花海，一共啟動 4 組，總共能恢復幾公里的花海？（小提示：可以先想 4 個 1 公里，再加上 4 個 0.25 公里喔！）',
+          opts: ['4.25 公里', '4.8 公里', '50 公里', '5 公里'],
+          ans: 3,
+          exp: '列式：1.25 × 4！1.25 就是 125 個 0.01，4 組共有 125 × 4 ＝ 500 個 0.01；每 100 個 0.01 是 1，所以 500 個 0.01 ＝ 5.00 ＝ 5（公里）！也可以想成 1 × 4 ＝ 4，加上 4 個 0.25 剛好湊成 1 ➔ 4 ＋ 1 ＝ 5（公里）！超級基格爾德成功守護了整座城市！'
+        }
+      ];
+
+      // ============================================================
+      // WIZARD STATE MACHINE
+      // ============================================================
+      const TOTAL_STORY_BEATS = STORY_SCENES.length * 3; // 15
+      const WARMUP_START = TOTAL_STORY_BEATS; // 15..17
+      const QUIZ_GATE_STEP = WARMUP_START + 3; // 18
+      const QUIZ_START_STEP = QUIZ_GATE_STEP + 1; // 19..24
+      const QUIZ_END_STEP = QUIZ_START_STEP + QUIZ.length; // 25
+
+      let wizStep = 0;
+      let immersion = false;
+      let renderedStoryScene = -1;
+      let renderedUnifiedScene = -1;
+      let lastShownImgUrl = '';
+      let sceneAnimRaf1 = 0;
+      let sceneAnimRaf2 = 0;
+      let warmup3aSolved = false;
+      let warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+
+      const storyView = document.getElementById('storyView');
+      const wizardCardView = document.getElementById('wizardCardView');
+      const storyStageFrame = document.getElementById('storyStageFrame');
+      const storyImg = document.getElementById('storyImg');
+      const storyImgAfter = document.getElementById('storyImgAfter');
+      const storyStageBox = document.getElementById('storyStageBox');
+      const wizPrevBtn = document.getElementById('wizPrevBtn');
+      const wizNextBtn = document.getElementById('wizNextBtn');
+      const beatDotsEl = document.getElementById('beatDots');
+      const kbdHint = document.getElementById('kbdHint');
+      const railItems = document.querySelectorAll('.rail-item');
+      const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+
+      function setImmersion(on) {
+        immersion = Boolean(on);
+        document.body.classList.toggle('immersion', immersion);
+        if (immersion) {
+          document.getElementById('askDrawer').classList.remove('open');
+        }
+        if (wizStep === 0) {
+          wizPrevBtn.disabled = !immersion;
+          wizPrevBtn.textContent = immersion ? '◀ 顯示選單' : '◀ 上一步';
+        } else if (wizStep === QUIZ_END_STEP) {
+          wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 站 ▶';
+        }
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab / Esc 選單' : '⌨️ 按 → 看故事・Tab 收選單';
+      }
+
+      function updateRailBadges() {
+        const wDone = state.stages.filter(Boolean).length;
+        const wEl = document.getElementById('railWarmupStatus');
+        if (wEl) wEl.textContent = wDone === 3 ? '✅ 3/3' : `${wDone}/3`;
+        let qAns = 0, qOk = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { qAns++; if (p === q.ans) qOk++; }
+        });
+        const qEl = document.getElementById('railQuizStatus');
+        if (qEl) qEl.textContent = qAns === QUIZ.length ? `🏆 ${qOk}/${QUIZ.length}` : `${qAns}/${QUIZ.length}`;
+      }
+
+      function syncRailActive() {
+        let activeKey = 'story-0';
+        if (wizStep < TOTAL_STORY_BEATS) activeKey = `story-${Math.floor(wizStep / 3)}`;
+        else if (wizStep < QUIZ_GATE_STEP) activeKey = 'warmup-0';
+        else activeKey = 'quiz-gate';
+        railItems.forEach(btn => btn.classList.toggle('active', btn.dataset.step === activeKey));
+      }
+
+      function updateRow3AndStrip(unifiedEl, sc, isSolved) {
+        const rows = sc.alignRows();
+        const r3 = rows[2];
+        const av = AVATARS[r3.who];
+        const row3El = unifiedEl.querySelector('#alignRow3');
+        const stripEl = unifiedEl.querySelector('#unifiedStrip');
+
+        unifiedEl.classList.toggle('solved-mode', isSolved);
+        if (row3El) {
+          row3El.className = `align-row ${r3.tone}${isSolved ? ' row-solved' : ''}`;
+          if (isSolved) {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <span>${sc.solvedLife()}</span>
+              </div>
+              <div class="align-conn">━━➔</div>
+              <div class="align-math-cell"><span class="calc-pill">${sc.calcPill}</span><span>${sc.calcEq()}</span></div>
+            `;
+          } else {
+            row3El.innerHTML = `
+              <div class="align-life-cell">
+                <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                <span>${r3.life}</span>
+              </div>
+              <div class="align-conn">—➔</div>
+              <div class="align-math-cell">${r3.math}</div>
+            `;
+          }
+        }
+        if (stripEl) {
+          stripEl.className = `why-strip${isSolved ? ' solved-strip' : ''}`;
+          stripEl.innerHTML = isSolved ? sc.solvedStrip() : sc.why();
+        }
+      }
+
+      function renderDots(count, currentIndex) {
+        beatDotsEl.innerHTML = Array.from({ length: count }, (_, i) => {
+          const cls = i === currentIndex ? 'beat-dot on' : (i < currentIndex ? 'beat-dot done' : 'beat-dot');
+          return `<span class="${cls}"></span>`;
+        }).join('');
+      }
+
+      function renderStoryStep(sceneIdx, beat) {
+        storyView.classList.remove('hidden');
+        wizardCardView.classList.add('hidden');
+
+        const sc = STORY_SCENES[sceneIdx];
+        const showAfter = Boolean(sc.imgAfter && beat >= 3);
+        const nextVisibleUrl = showAfter ? sc.imgAfter : sc.img;
+        const sceneChanged = (renderedStoryScene !== sceneIdx);
+
+        if (sceneChanged) {
+          renderedStoryScene = sceneIdx;
+          renderedUnifiedScene = -1;
+          const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
+          if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
+          if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
+          storyStageFrame.classList.remove('anim-scene-in');
+
+          storyImgAfter.style.transition = 'none';
+          storyImg.src = sc.img;
+          if (sc.imgAfter) {
+            storyImgAfter.src = sc.imgAfter;
+            storyImgAfter.style.display = 'block';
+            storyImgAfter.classList.toggle('show', showAfter);
+          } else {
+            storyImgAfter.classList.remove('show');
+            storyImgAfter.style.display = 'none';
+          }
+          void storyImgAfter.offsetWidth;
+          storyImgAfter.style.transition = '';
+
+          if (!isSameVisibleImg && lastShownImgUrl !== '') {
+            sceneAnimRaf1 = requestAnimationFrame(() => {
+              sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
+            });
+          }
+        } else {
+          storyImgAfter.classList.toggle('show', showAfter);
+        }
+        lastShownImgUrl = nextVisibleUrl;
+
+        if (beat === 1) {
+          renderedUnifiedScene = -1;
+          const chatsHtml = sc.chats.map((c, idx) => {
+            const av = AVATARS[c.who];
+            return `<div class="chat-row ${av.cls}" style="animation-delay:${idx * 70}ms;">
+              <div class="chat-avatar-box">
+                <img class="chat-avatar" src="${av.img}" alt="${av.name}" />
+                <span class="chat-name">${av.name}</span>
+              </div>
+              <div class="chat-bubble">${c.text}</div>
+            </div>`;
+          }).join('');
+          storyStageBox.innerHTML = `<div class="chat-card"><div class="chat-list">${chatsHtml}</div></div>`;
+        } else {
+          const existingUnified = renderedUnifiedScene === sceneIdx ? storyStageBox.querySelector('.unified-box') : null;
+          if (!existingUnified) {
+            const rowsHtml = sc.alignRows().map((r, idx) => {
+              const av = AVATARS[r.who];
+              const rowId = idx === 2 ? ' id="alignRow3"' : '';
+              return `<div class="align-row ${r.tone}"${rowId}>
+                <div class="align-life-cell">
+                  <img class="align-mini-av ${av.miniCls}" src="${av.img}" alt="${av.name}" />
+                  <span>${r.life}</span>
+                </div>
+                <div class="align-conn" style="--dly:${idx * 55}ms;">—➔</div>
+                <div class="align-math-cell" style="--dly:${idx * 55 + 30}ms;">${r.math}</div>
+              </div>`;
+            }).join('');
+            storyStageBox.innerHTML = `<div class="unified-box">
+              <div class="align-rows">${rowsHtml}</div>
+              <div class="why-strip" id="unifiedStrip">${sc.why()}</div>
+            </div>`;
+            renderedUnifiedScene = sceneIdx;
+            if (beat >= 3) updateRow3AndStrip(storyStageBox.querySelector('.unified-box'), sc, true);
+          } else {
+            updateRow3AndStrip(existingUnified, sc, beat >= 3);
+          }
+        }
+
+        wizPrevBtn.disabled = (wizStep === 0 && !immersion);
+        wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+        renderDots(3, beat - 1);
+        wizNextBtn.classList.remove('soft-skip');
+
+        if (beat === 1) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = '② 翻譯成數學 (→) ▶';
+        } else if (beat === 2) {
+          wizNextBtn.classList.remove('done');
+          wizNextBtn.textContent = sc.step3Btn || '③ 算一算＋看回大圖 (→) ▶';
+        } else {
+          wizNextBtn.classList.add('done');
+          wizNextBtn.textContent = sceneIdx < STORY_SCENES.length - 1
+            ? '✅ 懂了！按 → 去下一站 ▶'
+            : '✅ 5 站全破！按 → 玩小暖身 ▶';
+        }
+      }
+
+      function renderWarmupSlide(wIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const solved = state.stages[wIdx];
+        let html = '';
+
+        if (wIdx === 0) {
+          const tryMsg = warmupLastTry[0] === 'try'
+            ? '💭 小提醒：0.7 是 7 條長條喔！小細胞每顆是 0.01，7 顆單獨的小細胞沒有長條，要在十分位寫 0 佔位，再試一次～'
+            : '';
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🌿 小暖身 1 / 3：十分位 vs 百分位（不計分）</span>
+            <p class="wiz-prompt">在密阿雷市野生特區，小語找到 <strong>7 顆單獨發光的小細胞</strong>（每顆是 <strong>0.01</strong>，旁邊沒有長條）。寫成小數是多少？</p>
+            <div class="wiz-opts">
+              <button type="button" class="wiz-opt-btn ${!solved && warmupLastTry[0] === 'try' ? 'try' : ''}" data-w="0" data-ans="try" ${solved ? 'disabled' : ''}>0.7</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="0" data-ans="ok" ${solved ? 'disabled' : ''}>0.07</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? '🎉 答對了！0 條長條、7 顆小細胞，寫成 0.07！基格爾德 10% 豎起耳朵給你一個讚！按 → 繼續下一題～' : tryMsg}
+            </div>
+          </div>`;
+        } else if (wIdx === 1) {
+          const t = warmupLastTry[1];
+          const tryMsg = t === 'try2'
+            ? '💭 哎呀！如果靠右對齊把 4 和 5 加起來，等於拿長條加小細胞囉！記得把 2.4 想成 2.40，小數點對齊再加！'
+            : (t === 'try3' ? '💭 再對齊小數點檢查看看：整數部分是 2 ＋ 0 ＝ 2，不會變成 5 喔！' : '');
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">🐾 小暖身 2 / 3：小數點對齊（不計分）</span>
+            <p class="wiz-prompt">小語在動物醫院幫小狗量體重：剛來時重 <strong>2.4 公斤</strong>，吃得頭好壯壯又長大了 <strong>0.35 公斤</strong>（算式：2.4 ＋ 0.35）。現在重幾公斤？</p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try2' ? 'try' : ''}" data-w="1" data-ans="try2" ${solved ? 'disabled' : ''}>2.39 公斤</button>
+              <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="1" data-ans="ok" ${solved ? 'disabled' : ''}>2.75 公斤</button>
+              <button type="button" class="wiz-opt-btn ${!solved && t === 'try3' ? 'try' : ''}" data-w="1" data-ans="try3" ${solved ? 'disabled' : ''}>5.9 公斤</button>
+            </div>
+            <div class="wiz-fb ${solved ? 'show ok' : (tryMsg ? 'show try' : '')}">
+              ${solved ? '🎉 太厲害了！把 2.4 看成 2.40，小數點對齊算 2.40 ＋ 0.35 ＝ 2.75（公斤）！完全沒掉進靠右對齊陷阱！按 → 繼續～' : tryMsg}
+            </div>
+          </div>`;
+        } else {
+          const stepADone = solved || warmup3aSolved;
+          const ta = warmupLastTry['3a'];
+          const msgA = ta === 'add'
+            ? '💭 小心喔！不是 6 ＋ 4 ＝ 10，是每盤有 6 條、共有 4 盤，要用乘法 6 × 4！'
+            : (ta === 'three' ? '💭 6 × 3 ＝ 18，但我們這次準備了 4 盤喔，再算算 6 × 4！' : '');
+          const tb = warmupLastTry['3b'];
+          const msgB = tb === 'try' ? '💭 24 個 0.1 已經滿兩個 10 條（2 整塊）又多 4 條囉，比 1 整塊大很多，不會縮小成 0.24 喔！' : '';
+
+          html = `<div class="wiz-panel ${solved ? 'solved' : ''}">
+            <span class="wiz-kicker">✨ 小暖身 3 / 3：分兩步幫超級基格爾德充能！</span>
+            <p class="wiz-prompt" style="margin-bottom:10px;">
+              這次幫超級基格爾德準備 <strong>4 盤</strong>能量，每盤有 <strong>0.6</strong>（也就是 <strong>6 條長條</strong>）。<br />
+              <strong>第 ① 小步</strong>：4 盤合起來一共有幾條長條（幾個 <strong>0.1</strong>）？
+            </p>
+            <div class="wiz-opts cols-3">
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'add' ? 'try' : ''}" data-w="3a" data-ans="add" ${stepADone ? 'disabled' : ''}>10 條</button>
+              <button type="button" class="wiz-opt-btn ${stepADone ? 'ok' : ''}" data-w="3a" data-ans="ok" ${stepADone ? 'disabled' : ''}>24 條</button>
+              <button type="button" class="wiz-opt-btn ${!stepADone && ta === 'three' ? 'try' : ''}" data-w="3a" data-ans="three" ${stepADone ? 'disabled' : ''}>18 條</button>
+            </div>
+            <div class="wiz-fb ${stepADone ? 'show ok' : (msgA ? 'show try' : '')}">
+              ${stepADone ? '🎉 完全正確！6 × 4 ＝ 24，一共有 24 條長條！來完成第 ② 小步，把 24 個 0.1 寫成小數吧！' : msgA}
+            </div>
+
+            <div class="wiz-substep ${stepADone ? 'show' : ''}">
+              <p class="wiz-prompt" style="margin-bottom:10px;">
+                <strong>第 ② 小步（最後一步！）</strong>：<strong>24 個 0.1</strong>（也就是 <strong>0.6 × 4</strong>）寫成小數是多少？（每 10 條換 1 整塊喔！）
+              </p>
+              <div class="wiz-opts">
+                <button type="button" class="wiz-opt-btn ${solved ? 'ok' : ''}" data-w="3b" data-ans="ok" ${solved ? 'disabled' : ''}>2.4</button>
+                <button type="button" class="wiz-opt-btn ${!solved && tb === 'try' ? 'try' : ''}" data-w="3b" data-ans="try" ${solved ? 'disabled' : ''}>0.24</button>
+              </div>
+              <div class="wiz-fb ${solved ? 'show ok' : (msgB ? 'show try' : '')}">
+                ${solved ? '🏆 大成功！24 條滿 20 條換 2 整塊、多 4 條 ➔ 0.6 × 4 ＝ 2.4！超級基格爾德能量爆滿！' : msgB}
+              </div>
+            </div>
+
+            <div class="wiz-helper-row">
+              <button type="button" class="ghost-btn" data-open-modal="journalModal">📖 翻開冒險手札與寶可夢秘密任務</button>
+            </div>
+          </div>`;
+        }
+
+        wizardCardView.innerHTML = html;
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 上一步';
+        renderDots(3, wIdx);
+        wizNextBtn.classList.toggle('done', solved);
+        wizNextBtn.classList.toggle('soft-skip', !solved);
+        wizNextBtn.textContent = solved
+          ? (wIdx < 2 ? '🎉 下一題小暖身 (→) ▶' : '🎉 完成小暖身 (→) ▶')
+          : '先跳過這題 (→) ▶';
+      }
+
+      function renderQuizGate() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        wizardCardView.innerHTML = `<div class="wiz-panel">
+          <span class="wiz-kicker">🎉 喚醒超級基格爾德大成功！</span>
+          <h2 class="wiz-title">密阿雷市亮起來了！小數的祕密全都看懂囉！</h2>
+          <p class="wiz-prompt" style="margin-bottom:8px;">
+            接下來是 <strong>6 關密阿雷市修復任務</strong>（有垂耳兔量體重、厄鬼椪送彩帶、藍莓學園小海龜，一次 1 題慢慢玩）。準備出發了嗎？
+            ${ansCount > 0 ? `<br /><span style="color:var(--primary);font-size:0.94rem;">📌 目前紀錄：已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關</span>` : ''}
+          </p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn" id="startQuizBtn">🌟 出發！開始 6 關修復任務 (→) ▶</button>
+            <button type="button" class="action-pill" id="gateOpenLoreBtn">⚡ 先玩冒險手札＆秘密任務</button>
+            <button type="button" class="ghost-btn" id="gateAskBtn">💬 還有點模糊？問 Gemini 老師</button>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回小暖身';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('done', 'soft-skip');
+        wizNextBtn.textContent = '開始 6 關修復任務 (→) ▶';
+      }
+
+      function renderQuizSlide(qIdx) {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        const item = QUIZ[qIdx];
+        const picked = state.quizPicks[item.id];
+        const answered = typeof picked === 'number';
+        const isCorrect = answered && picked === item.ans;
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${isCorrect ? 'solved' : ''}">
+          <span class="wiz-kicker">🌟 密阿雷市修復任務 第 ${qIdx + 1} / ${QUIZ.length} 關</span>
+          <p class="wiz-prompt">${item.q}</p>
+          <div class="wiz-opts">
+            ${item.opts.map((opt, idx) => {
+              let cls = 'wiz-opt-btn';
+              if (answered) {
+                if (idx === item.ans) cls += ' ok';
+                else if (idx === picked) cls += ' try';
+              }
+              return `<button type="button" class="${cls}" data-qid="${item.id}" data-idx="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+            }).join('')}
+          </div>
+          <div class="wiz-fb ${answered ? ('show ' + (isCorrect ? 'ok' : 'try')) : ''}">
+            ${answered ? ((isCorrect ? '🎉 答對了！' : '💭 差一點點！正確答案是 ' + String.fromCharCode(65 + item.ans) + '。') + item.exp) : ''}
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = qIdx === 0 ? '◀ 回準備頁' : '◀ 上一關';
+        renderDots(QUIZ.length, qIdx);
+        wizNextBtn.classList.toggle('done', answered);
+        wizNextBtn.classList.toggle('soft-skip', !answered);
+        wizNextBtn.textContent = answered
+          ? (qIdx < QUIZ.length - 1 ? '🎉 下一關 (→) ▶' : '🏆 看本次成績 (→) ▶')
+          : '先跳過這關 (→) ▶';
+      }
+
+      function renderQuizSummary() {
+        storyView.classList.add('hidden');
+        wizardCardView.classList.remove('hidden');
+        renderedStoryScene = -1;
+        renderedUnifiedScene = -1;
+
+        let ansCount = 0, score = 0;
+        QUIZ.forEach(q => {
+          const p = state.quizPicks[q.id];
+          if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
+        });
+
+        const headline = score === QUIZ.length
+          ? `🏆 太強了！${score} / ${QUIZ.length} 關全部過關！`
+          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到任務慢慢玩！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
+
+        wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
+          <span class="wiz-kicker">🎊 密阿雷市天空冒險全破！</span>
+          <h2 class="wiz-title">${headline}</h2>
+          <p class="wiz-prompt">太棒了小語！基格爾德、密勒頓和動物醫院的小夥伴都超感謝你——現在你已經徹底看懂 0.1 與 0.01、對齊小數點、借 1 拆 10 條，還有小數乘以整數囉！</p>
+          <div class="gate-actions">
+            <button type="button" class="next-btn done" id="summaryRestartStoryBtn">🔁 從第 1 站再玩一次冒險</button>
+            <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
+            <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
+            <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋挑下一本</a>
+          </div>
+        </div>`;
+
+        wizPrevBtn.disabled = false;
+        wizPrevBtn.textContent = '◀ 回第 6 關';
+        renderDots(1, 0);
+        wizNextBtn.classList.remove('soft-skip');
+        wizNextBtn.classList.add('done');
+        wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 站 ▶';
+      }
+
+      function recordStoryProgress() {
+        if (wizStep <= 0 || wizStep >= TOTAL_STORY_BEATS) return;
+        const seen = Math.floor(wizStep / 3) + 1;
+        const finished = wizStep >= TOTAL_STORY_BEATS - 1;
+        let changed = false;
+        if (seen > (state.storyScenesSeen || 0)) { state.storyScenesSeen = seen; changed = true; }
+        if (state.storyTotal !== STORY_SCENES.length) { state.storyTotal = STORY_SCENES.length; changed = true; }
+        if (finished && !state.storyFinished) { state.storyFinished = true; changed = true; }
+        if (changed) persistUnit();
+      }
+
+      function renderWizard() {
+        recordStoryProgress();
+        syncRailActive();
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const sceneIdx = Math.floor(wizStep / 3);
+          const beat = (wizStep % 3) + 1;
+          renderStoryStep(sceneIdx, beat);
+        } else if (wizStep < QUIZ_GATE_STEP) {
+          renderWarmupSlide(wizStep - WARMUP_START);
+        } else if (wizStep === QUIZ_GATE_STEP) {
+          renderQuizGate();
+        } else if (wizStep < QUIZ_END_STEP) {
+          renderQuizSlide(wizStep - QUIZ_START_STEP);
+        } else {
+          renderQuizSummary();
+        }
+      }
+
+      function isUnansweredQuestionStep() {
+        if (wizStep >= WARMUP_START && wizStep < QUIZ_GATE_STEP) return !state.stages[wizStep - WARMUP_START];
+        if (wizStep >= QUIZ_START_STEP && wizStep < QUIZ_END_STEP) {
+          const q = QUIZ[wizStep - QUIZ_START_STEP];
+          return typeof state.quizPicks[q.id] !== 'number';
+        }
+        return false;
+      }
+
+      function stepForward(opts) {
+        const fromKeyboard = Boolean(opts && opts.fromKeyboard);
+        if (fromKeyboard && isUnansweredQuestionStep()) {
+          const fbs = wizardCardView.querySelectorAll('.wiz-fb');
+          const fb = (wizStep === WARMUP_START + 2 && warmup3aSolved && fbs[1]) ? fbs[1] : fbs[0];
+          if (fb && !fb.classList.contains('show')) {
+            fb.className = 'wiz-fb show try';
+            fb.textContent = '💡 先選一個答案試試看，或點下方「先跳過這題」喔！';
+          }
+          return;
+        }
+        if (!immersion && wizStep < QUIZ_END_STEP) setImmersion(true);
+
+        if (wizStep < QUIZ_END_STEP) {
+          wizStep += 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        } else {
+          wizStep = 0;
+          renderWizard();
+        }
+      }
+
+      function stepBackward() {
+        if (wizStep > 0) {
+          wizStep -= 1;
+          renderWizard();
+        } else if (immersion) {
+          setImmersion(false);
+          renderWizard();
+        }
+      }
+
+      // Preload all illustrations smoothly in idle time
+      (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
+        const urls = new Set();
+        STORY_SCENES.forEach(s => { urls.add(s.img); if (s.imgAfter) urls.add(s.imgAfter); });
+        urls.forEach(u => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = u;
+          if (im.decode) im.decode().catch(() => {});
+        });
+      });
+
+      // Controls & Sidebar Navigation
+      wizNextBtn.addEventListener('click', () => { stepForward(); wizNextBtn.blur(); });
+      wizPrevBtn.addEventListener('click', () => { stepBackward(); wizPrevBtn.blur(); });
+      exitImmersionBtn.addEventListener('click', () => { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
+
+      railItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.step;
+          if (key.startsWith('story-')) wizStep = Number(key.replace('story-', '')) * 3;
+          else if (key === 'warmup-0') wizStep = WARMUP_START;
+          else if (key === 'quiz-gate') wizStep = QUIZ_GATE_STEP;
+          if (window.innerWidth <= 759) setImmersion(true);
+          renderWizard();
+          btn.blur();
+        });
+      });
+      document.querySelector('.wizard-main').addEventListener('click', (e) => {
+        if (window.innerWidth <= 759 && !immersion) {
+          e.stopPropagation();
+          e.preventDefault();
+          setImmersion(true);
+        }
+      }, true);
+
+      // Wizard Card Delegated Clicks
+      wizardCardView.addEventListener('click', (e) => {
+        const wBtn = e.target.closest('.wiz-opt-btn[data-w]');
+        if (wBtn && !wBtn.disabled) {
+          const w = wBtn.dataset.w;
+          const ans = wBtn.dataset.ans;
+          if (w === '0') {
+            if (ans === 'ok') { state.stages[0] = true; warmupLastTry[0] = null; persistUnit(); }
+            else warmupLastTry[0] = ans;
+            renderWarmupSlide(0);
+          } else if (w === '1') {
+            if (ans === 'ok') { state.stages[1] = true; warmupLastTry[1] = null; persistUnit(); }
+            else warmupLastTry[1] = ans;
+            renderWarmupSlide(1);
+          } else if (w === '3a') {
+            if (ans === 'ok') { warmup3aSolved = true; warmupLastTry['3a'] = null; }
+            else warmupLastTry['3a'] = ans;
+            renderWarmupSlide(2);
+          } else if (w === '3b') {
+            if (ans === 'ok') { state.stages[2] = true; warmupLastTry['3b'] = null; persistUnit(); }
+            else warmupLastTry['3b'] = ans;
+            renderWarmupSlide(2);
+          }
+          wBtn.blur();
+          return;
+        }
+
+        const qBtn = e.target.closest('.wiz-opt-btn[data-qid]');
+        if (qBtn && !qBtn.disabled) {
+          state.quizPicks[qBtn.dataset.qid] = Number(qBtn.dataset.idx);
+          persistUnit();
+          renderWizard();
+          qBtn.blur();
+          return;
+        }
+
+        if (e.target.closest('#startQuizBtn')) { stepForward(); return; }
+        if (e.target.closest('#gateOpenLoreBtn') || e.target.closest('#summaryLoreBtn')) {
+          openModal('journalModal');
+          switchJournalTab('lore');
+          return;
+        }
+        if (e.target.closest('#gateAskBtn')) {
+          document.getElementById('askDrawer').classList.add('open');
+          document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
+        if (e.target.closest('#summaryResetQuizBtn')) {
+          state.quizPicks = {};
+          persistUnit();
+          wizStep = QUIZ_START_STEP;
+          renderWizard();
+          return;
+        }
+        const modalTrig = e.target.closest('[data-open-modal]');
+        if (modalTrig) { openModal(modalTrig.dataset.openModal); modalTrig.blur(); }
+      });
+
+      // Adventure Journal Tabs + Interactive Advanced Pokémon Secret Missions!
+      const LORE_REPLIES = [
+        {
+          ok: '🛡️ 完全體基格爾德點點頭：「沒錯！HP 降到一半以下時，散落各地的細胞就會響應『群聚變形』合體成 100% 完全體，連最大 HP 都會直接飆高喔！」',
+          try: '🌿 基格爾德 10% 搖搖頭：「再想想看～平常滿血或只扣一點點還不會合體，要等到危機時刻（HP 降到一半以下）才會觸發群聚變形喔！」'
+        },
+        {
+          ok: '⚡ 密勒頓開心閃電：「阿嘎斯！答對啦～在電氣場地上我的『特攻』會提升約 1.33 倍（剛好就是二位小數！），配閃電猛衝超威風！」',
+          try: '⚡ 密勒頓歪頭笑：「不是那項喔～我是靠高速特殊攻擊橫掃帕底亞雲海的，猜猜看哪一項攻擊能力會變強約 1.33 倍？」'
+        },
+        {
+          ok: '✨ 超級基格爾德讚嘆：「太專業了小語！只要對手這回合先動過，『核心懲罰』命中就會立刻消除對方特性——連多鱗或飄浮都擋不住呢！」',
+          try: '✨ 超級基格爾德笑著提示：「再猜一次～這招專門用來『懲罰』這回合已經先行動的對手，會把對方身上一個超重要的被動效果消掉喔！」'
+        }
+      ];
+
+      function switchJournalTab(tabKey) {
+        document.querySelectorAll('.modal-tab-btn').forEach(b => {
+          const on = b.dataset.tab === tabKey;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.getElementById('paneLog').classList.toggle('active', tabKey === 'log');
+        document.getElementById('paneLore').classList.toggle('active', tabKey === 'lore');
+      }
+      document.querySelectorAll('.modal-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => { switchJournalTab(btn.dataset.tab); btn.blur(); });
+      });
+      document.querySelectorAll('.lore-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.dataset.loreQ);
+          const isOk = btn.dataset.ok === '1';
+          const card = btn.closest('.lore-card');
+          const reply = document.getElementById(`loreReply${qi}`);
+          if (isOk) {
+            card.querySelectorAll('.lore-opt-btn').forEach(b => { b.disabled = true; b.classList.remove('try'); });
+            btn.classList.add('ok');
+            reply.className = 'lore-reply show ok';
+            reply.textContent = LORE_REPLIES[qi].ok;
+          } else {
+            btn.classList.add('try');
+            reply.className = 'lore-reply show try';
+            reply.textContent = LORE_REPLIES[qi].try;
+          }
+          btn.blur();
+        });
+      });
+
+      // Modals
+      function openModal(id) {
+        const drawer = document.getElementById('askDrawer');
+        if (drawer) drawer.classList.remove('open');
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+      }
+      document.getElementById('openJournalModalBtn').addEventListener('click', (e) => { openModal('journalModal'); switchJournalTab('log'); e.currentTarget.blur(); });
+      document.getElementById('openSkipModalBtn').addEventListener('click', (e) => { openModal('skipModal'); e.currentTarget.blur(); });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => { btn.addEventListener('click', () => closeAllModals()); });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => { bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }); });
+
+      // Global Keyboard Navigation
+      document.addEventListener('keydown', (e) => {
+        const drawer = document.getElementById('askDrawer');
+        const hasModal = Boolean(document.querySelector('.modal-backdrop.open'));
+
+        if (e.key === 'Escape') {
+          if (hasModal) { closeAllModals(); return; }
+          if (drawer && drawer.classList.contains('open')) {
+            drawer.classList.remove('open');
+            if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+            return;
+          }
+          if (immersion) { setImmersion(false); renderWizard(); return; }
+          return;
+        }
+
+        if (hasModal) return;
+        if (drawer && drawer.classList.contains('open')) return;
+        const tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          setImmersion(!immersion);
+          if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+          renderWizard();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepForward({ fromKeyboard: true });
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBackward();
+        } else if (e.key === ' ' || e.code === 'Space') {
+          if (tag === 'button' || tag === 'a') return;
+          e.preventDefault();
+          stepForward({ fromKeyboard: true });
+        }
+      });
+
+      // Clear Save
+      document.getElementById('clearSaveBtn').addEventListener('click', (e) => {
+        e.currentTarget.blur();
+        if (!confirm('確定要重玩這一本故事、把暖身和修復任務清成全新的嗎？（晴天／星空背景不會變喔）')) return;
+        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+        state = JSON.parse(JSON.stringify(defaultUnit));
+        warmup3aSolved = false;
+        warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
+        wizStep = 0;
+        setImmersion(window.innerWidth <= 759);
+        updateRailBadges();
+        renderWizard();
+      });
+
+      // Ask Gemini Drawer
+      const askFab = document.getElementById('askFab');
+      const askDrawer = document.getElementById('askDrawer');
+      const askCloseBtn = document.getElementById('askCloseBtn');
+      const askInput = document.getElementById('askInput');
+      const askToast = document.getElementById('askToast');
+      const askFallbackBox = document.getElementById('askFallbackBox');
+      const askFallbackText = document.getElementById('askFallbackText');
+
+      askFab.addEventListener('click', () => {
+        if (window.innerWidth <= 759 && !immersion) setImmersion(true);
+        askDrawer.classList.toggle('open');
+        if (askDrawer.classList.contains('open')) askInput.focus();
+        else askFab.blur();
+      });
+      askCloseBtn.addEventListener('click', () => { askDrawer.classList.remove('open'); askCloseBtn.blur(); });
+      document.querySelectorAll('.ask-quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => { askInput.value = btn.dataset.quick; askInput.focus(); });
+      });
+
+      function describeCurrentStep() {
+        if (wizStep < TOTAL_STORY_BEATS) {
+          const s = Math.floor(wizStep / 3);
+          const b = (wizStep % 3) + 1;
+          return `${STORY_SCENES[s].title}（第 ${b} / 3 步）`;
+        }
+        if (wizStep < QUIZ_GATE_STEP) return `小暖身 第 ${wizStep - WARMUP_START + 1} / 3 題`;
+        if (wizStep === QUIZ_GATE_STEP) return '完成故事與暖身，準備進入 6 關修復任務';
+        if (wizStep < QUIZ_END_STEP) return `密阿雷市修復任務 第 ${wizStep - QUIZ_START_STEP + 1} / ${QUIZ.length} 關`;
+        return '密阿雷市天空冒險完成頁';
+      }
+
+      function buildPrompt(userQ) {
+        const lines = [
+          '請扮演非常溫柔、有耐心的台灣國小四年級家教老師，正在陪「小語」（小四女生，超喜歡真實小動物、夢想以後當獸醫，也非常懂寶可夢，喜歡基格爾德完全體／超級基格爾德、密勒頓、厄鬼椪、太樂巴戈斯等）從零慢慢理解小數（108 課綱國小四年級：二位小數十分位與百分位、小數點對齊加減、小數減法借位、小數乘以整數；不用五年級小數乘小數或小數除以小數）。',
+          '請延續她在《密阿雷市天空冒險》裡用「整塊＝1、長條＝0.1、小細胞＝0.01」或小小獸醫幫動物量體重的故事來引導，每次只講一小步，確認她懂了再往下。',
+          ''
+        ];
+        if (document.getElementById('askIncLab').checked) {
+          lines.push('【我目前正在看的故事畫面】');
+          lines.push(`- ${describeCurrentStep()}`);
+          lines.push('');
+        }
+        if (document.getElementById('askIncWrong').checked) {
+          const wrongs = QUIZ.filter(q => typeof state.quizPicks[q.id] === 'number' && state.quizPicks[q.id] !== q.ans);
+          if (wrongs.length > 0) {
+            lines.push('【我剛才修復任務想錯的題目】');
+            wrongs.forEach(w => { lines.push(`- ${w.q}（我選了：${w.opts[state.quizPicks[w.id]]}）`); });
+            lines.push('');
+          }
+        }
+        lines.push(`【我想問老師的問題】\n${userQ || '請用基格爾德的能量長條和小細胞，一步一步再帶我理解一次小數點對齊和小數乘以整數！'}`);
+        return lines.join('\n');
+      }
+
+      function copyPromptSafe(text) {
+        return new Promise((resolve) => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+          } else { resolve(fallbackCopy(text)); }
+        });
+      }
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      async function handleAsk(openGemini) {
+        const q = askInput.value.trim();
+        const prompt = buildPrompt(q);
+        const ok = await copyPromptSafe(prompt);
+        askFallbackText.value = prompt;
+        askFallbackBox.classList.toggle('show', !ok);
+        askToast.textContent = ok
+          ? (openGemini ? '✅ 已複製！打開 Gemini 後直接貼上送出就可以問老師囉！' : '✅ 已複製提問內容！')
+          : '📋 請從下方文字框手動複製，再貼到 Gemini 喔！';
+        askToast.classList.add('show');
+        if (openGemini) window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      }
+      document.getElementById('askSendBtn').addEventListener('click', () => handleAsk(true));
+      document.getElementById('askCopyBtn').addEventListener('click', () => handleAsk(false));
+      askInput.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleAsk(true); });
+
+      // Init
+      applyTheme(prefs.theme || 'light', false);
+      if (window.innerWidth <= 759) setImmersion(true);
+      updateRailBadges();
+      renderWizard();
+    })();
+  </script>
+</body>
+</html>
