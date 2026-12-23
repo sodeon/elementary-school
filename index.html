@@ -1503,7 +1503,6 @@
       <button class="parent-link-btn" type="button" id="openAgentsBtn">⚙️ 專案規範</button>
       <button class="parent-link-btn" type="button" id="openStoryBibleBtn">📖 連載設定集</button>
       <button class="parent-link-btn" type="button" id="openLocalMdBtn">📂 開啟 .md</button>
-      <button class="parent-link-btn" type="button" id="togglePreviewBtn" title="不影響小語的學習紀錄，僅於本次分頁暫時解鎖全部 3D 圖鑑供驗收">👁️ 驗收預覽</button>
       <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
     </footer>
   </main>
@@ -1707,34 +1706,11 @@
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
 
-    // 3b. Parent Preview Mode (?preview=1 or discreet footer toggle — RAM/sessionStorage only, NEVER alters Chloe's localStorage!)
-    const PREVIEW_SESSION_KEY = 'el_parent_preview_v1';
-    let parentPreviewMode = (function () {
-      try {
-        if (new URLSearchParams(window.location.search).get('preview') === '1') return true;
-        return sessionStorage.getItem(PREVIEW_SESSION_KEY) === '1';
-      } catch (e) { return false; }
+    // 3b. Parent Preview Mode (?preview=1 URL param ONLY — no UI button on page, never alters Chloe's localStorage!)
+    const parentPreviewMode = (function () {
+      try { return new URLSearchParams(window.location.search).get('preview') === '1'; }
+      catch (e) { return false; }
     })();
-    function syncPreviewBtnUI() {
-      const btn = document.getElementById('togglePreviewBtn');
-      if (!btn) return;
-      btn.textContent = parentPreviewMode ? '👁️ 預覽中（恢復正常）' : '👁️ 驗收預覽';
-      btn.style.borderColor = parentPreviewMode ? 'var(--primary)' : '';
-      btn.style.color = parentPreviewMode ? 'var(--primary)' : '';
-    }
-    const togglePreviewBtn = document.getElementById('togglePreviewBtn');
-    if (togglePreviewBtn) {
-      togglePreviewBtn.addEventListener('click', () => {
-        parentPreviewMode = !parentPreviewMode;
-        try {
-          if (parentPreviewMode) sessionStorage.setItem(PREVIEW_SESSION_KEY, '1');
-          else sessionStorage.removeItem(PREVIEW_SESSION_KEY);
-        } catch (e) {}
-        syncPreviewBtnUI();
-        refreshUnitProgress();
-      });
-    }
-    syncPreviewBtnUI();
 
     // 3. Auto-read each unit's saved progress (story flipping + warmups + quiz; refreshes on Back/bfcache too!)
     function refreshUnitProgress() {
@@ -4827,7 +4803,7 @@
 - **還原故事神韻姿態（嚴禁「直直一根」或僵硬 T-pose！）**：凡具骨骼的 3D 模型不可停留在原始建模 Bind Pose（例如烈空座／超級烈空座直挺橫條、路卡利歐／沙奈朵雙臂平舉 T-pose、夢幻直站）。須以骨架姿態還原故事／動畫中的招牌動態神韻（如烈空座 3D S 型天空盤旋與飄帶波動、夢幻蜷足捲尾飄浮、路卡利歐格鬥架勢、沙奈朵優雅雙臂且超級版不穿入蓬蓬裙），並在 `skeleton.update()` 後重算 `Box3` 與相機取景。
 - **全寶可夢皆盡量提供「招式／姿態」互動按鈕（比照基格爾德標準）**：除了保留《傳說 Z-A》原版多段動作外，其餘每一隻寶可夢與多形態都應透過骨架／飛行動作引擎盡量配備 **3～4 個以上**貼合角色設定的互動按鈕（待機、專屬招式、咆哮／俏皮動作等），點擊可平滑 cross-fade 切換並觸發屬性星光特效；原生含單段動畫者（如密勒頓）從活態首幀無縫延伸額外招式。
 - **通用顯色防反白、變身遞增比例與零閃爍切換**：對所有舊世代非真 PBR 模型（`fromFBX.isTruePBR === false`）於 GPU Shader 端自動執行受光前 Albedo 色深與飽和度校準並壓低亮漆白反光，從根本杜絕現有與未來寶可夢發色反白；變身／超級進化形態依核心主體逐階遞增取景（絕不因長飄帶／大翅膀反而把超級進化縮得更小）；鎖定桌機圖鑑視窗高度與招式列佔位，切換顏色／形態零縮放閃爍。
-- **跨裝置操控、Git 同步、家長驗收預覽與 WebGL 截圖驗收**：舞台同時相容滑鼠、筆電觸控板（雙指平移＋捏合縮放）與 iPad 觸控；`assets/models/*.glb.js` 納入 Git 版本控管讓網路版同樣可看（僅 `assets/chloe/` 私人照嚴禁 commit）；家長可使用 **`index.html?preview=1`** 或頁尾角落低調的 **`👁️ 驗收預覽`** 鈕免破關暫時解鎖全 3D 圖鑑（僅限單分頁 `sessionStorage`，絕不影響小語的 `localStorage` 進度）；每次新增或修改 3D 模型與姿態皆須實拍 WebGL 截圖並以 `read_file` 逐隻目視驗收。
+- **跨裝置操控、Git 同步、家長驗收預覽與 WebGL 截圖驗收**：舞台同時相容滑鼠、筆電觸控板（雙指平移＋捏合縮放）與 iPad 觸控；`assets/models/*.glb.js` 納入 Git 版本控管讓網路版同樣可看（僅 `assets/chloe/` 私人照嚴禁 commit）；家長可透過網址參數 **`index.html?preview=1`** 免破關暫時解鎖全 3D 圖鑑供驗收（純網址觸發、**頁面上嚴禁放任何解鎖／預覽按鈕**以免小語發現破功，且絕不影響小語的 `localStorage` 進度）；每次新增或修改 3D 模型與姿態皆須實拍 WebGL 截圖並以 `read_file` 逐隻目視驗收。
 
 ---
 
@@ -4988,7 +4964,7 @@ elementary/
     - 凡載入舊世代非真 PBR 模型（`userData.fromFBX.isTruePBR === false` 或 `MeshBasicMaterial`），材質升級管線須**自動於 GPU Shader 端執行受光前 Albedo 色深與彩度校準**並壓低 `clearcoat`／環境反射／白色高光疊加，徹底杜絕未來任何寶可夢發色反白（嚴禁只寫單一寶可夢特例）。
     - 變身／超級進化系寶可夢（如烈空座 ➔ 超級烈空座、基格爾德 10% ➔ 50% ➔ 100% ➔ 超級基格爾德、拉帝亞斯／路卡利歐／沙奈朵超級進化）須依**核心骨架或主體比例**做遞增取景，**嚴禁因長飄帶或寬翼展把超級進化後的本體拉遠縮得比原本還小**。
     - 3D 圖鑑視窗桌機高度鎖定且切換形態／異色時保留招式列佔位、延遲載入遮罩，確保切換零縮放閃爍（0px layout shift）。
-  - **跨裝置手勢、網路版同步與家長免破關驗收預覽**：3D 舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）；支援 **`?preview=1` 網址參數** 與頁尾角落大人工具列 **`👁️ 驗收預覽`** 鈕（僅存於 `sessionStorage`，絕不改動小語的 `localStorage` 學習進度）供家長免先破關直接驗收全圖鑑。
+  - **跨裝置手勢、網路版同步與家長免破關驗收預覽**：3D 舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）；僅支援 **`?preview=1` 網址參數**（**頁面上嚴禁放任何解鎖／預覽按鈕**以免小語發現破功，純記憶體模式、絕不改動小語的 `localStorage` 學習進度）供家長免先破關直接驗收全圖鑑。
   - **WebGL 實拍目視驗收**：每次新增或調整 3D 寶可夢模型、姿態或動作時，必須以無頭瀏覽器實際擷取 WebGL 截圖並用 `read_file` 逐隻目視確認（零直條、零 T-pose、零穿模反折、取景飽滿、按鈕齊全）。
 - **內建「💬 問 Gemini 老師」浮動提問抽屜**：
   - 右下角固定浮動鈕，自動帶入「親切國小老師人設＋目前單元＋目前互動台設定＋剛剛答錯的題目」，提供 `file://` 安全複製與一鍵開啟 `https://gemini.google.com/app`（共用 Gemini 網頁版額度、免 API Key）。
