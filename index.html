@@ -904,17 +904,13 @@
       </div>
     </header>
 
-    <!-- Serialized Partner Collection Codex -->
-    <section class="codex-bar" aria-label="小語的星光旅團夥伴圖鑑">
+    <!-- Serialized Pokémon Collection Codex (Pokémon ONLY — zero humans!) -->
+    <section class="codex-bar" aria-label="小語的星光寶可夢圖鑑">
       <div class="codex-head">
-        <span class="codex-title">🌟 小語的星光旅團夥伴圖鑑</span>
-        <span class="codex-count" id="codexCountPill">已點亮 0 / 10 位夥伴（做完各話問題即可收服）</span>
+        <span class="codex-title">🌟 小語的星光寶可夢圖鑑</span>
+        <span class="codex-count" id="codexCountPill">已收服 0 / 9 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
-        <a class="codex-item" href="math-fractions.html" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
-          <span class="codex-av-wrap"><img src="assets/avatar-xiaoqing.jpg" alt="小晴" /><span class="codex-star">？</span></span>
-          <span class="codex-name">小晴</span>
-        </a>
         <a class="codex-item" href="math-fractions.html" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">阿爾宙斯</span>
@@ -1251,8 +1247,8 @@
       const codexCountEl = document.getElementById('codexCountPill');
       if (codexCountEl) {
         codexCountEl.textContent = unlockedPartners === codexItems.length
-          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 位旅團夥伴！`
-          : `已點亮 ${unlockedPartners} / ${codexItems.length} 位夥伴（做完各話問題即可收服）`;
+          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻寶可夢圖鑑！`
+          : `已收服 ${unlockedPartners} / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮）`;
       }
     }
     refreshUnitProgress();
@@ -2093,19 +2089,19 @@ elementary/
 - **主角身分**：**小語**——能聽懂真實小動物與寶可夢心聲的「見習星光小獸醫」，隨身帶著粉藍髮圈綁起的高馬尾、薄荷綠小獸醫探險背心與薰衣草紫上衣。
 - **敘事結構——「大主線收集夥伴 ＋ 單集數學完全獨立（Episodic Serialization）」**：
   - 就像《寶可夢》動畫一樣，每一話（＝1 個單元）都有**獨立完整的生活事件與數學觀念**——就算配合學校進度跳著翻開任何一話，也 **100% 零門檻看懂學會**！
-  - 但順著看（並**做完該話全部練習題目**回到故事屋首頁），小語才會在首頁 **「🌟 星光旅團夥伴圖鑑」** 正式點亮該話結交的傳說寶可夢夥伴徽章（只翻完故事或沒做完題目不會提前解鎖！），且每話開頭有 **1 句溫馨前情提要**、通關頁有 **「🎬 下集預告（To Be Continued…）」**，徹底消滅單集斷裂感！
+  - 但順著看（並**做完該話全部練習題目**回到故事屋首頁），小語才會在首頁 **「🌟 星光寶可夢圖鑑」** 正式點亮該話收服的寶可夢（**圖鑑僅收集寶可夢，人類角色如小晴不列入收集範圍**；只翻完故事或沒做完題目不會提前解鎖！），且每話開頭有 **1 句溫馨前情提要**、通關頁有 **「🎬 下集預告（To Be Continued…）」**，徹底消滅單集斷裂感！
 
 ---
 
 ## 二、第 1 季連載章節時間線（目前已上線第 1～4 話）
 
-| 話數 | 故事標題與檔案 | 舞台場域 | 結交夥伴（圖鑑點亮） | 幕後核心數學（不印給小語看） |
-| :---: | :--- | :--- | :--- | :--- |
-| **第 1 話** | **草莓蛋糕、馬卡龍與阿爾宙斯**<br/>[`math-fractions.html`](math-fractions.html) | 陽光甜點屋 ➔ 創世神殿緞帶台 ➔ 旅團動物醫院初登場 | **阿爾宙斯**、好友**小晴**、醫院小狗與兔兔 | 等值分數、簡單異分母比較、分數小數互換 |
-| **第 2 話** | **夢幻、烈空座與披薩借 1 大作戰**<br/>[`math-fraction-ops.html`](math-fraction-ops.html) | 派對木桌 ➔ 晴空鬆餅露臺 | **夢幻**、**烈空座** | 同分母分數加減、整數減分數、帶分數借 1 拆盤 |
-| **第 3 話**<br/>*(動態繪本)* | **路卡利歐、沙奈朵與動物醫院大點名**<br/>[`math-four-ops.html`](math-four-ops.html) | 陽光動物醫院 ➔ 草地野餐墊 ➔ 烘焙小廚房 ➔ 海邊保育站 | **路卡利歐**、**沙奈朵**、**拉帝亞斯**、**波克基斯**、小柴犬／垂耳兔／三花貓／小水獺／天竺鼠 | 整數四則兩步驟併式、由左而右、先乘除後加減、括號先算 |
-| **第 4 話**<br/>*(動態繪本首發)* | **喚醒超級基格爾德！密阿雷市小數天空冒險**<br/>[`math-decimals.html`](math-decimals.html) | 《傳說 Z-A》密阿雷市野生特區 ➔ 屋頂花園 ➔《朱／紫》帕底亞雲海 ➔ 棱鏡塔晴空 | **基格爾德（10%／50%／完全體／超級基格爾德）**、小核心**小軟**、**密勒頓**（客串：厄鬼椪、太樂巴戈斯） | 二位小數（0.1 vs 0.01）、小數點對齊加減、借位減法、小數乘以整數 |
-| **第 5 話**<br/>*(下集預告)* | **藍莓學園生態巨蛋：太樂巴戈斯與小海龜的新家**<br/>*(預定 `math-area-perimeter.html`)* | 《朱／紫》藍莓學園海底／空中生態巨蛋 | **太樂巴戈斯（星晶形態）**、綠蠵龜寶寶 | 周長與面積、長方形／正方形複合圖形 |
+| 話數 | 故事標題與檔案 | 舞台場域 | 圖鑑收集寶可夢（做完題目解鎖） | 同行好友與照護小動物 | 幕後核心數學（不印給小語看） |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **第 1 話** | **草莓蛋糕、馬卡龍與阿爾宙斯**<br/>[`math-fractions.html`](math-fractions.html) | 陽光甜點屋 ➔ 創世神殿緞帶台 ➔ 旅團動物醫院初登場 | **阿爾宙斯** | 好友小晴、醫院小狗與兔兔 | 等值分數、簡單異分母比較、分數小數互換 |
+| **第 2 話** | **夢幻、烈空座與披薩借 1 大作戰**<br/>[`math-fraction-ops.html`](math-fraction-ops.html) | 派對木桌 ➔ 晴空鬆餅露臺 | **夢幻**、**烈空座** | 好友小晴 | 同分母分數加減、整數減分數、帶分數借 1 拆盤 |
+| **第 3 話**<br/>*(動態繪本)* | **路卡利歐、沙奈朵與動物醫院大點名**<br/>[`math-four-ops.html`](math-four-ops.html) | 陽光動物醫院 ➔ 草地野餐墊 ➔ 烘焙小廚房 ➔ 海邊保育站 | **路卡利歐**、**沙奈朵**、**拉帝亞斯**、**波克基斯** | 好友小晴、小柴犬／垂耳兔／三花貓／小水獺／天竺鼠 | 整數四則兩步驟併式、由左而右、先乘除後加減、括號先算 |
+| **第 4 話**<br/>*(動態繪本首發)* | **喚醒超級基格爾德！密阿雷市小數天空冒險**<br/>[`math-decimals.html`](math-decimals.html) | 《傳說 Z-A》密阿雷市野生特區 ➔ 屋頂花園 ➔《朱／紫》帕底亞雲海 ➔ 棱鏡塔晴空 | **超級基格爾德（含 10%／50%／完全體）**、**密勒頓** | 小核心小軟（客串：厄鬼椪、太樂巴戈斯、垂耳兔、小海龜） | 二位小數（0.1 vs 0.01）、小數點對齊加減、借位減法、小數乘以整數 |
+| **第 5 話**<br/>*(下集預告)* | **藍莓學園生態巨蛋：太樂巴戈斯與小海龜的新家**<br/>*(預定 `math-area-perimeter.html`)* | 《朱／紫》藍莓學園海底／空中生態巨蛋 | **太樂巴戈斯（星晶形態）** | 綠蠵龜寶寶 | 周長與面積、長方形／正方形複合圖形 |
 
 ---
 
