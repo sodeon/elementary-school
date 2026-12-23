@@ -345,9 +345,10 @@
       object-fit: contain;
       display: block;
       opacity: 0;
+      z-index: 2;
       pointer-events: none;
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .st-stage-frame video.st-live-vid.top-vid { z-index: 3; }
     .st-stage-frame video.st-live-vid.show { opacity: 1; }
     .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
@@ -1822,6 +1823,7 @@
         videoReqToken++;
         stageVids.forEach(v => {
           if (!v) return;
+          v.classList.remove('top-vid');
           if (releaseDecoders) {
             releaseVideoEl(v);
           } else {
@@ -1857,7 +1859,7 @@
         try { v.load(); } catch (e) {}
       }
 
-      function playClipInStage(desiredClip, desiredLoop, chainAfterClip, preloadNextClip) {
+      function playClipInStage(desiredClip, desiredLoop, chainAfterClip, preloadNextClip, hooks) {
         if (!liveAnim || !desiredClip) {
           pauseStageVideos(true);
           return;
@@ -1895,6 +1897,10 @@
         nextVid.loop = Boolean(desiredLoop);
         nextVid.muted = true;
 
+        // Place incoming nextVid on top (z-index: 3) while keeping prevVid opaque underneath (z-index: 2) until nextVid paints Frame 0!
+        nextVid.classList.add('top-vid');
+        if (prevVid && prevVid !== nextVid) prevVid.classList.remove('top-vid');
+
         if (nextVid.dataset.clip !== desiredClip) {
           nextVid.classList.remove('show');
           nextVid.dataset.clip = desiredClip;
@@ -1908,44 +1914,71 @@
         const reveal = () => {
           if (tok !== videoReqToken || nextVid.paused) return;
           nextVid.classList.add('show');
-          if (prevVid && prevVid !== nextVid) {
-            cleanupVidListeners(prevVid);
-            prevVid.classList.remove('show');
-            prevVid.onended = null;
-            try { prevVid.pause(); } catch (e) {}
-          }
-          if (preloadNextClip && preloadNextClip !== desiredClip) {
-            warmStandbyClip(prevSlot, preloadNextClip, !preloadNextClip.endsWith('-trans.mp4'));
-          }
+          // Wait one compositor frame AFTER nextVid is opaque on top before hiding/pausing prevVid -> 0.00% background bleed or flicker!
+          requestAnimationFrame(() => {
+            if (tok !== videoReqToken) return;
+            if (prevVid && prevVid !== nextVid) {
+              cleanupVidListeners(prevVid);
+              prevVid.classList.remove('show', 'top-vid');
+              prevVid.onended = null;
+              try { prevVid.pause(); } catch (e) {}
+            }
+            if (preloadNextClip && preloadNextClip !== desiredClip) {
+              warmStandbyClip(prevSlot, preloadNextClip, !preloadNextClip.endsWith('-trans.mp4'));
+            }
+          });
         };
 
         if (!desiredLoop && chainAfterClip) {
           nextVid.onended = () => {
             if (tok !== videoReqToken) return;
+            if (hooks && typeof hooks.onTransEnded === 'function') hooks.onTransEnded();
             playClipInStage(chainAfterClip, true, null, null);
           };
         }
 
         let revealed = false;
-        const onPlaying = () => {
+        let rvfcId = 0;
+        const finishReveal = () => {
           if (revealed) return;
           revealed = true;
           cleanupVidListeners(nextVid);
           reveal();
         };
+        const waitFirstPaintedFrame = () => {
+          if (revealed || tok !== videoReqToken) return;
+          if (typeof nextVid.requestVideoFrameCallback === 'function') {
+            rvfcId = nextVid.requestVideoFrameCallback(() => {
+              rvfcId = 0;
+              finishReveal();
+            });
+          } else {
+            requestAnimationFrame(finishReveal);
+          }
+        };
+        const onPlaying = () => {
+          waitFirstPaintedFrame();
+        };
         nextVid._cleanupReveal = () => {
           nextVid.removeEventListener('playing', onPlaying);
+          if (rvfcId && typeof nextVid.cancelVideoFrameCallback === 'function') {
+            try { nextVid.cancelVideoFrameCallback(rvfcId); } catch (e) {}
+            rvfcId = 0;
+          }
         };
         nextVid.addEventListener('playing', onPlaying);
 
         const p = nextVid.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            if (!nextVid.paused) onPlaying();
+            if (!nextVid.paused) waitFirstPaintedFrame();
           }).catch(() => {
-            // Autoplay blocked (e.g. iOS Low Power Mode) -> cleanly fall back to verified 2D keyframe (#storyImg / #storyImgAfter)!
+            // Autoplay blocked -> fall back cleanly to verified 2D keyframe (and show After frame if on Beat 3)!
             cleanupVidListeners(nextVid);
-            if (tok === videoReqToken) pauseStageVideos(false);
+            if (tok === videoReqToken) {
+              if (hooks && typeof hooks.onFallback2D === 'function') hooks.onFallback2D();
+              pauseStageVideos(false);
+            }
           });
         }
       }
@@ -1960,11 +1993,23 @@
           playClipInStage(sc.vidBeforeLoop, true, null, sc.vidTrans || null);
         } else {
           if (steppedFromBeat2 && sc.vidTrans) {
-            playClipInStage(sc.vidTrans, false, sc.vidAfterLoop || sc.vidBeforeLoop, sc.vidAfterLoop || null);
+            playClipInStage(sc.vidTrans, false, sc.vidAfterLoop || sc.vidBeforeLoop, sc.vidAfterLoop || null, {
+              onTransEnded: () => {
+                if (sc.imgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              },
+              onFallback2D: () => {
+                if (sc.imgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              }
+            });
           } else if (sc.vidTrans && curVid.dataset.clip === sc.vidTrans && curVid.classList.contains('show') && !curVid.paused && !curVid.ended) {
-            // Let in-flight transition finish naturally (e.g., if user pressed Tab mid-transition)
+            // Let in-flight transition finish naturally
             return;
           } else {
+            if (sc.imgAfter) storyImgAfter.classList.add('show');
             playClipInStage(sc.vidAfterLoop || sc.vidBeforeLoop, true, null, null);
           }
         }
@@ -2146,13 +2191,17 @@
         wizardCardView.classList.add('hidden');
 
         const sc = STORY_SCENES[sceneIdx];
-        const showAfter = Boolean(sc.imgAfter && beat >= 3);
-        const nextVisibleUrl = showAfter ? sc.imgAfter : sc.img;
         const sceneChanged = (renderedStoryScene !== sceneIdx);
         const steppedFromBeat2 = (!sceneChanged && renderedStoryBeat === 2 && beat === 3);
+        // CRITICAL ANTI-FLICKER RULE: Never reveal #storyImgAfter underneath while a Beat 2 -> Beat 3 transition video is starting!
+        const willPlayTransVid = Boolean(liveAnim && steppedFromBeat2 && sc.vidTrans);
+        const showAfterNow = Boolean(sc.imgAfter && beat >= 3 && !willPlayTransVid);
+        const nextVisibleUrl = (sc.imgAfter && beat >= 3) ? sc.imgAfter : sc.img;
         renderedStoryBeat = beat;
 
         if (sceneChanged) {
+          // Immediately hide previous scene's video before changing 2D backdrop so scenes never cross-bleed
+          if (liveAnim) pauseStageVideos(false);
           renderedStoryScene = sceneIdx;
           renderedUnifiedScene = -1;
           const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
@@ -2165,7 +2214,7 @@
           if (sc.imgAfter) {
             storyImgAfter.src = sc.imgAfter;
             storyImgAfter.style.display = 'block';
-            storyImgAfter.classList.toggle('show', showAfter);
+            storyImgAfter.classList.toggle('show', showAfterNow);
           } else {
             storyImgAfter.classList.remove('show');
             storyImgAfter.style.display = 'none';
@@ -2179,7 +2228,7 @@
             });
           }
         } else {
-          storyImgAfter.classList.toggle('show', showAfter);
+          storyImgAfter.classList.toggle('show', showAfterNow);
         }
         lastShownImgUrl = nextVisibleUrl;
 
