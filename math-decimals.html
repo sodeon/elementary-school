@@ -2521,37 +2521,46 @@
           const p = state.quizPicks[q.id];
           if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
         });
+        const allDone = ansCount >= QUIZ.length;
+        const remain = QUIZ.length - ansCount;
 
         const headline = score === QUIZ.length
           ? `🏆 太強了！${score} / ${QUIZ.length} 關全部過關！`
-          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到任務慢慢玩！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
+          : (ansCount === 0 ? '🌟 還沒作答喔，完成全部 6 關就能收服夥伴！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 關，答對 ${score} 關！`);
 
         mountWizardCard({
           solved: score === QUIZ.length,
           companion: {
             who: '✨ 超級基格爾德 ＆ 密勒頓',
-            ep: '星光獸醫旅團・第 4 話完食',
+            ep: allDone ? '星光獸醫旅團・第 4 話完食' : `還差 ${remain} 關即可收服點亮`,
             vid: 'assets/anim/dec-s5-loop.mp4',
             poster: 'assets/dec-story-5-mega.jpg',
-            line: '「小語，謝謝你用小數能量守護了密阿雷市！我們的徽章已經加進你的星光旅團圖鑑囉！」'
+            line: allDone
+              ? '「小語，謝謝你完成全部 6 關守護了密阿雷市！我們的徽章已經加進你的星光旅團圖鑑囉！」'
+              : `「小語加油！把剩下的 ${remain} 關修復任務也完成，我們就能正式加入你的星光旅團圖鑑囉！」`
           },
-          bodyHtml: `<span class="wiz-kicker">🎊 第 4 話・密阿雷市天空冒險完成！</span>
+          bodyHtml: `<span class="wiz-kicker">${allDone ? '🎊 第 4 話・密阿雷市天空冒險完成！' : `🔒 還差 ${remain} 關就能點亮夥伴圖鑑`}</span>
             <h2 class="wiz-title">${headline}</h2>
             <div class="unlock-strip">
               <span class="unlock-avs">
-                <img src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" />
-                <img src="assets/avatar-miraidon.jpg" alt="密勒頓" />
+                <img src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" style="${allDone ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
+                <img src="assets/avatar-miraidon.jpg" alt="密勒頓" style="${allDone ? '' : 'filter:grayscale(0.8);opacity:0.65;'}" />
               </span>
-              <span>🌟 已點亮星光旅團夥伴圖鑑：<strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！</span>
+              <span>${allDone
+                ? '🌟 已點亮星光旅團夥伴圖鑑：<strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！'
+                : `🔒 做完本話全部 ${QUIZ.length} 關問題（還剩 <strong>${remain}</strong> 關），即可點亮 <strong>超級基格爾德</strong> ＆ <strong>密勒頓</strong>！`}</span>
             </div>
             <div class="next-ep-box">
               🎬 <strong>下集預告・第 5 話（準備中）：</strong>《藍莓學園生態巨蛋：星晶太樂巴戈斯與小海龜的新家》——下一站小語將飛往海底生態巨蛋，幫綠蠵龜寶寶圍出最舒服的沙灘（周長與面積）！
             </div>
             <div class="gate-actions">
-              <a class="next-btn done" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🌟 回故事屋看旅團圖鑑 ▶</a>
+              ${allDone
+                ? '<a class="next-btn done" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🌟 回故事屋看旅團圖鑑 ▶</a>'
+                : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 關點亮夥伴 ▶</button>`}
               <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 再看一次動態繪本</button>
               <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 關</button>
               <button type="button" class="ghost-btn" id="summaryLoreBtn">⚡ 玩寶可夢秘密任務</button>
+              ${allDone ? '' : '<a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 先回故事屋</a>'}
             </div>`
         });
 
@@ -2725,6 +2734,12 @@
         if (e.target.closest('#gateAskBtn')) {
           document.getElementById('askDrawer').classList.add('open');
           document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryJumpUnansweredBtn')) {
+          const missIdx = QUIZ.findIndex(q => typeof state.quizPicks[q.id] !== 'number');
+          wizStep = QUIZ_START_STEP + (missIdx >= 0 ? missIdx : 0);
+          renderWizard();
           return;
         }
         if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }

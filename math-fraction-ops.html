@@ -1853,17 +1853,23 @@
           const p = state.quizPicks[q.id];
           if (typeof p === 'number') { ansCount++; if (p === q.ans) score++; }
         });
+        const allDone = ansCount >= QUIZ.length;
+        const remain = QUIZ.length - ansCount;
 
         const headline = score === QUIZ.length
           ? `🏆 太強了！${score} / ${QUIZ.length} 題全部答對！`
-          : (ansCount === 0 ? '🌟 還沒作答喔，按 ← 可以回到題目慢慢寫！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
+          : (ansCount === 0 ? '🌟 還沒作答喔，做完 6 題就能點亮夥伴圖鑑！' : `🌟 已完成 ${ansCount} / ${QUIZ.length} 題，答對 ${score} 題！`);
 
         wizardCardView.innerHTML = `<div class="wiz-panel ${score === QUIZ.length ? 'solved' : ''}">
-          <span class="wiz-kicker">🎊 星光獸醫旅團・第 2 話通關！</span>
+          <span class="wiz-kicker">${allDone ? '🎊 星光獸醫旅團・第 2 話通關！' : `🔒 還差 ${remain} 題就能點亮夥伴圖鑑`}</span>
           <h2 class="wiz-title">${headline}</h2>
-          <p class="wiz-prompt">太棒了小語！夢幻和烈空座正式加入你的星光旅團圖鑑囉！下一站，陽光動物醫院傳來呼叫——路卡利歐、沙奈朵、拉帝亞斯和波克基斯正等著你幫忙分點心！</p>
+          <p class="wiz-prompt">${allDone
+            ? '太棒了小語！6 題全部完成，夢幻和烈空座正式點亮加入你的星光旅團圖鑑囉！下一站，陽光動物醫院傳來呼叫——路卡利歐、沙奈朵、拉帝亞斯和波克基斯正等著你幫忙分點心！'
+            : `把剩下的 ${remain} 題也做完，就能在故事屋首頁點亮「夢幻 ＆ 烈空座」的夥伴徽章喔！`}</p>
           <div class="gate-actions">
-            <a class="next-btn done" href="math-four-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 3 話：路卡利歐與動物醫院大點名 →</a>
+            ${allDone
+              ? '<a class="next-btn done" href="math-four-ops.html" style="text-decoration:none;display:inline-flex;align-items:center;">🎬 繼續看第 3 話：路卡利歐與動物醫院大點名 →</a>'
+              : `<button type="button" class="next-btn" id="summaryJumpUnansweredBtn">✏️ 去完成剩下的 ${remain} 題點亮夥伴 ▶</button>`}
             <button type="button" class="action-pill" id="summaryRestartStoryBtn">🔁 重看本話故事</button>
             <button type="button" class="action-pill" id="summaryResetQuizBtn">🔄 重新挑戰 6 題</button>
             <a class="back-link" href="index.html" style="padding:8px 14px;font-size:0.86rem;">🏠 回故事屋看夥伴圖鑑</a>
@@ -2031,6 +2037,12 @@
         if (e.target.closest('#gateAskBtn') || e.target.closest('#summaryAskBtn')) {
           document.getElementById('askDrawer').classList.add('open');
           document.getElementById('askInput').focus();
+          return;
+        }
+        if (e.target.closest('#summaryJumpUnansweredBtn')) {
+          const missIdx = QUIZ.findIndex(q => typeof state.quizPicks[q.id] !== 'number');
+          wizStep = QUIZ_START_STEP + (missIdx >= 0 ? missIdx : 0);
+          renderWizard();
           return;
         }
         if (e.target.closest('#summaryRestartStoryBtn')) { wizStep = 0; setImmersion(true); renderWizard(); return; }
