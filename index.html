@@ -846,6 +846,425 @@
       .md-toc { width: 100%; max-height: 32vh; border-right: 0; border-bottom: 1px solid var(--line); }
       .md-scroll { padding: 16px 16px 32px; }
     }
+
+    /* ==================== 3D POKÉDEX MODAL ==================== */
+    .codex-item { cursor: pointer; }
+    .codex-item.unlocked .codex-av-wrap::after {
+      content: '3D';
+      position: absolute;
+      left: -3px;
+      top: -3px;
+      padding: 1px 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+      color: #fff;
+      font-size: 0.54rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      border: 1.5px solid var(--card);
+      line-height: 1.1;
+    }
+
+    .dex-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.62);
+    }
+    .dex-modal.open { display: flex; }
+    .dex-dialog {
+      width: min(1040px, 100%);
+      max-height: min(92vh, 720px);
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.42);
+      overflow: hidden;
+      animation: dexIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes dexIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1.5px solid var(--line);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--card) 68%);
+      flex-shrink: 0;
+    }
+    .dex-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
+    .dex-no {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      letter-spacing: 0.04em;
+    }
+    .dex-title {
+      margin: 0;
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .dex-en { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .dex-cat {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .dex-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .dex-nav-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, transform 0.14s;
+    }
+    .dex-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .dex-nav-btn.close { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .dex-nav-btn.close:hover { opacity: 0.9; color: #fff; }
+
+    .dex-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.94fr);
+      overflow: hidden;
+    }
+
+    /* Left: Interactive 3D Stage */
+    .dex-stage-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1.5px solid var(--line);
+      background: var(--bg);
+      min-height: 0;
+    }
+    .dex-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 330px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, var(--dex-glow, #e0f2fe) 0%, var(--dex-bg, #f1f5f9) 76%);
+      touch-action: none;
+      cursor: grab;
+    }
+    .dex-canvas-wrap:active { cursor: grabbing; }
+    [data-theme="dark"] .dex-canvas-wrap {
+      background: radial-gradient(circle at 50% 42%, var(--dex-glow-dark, #1e293b) 0%, #0b1020 78%);
+    }
+    .dex-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    .dex-gesture-hint {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      pointer-events: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.52);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .dex-stage-tools {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 3;
+    }
+    .dex-tool-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.64);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.14s;
+    }
+    .dex-tool-btn:hover { background: rgba(15, 23, 42, 0.84); transform: translateY(-1px); }
+    .dex-tool-btn.active { background: #ec4899; border-color: #fbcfe8; }
+
+    .dex-loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.26);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.9rem;
+      z-index: 4;
+    }
+    .dex-loading-overlay.show { display: flex; }
+    .dex-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(255, 255, 255, 0.45);
+      border-top-color: var(--primary);
+      animation: dexSpin 0.75s linear infinite;
+    }
+    @keyframes dexSpin { to { transform: rotate(360deg); } }
+
+    .dex-locked-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.18) 0%, rgba(15, 23, 42, 0.84) 76%);
+      color: #fff;
+      z-index: 5;
+    }
+    .dex-locked-overlay.show { display: flex; }
+    .dex-locked-sil {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px dashed rgba(255, 255, 255, 0.42);
+      position: relative;
+      background: #0f172a;
+    }
+    .dex-locked-sil img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.16) contrast(1.4) grayscale(1);
+    }
+    .dex-locked-sil span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+    .dex-locked-overlay h3 { margin: 2px 0 0; font-size: 1.06rem; }
+    .dex-locked-overlay p { margin: 0; font-size: 0.86rem; color: #e2e8f0; max-width: 300px; line-height: 1.5; }
+    .dex-go-ep-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+    }
+    .dex-go-ep-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+
+    .dex-stage-dock {
+      padding: 9px 12px;
+      border-top: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .dex-dock-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dex-dock-row.hidden { display: none; }
+    .dex-dock-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dex-chip-btn {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .dex-chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .dex-chip-btn.active {
+      background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .dex-chip-btn.clip-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Right: Authentic Pokédex Data Panel */
+    .dex-info-col {
+      padding: 14px 16px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-height: 0;
+    }
+    .dex-section-label {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dex-type-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ptype {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
+    }
+    .ptype-mult {
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-weight: 900;
+    }
+    .ptype.m4 { box-shadow: 0 0 0 2px #ef4444; }
+    .ptype.m4 .ptype-mult { background: #dc2626; color: #fef08a; }
+    .ptype.m0 .ptype-mult { background: #312e81; color: #c7d2fe; }
+
+    .dex-matchup-box {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .dex-form-tip {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-2);
+      background: var(--primary-soft);
+      padding: 5px 9px;
+      border-radius: 9px;
+      line-height: 1.45;
+    }
+    .dex-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .dex-stat-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: var(--bg);
+    }
+    .dex-stat-k { font-size: 0.71rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+    .dex-stat-v { font-size: 0.84rem; font-weight: 900; color: var(--ink); line-height: 1.35; }
+    .dex-story-box {
+      border: 1.5px dashed var(--primary-2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--card) 100%);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .dex-story-box strong { color: var(--primary); }
+    .dex-info-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .dex-ep-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.81rem;
+      font-weight: 900;
+      text-decoration: none;
+      border: 1px solid var(--line);
+    }
+    .dex-ep-link:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    @media (max-width: 820px) {
+      .dex-modal { padding: 8px; }
+      .dex-dialog { max-height: 95dvh; }
+      .dex-body { grid-template-columns: 1fr; overflow-y: auto; }
+      .dex-stage-col { border-right: 0; border-bottom: 1.5px solid var(--line); }
+      .dex-canvas-wrap { min-height: 260px; height: 270px; flex: none; }
+      .dex-info-col { overflow-y: visible; }
+    }
   </style>
 </head>
 <body>
@@ -911,39 +1330,39 @@
         <span class="codex-count" id="codexCountPill">已收服 0 / 9 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
-        <a class="codex-item" href="math-fractions.html" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
+        <a class="codex-item" href="math-fractions.html" data-dex-id="arceus" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
           <span class="codex-av-wrap"><img src="assets/avatar-arceus.jpg" alt="阿爾宙斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">阿爾宙斯</span>
         </a>
-        <a class="codex-item" href="math-fraction-ops.html" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
+        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="mew" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-mew.jpg" alt="夢幻" /><span class="codex-star">？</span></span>
           <span class="codex-name">夢幻</span>
         </a>
-        <a class="codex-item" href="math-fraction-ops.html" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
+        <a class="codex-item" href="math-fraction-ops.html" data-dex-id="rayquaza" data-codex-unit="el_unit_math_fraction_ops_v1" data-ep="2" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-rayquaza.jpg" alt="烈空座" /><span class="codex-star">？</span></span>
           <span class="codex-name">烈空座</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="lucario" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-lucario.jpg" alt="路卡利歐" /><span class="codex-star">？</span></span>
           <span class="codex-name">路卡利歐</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="gardevoir" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-gardevoir.jpg" alt="沙奈朵" /><span class="codex-star">？</span></span>
           <span class="codex-name">沙奈朵</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="latias" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-latias.jpg" alt="拉帝亞斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">拉帝亞斯</span>
         </a>
-        <a class="codex-item" href="math-four-ops.html" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
+        <a class="codex-item" href="math-four-ops.html" data-dex-id="togekiss" data-codex-unit="el_unit_math_four_ops_v1" data-ep="3" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-togekiss.jpg" alt="波克基斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">波克基斯</span>
         </a>
-        <a class="codex-item" href="math-decimals.html" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
+        <a class="codex-item" href="math-decimals.html" data-dex-id="zygarde" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-megazygarde.jpg" alt="超級基格爾德" /><span class="codex-star">？</span></span>
           <span class="codex-name">超級基格爾德</span>
         </a>
-        <a class="codex-item" href="math-decimals.html" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
+        <a class="codex-item" href="math-decimals.html" data-dex-id="miraidon" data-codex-unit="el_unit_math_decimals_v1" data-ep="4" data-quiz-total="6">
           <span class="codex-av-wrap"><img src="assets/avatar-miraidon.jpg" alt="密勒頓" /><span class="codex-star">？</span></span>
           <span class="codex-name">密勒頓</span>
         </a>
@@ -1081,6 +1500,104 @@
       <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
     </footer>
   </main>
+
+  <!-- 3D Interactive Starlight Pokédex Modal -->
+  <div class="dex-modal" id="dexModal" role="dialog" aria-modal="true" aria-labelledby="dexTitle">
+    <div class="dex-dialog">
+      <header class="dex-head">
+        <div class="dex-head-left">
+          <span class="dex-no" id="dexNo">No.0000</span>
+          <h2 class="dex-title" id="dexTitle">寶可夢 <span class="dex-en" id="dexEn"></span></h2>
+          <span class="dex-cat" id="dexCat">寶可夢</span>
+        </div>
+        <div class="dex-head-right">
+          <button type="button" class="dex-nav-btn" id="dexPrevBtn" title="上一隻寶可夢">◀</button>
+          <button type="button" class="dex-nav-btn" id="dexNextBtn" title="下一隻寶可夢">▶</button>
+          <button type="button" class="dex-nav-btn close" id="dexCloseBtn" aria-label="關閉圖鑑">✕ 關閉</button>
+        </div>
+      </header>
+
+      <div class="dex-body">
+        <div class="dex-stage-col">
+          <div class="dex-canvas-wrap" id="dexCanvasWrap">
+            <span class="dex-gesture-hint" id="dexGestureHint">🖱️ 拖曳旋轉・滾輪縮放・右鍵平移</span>
+            <div class="dex-stage-tools" id="dexStageTools">
+              <button type="button" class="dex-tool-btn active" id="dexAutoRotBtn">🔄 自動旋轉</button>
+              <button type="button" class="dex-tool-btn" id="dexResetCamBtn">🎯 重置視角</button>
+              <button type="button" class="dex-tool-btn" id="dexCheerBtn">✨ 打招呼！</button>
+            </div>
+            <div class="dex-loading-overlay" id="dexLoading">
+              <span class="dex-spinner" aria-hidden="true"></span>
+              <span id="dexLoadingText">正在召喚 3D 寶可夢…</span>
+            </div>
+            <div class="dex-locked-overlay" id="dexLockedOverlay">
+              <div class="dex-locked-sil">
+                <img id="dexLockedImg" src="assets/avatar-arceus.jpg" alt="" />
+                <span>？</span>
+              </div>
+              <h3 id="dexLockedTitle">尚未收服這隻寶可夢喔！</h3>
+              <p id="dexLockedDesc"></p>
+              <a class="dex-go-ep-btn" id="dexLockedGoBtn" href="math-fractions.html">📖 前往收服 →</a>
+            </div>
+          </div>
+          <div class="dex-stage-dock" id="dexStageDock">
+            <div class="dex-dock-row" id="dexFormsRow">
+              <span class="dex-dock-label">✨ 形態切換：</span>
+              <div class="dex-dock-row" id="dexFormsBtns"></div>
+            </div>
+            <div class="dex-dock-row hidden" id="dexClipsRow">
+              <span class="dex-dock-label">⚡ 招式姿態：</span>
+              <div class="dex-dock-row" id="dexClipsBtns"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dex-info-col" id="dexInfoCol">
+          <div>
+            <div class="dex-section-label">🏷️ 屬性</div>
+            <div class="dex-type-row" id="dexTypesRow"></div>
+          </div>
+
+          <div class="dex-matchup-box">
+            <div>
+              <div class="dex-section-label">🔥 弱點（怕這些屬性！）</div>
+              <div class="dex-type-row" id="dexWeakRow"></div>
+            </div>
+            <div>
+              <div class="dex-section-label">🛡️ 抗性 ＆ 無效（最不怕！）</div>
+              <div class="dex-type-row" id="dexResistRow"></div>
+            </div>
+            <div class="dex-form-tip" id="dexFormTip" style="display:none;"></div>
+          </div>
+
+          <div class="dex-stats-grid">
+            <div class="dex-stat-card">
+              <div class="dex-stat-k">✨ 特性</div>
+              <div class="dex-stat-v" id="dexAbility">-</div>
+            </div>
+            <div class="dex-stat-card">
+              <div class="dex-stat-k">⚡ 代表／專屬招式</div>
+              <div class="dex-stat-v" id="dexMove">-</div>
+            </div>
+            <div class="dex-stat-card">
+              <div class="dex-stat-k">📏 身高 ／ ⚖️ 體重</div>
+              <div class="dex-stat-v" id="dexSize">-</div>
+            </div>
+            <div class="dex-stat-card">
+              <div class="dex-stat-k">📖 旅團登場</div>
+              <div class="dex-stat-v" id="dexEpText">-</div>
+            </div>
+          </div>
+
+          <div class="dex-story-box" id="dexStoryBox"></div>
+
+          <div class="dex-info-foot">
+            <a class="dex-ep-link" id="dexEpLink" href="math-fractions.html">📖 回第 1 話重溫故事 →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
 
   <!-- Markdown Reader Modal -->
   <div class="md-modal" id="mdReaderModal" role="dialog" aria-modal="true" aria-labelledby="mdFileNameLabel">
@@ -1240,15 +1757,17 @@
         const pName = nameEl ? nameEl.textContent : '夥伴';
         const epNum = item.dataset.ep || '';
         item.title = isUnlocked
-          ? `${pName}（第 ${epNum} 話 ${qTot} 題全完成，已收服點亮！）`
-          : `做完第 ${epNum} 話全部 ${qTot} 題就能點亮${pName}！（目前已完成 ${qAns}/${qTot} 題）`;
+          ? `${pName}（已收服！點我打開 3D 寶可夢圖鑑）`
+          : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的 3D 圖鑑！（目前已完成 ${qAns}/${qTot} 題）`;
         if (isUnlocked) unlockedPartners++;
       });
       const codexCountEl = document.getElementById('codexCountPill');
       if (codexCountEl) {
         codexCountEl.textContent = unlockedPartners === codexItems.length
-          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻寶可夢圖鑑！`
-          : `已收服 ${unlockedPartners} / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮）`;
+          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看 3D 圖鑑`
+          : (unlockedPartners > 0
+              ? `已收服 ${unlockedPartners} / ${codexItems.length} 隻（點亮即可點開 3D 圖鑑！）`
+              : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮 3D 圖鑑）`);
       }
     }
     refreshUnitProgress();
@@ -1836,6 +2355,745 @@
       } catch (e) {}
 
       window.__elParseMarkdown = parseMarkdown;
+    })();
+
+    // 5. Interactive 3D Starlight Pokédex (Offline file:// Native, On-Demand WebGL + Variety Forms)
+    (function initPokedex3D() {
+      const TYPE_STYLE = {
+        '一般':   { bg: '#94a3b8' },
+        '火':     { bg: '#f97316' },
+        '水':     { bg: '#0ea5e9' },
+        '草':     { bg: '#22c55e' },
+        '電':     { bg: '#eab308' },
+        '冰':     { bg: '#06b6d4' },
+        '格鬥':   { bg: '#dc2626' },
+        '毒':     { bg: '#9333ea' },
+        '地面':   { bg: '#d97706' },
+        '飛行':   { bg: '#6366f1' },
+        '超能力': { bg: '#ec4899' },
+        '蟲':     { bg: '#84cc16' },
+        '岩石':   { bg: '#a16207' },
+        '幽靈':   { bg: '#6d28d9' },
+        '龍':     { bg: '#4f46e5' },
+        '惡':     { bg: '#475569' },
+        '鋼':     { bg: '#64748b' },
+        '妖精':   { bg: '#f472b6' }
+      };
+
+      const DEX_ORDER = ['arceus', 'mew', 'rayquaza', 'lucario', 'gardevoir', 'latias', 'togekiss', 'zygarde', 'miraidon'];
+      const DEX_DATA = {
+        arceus: {
+          no: 'No.0493', name: '阿爾宙斯', en: 'Arceus', cat: '創造寶可夢',
+          ep: 1, epUrl: 'math-fractions.html', epName: '第 1 話・草莓蛋糕與阿爾宙斯',
+          unitKey: 'el_unit_math_fractions_v1', quizTotal: 8,
+          avatar: 'assets/avatar-arceus.jpg',
+          glow: '#fef3c7', bg: '#fffbeb', glowDark: '#3b2f13',
+          types: ['一般'],
+          weak: [{ t: '格鬥', m: '2×' }],
+          resist: [{ t: '幽靈', m: '0× 無效' }],
+          ability: '多屬性（帶 18 塊石板換屬性！）',
+          move: '制裁光礫',
+          size: '3.2 m ／ 320.0 kg',
+          formTip: '✨ 只要攜帶 18 種屬性的石板（如火球石板、龍之石板、妖精石板），屬性與「制裁光礫」都會瞬間跟著變換！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 1 話在創世神殿陪你對折 1 公尺星光緞帶，把等值分數和小數的秘密一次串起來！',
+          forms: [
+            { id: 'arceus', label: '✨ 創世原貌' }
+          ]
+        },
+        mew: {
+          no: 'No.0151', name: '夢幻', en: 'Mew', cat: '新種寶可夢',
+          ep: 2, epUrl: 'math-fraction-ops.html', epName: '第 2 話・夢幻與烈空座',
+          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-mew.jpg',
+          glow: '#fce7f3', bg: '#fdf2f8', glowDark: '#3b1530',
+          types: ['超能力'],
+          weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+          resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+          ability: '同步',
+          move: '變身 ／ 精神強念（全招式學習器！）',
+          size: '0.4 m ／ 4.0 kg',
+          formTip: '✨ 傳說體內擁有所有寶可夢的基因，幾乎能學會全部招式學習器！點「異色水藍」可以看到超稀有的藍色夢幻喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 2 話在派對木桌旁飄來飄去，陪你和小晴一起把整盤披薩借 1 拆成 4 片！',
+          forms: [
+            { id: 'mew', label: '🩷 粉紅原貌' },
+            { id: 'mew-shiny', label: '✨ 異色水藍' }
+          ]
+        },
+        rayquaza: {
+          no: 'No.0384', name: '烈空座', en: 'Rayquaza', cat: '天空寶可夢',
+          ep: 2, epUrl: 'math-fraction-ops.html', epName: '第 2 話・夢幻與烈空座',
+          unitKey: 'el_unit_math_fraction_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-rayquaza.jpg',
+          glow: '#d1fae5', bg: '#ecfdf5', glowDark: '#0d3327',
+          types: ['龍', '飛行'],
+          weak: [{ t: '冰', m: '4×' }, { t: '岩石', m: '2×' }, { t: '龍', m: '2×' }, { t: '妖精', m: '2×' }],
+          resist: [{ t: '地面', m: '0× 無效' }, { t: '草', m: '0.25×' }, { t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '格鬥', m: '0.5×' }, { t: '蟲', m: '0.5×' }],
+          ability: '氣閘（超級進化：德爾塔氣流）',
+          move: '畫龍點睛',
+          size: '7.0 m ／ 206.5 kg',
+          formTip: '🔥 切換「超級烈空座」時，專屬特性「德爾塔氣流」會吹散飛行屬性弱點，讓冰降回 2×、岩石變 1×！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 2 話降臨晴空鬆餅露臺陪你數格子鬆餅，只要學會畫龍點睛就能不拿超進化石直接超級進化！',
+          forms: [
+            { id: 'rayquaza', label: '🐉 天空原貌' },
+            { id: 'rayquaza-mega', label: '🔥 超級烈空座', size: '10.8 m ／ 392.0 kg' },
+            { id: 'rayquaza-mega-shiny', label: '✨ 異色黑龍超級進化', size: '10.8 m ／ 392.0 kg' }
+          ]
+        },
+        lucario: {
+          no: 'No.0448', name: '路卡利歐', en: 'Lucario', cat: '波導寶可夢',
+          ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-lucario.jpg',
+          glow: '#dbeafe', bg: '#eff6ff', glowDark: '#172554',
+          types: ['格鬥', '鋼'],
+          weak: [{ t: '火', m: '2×' }, { t: '格鬥', m: '2×' }, { t: '地面', m: '2×' }],
+          resist: [{ t: '毒', m: '0× 無效' }, { t: '岩石', m: '0.25×' }, { t: '蟲', m: '0.25×' }, { t: '鋼', m: '0.5×' }, { t: '龍', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '惡', m: '0.5×' }, { t: '一般', m: '0.5×' }],
+          ability: '精神力（超級進化：適應力）',
+          move: '波導彈',
+          size: '1.2 m ／ 54.0 kg',
+          formTip: '⚡ 「超級路卡利歐 Z」來自《傳說 Z-A》且附 6 種原版遊戲招式姿態！超級進化後「適應力」會讓本系招式威力變成 2 倍！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話陽光動物醫院早班搭檔！用波導一秒發現小柴犬肚子餓了，陪你照順序分骨頭餅乾。',
+          forms: [
+            { id: 'lucario-za', label: '⚡ 超級路卡利歐 Z', size: '1.3 m ／ 49.4 kg' },
+            { id: 'lucario', label: '💙 原貌' },
+            { id: 'lucario-mega', label: '🔥 超級路卡利歐', size: '1.3 m ／ 57.5 kg' },
+            { id: 'lucario-shiny', label: '✨ 異色金黃' }
+          ]
+        },
+        gardevoir: {
+          no: 'No.0282', name: '沙奈朵', en: 'Gardevoir', cat: '包容寶可夢',
+          ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-gardevoir.jpg',
+          glow: '#dcfce7', bg: '#f0fdf4', glowDark: '#123524',
+          types: ['超能力', '妖精'],
+          weak: [{ t: '毒', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '鋼', m: '2×' }],
+          resist: [{ t: '龍', m: '0× 無效' }, { t: '格鬥', m: '0.25×' }, { t: '超能力', m: '0.5×' }],
+          ability: '同步（超級進化：妖精皮膚）',
+          move: '月亮之力 ／ 精神強念',
+          size: '1.6 m ／ 48.4 kg',
+          formTip: '✨ 擁有妖精屬性，所以龍屬性招式完全打不到她！點「異色黑禮服超級進化」超夢幻！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話在陽光草地穩穩護住垂耳兔的兩籃小蘋果，陪你發現為什麼「先乘除、後加減」最合理！',
+          forms: [
+            { id: 'gardevoir', label: '🌿 優雅原貌' },
+            { id: 'gardevoir-mega', label: '🤍 超級沙奈朵' },
+            { id: 'gardevoir-mega-shiny', label: '✨ 異色黑禮服超級進化' }
+          ]
+        },
+        latias: {
+          no: 'No.0380', name: '拉帝亞斯', en: 'Latias', cat: '無限寶可夢',
+          ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-latias.jpg',
+          glow: '#ffe4e6', bg: '#fff1f2', glowDark: '#3f1221',
+          types: ['龍', '超能力'],
+          weak: [{ t: '冰', m: '2×' }, { t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '龍', m: '2×' }, { t: '惡', m: '2×' }, { t: '妖精', m: '2×' }],
+          resist: [{ t: '地面', m: '0× 飄浮' }, { t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '電', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+          ability: '飄浮（地面招式無效！）',
+          move: '薄霧球',
+          size: '1.4 m ／ 40.0 kg',
+          formTip: '❤️ 攜帶專屬道具「心之水滴」能同時強化她的龍與超能力屬性招式 20% 喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話在海邊保育站浮空穩穩端起兩盤小魚餅乾給小水獺，提醒你乘除一樣大要從左算到右！',
+          forms: [
+            { id: 'latias', label: '❤️ 紅翼原貌' },
+            { id: 'latias-mega', label: '💜 超級拉帝亞斯', size: '1.8 m ／ 52.0 kg' }
+          ]
+        },
+        togekiss: {
+          no: 'No.0468', name: '波克基斯', en: 'Togekiss', cat: '祝福寶可夢',
+          ep: 3, epUrl: 'math-four-ops.html', epName: '第 3 話・動物醫院大點名',
+          unitKey: 'el_unit_math_four_ops_v1', quizTotal: 6,
+          avatar: 'assets/avatar-togekiss.jpg',
+          glow: '#e0f2fe', bg: '#f8fafc', glowDark: '#162a3d',
+          types: ['妖精', '飛行'],
+          weak: [{ t: '電', m: '2×' }, { t: '冰', m: '2×' }, { t: '毒', m: '2×' }, { t: '岩石', m: '2×' }, { t: '鋼', m: '2×' }],
+          resist: [{ t: '地面', m: '0× 無效' }, { t: '龍', m: '0× 無效' }, { t: '格鬥', m: '0.25×' }, { t: '蟲', m: '0.25×' }, { t: '草', m: '0.5×' }, { t: '惡', m: '0.5×' }],
+          ability: '天恩（追加效果機率變 2 倍！）',
+          move: '空氣斬 ／ 波導彈',
+          size: '1.5 m ／ 38.0 kg',
+          formTip: '✨ 「天恩」讓空氣斬原本 30% 的畏縮機率直接翻倍成 60%，而且同時免疫地面與龍兩種屬性！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 3 話在溫馨照護室陪你用括號把紅蘿蔔分進兔兔和天竺鼠的點心碗，把好運分給每隻小動物！',
+          forms: [
+            { id: 'togekiss', label: '🕊️ 祝福原貌' }
+          ]
+        },
+        zygarde: {
+          no: 'No.0718', name: '超級基格爾德', en: 'Zygarde', cat: '秩序寶可夢',
+          ep: 4, epUrl: 'math-decimals.html', epName: '第 4 話・喚醒超級基格爾德',
+          unitKey: 'el_unit_math_decimals_v1', quizTotal: 6,
+          avatar: 'assets/avatar-megazygarde.jpg',
+          glow: '#d1fae5', bg: '#ecfdf5', glowDark: '#0a2e22',
+          types: ['龍', '地面'],
+          weak: [{ t: '冰', m: '4×' }, { t: '龍', m: '2×' }, { t: '妖精', m: '2×' }],
+          resist: [{ t: '電', m: '0× 無效' }, { t: '火', m: '0.5×' }, { t: '毒', m: '0.5×' }, { t: '岩石', m: '0.5×' }],
+          ability: '群聚變形 ／ 氣場破壞',
+          move: '核心懲罰 ／ 千箭齊發',
+          size: '4.5 m ／ 610.0 kg',
+          formTip: '💎 4 種形態全來自《傳說 Z-A》且都附 6 種招式姿態！點點看「10% ➔ 50% ➔ 100% 完全體 ➔ 超級基格爾德」自由變身！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 4 話在密阿雷市從 10% 一路收集能量長條與小細胞進化成超級基格爾德，讓整座城市重新開滿花！',
+          forms: [
+            { id: 'zygarde-mega', label: '✨ 超級基格爾德', size: '7.7 m ／ 610.0 kg' },
+            { id: 'zygarde-10', label: '🐕 10% 形態', size: '1.2 m ／ 33.5 kg' },
+            { id: 'zygarde-50', label: '🐍 50% 形態', size: '5.0 m ／ 305.0 kg' },
+            { id: 'zygarde-100', label: '🛡️ 100% 完全體', size: '4.5 m ／ 610.0 kg' }
+          ]
+        },
+        miraidon: {
+          no: 'No.1008', name: '密勒頓', en: 'Miraidon', cat: '悖謬寶可夢',
+          ep: 4, epUrl: 'math-decimals.html', epName: '第 4 話・喚醒超級基格爾德',
+          unitKey: 'el_unit_math_decimals_v1', quizTotal: 6,
+          avatar: 'assets/avatar-miraidon.jpg',
+          glow: '#e0e7ff', bg: '#eef2ff', glowDark: '#1e1b4b',
+          types: ['電', '龍'],
+          weak: [{ t: '冰', m: '2×' }, { t: '地面', m: '2×' }, { t: '龍', m: '2×' }, { t: '妖精', m: '2×' }],
+          resist: [{ t: '電', m: '0.25×' }, { t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '飛行', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+          ability: '強子引擎（展開電氣場地＋特攻 ×1.33）',
+          move: '閃電猛衝',
+          size: '3.5 m ／ 240.0 kg',
+          formTip: '⚡ 專屬招式「閃電猛衝」打中弱點時威力還會再乘 1.33 倍！點「異色銀白」可以欣賞超帥的銀白金屬版密勒頓！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 4 話開著強子引擎載你衝上帕底亞雲海補給台，陪你親眼把 1 整塊能量板拆成 10 條！',
+          forms: [
+            { id: 'miraidon', label: '⚡ 紫電原貌' },
+            { id: 'miraidon-shiny', label: '✨ 異色銀白' }
+          ]
+        }
+      };
+
+      const modal = document.getElementById('dexModal');
+      const canvasWrap = document.getElementById('dexCanvasWrap');
+      const loadingEl = document.getElementById('dexLoading');
+      const loadingText = document.getElementById('dexLoadingText');
+      const lockedEl = document.getElementById('dexLockedOverlay');
+      const lockedImg = document.getElementById('dexLockedImg');
+      const lockedTitle = document.getElementById('dexLockedTitle');
+      const lockedDesc = document.getElementById('dexLockedDesc');
+      const lockedGoBtn = document.getElementById('dexLockedGoBtn');
+      const stageDock = document.getElementById('dexStageDock');
+      const stageTools = document.getElementById('dexStageTools');
+      const gestureHint = document.getElementById('dexGestureHint');
+      const formsBtns = document.getElementById('dexFormsBtns');
+      const clipsRow = document.getElementById('dexClipsRow');
+      const clipsBtns = document.getElementById('dexClipsBtns');
+      const autoRotBtn = document.getElementById('dexAutoRotBtn');
+      const resetCamBtn = document.getElementById('dexResetCamBtn');
+      const cheerBtn = document.getElementById('dexCheerBtn');
+      const prevBtn = document.getElementById('dexPrevBtn');
+      const nextBtn = document.getElementById('dexNextBtn');
+      const closeBtn = document.getElementById('dexCloseBtn');
+
+      let currentDexId = 'arceus';
+      let currentFormIdx = 0;
+      let loadToken = 0;
+      let enginePromise = null;
+      const modelCache = new Map();
+
+      // Active WebGL state (allocated ONLY while modal shows an unlocked entry; disposed on close!)
+      let renderer = null;
+      let scene = null;
+      let camera = null;
+      let controls = null;
+      let rafId = 0;
+      let resizeObs = null;
+      let activeRoot = null;
+      let pedestalRing = null;
+      let mixer = null;
+      let activeAction = null;
+      let activeClips = [];
+      let clock = null;
+      let autoRotate = true;
+      let cheerTimer = 0;
+      let baseModelY = 0;
+      let defaultCamPos = null;
+      let defaultTarget = null;
+
+      function getUnlockStatus(dexId) {
+        const d = DEX_DATA[dexId];
+        if (!d) return { unlocked: false, qAns: 0, qTot: 6 };
+        let u = null;
+        try { const raw = localStorage.getItem(d.unitKey); if (raw) u = JSON.parse(raw); } catch (e) {}
+        const qTot = (u && u.quizTotal) || d.quizTotal;
+        const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
+        return { unlocked: Boolean(u && qTot > 0 && qAns >= qTot), qAns, qTot };
+      }
+
+      function renderTypePill(typeName, mult) {
+        const col = (TYPE_STYLE[typeName] && TYPE_STYLE[typeName].bg) || '#64748b';
+        const is4 = mult && mult.indexOf('4×') === 0;
+        const is0 = mult && mult.indexOf('0×') === 0;
+        const cls = `ptype${is4 ? ' m4' : ''}${is0 ? ' m0' : ''}`;
+        return `<span class="${cls}" style="background:${col}">${typeName}${mult ? `<span class="ptype-mult">${mult}</span>` : ''}</span>`;
+      }
+
+      function loadScriptOnce(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = () => resolve(s);
+          s.onerror = () => reject(new Error('Failed to load ' + src));
+          document.head.appendChild(s);
+        });
+      }
+
+      function ensureEngine() {
+        if (window.Pokedex3DEngine) return Promise.resolve(window.Pokedex3DEngine);
+        if (!enginePromise) {
+          enginePromise = loadScriptOnce('assets/vendor/pokedex3d-engine.min.js').then(() => {
+            if (!window.Pokedex3DEngine) throw new Error('Pokedex3DEngine missing');
+            return window.Pokedex3DEngine;
+          });
+        }
+        return enginePromise;
+      }
+
+      function base64ToArrayBuffer(b64) {
+        const bin = atob(b64);
+        const len = bin.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      function loadModelBuffer(modelKey) {
+        if (modelCache.has(modelKey)) return Promise.resolve(modelCache.get(modelKey));
+        return loadScriptOnce(`assets/models/${modelKey}.glb.js`).then(scriptEl => {
+          const b64 = window.__PKM_GLB__ && window.__PKM_GLB__[modelKey];
+          if (scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+          if (window.__PKM_GLB__) delete window.__PKM_GLB__[modelKey];
+          if (!b64) throw new Error('Model data missing: ' + modelKey);
+          const buf = base64ToArrayBuffer(b64);
+          // Keep tiny LRU (max 3 models in memory) so switching back is instant without bloating iPad RAM
+          if (modelCache.size >= 3) {
+            const firstKey = modelCache.keys().next().value;
+            modelCache.delete(firstKey);
+          }
+          modelCache.set(modelKey, buf);
+          return buf;
+        });
+      }
+
+      function disposeObject3D(obj) {
+        if (!obj) return;
+        obj.traverse(node => {
+          if (node.geometry) node.geometry.dispose();
+          if (node.material) {
+            const mats = Array.isArray(node.material) ? node.material : [node.material];
+            mats.forEach(m => {
+              for (const k in m) {
+                if (m[k] && m[k].isTexture) m[k].dispose();
+              }
+              m.dispose();
+            });
+          }
+        });
+      }
+
+      function clearActiveModel() {
+        if (mixer) { mixer.stopAllAction(); mixer = null; }
+        activeAction = null;
+        activeClips = [];
+        if (activeRoot && scene) {
+          scene.remove(activeRoot);
+          disposeObject3D(activeRoot);
+          activeRoot = null;
+        }
+      }
+
+      function teardown3D() {
+        loadToken++;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        if (resizeObs) { resizeObs.disconnect(); resizeObs = null; }
+        clearActiveModel();
+        if (pedestalRing && scene) {
+          scene.remove(pedestalRing);
+          disposeObject3D(pedestalRing);
+          pedestalRing = null;
+        }
+        if (controls) { controls.dispose(); controls = null; }
+        if (renderer) {
+          const dom = renderer.domElement;
+          renderer.dispose();
+          if (dom && dom.parentNode) dom.parentNode.removeChild(dom);
+          renderer = null;
+        }
+        scene = null;
+        camera = null;
+        clock = null;
+      }
+
+      function ensureStage3D(eng) {
+        if (renderer && scene && camera && controls) return;
+        const { THREE, OrbitControls } = eng;
+
+        const w = Math.max(canvasWrap.clientWidth || 480, 260);
+        const h = Math.max(canvasWrap.clientHeight || 360, 240);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        canvasWrap.insertBefore(renderer.domElement, canvasWrap.firstChild);
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(36, w / h, 0.05, 100);
+        camera.position.set(0, 1.35, 4.1);
+
+        // Bright 3-point studio lighting so both PBR & unlit Pokémon models look vibrant
+        const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.55);
+        scene.add(hemi);
+        const key = new THREE.DirectionalLight(0xfffbeb, 1.5);
+        key.position.set(3.5, 6.5, 4.8);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0xe0f2fe, 0.9);
+        fill.position.set(-4.5, 2.8, -2.5);
+        scene.add(fill);
+        const rim = new THREE.DirectionalLight(0xfce7f3, 0.7);
+        rim.position.set(0, 3.8, -5.5);
+        scene.add(rim);
+
+        // Subtle Starlight Pokédex Hologram Pedestal Ring at y = 0
+        const pedGroup = new THREE.Group();
+        const outerRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.06, 1.18, 64),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        outerRing.position.y = 0.005;
+        pedGroup.add(outerRing);
+
+        const innerDisk = new THREE.Mesh(
+          new THREE.CircleGeometry(1.05, 48),
+          new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+        );
+        innerDisk.rotation.x = -Math.PI / 2;
+        innerDisk.position.y = 0.002;
+        pedGroup.add(innerDisk);
+        scene.add(pedGroup);
+        pedestalRing = pedGroup;
+
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.enableRotate = true;
+        controls.enableZoom = true;
+        controls.enablePan = true;
+        controls.minDistance = 1.4;
+        controls.maxDistance = 9.5;
+        controls.maxPolarAngle = Math.PI * 0.88;
+        controls.autoRotate = autoRotate;
+        controls.autoRotateSpeed = 1.5;
+
+        clock = new THREE.Clock();
+
+        if (typeof ResizeObserver !== 'undefined') {
+          resizeObs = new ResizeObserver(() => {
+            if (!renderer || !camera) return;
+            const nw = canvasWrap.clientWidth;
+            const nh = canvasWrap.clientHeight;
+            if (nw > 10 && nh > 10) {
+              camera.aspect = nw / nh;
+              camera.updateProjectionMatrix();
+              renderer.setSize(nw, nh, false);
+            }
+          });
+          resizeObs.observe(canvasWrap);
+        }
+
+        const tick = () => {
+          rafId = requestAnimationFrame(tick);
+          if (!renderer || !scene || !camera) return;
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const elapsed = clock.elapsedTime;
+
+          if (mixer) {
+            mixer.update(dt);
+          } else if (activeRoot) {
+            // Gentle playful idle hover for static 3D Pokémon
+            activeRoot.position.y = baseModelY + Math.sin(elapsed * 2.2) * 0.045;
+          }
+
+          if (cheerTimer > 0 && activeRoot) {
+            cheerTimer = Math.max(0, cheerTimer - dt);
+            const p = 1 - (cheerTimer / 0.72);
+            const hop = Math.sin(p * Math.PI) * 0.34;
+            activeRoot.position.y = baseModelY + hop;
+            activeRoot.rotation.y = p * Math.PI * 2;
+            if (pedestalRing) pedestalRing.scale.setScalar(1 + Math.sin(p * Math.PI) * 0.14);
+            if (cheerTimer === 0) {
+              activeRoot.rotation.y = 0;
+              if (pedestalRing) pedestalRing.scale.setScalar(1);
+            }
+          }
+
+          if (controls) {
+            controls.autoRotate = autoRotate && cheerTimer === 0;
+            controls.update();
+          }
+          renderer.render(scene, camera);
+        };
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function playClipByIndex(idx) {
+        if (!mixer || !activeClips[idx]) return;
+        const clip = activeClips[idx];
+        const nextAct = mixer.clipAction(clip);
+        nextAct.reset();
+        nextAct.enabled = true;
+        const isOneShot = /咆哮|近戰|遠程|登場/.test(clip.name);
+        if (isOneShot && activeClips.length > 1) {
+          nextAct.setLoop(window.Pokedex3DEngine.THREE.LoopOnce, 1);
+          nextAct.clampWhenFinished = false;
+        } else {
+          nextAct.setLoop(window.Pokedex3DEngine.THREE.LoopRepeat, Infinity);
+        }
+        if (activeAction && activeAction !== nextAct) {
+          nextAct.crossFadeFrom(activeAction, 0.22, false);
+        }
+        nextAct.play();
+        activeAction = nextAct;
+
+        clipsBtns.querySelectorAll('.clip-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+        if (isOneShot && activeClips.length > 1) {
+          const onFinish = (ev) => {
+            if (ev.action === nextAct) {
+              mixer.removeEventListener('finished', onFinish);
+              playClipByIndex(0);
+            }
+          };
+          mixer.addEventListener('finished', onFinish);
+        }
+      }
+
+      function loadForm3D(dexId, formIdx) {
+        const d = DEX_DATA[dexId];
+        if (!d) return;
+        const form = d.forms[formIdx] || d.forms[0];
+        currentFormIdx = formIdx;
+
+        // Update form buttons & size override if any
+        formsBtns.querySelectorAll('.dex-chip-btn').forEach((b, i) => b.classList.toggle('active', i === formIdx));
+        const sizeEl = document.getElementById('dexSize');
+        if (sizeEl) sizeEl.textContent = form.size || d.size;
+
+        const myToken = ++loadToken;
+        loadingText.textContent = `正在召喚 ${d.name}（${form.label.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '')}）…`;
+        loadingEl.classList.add('show');
+        clipsRow.classList.add('hidden');
+        clipsBtns.innerHTML = '';
+
+        Promise.all([ensureEngine(), loadModelBuffer(form.id)]).then(([eng, arrayBuf]) => {
+          if (myToken !== loadToken || !modal.classList.contains('open')) return;
+          ensureStage3D(eng);
+          const { THREE, GLTFLoader } = eng;
+          const loader = new GLTFLoader();
+
+          loader.parse(arrayBuf.slice(0), '', (gltf) => {
+            if (myToken !== loadToken || !modal.classList.contains('open')) {
+              disposeObject3D(gltf.scene);
+              return;
+            }
+            clearActiveModel();
+
+            const root = new THREE.Group();
+            const model = gltf.scene;
+            model.traverse(obj => {
+              if (obj.isMesh || obj.isSkinnedMesh) {
+                obj.frustumCulled = false;
+              }
+            });
+            root.add(model);
+
+            // Bind animations first so bounding box measures actual idle pose
+            if (gltf.animations && gltf.animations.length > 0) {
+              mixer = new THREE.AnimationMixer(model);
+              activeClips = gltf.animations;
+              const firstAct = mixer.clipAction(activeClips[0]);
+              firstAct.play();
+              activeAction = firstAct;
+              mixer.update(0.016);
+              model.updateMatrixWorld(true);
+            }
+
+            // Normalize scale & center cleanly on pedestal (y = 0)
+            const box = new THREE.Box3().setFromObject(model);
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+            const scale = 2.15 / maxDim;
+            model.scale.setScalar(scale);
+            model.updateMatrixWorld(true);
+
+            const scaledBox = new THREE.Box3().setFromObject(model);
+            const center = scaledBox.getCenter(new THREE.Vector3());
+            model.position.x -= center.x;
+            model.position.z -= center.z;
+            model.position.y -= scaledBox.min.y;
+            baseModelY = 0;
+
+            scene.add(root);
+            activeRoot = root;
+
+            const finalSize = scaledBox.getSize(new THREE.Vector3());
+            const finalH = Math.max(finalSize.y, 0.6);
+            const finalW = Math.max(finalSize.x, finalSize.z, 0.6);
+            const fovRad = THREE.MathUtils.degToRad(camera.fov);
+            const aspect = Math.max(camera.aspect || 1.2, 0.75);
+            const fitH = (finalH * 1.48) / (2 * Math.tan(fovRad / 2));
+            const fitW = (finalW * 1.42) / (2 * Math.tan(fovRad / 2) * aspect);
+            const dist = Math.max(fitH, fitW, 3.6);
+            const targetY = finalH * 0.44;
+            defaultTarget = new THREE.Vector3(0, targetY, 0);
+            defaultCamPos = new THREE.Vector3(dist * 0.14, targetY + dist * 0.16, dist);
+            camera.position.copy(defaultCamPos);
+            controls.target.copy(defaultTarget);
+            controls.update();
+
+            // Render Animation Clip Buttons if embedded game actions exist
+            if (activeClips.length > 0) {
+              clipsRow.classList.remove('hidden');
+              clipsBtns.innerHTML = activeClips.map((c, idx) => {
+                const nice = c.name.indexOf('原版') === 0 ? '巡航姿態' : c.name;
+                return `<button type="button" class="dex-chip-btn clip-btn${idx === 0 ? ' active' : ''}" data-clip-idx="${idx}">${nice}</button>`;
+              }).join('');
+            }
+            loadingEl.classList.remove('show');
+          }, () => {
+            if (myToken !== loadToken) return;
+            loadingText.textContent = '無法讀取 3D 模型資料';
+          });
+        }).catch(() => {
+          if (myToken !== loadToken) return;
+          loadingText.textContent = '本機未安裝此 3D 模型檔（assets/models/）';
+        });
+      }
+
+      function openDexModal(dexId) {
+        const d = DEX_DATA[dexId];
+        if (!d) return;
+        currentDexId = dexId;
+        currentFormIdx = 0;
+        const st = getUnlockStatus(dexId);
+
+        // Theme stage radial backdrop
+        canvasWrap.style.setProperty('--dex-glow', d.glow);
+        canvasWrap.style.setProperty('--dex-bg', d.bg);
+        canvasWrap.style.setProperty('--dex-glow-dark', d.glowDark);
+
+        document.getElementById('dexNo').textContent = d.no;
+        document.getElementById('dexTitle').innerHTML = `${d.name} <span class="dex-en">${d.en}</span>`;
+        document.getElementById('dexCat').textContent = d.cat;
+        document.getElementById('dexTypesRow').innerHTML = d.types.map(t => renderTypePill(t)).join('');
+        document.getElementById('dexWeakRow').innerHTML = d.weak.map(w => renderTypePill(w.t, w.m)).join('');
+        document.getElementById('dexResistRow').innerHTML = d.resist.map(r => renderTypePill(r.t, r.m)).join('');
+
+        const tipEl = document.getElementById('dexFormTip');
+        if (d.formTip) { tipEl.textContent = d.formTip; tipEl.style.display = 'block'; }
+        else { tipEl.style.display = 'none'; }
+
+        document.getElementById('dexAbility').textContent = d.ability;
+        document.getElementById('dexMove').textContent = d.move;
+        document.getElementById('dexSize').textContent = d.size;
+        document.getElementById('dexEpText').textContent = d.epName;
+        document.getElementById('dexStoryBox').innerHTML = d.story;
+        const epLink = document.getElementById('dexEpLink');
+        epLink.href = d.epUrl;
+        epLink.textContent = `📖 回第 ${d.ep} 話重溫故事 →`;
+
+        modal.classList.add('open');
+
+        if (st.unlocked) {
+          lockedEl.classList.remove('show');
+          stageDock.style.display = '';
+          stageTools.style.display = '';
+          gestureHint.style.display = '';
+          formsBtns.innerHTML = d.forms.map((f, idx) =>
+            `<button type="button" class="dex-chip-btn${idx === 0 ? ' active' : ''}" data-form-idx="${idx}">${f.label}</button>`
+          ).join('');
+          loadForm3D(dexId, 0);
+        } else {
+          teardown3D();
+          loadingEl.classList.remove('show');
+          stageDock.style.display = 'none';
+          stageTools.style.display = 'none';
+          gestureHint.style.display = 'none';
+          lockedImg.src = d.avatar;
+          lockedTitle.textContent = `🔒 還沒收服「${d.name}」喔！`;
+          lockedDesc.textContent = `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的 3D 圖鑑正式點亮並 360° 轉動欣賞！`;
+          lockedGoBtn.href = d.epUrl;
+          lockedGoBtn.textContent = `📖 去第 ${d.ep} 話收服 ${d.name} →`;
+          lockedEl.classList.add('show');
+        }
+      }
+
+      function closeDexModal() {
+        modal.classList.remove('open');
+        teardown3D();
+      }
+
+      // Wire Pokédex badge clicks on home screen
+      document.querySelectorAll('[data-dex-id]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openDexModal(el.dataset.dexId);
+        });
+      });
+
+      formsBtns.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-form-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.formIdx);
+        if (idx !== currentFormIdx) loadForm3D(currentDexId, idx);
+      });
+
+      clipsBtns.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-clip-idx]');
+        if (!btn) return;
+        playClipByIndex(Number(btn.dataset.clipIdx));
+      });
+
+      autoRotBtn.addEventListener('click', () => {
+        autoRotate = !autoRotate;
+        autoRotBtn.classList.toggle('active', autoRotate);
+        autoRotBtn.textContent = autoRotate ? '🔄 自動旋轉' : '⏸️ 暫停旋轉';
+      });
+
+      resetCamBtn.addEventListener('click', () => {
+        if (camera && controls && defaultCamPos && defaultTarget) {
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+        }
+      });
+
+      cheerBtn.addEventListener('click', () => {
+        if (activeClips.length > 1) {
+          const specialIdx = activeClips.findIndex(c => /登場|咆哮|遠程|近戰/.test(c.name));
+          playClipByIndex(specialIdx >= 0 ? specialIdx : 1);
+        } else {
+          cheerTimer = 0.72;
+        }
+      });
+
+      function stepDex(dir) {
+        const idx = DEX_ORDER.indexOf(currentDexId);
+        const nextIdx = (idx + dir + DEX_ORDER.length) % DEX_ORDER.length;
+        openDexModal(DEX_ORDER[nextIdx]);
+      }
+      prevBtn.addEventListener('click', () => stepDex(-1));
+      nextBtn.addEventListener('click', () => stepDex(1));
+      closeBtn.addEventListener('click', closeDexModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeDexModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeDexModal();
+        else if (e.key === 'ArrowLeft') stepDex(-1);
+        else if (e.key === 'ArrowRight') stepDex(1);
+      });
+
+      window.__openPokedex3D = openDexModal;
     })();
   </script>
 
