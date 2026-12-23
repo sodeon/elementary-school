@@ -2584,15 +2584,15 @@
       const closeBtn = document.getElementById('dexCloseBtn');
 
       const PBR_STAGE_PROFILE = {
-        arceus:    { rim: 0xfff7d6, ring: 0xfbbf24, shadowTint: 0x8f86b0, rimStr: 0.78, clearcoat: 0.0,  sheen: 0.18, envMul: 0.62, emisMul: 0.75 },
-        mew:       { rim: 0xffe0f2, ring: 0xf472b6, shadowTint: 0xa078b0, rimStr: 0.80, clearcoat: 0.0,  sheen: 0.42, envMul: 0.34, emisMul: 0.65 },
-        rayquaza:  { rim: 0x86efac, ring: 0x10b981, shadowTint: 0x5c849c, rimStr: 0.84, clearcoat: 0.0,  sheen: 0.14, envMul: 0.56, emisMul: 1.1 },
-        lucario:   { rim: 0x93c5fd, ring: 0x38bdf8, shadowTint: 0x627ab0, rimStr: 0.82, clearcoat: 0.0,  sheen: 0.44, envMul: 0.36, emisMul: 1.15 },
-        gardevoir: { rim: 0xdcfce7, ring: 0x4ade80, shadowTint: 0x6c8ea8, rimStr: 0.76, clearcoat: 0.0,  sheen: 0.40, envMul: 0.36, emisMul: 0.75 },
-        latias:    { rim: 0xffe4e6, ring: 0xfb7185, shadowTint: 0x9474a6, rimStr: 0.80, clearcoat: 0.0,  sheen: 0.28, envMul: 0.48, emisMul: 0.75 },
-        togekiss:  { rim: 0xe0f2fe, ring: 0x60a5fa, shadowTint: 0x7b92c4, rimStr: 0.76, clearcoat: 0.0,  sheen: 0.46, envMul: 0.34, emisMul: 0.65 },
-        zygarde:   { rim: 0x86efac, ring: 0x34d399, shadowTint: 0x587696, rimStr: 0.90, clearcoat: 0.0,  sheen: 0.12, envMul: 0.50, emisMul: 1.45 },
-        miraidon:  { rim: 0xddd6fe, ring: 0x818cf8, shadowTint: 0x6a68b0, rimStr: 0.90, clearcoat: 0.10, sheen: 0.0,  envMul: 0.74, emisMul: 1.38 }
+        arceus:    { rim: 0xfff7d6, ring: 0xfbbf24, flare: 0xfde047, shadowTint: 0x8f86b0, rimStr: 0.85, clearcoat: 0.34, sheen: 0.14, envMul: 0.92, emisMul: 0.85 },
+        mew:       { rim: 0xffe0f2, ring: 0xf472b6, flare: 0xf9a8d4, shadowTint: 0xa078b0, rimStr: 0.86, clearcoat: 0.24, sheen: 0.34, envMul: 0.64, emisMul: 0.75 },
+        rayquaza:  { rim: 0x86efac, ring: 0x10b981, flare: 0x34d399, shadowTint: 0x5c849c, rimStr: 0.92, clearcoat: 0.44, sheen: 0.08, envMul: 0.88, emisMul: 1.2 },
+        lucario:   { rim: 0x93c5fd, ring: 0x38bdf8, flare: 0x38bdf8, shadowTint: 0x627ab0, rimStr: 0.90, clearcoat: 0.26, sheen: 0.32, envMul: 0.68, emisMul: 1.25 },
+        gardevoir: { rim: 0xdcfce7, ring: 0x4ade80, flare: 0x86efac, shadowTint: 0x6c8ea8, rimStr: 0.84, clearcoat: 0.24, sheen: 0.32, envMul: 0.64, emisMul: 0.85 },
+        latias:    { rim: 0xffe4e6, ring: 0xfb7185, flare: 0xfda4af, shadowTint: 0x9474a6, rimStr: 0.88, clearcoat: 0.40, sheen: 0.18, envMul: 0.82, emisMul: 0.85 },
+        togekiss:  { rim: 0xe0f2fe, ring: 0x60a5fa, flare: 0x93c5fd, shadowTint: 0x7b92c4, rimStr: 0.84, clearcoat: 0.26, sheen: 0.34, envMul: 0.62, emisMul: 0.75 },
+        zygarde:   { rim: 0x86efac, ring: 0x34d399, flare: 0x22c55e, shadowTint: 0x587696, rimStr: 0.98, clearcoat: 0.38, sheen: 0.06, envMul: 0.82, emisMul: 1.55 },
+        miraidon:  { rim: 0xddd6fe, ring: 0x818cf8, flare: 0xa78bfa, shadowTint: 0x6a68b0, rimStr: 0.98, clearcoat: 0.56, sheen: 0.0,  envMul: 1.05, emisMul: 1.5 }
       };
 
       let currentDexId = 'arceus';
@@ -2616,6 +2616,15 @@
       let keyViewDirTmp = null;
       let pedOuterMat = null;
       let pedTickGroup = null;
+      let pedFloorGlowMat = null;
+      let pulseRingMesh = null;
+      let pulseRingMat = null;
+      let heroHaloSprite = null;
+      let heroHaloMat = null;
+      let flarePoints = null;
+      let flarePointsMat = null;
+      let flareSeeds = null;
+      let flareBurst = 0;
       let shadowCatcherMat = null;
       let rafId = 0;
       let resizeObs = null;
@@ -2735,8 +2744,25 @@
           disposeObject3D(pedestalRing);
           pedestalRing = null;
         }
+        if (heroHaloSprite && scene) {
+          scene.remove(heroHaloSprite);
+          disposeObject3D(heroHaloSprite);
+          heroHaloSprite = null;
+        }
+        if (flarePoints && scene) {
+          scene.remove(flarePoints);
+          disposeObject3D(flarePoints);
+          flarePoints = null;
+        }
         pedOuterMat = null;
         pedTickGroup = null;
+        pedFloorGlowMat = null;
+        pulseRingMesh = null;
+        pulseRingMat = null;
+        heroHaloMat = null;
+        flarePointsMat = null;
+        flareSeeds = null;
+        flareBurst = 0;
         shadowCatcherMat = null;
         hemiLight = null; keyLight = null; fillLight = null; rimLight = null;
         gameUniforms = null; keyWorldDir = null; keyViewDirTmp = null;
@@ -2753,30 +2779,69 @@
         clock = null;
       }
 
+      function makeRadialGlowTex(THREE, innerHex, midHex, size = 128, starCross = false) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        const half = size / 2;
+        const g = ctx.createRadialGradient(half, half, 0, half, half, half);
+        g.addColorStop(0.0, innerHex);
+        g.addColorStop(0.32, midHex);
+        g.addColorStop(0.68, 'rgba(255,255,255,0.08)');
+        g.addColorStop(1.0, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        if (starCross) {
+          ctx.save();
+          ctx.translate(half, half);
+          ctx.fillStyle = 'rgba(255,255,255,0.68)';
+          for (let a = 0; a < 2; a++) {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, half * 0.82, half * 0.075, a * Math.PI / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function triggerVisualFlare(strength = 1.0) {
+        flareBurst = Math.max(flareBurst, strength);
+      }
+
       function applyStageLighting(dexId) {
         if (!scene || !hemiLight || !keyLight || !fillLight || !rimLight) return;
         const prof = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         rimLight.color.setHex(prof.rim);
         if (pedOuterMat) pedOuterMat.color.setHex(prof.ring);
+        if (pedFloorGlowMat) pedFloorGlowMat.color.setHex(prof.flare);
+        if (pulseRingMat) pulseRingMat.color.setHex(prof.flare);
+        if (heroHaloMat) {
+          heroHaloMat.color.setHex(prof.flare);
+          heroHaloMat.opacity = spotlightMode ? 0.50 : (isDark ? 0.42 : 0.34);
+        }
+        if (flarePointsMat) flarePointsMat.color.setHex(prof.rim);
         if (gameUniforms) {
           gameUniforms.uRimColor.value.setHex(prof.rim);
           gameUniforms.uShadowTint.value.setHex(prof.shadowTint);
           gameUniforms.uRimStrength.value = spotlightMode ? prof.rimStr * 1.32 : prof.rimStr;
         }
         if (spotlightMode) {
-          hemiLight.intensity = 0.34;
-          keyLight.intensity = 3.35;
-          fillLight.intensity = 0.28;
-          rimLight.intensity = 2.15;
-          scene.environmentIntensity = 0.50;
+          hemiLight.intensity = 0.36;
+          keyLight.intensity = 3.50;
+          fillLight.intensity = 0.30;
+          rimLight.intensity = 2.25;
+          scene.environmentIntensity = 0.78;
           if (shadowCatcherMat) shadowCatcherMat.opacity = 0.44;
         } else {
-          hemiLight.intensity = isDark ? 0.50 : 0.64;
-          keyLight.intensity = isDark ? 3.10 : 3.15;
-          fillLight.intensity = isDark ? 0.42 : 0.48;
-          rimLight.intensity = isDark ? 1.65 : 1.45;
-          scene.environmentIntensity = isDark ? 0.54 : 0.50;
+          hemiLight.intensity = isDark ? 0.52 : 0.66;
+          keyLight.intensity = isDark ? 3.25 : 3.30;
+          fillLight.intensity = isDark ? 0.44 : 0.50;
+          rimLight.intensity = isDark ? 1.75 : 1.55;
+          scene.environmentIntensity = isDark ? 0.82 : 0.76;
           if (shadowCatcherMat) shadowCatcherMat.opacity = isDark ? 0.38 : 0.30;
         }
       }
@@ -2800,13 +2865,13 @@
 
         scene = new THREE.Scene();
 
-        // Soft diffused IBL via PMREMGenerator + RoomEnvironment (sigma 0.09 kills harsh plastic softbox hotspots!)
+        // Crisp glossy studio IBL via PMREMGenerator + RoomEnvironment (sigma 0.055 gives sleek game-engine specular reflections!)
         if (RoomEnvironment) {
           const pmrem = new THREE.PMREMGenerator(renderer);
           const roomEnv = new RoomEnvironment();
-          envRT = pmrem.fromScene(roomEnv, 0.09);
+          envRT = pmrem.fromScene(roomEnv, 0.055);
           scene.environment = envRT.texture;
-          scene.environmentIntensity = 0.55;
+          scene.environmentIntensity = 0.78;
           roomEnv.dispose();
           pmrem.dispose();
         }
@@ -2897,8 +2962,65 @@
         innerDisk.rotation.x = -Math.PI / 2;
         innerDisk.position.y = 0.002;
         pedGroup.add(innerDisk);
+
+        // Luminous additive pedestal energy glow + periodic expanding wave ring (Visual Flare!)
+        const floorGlowTex = makeRadialGlowTex(THREE, 'rgba(255,255,255,0.85)', 'rgba(255,255,255,0.34)', 128, false);
+        pedFloorGlowMat = new THREE.MeshBasicMaterial({
+          map: floorGlowTex, color: 0x38bdf8, transparent: true, opacity: 0.42,
+          blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+        });
+        const floorGlowMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.1), pedFloorGlowMat);
+        floorGlowMesh.rotation.x = -Math.PI / 2;
+        floorGlowMesh.position.y = 0.003;
+        pedGroup.add(floorGlowMesh);
+
+        pulseRingMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.45,
+          blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+        });
+        pulseRingMesh = new THREE.Mesh(new THREE.RingGeometry(0.95, 1.04, 64), pulseRingMat);
+        pulseRingMesh.rotation.x = -Math.PI / 2;
+        pulseRingMesh.position.y = 0.008;
+        pedGroup.add(pulseRingMesh);
+
         scene.add(pedGroup);
         pedestalRing = pedGroup;
+
+        // Backlight Hero Starlight Halo Sprite (soft lens-flare glow behind Pokémon)
+        const haloTex = makeRadialGlowTex(THREE, 'rgba(255,255,255,0.90)', 'rgba(255,255,255,0.30)', 128, true);
+        heroHaloMat = new THREE.SpriteMaterial({
+          map: haloTex, color: 0x38bdf8, transparent: true, opacity: 0.34,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        heroHaloSprite = new THREE.Sprite(heroHaloMat);
+        heroHaloSprite.position.set(0.2, 1.15, -1.15);
+        heroHaloSprite.scale.set(3.2, 3.2, 1);
+        scene.add(heroHaloSprite);
+
+        // 48 Rising Type-Colored Starlight Motes (60fps lightweight GPU Points)
+        const sparkCount = 48;
+        const posArr = new Float32Array(sparkCount * 3);
+        flareSeeds = [];
+        for (let i = 0; i < sparkCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const rad = 0.55 + Math.random() * 1.15;
+          const y = Math.random() * 2.5;
+          const spd = 0.22 + Math.random() * 0.34;
+          const spin = (Math.random() > 0.5 ? 1 : -1) * (0.25 + Math.random() * 0.45);
+          flareSeeds.push({ ang, rad, y, spd, spin, phase: Math.random() * Math.PI * 2 });
+          posArr[i * 3] = Math.cos(ang) * rad;
+          posArr[i * 3 + 1] = y;
+          posArr[i * 3 + 2] = Math.sin(ang) * rad;
+        }
+        const sparkGeo = new THREE.BufferGeometry();
+        sparkGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        const sparkTex = makeRadialGlowTex(THREE, 'rgba(255,255,255,1)', 'rgba(255,255,255,0.45)', 64, true);
+        flarePointsMat = new THREE.PointsMaterial({
+          map: sparkTex, color: 0x93c5fd, size: 0.16, sizeAttenuation: true,
+          transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        flarePoints = new THREE.Points(sparkGeo, flarePointsMat);
+        scene.add(flarePoints);
 
         controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
@@ -2934,7 +3056,41 @@
           const dt = Math.min(clock.getDelta(), 0.05);
           const elapsed = clock.elapsedTime;
 
-          if (pedTickGroup) pedTickGroup.rotation.y = elapsed * 0.16;
+          if (pedTickGroup) pedTickGroup.rotation.y = elapsed * 0.20;
+
+          // Visual Flare animation: rising starlight motes + periodic expanding energy pulse + hero halo breathe
+          if (flareBurst > 0) flareBurst = Math.max(0, flareBurst - dt * 1.35);
+
+          if (pulseRingMesh && pulseRingMat) {
+            const wavePhase = (elapsed * 0.38) % 1.0;
+            const burstBoost = flareBurst * 0.35;
+            const sc = 0.92 + wavePhase * 0.78 + burstBoost;
+            pulseRingMesh.scale.setScalar(sc);
+            pulseRingMat.opacity = (1.0 - wavePhase) * (0.42 + flareBurst * 0.45);
+          }
+
+          if (heroHaloSprite && heroHaloMat) {
+            const breathe = 3.05 + Math.sin(elapsed * 1.9) * 0.22 + flareBurst * 0.95;
+            heroHaloSprite.scale.set(breathe, breathe, 1);
+          }
+
+          if (flarePoints && flareSeeds) {
+            const posAttr = flarePoints.geometry.getAttribute('position');
+            const arr = posAttr.array;
+            const speedMul = 1.0 + flareBurst * 2.8;
+            for (let i = 0; i < flareSeeds.length; i++) {
+              const s = flareSeeds[i];
+              s.y += dt * s.spd * speedMul;
+              if (s.y > 2.6) s.y -= 2.6;
+              const a = s.ang + elapsed * s.spin;
+              const r = s.rad * (1.0 - (s.y / 2.6) * 0.22 + flareBurst * 0.14);
+              arr[i * 3] = Math.cos(a) * r;
+              arr[i * 3 + 1] = s.y + 0.08;
+              arr[i * 3 + 2] = Math.sin(a) * r;
+            }
+            posAttr.needsUpdate = true;
+            if (flarePointsMat) flarePointsMat.size = 0.16 + flareBurst * 0.09;
+          }
 
           if (mixer) {
             mixer.update(dt);
@@ -2988,6 +3144,7 @@
         }
         nextAct.play();
         activeAction = nextAct;
+        if (isOneShot) triggerVisualFlare(1.0);
 
         clipsBtns.querySelectorAll('.clip-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
 
@@ -3105,19 +3262,19 @@
                 }
 
                 const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '');
-                mat.envMapIntensity = isEye ? 0.85 : prof.envMul;
+                mat.envMapIntensity = isEye ? 1.05 : prof.envMul;
                 if (mat.isMeshPhysicalMaterial) {
-                  // Zero plastic clearcoat on organics; crisp game-engine Fresnel rim & chromatic shadow via shader!
-                  mat.clearcoat = isEye ? 0.65 : prof.clearcoat;
-                  mat.clearcoatRoughness = isEye ? 0.14 : 0.38;
-                  mat.specularIntensity = isEye ? 0.9 : 0.32;
+                  // Sleek glossy Nintendo Switch game sheen + crisp directional Fresnel Rim & specular glint!
+                  mat.clearcoat = isEye ? 0.85 : prof.clearcoat;
+                  mat.clearcoatRoughness = isEye ? 0.10 : 0.18;
+                  mat.specularIntensity = isEye ? 1.0 : 0.86;
                   if (!isEye && prof.sheen > 0) {
                     mat.sheen = prof.sheen;
-                    mat.sheenRoughness = 0.82;
-                    mat.sheenColor = new THREE.Color(0xf8fafc);
+                    mat.sheenRoughness = 0.62;
+                    mat.sheenColor = new THREE.Color(0xffffff);
                   }
                   if (!isEye && gameUniforms) {
-                    mat.customProgramCacheKey = () => 'pkm-switch-game-v1';
+                    mat.customProgramCacheKey = () => 'pkm-switch-game-v2';
                     mat.onBeforeCompile = (shader) => {
                       shader.uniforms.uRimColor = gameUniforms.uRimColor;
                       shader.uniforms.uRimStrength = gameUniforms.uRimStrength;
@@ -3133,17 +3290,23 @@
                             float gDirectLum = dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114));
                             float gLitBand = smoothstep(0.03, 0.36, gDirectLum);
                             vec3 gTint = mix(uShadowTint, vec3(1.14, 1.11, 1.06), gLitBand);
-                            outgoingLight = outgoingLight * mix(vec3(1.0), gTint, 0.42);
+                            outgoingLight = outgoingLight * mix(vec3(1.0), gTint, 0.40);
 
-                            // 2. Crisp Directional Fresnel Rim Light (Switch silhouette pop, ZERO front-face plastic glare!)
+                            // 2. Crisp Stylized Game Glossy Glint (tight specular crest, sleek Switch polish!)
                             vec3 gN = normalize(geometryNormal);
                             vec3 gV = normalize(geometryViewDir);
+                            vec3 gL = normalize(uKeyDirView);
+                            vec3 gH = normalize(gL + gV);
+                            float gSpec = pow(max(dot(gN, gH), 0.0), 34.0) * smoothstep(0.02, 0.25, gDirectLum);
+                            outgoingLight += mix(vec3(1.0), uRimColor, 0.25) * gSpec * 0.26;
+
+                            // 3. Crisp Directional Fresnel Rim Light (Switch silhouette pop!)
                             float gNdotV = clamp(dot(gN, gV), 0.0, 1.0);
-                            float gFresnel = pow(1.0 - gNdotV, 2.70);
-                            float gKeyAlign = dot(gN, normalize(uKeyDirView));
+                            float gFresnel = pow(1.0 - gNdotV, 2.55);
+                            float gKeyAlign = dot(gN, gL);
                             float gRimMask = smoothstep(-0.35, 0.55, gKeyAlign * 0.62 + gN.y * 0.58);
-                            vec3 gRim = uRimColor * gFresnel * (0.28 + 0.94 * gRimMask) * uRimStrength;
-                            outgoingLight += gRim * mix(vec3(0.72), diffuseColor.rgb + vec3(0.28), 0.45);
+                            vec3 gRim = uRimColor * gFresnel * (0.30 + 0.96 * gRimMask) * uRimStrength;
+                            outgoingLight += gRim * mix(vec3(0.75), diffuseColor.rgb + vec3(0.25), 0.45);
                           }
                           #include <opaque_fragment>
                           `
@@ -3217,6 +3380,7 @@
             camera.position.copy(defaultCamPos);
             controls.target.copy(defaultTarget);
             controls.update();
+            triggerVisualFlare(1.0);
 
             // Render Animation Clip Buttons if embedded game actions exist
             if (activeClips.length > 0) {
@@ -3345,6 +3509,7 @@
       });
 
       cheerBtn.addEventListener('click', () => {
+        triggerVisualFlare(1.2);
         if (activeClips.length > 1) {
           const specialIdx = activeClips.findIndex(c => /登場|咆哮|遠程|近戰/.test(c.name));
           playClipByIndex(specialIdx >= 0 ? specialIdx : 1);
