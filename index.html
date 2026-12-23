@@ -878,6 +878,7 @@
     .dex-modal.open { display: flex; }
     .dex-dialog {
       width: min(1040px, 100%);
+      height: min(90vh, 680px);
       max-height: min(92vh, 720px);
       display: flex;
       flex-direction: column;
@@ -1119,7 +1120,10 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      min-height: 29px;
+      transition: opacity 0.14s ease;
     }
+    .dex-dock-row.is-loading { opacity: 0.55; pointer-events: none; }
     .dex-dock-row.hidden { display: none; }
     .dex-dock-label {
       font-size: 0.74rem;
@@ -1261,7 +1265,7 @@
 
     @media (max-width: 820px) {
       .dex-modal { padding: 8px; }
-      .dex-dialog { max-height: 95dvh; }
+      .dex-dialog { height: auto; max-height: 95dvh; }
       .dex-body { grid-template-columns: 1fr; overflow-y: auto; }
       .dex-stage-col { border-right: 0; border-bottom: 1.5px solid var(--line); }
       .dex-canvas-wrap { min-height: 260px; height: 270px; flex: none; }
@@ -2630,6 +2634,7 @@
       let shadowCatcherMat = null;
       let rafId = 0;
       let resizeObs = null;
+      let loadingDelayTimer = 0;
       let cleanupTrackpadGestures = null;
       let activeRoot = null;
       let pedestalRing = null;
@@ -2753,6 +2758,7 @@
 
       function teardown3D() {
         loadToken++;
+        if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
         if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         if (resizeObs) { resizeObs.disconnect(); resizeObs = null; }
         if (cleanupTrackpadGestures) { cleanupTrackpadGestures(); cleanupTrackpadGestures = null; }
@@ -3251,14 +3257,17 @@
         clock = new THREE.Clock();
 
         if (typeof ResizeObserver !== 'undefined') {
+          let lastW = w, lastH = h;
           resizeObs = new ResizeObserver(() => {
             if (!renderer || !camera) return;
             const nw = canvasWrap.clientWidth;
             const nh = canvasWrap.clientHeight;
-            if (nw > 10 && nh > 10) {
+            if (nw > 10 && nh > 10 && (nw !== lastW || nh !== lastH)) {
+              lastW = nw; lastH = nh;
               camera.aspect = nw / nh;
               camera.updateProjectionMatrix();
               renderer.setSize(nw, nh, false);
+              if (scene) renderer.render(scene, camera);
             }
           });
           resizeObs.observe(canvasWrap);
@@ -4200,10 +4209,11 @@
         if (sizeEl) sizeEl.textContent = form.size || d.size;
 
         const myToken = ++loadToken;
+        if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
         loadingText.textContent = `正在召喚 ${d.name}（${form.label.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '')}）…`;
-        loadingEl.classList.add('show');
-        clipsRow.classList.add('hidden');
-        clipsBtns.innerHTML = '';
+        // Keep dock row mounted (never collapse height -> zero panel shrink/expand flicker!)
+        clipsRow.classList.remove('hidden');
+        clipsRow.classList.add('is-loading');
 
         const SHINY_BASE_MAP = {
           'rayquaza-mega-shiny': 'rayquaza-mega',
@@ -4211,6 +4221,17 @@
           'lucario-shiny': 'lucario'
         };
         const modelFileKey = SHINY_BASE_MAP[form.id] || form.id;
+        // Only show loading spinner overlay if fetch takes >110ms (instant zero-flash swap when cached!)
+        if (!activeRoot) {
+          loadingEl.classList.add('show');
+        } else {
+          loadingDelayTimer = setTimeout(() => {
+            loadingDelayTimer = 0;
+            if (myToken === loadToken && modal.classList.contains('open')) {
+              loadingEl.classList.add('show');
+            }
+          }, 110);
+        }
         Promise.all([ensureEngine(), loadModelBuffer(modelFileKey)]).then(([eng, arrayBuf]) => {
           if (myToken !== loadToken || !modal.classList.contains('open')) return;
           ensureStage3D(eng);
@@ -4446,21 +4467,33 @@
             controls.update();
             triggerVisualFlare(1.0);
 
-            // Render Animation Clip Buttons if embedded game actions exist
+            // Render Animation Clip Buttons atomically without collapsing dock height
+            clipsRow.classList.remove('is-loading');
             if (activeClips.length > 0) {
               clipsRow.classList.remove('hidden');
               clipsBtns.innerHTML = activeClips.map((c, idx) => {
                 const nice = c.name.indexOf('原版') === 0 ? '巡航姿態' : c.name;
                 return `<button type="button" class="dex-chip-btn clip-btn${idx === 0 ? ' active' : ''}" data-clip-idx="${idx}">${nice}</button>`;
               }).join('');
+            } else {
+              clipsRow.classList.add('hidden');
+              clipsBtns.innerHTML = '';
             }
+            if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
+            renderer.render(scene, camera);
             loadingEl.classList.remove('show');
           }, () => {
             if (myToken !== loadToken) return;
+            if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
+            clipsRow.classList.remove('is-loading');
+            loadingEl.classList.add('show');
             loadingText.textContent = '無法讀取 3D 模型資料';
           });
         }).catch(() => {
           if (myToken !== loadToken) return;
+          if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
+          clipsRow.classList.remove('is-loading');
+          loadingEl.classList.add('show');
           loadingText.textContent = '本機未安裝此 3D 模型檔（assets/models/）';
         });
       }
