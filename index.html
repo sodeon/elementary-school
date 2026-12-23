@@ -1503,6 +1503,7 @@
       <button class="parent-link-btn" type="button" id="openAgentsBtn">⚙️ 專案規範</button>
       <button class="parent-link-btn" type="button" id="openStoryBibleBtn">📖 連載設定集</button>
       <button class="parent-link-btn" type="button" id="openLocalMdBtn">📂 開啟 .md</button>
+      <button class="parent-link-btn" type="button" id="togglePreviewBtn" title="不影響小語的學習紀錄，僅於本次分頁暫時解鎖全部 3D 圖鑑供驗收">👁️ 驗收預覽</button>
       <input type="file" id="mdFileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden />
     </footer>
   </main>
@@ -1706,6 +1707,35 @@
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
 
+    // 3b. Parent Preview Mode (?preview=1 or discreet footer toggle — RAM/sessionStorage only, NEVER alters Chloe's localStorage!)
+    const PREVIEW_SESSION_KEY = 'el_parent_preview_v1';
+    let parentPreviewMode = (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('preview') === '1') return true;
+        return sessionStorage.getItem(PREVIEW_SESSION_KEY) === '1';
+      } catch (e) { return false; }
+    })();
+    function syncPreviewBtnUI() {
+      const btn = document.getElementById('togglePreviewBtn');
+      if (!btn) return;
+      btn.textContent = parentPreviewMode ? '👁️ 預覽中（恢復正常）' : '👁️ 驗收預覽';
+      btn.style.borderColor = parentPreviewMode ? 'var(--primary)' : '';
+      btn.style.color = parentPreviewMode ? 'var(--primary)' : '';
+    }
+    const togglePreviewBtn = document.getElementById('togglePreviewBtn');
+    if (togglePreviewBtn) {
+      togglePreviewBtn.addEventListener('click', () => {
+        parentPreviewMode = !parentPreviewMode;
+        try {
+          if (parentPreviewMode) sessionStorage.setItem(PREVIEW_SESSION_KEY, '1');
+          else sessionStorage.removeItem(PREVIEW_SESSION_KEY);
+        } catch (e) {}
+        syncPreviewBtnUI();
+        refreshUnitProgress();
+      });
+    }
+    syncPreviewBtnUI();
+
     // 3. Auto-read each unit's saved progress (story flipping + warmups + quiz; refreshes on Back/bfcache too!)
     function refreshUnitProgress() {
       document.querySelectorAll('[data-unit-key]').forEach(el => {
@@ -1756,25 +1786,29 @@
         try { const raw = localStorage.getItem(key); if (raw) u = JSON.parse(raw); } catch (e) {}
         const qTot = (u && u.quizTotal) || Number(item.dataset.quizTotal) || 8;
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
-        const isUnlocked = Boolean(u && qTot > 0 && qAns >= qTot);
+        const isUnlocked = parentPreviewMode || Boolean(u && qTot > 0 && qAns >= qTot);
         item.classList.toggle('unlocked', isUnlocked);
         const star = item.querySelector('.codex-star');
         if (star) star.textContent = isUnlocked ? '★' : '？';
         const nameEl = item.querySelector('.codex-name');
         const pName = nameEl ? nameEl.textContent : '夥伴';
         const epNum = item.dataset.ep || '';
-        item.title = isUnlocked
-          ? `${pName}（已收服！點我打開 3D 寶可夢圖鑑）`
-          : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的 3D 圖鑑！（目前已完成 ${qAns}/${qTot} 題）`;
+        item.title = parentPreviewMode
+          ? `${pName}（驗收預覽中！點我打開 3D 寶可夢圖鑑）`
+          : (isUnlocked
+              ? `${pName}（已收服！點我打開 3D 寶可夢圖鑑）`
+              : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的 3D 圖鑑！（目前已完成 ${qAns}/${qTot} 題）`);
         if (isUnlocked) unlockedPartners++;
       });
       const codexCountEl = document.getElementById('codexCountPill');
       if (codexCountEl) {
-        codexCountEl.textContent = unlockedPartners === codexItems.length
-          ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看 3D 圖鑑`
-          : (unlockedPartners > 0
-              ? `已收服 ${unlockedPartners} / ${codexItems.length} 隻（點亮即可點開 3D 圖鑑！）`
-              : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮 3D 圖鑑）`);
+        codexCountEl.textContent = parentPreviewMode
+          ? `👁️ 驗收預覽：全部 ${codexItems.length} 隻 3D 圖鑑暫時開放（不影響小語紀錄）`
+          : (unlockedPartners === codexItems.length
+              ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看 3D 圖鑑`
+              : (unlockedPartners > 0
+                  ? `已收服 ${unlockedPartners} / ${codexItems.length} 隻（點亮即可點開 3D 圖鑑！）`
+                  : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮 3D 圖鑑）`));
       }
     }
     refreshUnitProgress();
@@ -2657,7 +2691,7 @@
         try { const raw = localStorage.getItem(d.unitKey); if (raw) u = JSON.parse(raw); } catch (e) {}
         const qTot = (u && u.quizTotal) || d.quizTotal;
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
-        return { unlocked: Boolean(u && qTot > 0 && qAns >= qTot), qAns, qTot };
+        return { unlocked: parentPreviewMode || Boolean(u && qTot > 0 && qAns >= qTot), qAns, qTot };
       }
 
       function renderTypePill(typeName, mult) {
@@ -2884,28 +2918,6 @@
               d[i + 1] = Math.round(d[i + 1] * 0.80);
               d[i + 2] = Math.round(d[i + 2] * 0.80);
             }
-          } else if (variant === 'rayquaza-emerald') {
-            // Deepen pale 3DS sage-mint green -> rich authentic emerald dragon green (prevents PBR white washout!)
-            const greenHue = sstep(90, 118, hue) * (1 - sstep(168, 195, hue));
-            const greenMask = greenHue * sstep(0.12, 0.26, s) * sstep(0.20, 0.35, max);
-            if (greenMask > 0.01) {
-              const tr = Math.max(8, Math.round(d[i] * 0.42));
-              const tg = Math.max(24, Math.round(d[i + 1] * 0.82));
-              const tb = Math.max(12, Math.round(d[i + 2] * 0.50));
-              d[i]     = Math.round(d[i]     * (1 - greenMask) + tr * greenMask);
-              d[i + 1] = Math.round(d[i + 1] * (1 - greenMask) + tg * greenMask);
-              d[i + 2] = Math.round(d[i + 2] * (1 - greenMask) + tb * greenMask);
-            } else if (hue >= 38 && hue <= 76 && s > 0.28 && max > 0.45) {
-              // Deepen pale yellow rings -> rich warm gold
-              d[i]     = Math.min(255, Math.round(d[i] * 1.04));
-              d[i + 1] = Math.round(d[i + 1] * 0.88);
-              d[i + 2] = Math.round(d[i + 2] * 0.42);
-            } else if ((hue <= 22 || hue >= 332) && s > 0.24 && max > 0.42) {
-              // Deepen pale pink trim -> vivid coral crimson
-              d[i]     = Math.min(255, Math.round(d[i] * 1.02));
-              d[i + 1] = Math.round(d[i + 1] * 0.66);
-              d[i + 2] = Math.round(d[i + 2] * 0.68);
-            }
           } else if (variant === 'mew-shiny') {
             // Soft pink fur -> official Shiny Mew vibrant pastel sky-blue!
             const pinkHue = (hue >= 285 || hue <= 24) ? 1 : 0;
@@ -2950,9 +2962,7 @@
         if (!scene || !hemiLight || !keyLight || !fillLight || !rimLight) return;
         const baseProf = PBR_STAGE_PROFILE[dexId] || PBR_STAGE_PROFILE.arceus;
         let prof = baseProf;
-        if (formId === 'rayquaza') {
-          prof = Object.assign({}, baseProf, { rim: 0x34d399, rimStr: 0.62, clearcoat: 0.22, envMul: 0.56 });
-        } else if (formId === 'rayquaza-mega-shiny') {
+        if (formId === 'rayquaza-mega-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0xf59e0b, flare: 0xfbbf24, shadowTint: 0x3a4158, rimStr: 1.12 });
         } else if (formId === 'mew-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x38bdf8, flare: 0x7dd3fc, shadowTint: 0x567ba8 });
@@ -4301,8 +4311,13 @@
               }
 
               // Upgrade materials to calibrated MeshPhysicalMaterial + sharp anisotropic PBR textures
+              // Universal Legacy-Phong Auto-Calibration: prevents washed-out pale colors on ALL 3DS/FBX non-PBR Pokémon (current & future)!
               const upgradeMat = (m) => {
                 if (!m) return m;
+                const isLegacyPhong = Boolean(
+                  (m.userData && m.userData.fromFBX && m.userData.fromFBX.isTruePBR === false)
+                  || m.isMeshBasicMaterial
+                );
                 let mat = m;
                 if (m.isMeshBasicMaterial) {
                   mat = new THREE.MeshPhysicalMaterial({
@@ -4313,8 +4328,8 @@
                     opacity: m.opacity,
                     alphaTest: m.alphaTest,
                     side: m.side,
-                    roughness: 0.46,
-                    metalness: 0.12
+                    roughness: 0.58,
+                    metalness: 0.08
                   });
                   m.dispose();
                 } else if (m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial) {
@@ -4331,8 +4346,8 @@
                     emissive: m.emissive ? m.emissive.clone() : new THREE.Color(0x000000),
                     emissiveMap: m.emissiveMap || null,
                     emissiveIntensity: m.emissiveMap ? prof.emisMul : 0,
-                    roughness: m.roughness,
-                    metalness: m.metalness,
+                    roughness: isLegacyPhong ? Math.max(m.roughness || 0.56, 0.60) : m.roughness,
+                    metalness: isLegacyPhong ? Math.min(m.metalness || 0, 0.08) : m.metalness,
                     transparent: m.transparent,
                     opacity: m.opacity,
                     alphaTest: m.alphaTest,
@@ -4342,66 +4357,81 @@
                   m.dispose();
                 }
 
-                const isEye = /eye|pupil|iris|mouth/i.test(mat.name || '') || (form.id === 'rayquaza' && /Material #35/i.test(mat.name || ''));
-                if (form.id === 'rayquaza' && !isEye && mat.map) {
-                  mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-emerald', maxAniso);
-                  mat.roughness = Math.max(mat.roughness || 0.52, 0.56);
-                } else if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
+                const texName = (mat.map && mat.map.name) || '';
+                const isEye = /eye|pupil|iris|mouth/i.test(`${mat.name || ''} ${texName}`);
+                if (form.id === 'rayquaza-mega-shiny' && mat.map && /BodyA/i.test(mat.name || '')) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'rayquaza-mega-shiny', maxAniso);
-                } else if (form.id === 'mew-shiny' && mat.map && /Material #62/i.test(mat.name || '')) {
+                } else if (form.id === 'mew-shiny' && mat.map && !isEye) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'mew-shiny', maxAniso);
                 } else if (form.id === 'lucario-shiny' && mat.map) {
                   mat.map = makeShinyVariantTexture(THREE, mat.map, 'lucario-shiny', maxAniso);
                 }
-                mat.envMapIntensity = isEye ? 1.05 : (form.id === 'rayquaza' ? 0.54 : prof.envMul);
+
+                const applyLegacyCal = isLegacyPhong && !isEye;
+                mat.envMapIntensity = isEye ? 1.05 : (applyLegacyCal ? prof.envMul * 0.62 : prof.envMul);
                 if (mat.isMeshPhysicalMaterial) {
-                  // Sleek glossy Nintendo Switch game sheen + crisp directional Fresnel Rim & specular glint!
-                  mat.clearcoat = isEye ? 0.85 : (form.id === 'rayquaza' ? 0.20 : (form.id === 'rayquaza-mega-shiny' ? 0.58 : prof.clearcoat));
-                  mat.clearcoatRoughness = isEye ? 0.10 : (form.id === 'rayquaza' ? 0.30 : (form.id === 'rayquaza-mega-shiny' ? 0.14 : 0.18));
-                  mat.specularIntensity = isEye ? 1.0 : 0.86;
+                  // Sleek Switch PBR sheen — automatically tames clearcoat & white glare on legacy 3DS Phong rips!
+                  mat.clearcoat = isEye ? 0.85 : (form.id === 'rayquaza-mega-shiny' ? 0.58 : (applyLegacyCal ? prof.clearcoat * 0.44 : prof.clearcoat));
+                  mat.clearcoatRoughness = isEye ? 0.10 : (form.id === 'rayquaza-mega-shiny' ? 0.14 : (applyLegacyCal ? 0.30 : 0.18));
+                  mat.specularIntensity = isEye ? 1.0 : (applyLegacyCal ? 0.62 : 0.86);
                   if (!isEye && prof.sheen > 0) {
-                    mat.sheen = prof.sheen;
+                    mat.sheen = applyLegacyCal ? prof.sheen * 0.65 : prof.sheen;
                     mat.sheenRoughness = 0.62;
                     mat.sheenColor = new THREE.Color(0xffffff);
                   }
                   if (!isEye && gameUniforms) {
-                    mat.customProgramCacheKey = () => 'pkm-switch-game-v2';
+                    const cacheKey = applyLegacyCal ? 'pkm-switch-game-v3-legacy' : 'pkm-switch-game-v3-pbr';
+                    mat.customProgramCacheKey = () => cacheKey;
                     mat.onBeforeCompile = (shader) => {
                       shader.uniforms.uRimColor = gameUniforms.uRimColor;
                       shader.uniforms.uRimStrength = gameUniforms.uRimStrength;
                       shader.uniforms.uShadowTint = gameUniforms.uShadowTint;
                       shader.uniforms.uKeyDirView = gameUniforms.uKeyDirView;
-                      shader.fragmentShader =
-                        'uniform vec3 uRimColor;\nuniform float uRimStrength;\nuniform vec3 uShadowTint;\nuniform vec3 uKeyDirView;\n' +
-                        shader.fragmentShader.replace(
-                          '#include <opaque_fragment>',
-                          `
+                      let fs = 'uniform vec3 uRimColor;\nuniform float uRimStrength;\nuniform vec3 uShadowTint;\nuniform vec3 uKeyDirView;\n' + shader.fragmentShader;
+                      if (applyLegacyCal) {
+                        // Universal pre-lighting albedo depth & chroma calibration (preserves pure whites/blacks, enriches pale 3DS midtones!)
+                        fs = fs.replace(
+                          '#include <map_fragment>',
+                          `#include <map_fragment>
                           {
-                            // 1. Switch Game-Engine Soft-Stepped Terminator + Bright Pastel-Cool Shadow Bounce
-                            float gDirectLum = dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114));
-                            float gLitBand = smoothstep(0.03, 0.36, gDirectLum);
-                            vec3 gTint = mix(uShadowTint, vec3(1.14, 1.11, 1.06), gLitBand);
-                            outgoingLight = outgoingLight * mix(vec3(1.0), gTint, 0.40);
-
-                            // 2. Crisp Stylized Game Glossy Glint (tight specular crest, sleek Switch polish!)
-                            vec3 gN = normalize(geometryNormal);
-                            vec3 gV = normalize(geometryViewDir);
-                            vec3 gL = normalize(uKeyDirView);
-                            vec3 gH = normalize(gL + gV);
-                            float gSpec = pow(max(dot(gN, gH), 0.0), 34.0) * smoothstep(0.02, 0.25, gDirectLum);
-                            outgoingLight += mix(vec3(1.0), uRimColor, 0.25) * gSpec * 0.26;
-
-                            // 3. Crisp Directional Fresnel Rim Light (Switch silhouette pop!)
-                            float gNdotV = clamp(dot(gN, gV), 0.0, 1.0);
-                            float gFresnel = pow(1.0 - gNdotV, 2.55);
-                            float gKeyAlign = dot(gN, gL);
-                            float gRimMask = smoothstep(-0.35, 0.55, gKeyAlign * 0.62 + gN.y * 0.58);
-                            vec3 gRim = uRimColor * gFresnel * (0.30 + 0.96 * gRimMask) * uRimStrength;
-                            outgoingLight += gRim * mix(vec3(0.75), diffuseColor.rgb + vec3(0.25), 0.45);
-                          }
-                          #include <opaque_fragment>
-                          `
+                            vec3 cLin = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(1.28));
+                            float cLum = dot(cLin, vec3(0.2126, 0.7152, 0.0722));
+                            diffuseColor.rgb = max(vec3(0.0), mix(vec3(cLum), cLin, 1.42));
+                          }`
                         );
+                      }
+                      const litTint = applyLegacyCal ? 'vec3(1.03, 1.02, 1.00)' : 'vec3(1.14, 1.11, 1.06)';
+                      const specAmt = applyLegacyCal ? '0.12' : '0.26';
+                      const rimScale = applyLegacyCal ? '0.68' : '1.00';
+                      shader.fragmentShader = fs.replace(
+                        '#include <opaque_fragment>',
+                        `
+                        {
+                          // 1. Switch Game-Engine Soft-Stepped Terminator + Bright Pastel-Cool Shadow Bounce
+                          float gDirectLum = dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114));
+                          float gLitBand = smoothstep(0.03, 0.36, gDirectLum);
+                          vec3 gTint = mix(uShadowTint, ${litTint}, gLitBand);
+                          outgoingLight = outgoingLight * mix(vec3(1.0), gTint, 0.40);
+
+                          // 2. Crisp Stylized Game Glossy Glint (tight specular crest, sleek Switch polish!)
+                          vec3 gN = normalize(geometryNormal);
+                          vec3 gV = normalize(geometryViewDir);
+                          vec3 gL = normalize(uKeyDirView);
+                          vec3 gH = normalize(gL + gV);
+                          float gSpec = pow(max(dot(gN, gH), 0.0), 34.0) * smoothstep(0.02, 0.25, gDirectLum);
+                          outgoingLight += mix(vec3(1.0), uRimColor, 0.25) * gSpec * ${specAmt};
+
+                          // 3. Crisp Directional Fresnel Rim Light (Switch silhouette pop!)
+                          float gNdotV = clamp(dot(gN, gV), 0.0, 1.0);
+                          float gFresnel = pow(1.0 - gNdotV, 2.55);
+                          float gKeyAlign = dot(gN, gL);
+                          float gRimMask = smoothstep(-0.35, 0.55, gKeyAlign * 0.62 + gN.y * 0.58);
+                          vec3 gRim = uRimColor * gFresnel * (0.30 + 0.96 * gRimMask) * uRimStrength * ${rimScale};
+                          outgoingLight += gRim * mix(vec3(0.75), diffuseColor.rgb + vec3(0.25), 0.45);
+                        }
+                        #include <opaque_fragment>
+                        `
+                      );
                     };
                   }
                 }
@@ -4796,7 +4826,8 @@
 ### 10. 首頁「3D 星光寶可夢圖鑑」姿態、招式按鈕與網路版同步規範
 - **還原故事神韻姿態（嚴禁「直直一根」或僵硬 T-pose！）**：凡具骨骼的 3D 模型不可停留在原始建模 Bind Pose（例如烈空座／超級烈空座直挺橫條、路卡利歐／沙奈朵雙臂平舉 T-pose、夢幻直站）。須以骨架姿態還原故事／動畫中的招牌動態神韻（如烈空座 3D S 型天空盤旋與飄帶波動、夢幻蜷足捲尾飄浮、路卡利歐格鬥架勢、沙奈朵優雅雙臂且超級版不穿入蓬蓬裙），並在 `skeleton.update()` 後重算 `Box3` 與相機取景。
 - **全寶可夢皆盡量提供「招式／姿態」互動按鈕（比照基格爾德標準）**：除了保留《傳說 Z-A》原版多段動作外，其餘每一隻寶可夢與多形態都應透過骨架／飛行動作引擎盡量配備 **3～4 個以上**貼合角色設定的互動按鈕（待機、專屬招式、咆哮／俏皮動作等），點擊可平滑 cross-fade 切換並觸發屬性星光特效；原生含單段動畫者（如密勒頓）從活態首幀無縫延伸額外招式。
-- **跨裝置操控、Git 同步與 WebGL 截圖驗收**：舞台同時相容滑鼠、筆電觸控板（雙指平移＋捏合縮放）與 iPad 觸控；`assets/models/*.glb.js` 納入 Git 版本控管讓網路版同樣可看（僅 `assets/chloe/` 私人照嚴禁 commit）；每次新增或修改 3D 模型與姿態皆須實拍 WebGL 截圖並以 `read_file` 逐隻目視驗收。
+- **通用顯色防反白、變身遞增比例與零閃爍切換**：對所有舊世代非真 PBR 模型（`fromFBX.isTruePBR === false`）於 GPU Shader 端自動執行受光前 Albedo 色深與飽和度校準並壓低亮漆白反光，從根本杜絕現有與未來寶可夢發色反白；變身／超級進化形態依核心主體逐階遞增取景（絕不因長飄帶／大翅膀反而把超級進化縮得更小）；鎖定桌機圖鑑視窗高度與招式列佔位，切換顏色／形態零縮放閃爍。
+- **跨裝置操控、Git 同步、家長驗收預覽與 WebGL 截圖驗收**：舞台同時相容滑鼠、筆電觸控板（雙指平移＋捏合縮放）與 iPad 觸控；`assets/models/*.glb.js` 納入 Git 版本控管讓網路版同樣可看（僅 `assets/chloe/` 私人照嚴禁 commit）；家長可使用 **`index.html?preview=1`** 或頁尾角落低調的 **`👁️ 驗收預覽`** 鈕免破關暫時解鎖全 3D 圖鑑（僅限單分頁 `sessionStorage`，絕不影響小語的 `localStorage` 進度）；每次新增或修改 3D 模型與姿態皆須實拍 WebGL 截圖並以 `read_file` 逐隻目視驗收。
 
 ---
 
@@ -4953,7 +4984,11 @@ elementary/
 - **首頁「3D 星光寶可夢圖鑑」姿態、招式按鈕與網路版同步規範**：
   - **故事感自然姿態（嚴禁「直直一根」與僵硬 T-pose！）**：凡具備骨架系統的 3D 寶可夢模型，**嚴禁直接以原始建模 Bind Pose 呈現**（例如烈空座／超級烈空座直直一根橫條、路卡利歐／沙奈朵雙臂平舉 T-pose、夢幻直挺站立）。預設待機姿態必須還原該寶可夢在故事與動畫中的招牌神韻（如烈空座與超級烈空座採 3D S 型天空盤旋姿態＋飄動能源飄帶、夢幻採蜷足飄浮＋捲翹長尾、路卡利歐採格鬥架勢、沙奈朵採自然優雅雙臂且超級版置於蓬蓬裙外），並於套用骨架姿態、更新 `skeleton.update()` 後重新計算 `Box3` 邊界盒與相機取景。
   - **全圖鑑寶可夢比照基格爾德提供「招式／姿態」互動按鈕**：不只原生含多段動畫的《傳說 Z-A》模型，**每隻圖鑑寶可夢及其所有形態都應盡量配備 3～4 個以上貼合角色設定的動作按鈕**（含自然待機、代表／專屬招式如畫龍點睛／制裁光礫／波導彈／月亮之力／精神強念／薄霧球／空氣斬／強子引擎／閃電猛衝、咆哮或俏皮動作等），採 Three.js `AnimationMixer` 平滑 cross-fade 切換並觸發屬性星光特效；原生已有動畫者完整保留原版並可無縫擴充。
-  - **跨裝置手勢與網路版完整可用**：3D 舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）。
+  - **通用顯色校準、變身系遞增體型比例與零閃爍切換**：
+    - 凡載入舊世代非真 PBR 模型（`userData.fromFBX.isTruePBR === false` 或 `MeshBasicMaterial`），材質升級管線須**自動於 GPU Shader 端執行受光前 Albedo 色深與彩度校準**並壓低 `clearcoat`／環境反射／白色高光疊加，徹底杜絕未來任何寶可夢發色反白（嚴禁只寫單一寶可夢特例）。
+    - 變身／超級進化系寶可夢（如烈空座 ➔ 超級烈空座、基格爾德 10% ➔ 50% ➔ 100% ➔ 超級基格爾德、拉帝亞斯／路卡利歐／沙奈朵超級進化）須依**核心骨架或主體比例**做遞增取景，**嚴禁因長飄帶或寬翼展把超級進化後的本體拉遠縮得比原本還小**。
+    - 3D 圖鑑視窗桌機高度鎖定且切換形態／異色時保留招式列佔位、延遲載入遮罩，確保切換零縮放閃爍（0px layout shift）。
+  - **跨裝置手勢、網路版同步與家長免破關驗收預覽**：3D 舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）；支援 **`?preview=1` 網址參數** 與頁尾角落大人工具列 **`👁️ 驗收預覽`** 鈕（僅存於 `sessionStorage`，絕不改動小語的 `localStorage` 學習進度）供家長免先破關直接驗收全圖鑑。
   - **WebGL 實拍目視驗收**：每次新增或調整 3D 寶可夢模型、姿態或動作時，必須以無頭瀏覽器實際擷取 WebGL 截圖並用 `read_file` 逐隻目視確認（零直條、零 T-pose、零穿模反折、取景飽滿、按鈕齊全）。
 - **內建「💬 問 Gemini 老師」浮動提問抽屜**：
   - 右下角固定浮動鈕，自動帶入「親切國小老師人設＋目前單元＋目前互動台設定＋剛剛答錯的題目」，提供 `file://` 安全複製與一鍵開啟 `https://gemini.google.com/app`（共用 Gemini 網頁版額度、免 API Key）。
