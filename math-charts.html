@@ -916,24 +916,28 @@
     .skip-card p { margin: 0 0 7px; color: var(--muted); }
     .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
 
-    /* Ask Gemini FAB & Drawer */
+    /* Ask Gemini FAB (Icon-Only) & Drawer */
     .ask-fab {
       position: fixed;
       right: 16px;
-      bottom: 13px;
+      bottom: 12px;
       z-index: 95;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       border: none;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       color: #fff;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(2, 132, 199, 0.34);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .ask-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(13, 148, 136, 0.38); }
+    .ask-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 22px rgba(13, 148, 136, 0.38); }
+    .ask-fab svg { display: block; }
     .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #7dd3fc; border-radius: 18px; box-shadow: 0 18px 46px rgba(9, 21, 36, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
     .ask-drawer.open { display: flex; }
     .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
@@ -1388,7 +1392,7 @@
   </div>
 
   <!-- Ask Gemini FAB & Drawer -->
-  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜" title="問 Gemini 老師">💬<span class="ask-fab-label"> 問 Gemini 老師</span></button>
+  <button type="button" class="ask-fab" id="askFab" aria-label="問 Gemini 老師" title="問 Gemini 老師"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3C6.8 3 2.8 6.7 2.8 11.2c0 2.1.9 4 2.4 5.5-.2 1.5-.9 2.9-1.8 3.9 1.9-.1 3.7-.7 5.1-1.6 1.1.3 2.3.5 3.5.5 5.2 0 9.2-3.7 9.2-8.3S17.2 3 12 3Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.8l1.1 2.9 2.9 1.1-2.9 1.1L12 14.8l-1.1-2.9-2.9-1.1 2.9-1.1L12 6.8Z" fill="#fff"/></svg></button>
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">

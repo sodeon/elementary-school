@@ -246,7 +246,7 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
 @media (min-width: 760px) and (max-width: 1120px) {
   body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
   body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
-  .wiz-footer { padding: 0 168px 0 4px; }
+  .wiz-footer { padding: 0 64px 0 4px; }
 }
 
 .wizard-main {
@@ -651,7 +651,7 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 168px 0 4px;
+  padding: 0 64px 0 4px;
 }
 @media (min-width: 1320px) { body.immersion .wiz-footer { padding: 0 4px; } }
 @media (min-width: 1580px) { .wiz-footer { padding: 0 4px; } }
@@ -796,24 +796,28 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
 .skip-card p { margin: 0 0 7px; color: var(--muted); }
 .skip-note { padding: 6px 9px; border-radius: 9px; background: var(--ok-bg); color: #14532d; font-weight: 800; font-size: 0.82rem; }
 
-/* Ask Gemini FAB & Drawer */
+/* Ask Gemini FAB (Icon-Only) & Drawer */
 .ask-fab {
   position: fixed;
   right: 16px;
-  bottom: 13px;
+  bottom: 12px;
   z-index: 95;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
   color: #fff;
-  padding: 9px 15px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 900;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.32);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.34);
   transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
-.ask-fab:hover { transform: translateY(-1px); }
+.ask-fab:hover { transform: translateY(-2px) scale(1.04); }
+.ask-fab svg { display: block; }
 .ask-drawer {
   position: fixed;
   right: 16px;
@@ -875,8 +879,7 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
   .img-stage-slot { height: auto; aspect-ratio: 16 / 9; }
   .wiz-footer { position: fixed; left: 0; right: 0; bottom: 0; height: 54px; padding: 0 64px 0 12px; background: var(--card); border-top: 1px solid var(--line); z-index: 80; }
   .kbd-mini { display: none; }
-  .ask-fab { right: 10px; bottom: 6px; padding: 8px 11px; }
-  .ask-fab-label { display: none; }
+  .ask-fab { right: 10px; bottom: 6px; width: 42px; height: 42px; }
   .wiz-opts, .wiz-opts.cols-3, .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .companion-stage { flex-direction: column; align-items: flex-start; }
   .comp-media-wrap { width: 100%; max-width: 220px; }
