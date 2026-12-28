@@ -427,17 +427,32 @@
     }
     .unit-card:hover .tier-btn { border-color: var(--primary); }
     .unit-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-    .unit-cover {
+    .unit-cover-wrap {
+      position: relative;
       width: 100%;
       height: 180px;
       border-radius: 12px;
-      object-fit: cover;
-      object-position: center 26%;
-      display: block;
+      overflow: hidden;
       margin-bottom: 11px;
       border: 1px solid var(--line);
       background: var(--bg);
     }
+    .unit-cover,
+    .unit-cover-vid {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+    }
+    .unit-cover-vid {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .unit-cover-vid.ready { opacity: 1; }
     .unit-meta {
       display: flex;
       align-items: center;
@@ -652,7 +667,7 @@
       .hero-avatar { width: 48px; height: 48px; }
       .hero h1 { font-size: 1.24rem; }
       .hero p { font-size: 0.88rem; }
-      .unit-cover { height: auto; aspect-ratio: 16 / 9; }
+      .unit-cover-wrap { height: auto; aspect-ratio: 16 / 9; }
     }
 
     /* ==================== STARLIGHT POKÉDEX MODAL ==================== */
@@ -1185,7 +1200,10 @@
         <div class="unit-grid">
           <a class="unit-card" href="math-fractions.html" data-order="4b-fractions" data-unit-key="el_unit_math_fractions_v1">
             <div>
-              <img class="unit-cover" src="assets/frac-story-3-ribbon.jpg" alt="小語與阿爾宙斯對折 1 公尺緞帶繪本封面" />
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/frac-story-3-ribbon.jpg" alt="小語與阿爾宙斯對折 1 公尺緞帶繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/frac-s3-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
               <div class="unit-meta">
                 <span class="sem-pill sem-4b">📖 第 1 話・啟程篇</span>
                 <span>🍰 甜點・緞帶・旅團出發</span>
@@ -1208,7 +1226,10 @@
 
           <a class="unit-card" href="math-fraction-ops.html" data-order="4b-fraction-ops" data-unit-key="el_unit_math_fraction_ops_v1">
             <div>
-              <img class="unit-cover" src="assets/ops-story-4-waffle.jpg" alt="小語與烈空座吃格子鬆餅繪本封面" />
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/ops-story-4-waffle.jpg" alt="小語與烈空座吃格子鬆餅繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/ops-s2-after-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
               <div class="unit-meta">
                 <span class="sem-pill sem-4b">📖 第 2 話・天空露臺篇</span>
                 <span>🍕 披薩・鬆餅・烈空座</span>
@@ -1231,7 +1252,10 @@
 
           <a class="unit-card" href="math-four-ops.html" data-order="4b-four-ops" data-unit-key="el_unit_math_four_ops_v1">
             <div>
-              <img class="unit-cover" src="assets/four-story-1-before.jpg" alt="小語與路卡利歐在動物醫院幫小柴犬分餅乾繪本封面" />
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/four-story-1-before.jpg" alt="小語與路卡利歐在動物醫院幫小柴犬分餅乾繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/four-s1-before-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
               <div class="unit-meta">
                 <span class="sem-pill sem-4b">📖 第 3 話・陽光醫院篇</span>
                 <span>🐾 動物醫院・海邊保育站</span>
@@ -1254,7 +1278,10 @@
 
           <a class="unit-card" href="math-decimals.html" data-order="4b-decimals" data-unit-key="el_unit_math_decimals_v1">
             <div>
-              <img class="unit-cover" src="assets/dec-story-5-mega.jpg" alt="小語與超級基格爾德在密阿雷市晴空上方的繪本封面" />
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/dec-story-5-mega.jpg" alt="小語與超級基格爾德在密阿雷市晴空上方的繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/dec-s5-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
               <div class="unit-meta">
                 <span class="sem-pill sem-4b">📖 第 4 話・密阿雷天空篇</span>
                 <span>🏙️ 密阿雷市・帕底亞雲海</span>
@@ -1508,6 +1535,7 @@
         indexState.subject = target;
         saveJSON(INDEX_KEY, indexState);
       }
+      if (typeof window.__syncCoverVideos === 'function') window.__syncCoverVideos();
     }
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
@@ -1789,6 +1817,72 @@
           openBackdoorModal();
         }
       } catch (e) {}
+    })();
+
+    // 4b. Ambient Unit Cover Animations (viewport-gated, zero-flash fade-in, auto-paused when modal/tab hidden)
+    const setCoverVideosPaused = (function initCoverAnimations() {
+      const vids = Array.from(document.querySelectorAll('.unit-cover-vid[data-src]'));
+      if (!vids.length) return () => {};
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return () => {};
+
+      const visibleSet = new Set();
+      let modalPaused = false;
+
+      const revealWhenPainted = (v) => {
+        if (v.classList.contains('ready')) return;
+        if (typeof v.requestVideoFrameCallback === 'function') {
+          v.requestVideoFrameCallback(() => v.classList.add('ready'));
+        } else {
+          v.classList.add('ready');
+        }
+      };
+
+      const startVid = (v) => {
+        if (!v.getAttribute('src')) {
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          v.src = v.dataset.src;
+          v.addEventListener('playing', () => revealWhenPainted(v), { once: true });
+          v.addEventListener('error', () => { v.classList.remove('ready'); }, { once: true });
+        }
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+
+      const syncPlayback = () => {
+        const blocked = modalPaused || document.hidden;
+        vids.forEach(v => {
+          const cardHidden = Boolean(v.closest('.hidden'));
+          if (!blocked && !cardHidden && visibleSet.has(v)) {
+            startVid(v);
+          } else if (!v.paused) {
+            v.pause();
+          }
+        });
+      };
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(ent => {
+            if (ent.isIntersecting) visibleSet.add(ent.target);
+            else visibleSet.delete(ent.target);
+          });
+          syncPlayback();
+        }, { threshold: 0.12 });
+        vids.forEach(v => io.observe(v));
+      } else {
+        vids.forEach(v => visibleSet.add(v));
+        syncPlayback();
+      }
+
+      document.addEventListener('visibilitychange', syncPlayback);
+      window.__syncCoverVideos = syncPlayback;
+      return (paused) => {
+        modalPaused = Boolean(paused);
+        syncPlayback();
+      };
     })();
 
     // 5. Interactive 3D Starlight Pokédex (Offline file:// Native, On-Demand WebGL + Variety Forms)
@@ -4078,6 +4172,7 @@
       function openDexModal(dexId) {
         const d = DEX_DATA[dexId];
         if (!d) return;
+        setCoverVideosPaused(true);
         currentDexId = dexId;
         currentFormIdx = 0;
         const st = getUnlockStatus(dexId);
@@ -4136,6 +4231,7 @@
       function closeDexModal() {
         modal.classList.remove('open');
         teardown3D();
+        setCoverVideosPaused(false);
       }
 
       // Wire Pokédex badge clicks on home screen
