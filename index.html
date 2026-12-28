@@ -845,6 +845,48 @@
       z-index: 4;
     }
     .dex-loading-overlay.show { display: flex; }
+    .dex-illus-stage {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 18px 24px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .dex-illus-stage.show { display: flex; }
+    .dex-illus-ring {
+      position: relative;
+      width: min(244px, 60%);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(254,240,138,0.85), rgba(125,211,252,0.85));
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.34), 0 0 38px rgba(255, 255, 255, 0.42);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .dex-illus-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+    }
+    .dex-illus-stage.hop .dex-illus-ring { transform: translateY(-14px) scale(1.06); }
+    .dex-illus-badge {
+      margin-top: 12px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.62);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
     .dex-spinner {
       width: 34px;
       height: 34px;
@@ -1141,7 +1183,7 @@
     <section class="codex-bar" aria-label="小語的星光寶可夢圖鑑">
       <div class="codex-head">
         <span class="codex-title">🌟 小語的星光寶可夢圖鑑</span>
-        <span class="codex-count" id="codexCountPill">已收服 0 / 9 隻寶可夢（做完各話問題即可點亮）</span>
+        <span class="codex-count" id="codexCountPill">已收服 0 / 12 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
         <a class="codex-item" href="math-fractions.html" data-dex-id="arceus" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
@@ -1180,12 +1222,24 @@
           <span class="codex-av-wrap"><img src="assets/avatar-miraidon.jpg" alt="密勒頓" /><span class="codex-star">？</span></span>
           <span class="codex-name">密勒頓</span>
         </a>
+        <a class="codex-item" href="math-charts.html" data-dex-id="ogerpon" data-codex-unit="el_unit_math_charts_v1" data-ep="5" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-ogerpon.jpg" alt="厄鬼椪" /><span class="codex-star">？</span></span>
+          <span class="codex-name">厄鬼椪</span>
+        </a>
+        <a class="codex-item" href="math-charts.html" data-dex-id="kyogre" data-codex-unit="el_unit_math_charts_v1" data-ep="5" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-kyogre.jpg" alt="蓋歐卡" /><span class="codex-star">？</span></span>
+          <span class="codex-name">蓋歐卡</span>
+        </a>
+        <a class="codex-item" href="math-charts.html" data-dex-id="dragonite" data-codex-unit="el_unit_math_charts_v1" data-ep="5" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-dragonite.jpg" alt="快龍" /><span class="codex-star">？</span></span>
+          <span class="codex-name">快龍</span>
+        </a>
       </div>
     </section>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
-      <button class="subj-btn" data-subj="math">📖 第 1 季：星光獸醫旅團 (4 話)</button>
+      <button class="subj-btn" data-subj="math">📖 第 1 季：星光獸醫旅團 (5 話)</button>
       <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
       <button class="subj-btn" data-subj="chinese">📖 國語篇（準備中）</button>
     </nav>
@@ -1301,10 +1355,35 @@
               </div>
             </div>
           </a>
+
+          <a class="unit-card" href="math-charts.html" data-order="4b-charts" data-unit-key="el_unit_math_charts_v1">
+            <div>
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/chart-cover-5.jpg" alt="小語抱著綠蠵龜寶寶與厄鬼椪、蓋歐卡、快龍在藍莓海濱慶功長條圖前的繪本封面" />
+              </div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">📖 第 5 話・藍莓海濱篇</span>
+                <span>🌊 藍莓學園海濱・海洋觀測站</span>
+              </div>
+              <h2>厄鬼椪、蓋歐卡與藍莓海洋觀測站</h2>
+              <p class="unit-desc">海龜回游季到了！跟厄鬼椪和快龍看懂長條圖與並列圖例、跟蓋歐卡親手展開省略符號破除 3 倍視覺陷阱，再比一比折線圖誰增加最多！</p>
+              <div class="tags">
+                <span class="topic-chip">📊 長條圖與並列圖</span>
+                <span class="topic-chip alt">🌊 省略符號防騙</span>
+                <span class="topic-chip mint">📈 折線圖趨勢</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <div class="tier-btn">
+                <span class="tier-title">📊 翻開第 5 話 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
+              </div>
+            </div>
+          </a>
         </div>
 
         <div class="teaser-banner">
-          <span>🎬 <strong>下集預告（第 5 話準備中）：</strong>《藍莓學園生態巨蛋：星晶太樂巴戈斯與小海龜的新家》——小語將飛往海底生態巨蛋幫綠蠵龜寶寶圍出最舒服的沙灘練習周長與面積！</span>
+          <span>🎬 <strong>下集預告（第 6 話準備中）：</strong>《藍莓學園生態巨蛋：星晶太樂巴戈斯與小海龜的新家》——小語將潛入生態巨蛋沙灘區，幫綠蠵龜寶寶圍出最舒服的新家練習周長與面積！</span>
         </div>
       </div>
     </section>
@@ -1347,6 +1426,10 @@
             <div class="dex-loading-overlay" id="dexLoading">
               <span class="dex-spinner" aria-hidden="true"></span>
               <span id="dexLoadingText">正在召喚寶可夢…</span>
+            </div>
+            <div class="dex-illus-stage" id="dexIllusStage">
+              <div class="dex-illus-ring"><img id="dexIllusImg" src="assets/avatar-ogerpon.jpg" alt="" /></div>
+              <div class="dex-illus-badge" id="dexIllusBadge">✨ 碧草面具</div>
             </div>
             <div class="dex-locked-overlay" id="dexLockedOverlay">
               <div class="dex-locked-sil">
@@ -1908,7 +1991,7 @@
         '妖精':   { bg: '#f472b6' }
       };
 
-      const DEX_ORDER = ['arceus', 'mew', 'rayquaza', 'lucario', 'gardevoir', 'latias', 'togekiss', 'zygarde', 'miraidon'];
+      const DEX_ORDER = ['arceus', 'mew', 'rayquaza', 'lucario', 'gardevoir', 'latias', 'togekiss', 'zygarde', 'miraidon', 'ogerpon', 'kyogre', 'dragonite'];
       const DEX_DATA = {
         arceus: {
           no: 'No.0493', name: '阿爾宙斯', en: 'Arceus', cat: '創造寶可夢',
@@ -2086,6 +2169,119 @@
             { id: 'miraidon', label: '⚡ 紫電原貌' },
             { id: 'miraidon-shiny', label: '✨ 異色銀白' }
           ]
+        },
+        ogerpon: {
+          no: 'No.1017', name: '厄鬼椪', en: 'Ogerpon', cat: '面具寶可夢',
+          ep: 5, epUrl: 'math-charts.html', epName: '第 5 話・藍莓海洋觀測站',
+          unitKey: 'el_unit_math_charts_v1', quizTotal: 8,
+          avatar: 'assets/avatar-ogerpon.jpg',
+          glow: '#99f6e4', bg: '#0f766e', glowDark: '#0b3d3a',
+          types: ['草'],
+          weak: [{ t: '火', m: '2×' }, { t: '冰', m: '2×' }, { t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '蟲', m: '2×' }],
+          resist: [{ t: '水', m: '0.5×' }, { t: '電', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '地面', m: '0.5×' }],
+          ability: '不服輸（太晶化：面影輝映 速度＋1）',
+          move: '棘藤棒（隨面具變屬性！）',
+          size: '1.2 m ／ 39.8 kg',
+          formTip: '🍃 點點看下方 4 種面具，看看厄鬼椪的屬性、弱點和太晶化「面影輝映」能力怎麼瞬間變化喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話從北上鄉來藍莓海濱當你最活潑的小夥伴！還會換上水井面具跟你一起破解省略符號陷阱！',
+          illustrated: true,
+          moves: ['🌿 棘藤棒', '🪵 木角', '🛡️ 尖刺防守'],
+          forms: [
+            {
+              id: 'ogerpon-teal', label: '🍃 碧草面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              glow: '#99f6e4', bg: '#0f766e', glowDark: '#0b3d3a',
+              types: ['草'],
+              weak: [{ t: '火', m: '2×' }, { t: '冰', m: '2×' }, { t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '蟲', m: '2×' }],
+              resist: [{ t: '水', m: '0.5×' }, { t: '電', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '地面', m: '0.5×' }],
+              ability: '不服輸（太晶化：面影輝映 速度＋1）',
+              formTip: '🍃 碧草面具：純草屬性，太晶化發動「面影輝映」時直接提升速度 1 階！'
+            },
+            {
+              id: 'ogerpon-wellspring', label: '💧 水井面具', illustrated: true, img: 'assets/avatar-ogerpon-wellspring.jpg',
+              glow: '#7dd3fc', bg: '#0369a1', glowDark: '#0c3554',
+              types: ['草', '水'],
+              weak: [{ t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '蟲', m: '2×' }],
+              resist: [{ t: '水', m: '0× 儲水' }, { t: '地面', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+              ability: '儲水（太晶化：面影輝映 特防＋1）',
+              formTip: '💧 水井面具：棘藤棒變水屬性＋特性儲水免疫水招！太晶化時提升特防 1 階！'
+            },
+            {
+              id: 'ogerpon-hearthflame', label: '🔥 火灶面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              glow: '#fdba74', bg: '#c2410c', glowDark: '#591c08',
+              types: ['草', '火'],
+              weak: [{ t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '岩石', m: '2×' }],
+              resist: [{ t: '草', m: '0.25×' }, { t: '電', m: '0.5×' }, { t: '鋼', m: '0.5×' }, { t: '妖精', m: '0.5×' }],
+              ability: '破格（太晶化：面影輝映 攻擊＋1）',
+              formTip: '🔥 火灶面具：棘藤棒變火屬性＋破格無視對手防禦特性，太晶化攻擊＋1 超猛！'
+            },
+            {
+              id: 'ogerpon-cornerstone', label: '🪨 礎石面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              glow: '#cbd5e1', bg: '#475569', glowDark: '#1e293b',
+              types: ['草', '岩石'],
+              weak: [{ t: '冰', m: '2×' }, { t: '格鬥', m: '2×' }, { t: '蟲', m: '2×' }, { t: '鋼', m: '2×' }],
+              resist: [{ t: '一般', m: '0.5×' }, { t: '電', m: '0.5×' }],
+              ability: '結實（太晶化：面影輝映 防禦＋1）',
+              formTip: '🪨 礎石面具：棘藤棒變岩石屬性＋結實一擊倒不了，太晶化提升防禦 1 階！'
+            }
+          ]
+        },
+        kyogre: {
+          no: 'No.0382', name: '蓋歐卡', en: 'Kyogre', cat: '海底寶可夢',
+          ep: 5, epUrl: 'math-charts.html', epName: '第 5 話・藍莓海洋觀測站',
+          unitKey: 'el_unit_math_charts_v1', quizTotal: 8,
+          avatar: 'assets/avatar-kyogre.jpg',
+          glow: '#7dd3fc', bg: '#075985', glowDark: '#0b2545',
+          types: ['水'],
+          weak: [{ t: '草', m: '2×' }, { t: '電', m: '2×' }],
+          resist: [{ t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+          ability: '降雨（原始回歸：始源之海）',
+          move: '根源波動 ／ 噴水',
+          size: '4.5 m ／ 352.0 kg',
+          formTip: '🌊 切換「原始蓋歐卡」看看：專屬特性「始源之海」降下大雨，讓火屬性攻擊招式完全失效喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話在藍莓淺海灣躍出海面提醒你展開省略符號，也守護著小海龜回游的洋流！',
+          illustrated: true,
+          moves: ['🌊 根源波動', '💧 噴水', '⚡ 打雷'],
+          forms: [
+            {
+              id: 'kyogre-base', label: '🌊 海洋原貌', illustrated: true, img: 'assets/avatar-kyogre.jpg',
+              glow: '#7dd3fc', bg: '#075985', glowDark: '#0b2545',
+              size: '4.5 m ／ 352.0 kg',
+              resist: [{ t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+              ability: '降雨（一登場自動下雨！）',
+              formTip: '🌊 登場就發動「降雨」讓水屬性招式威力變 1.5 倍，配「噴水」與「打雷必中」超帥氣！'
+            },
+            {
+              id: 'kyogre-primal', label: '✨ 原始蓋歐卡', illustrated: true, img: 'assets/avatar-kyogre.jpg',
+              glow: '#38bdf8', bg: '#0c4a6e', glowDark: '#061a33',
+              size: '9.8 m ／ 430.0 kg',
+              resist: [{ t: '火', m: '0× 始源之海' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+              ability: '始源之海（大雨澆熄火招！）',
+              formTip: '✨ 攜帶靛藍色寶珠原始回歸後體長飆升到 9.8 公尺，「始源之海」讓對手的火屬性攻擊招式完全失效！'
+            }
+          ]
+        },
+        dragonite: {
+          no: 'No.0149', name: '快龍', en: 'Dragonite', cat: '龍寶可夢',
+          ep: 5, epUrl: 'math-charts.html', epName: '第 5 話・藍莓海洋觀測站',
+          unitKey: 'el_unit_math_charts_v1', quizTotal: 8,
+          avatar: 'assets/avatar-dragonite.jpg',
+          glow: '#fed7aa', bg: '#c2410c', glowDark: '#4f1e08',
+          types: ['龍', '飛行'],
+          weak: [{ t: '冰', m: '4×' }, { t: '岩石', m: '2×' }, { t: '龍', m: '2×' }, { t: '妖精', m: '2×' }],
+          resist: [{ t: '地面', m: '0× 無效' }, { t: '草', m: '0.25×' }, { t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '格鬥', m: '0.5×' }, { t: '蟲', m: '0.5×' }],
+          ability: '多重鱗片（滿血受傷減半！）／ 精神力',
+          move: '神速 ／ 龍之舞',
+          size: '2.2 m ／ 210.0 kg',
+          formTip: '🧡 溫柔善良的海洋郵差！隱藏特性「多重鱗片」讓牠滿血時受到的傷害直接減半，配「神速」先制出招超可靠！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話背著郵差包幫海濱診療室送小魚乾，還提醒你看清楚兩張折線圖的縱軸刻度！',
+          illustrated: true,
+          moves: ['⚡ 神速', '🐉 龍之舞', '🌪️ 暴風'],
+          forms: [
+            {
+              id: 'dragonite-base', label: '🧡 海洋郵差原貌', illustrated: true, img: 'assets/avatar-dragonite.jpg',
+              glow: '#fed7aa', bg: '#c2410c', glowDark: '#4f1e08'
+            }
+          ]
         }
       };
 
@@ -2093,6 +2289,9 @@
       const canvasWrap = document.getElementById('dexCanvasWrap');
       const loadingEl = document.getElementById('dexLoading');
       const loadingText = document.getElementById('dexLoadingText');
+      const illusStageEl = document.getElementById('dexIllusStage');
+      const illusImgEl = document.getElementById('dexIllusImg');
+      const illusBadgeEl = document.getElementById('dexIllusBadge');
       const lockedEl = document.getElementById('dexLockedOverlay');
       const lockedImg = document.getElementById('dexLockedImg');
       const lockedTitle = document.getElementById('dexLockedTitle');
@@ -3729,10 +3928,55 @@
         const form = d.forms[formIdx] || d.forms[0];
         currentFormIdx = formIdx;
 
-        // Update form buttons & size override if any
+        // Update form buttons & dynamic form attributes (size, types, matchups, ability, tip)
         formsBtns.querySelectorAll('.dex-chip-btn').forEach((b, i) => b.classList.toggle('active', i === formIdx));
         const sizeEl = document.getElementById('dexSize');
         if (sizeEl) sizeEl.textContent = form.size || d.size;
+        if (form.types) document.getElementById('dexTypesRow').innerHTML = form.types.map(t => renderTypePill(t)).join('');
+        if (form.weak) document.getElementById('dexWeakRow').innerHTML = form.weak.map(w => renderTypePill(w.t, w.m)).join('');
+        if (form.resist) document.getElementById('dexResistRow').innerHTML = form.resist.map(r => renderTypePill(r.t, r.m)).join('');
+        if (form.ability) document.getElementById('dexAbility').textContent = form.ability;
+        if (form.formTip) {
+          const tipEl = document.getElementById('dexFormTip');
+          if (tipEl) { tipEl.textContent = form.formTip; tipEl.style.display = 'block'; }
+        }
+        if (form.glow) canvasWrap.style.setProperty('--dex-glow', form.glow);
+        if (form.bg) canvasWrap.style.setProperty('--dex-bg', form.bg);
+        if (form.glowDark) canvasWrap.style.setProperty('--dex-glow-dark', form.glowDark);
+
+        // Illustrated Starlight Showcase mode for Episode 5+ partners (zero missing GLB errors!)
+        if (form.illustrated || d.illustrated) {
+          teardown3D();
+          loadingEl.classList.remove('show');
+          stageTools.style.display = 'none';
+          gestureHint.textContent = '✨ 切換下方形態與招式按鈕，看看夥伴的星光檔案！';
+          if (illusStageEl && illusImgEl && illusBadgeEl) {
+            illusImgEl.src = form.img || d.avatar;
+            illusImgEl.alt = d.name;
+            illusBadgeEl.textContent = form.label;
+            illusStageEl.classList.add('show');
+            illusStageEl.classList.remove('hop');
+            void illusStageEl.offsetWidth;
+            illusStageEl.classList.add('hop');
+            setTimeout(() => illusStageEl && illusStageEl.classList.remove('hop'), 360);
+          }
+          clipsRow.classList.remove('is-loading');
+          const moves = d.moves || [];
+          if (moves.length > 0) {
+            clipsRow.classList.remove('hidden');
+            clipsBtns.innerHTML = moves.map((mv, idx) =>
+              `<button type="button" class="dex-chip-btn clip-btn${idx === 0 ? ' active' : ''}" data-illus-move="${mv}">${mv}</button>`
+            ).join('');
+          } else {
+            clipsRow.classList.add('hidden');
+            clipsBtns.innerHTML = '';
+          }
+          return;
+        }
+
+        if (illusStageEl) illusStageEl.classList.remove('show');
+        stageTools.style.display = '';
+        gestureHint.textContent = '🖱️ 拖曳旋轉・雙指滑動平移・捏合／滾輪縮放';
 
         const myToken = ++loadToken;
         if (loadingDelayTimer) { clearTimeout(loadingDelayTimer); loadingDelayTimer = 0; }
@@ -4215,13 +4459,16 @@
           loadForm3D(dexId, 0);
         } else {
           teardown3D();
+          if (illusStageEl) illusStageEl.classList.remove('show');
           loadingEl.classList.remove('show');
           stageDock.style.display = 'none';
           stageTools.style.display = 'none';
           gestureHint.style.display = 'none';
           lockedImg.src = d.avatar;
           lockedTitle.textContent = `🔒 還沒收服「${d.name}」喔！`;
-          lockedDesc.textContent = `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的星光圖鑑正式點亮並自由轉動欣賞！`;
+          lockedDesc.textContent = d.illustrated
+            ? `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的星光圖鑑正式點亮，切換不同形態與專屬招式！`
+            : `只要完成「${d.epName}」最後的全部 ${st.qTot} 題練習（目前完成 ${st.qAns}/${st.qTot} 題），就能把 ${d.name} 的星光圖鑑正式點亮並自由轉動欣賞！`;
           lockedGoBtn.href = d.epUrl;
           lockedGoBtn.textContent = `📖 去第 ${d.ep} 話收服 ${d.name} →`;
           lockedEl.classList.add('show');
@@ -4250,6 +4497,18 @@
       });
 
       clipsBtns.addEventListener('click', (e) => {
+        const mvBtn = e.target.closest('[data-illus-move]');
+        if (mvBtn) {
+          clipsBtns.querySelectorAll('.clip-btn').forEach(b => b.classList.toggle('active', b === mvBtn));
+          if (illusBadgeEl) illusBadgeEl.textContent = mvBtn.dataset.illusMove;
+          if (illusStageEl) {
+            illusStageEl.classList.remove('hop');
+            void illusStageEl.offsetWidth;
+            illusStageEl.classList.add('hop');
+            setTimeout(() => illusStageEl && illusStageEl.classList.remove('hop'), 380);
+          }
+          return;
+        }
         const btn = e.target.closest('[data-clip-idx]');
         if (!btn) return;
         playClipByIndex(Number(btn.dataset.clipIdx));
