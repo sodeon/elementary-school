@@ -1141,7 +1141,7 @@
     [data-theme="dark"] .next-ep-box { background: #0e2c2e; border-color: #14b8a6; color: #99f6e4; }
   </style>
 </head>
-<body>
+<body class="immersion">
 
   <!-- Unit 5 Signature Thematic Backdrop: Blueberry Ocean Waves, Teal Mask Leaf Crest, Mini Bar & Line Chart Doodles & Sea Otter Paws (Static, Outer Margins Only!) -->
   <div class="theme-backdrop" aria-hidden="true">
@@ -3207,7 +3207,7 @@
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
         wizStep = 0;
-        setImmersion(window.innerWidth <= 759);
+        setImmersion(true);
         applyLoreStateUI();
         updateRailBadges();
         renderWizard();
@@ -3324,7 +3324,7 @@
       updateLiveToggleUI();
       applyLoreStateUI();
       updateRailBadges();
-      setImmersion(window.innerWidth <= 759);
+      setImmersion(true);
       renderWizard();
     })();
   </script>

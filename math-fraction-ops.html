@@ -1110,7 +1110,7 @@
     [data-theme="dark"] .rail-util-btn.gemini-rail { background: #241b40; border-color: #6d28d9; color: #ddd6fe; }
   </style>
 </head>
-<body>
+<body class="immersion">
 
   <!-- Unit 2 Signature Thematic Backdrop (Story-matched Pastel Bunting, Pizza & Waffle Doodles, Rayquaza Emerald Sky Swirls, Mew Bubbles & Cute Animal Paws) -->
   <div class="theme-backdrop" aria-hidden="true">
@@ -3134,7 +3134,7 @@
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
         wizStep = 0;
-        setImmersion(window.innerWidth <= 759);
+        setImmersion(true);
         updateRailBadges();
         renderWizard();
       });
@@ -3255,7 +3255,7 @@
       // Init
       applyTheme(prefs.theme || 'light', false);
       updateLiveToggleUI();
-      if (window.innerWidth <= 759) setImmersion(true);
+      setImmersion(true);
       updateRailBadges();
       renderWizard();
     })();

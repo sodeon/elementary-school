@@ -1241,7 +1241,7 @@
     [data-theme="dark"] .live-foot-pill.off { background: #182138; border-color: #293659; color: #b6c4e6; }
   </style>
 </head>
-<body>
+<body class="immersion">
 
   <!-- Unit 3 Signature Thematic Backdrop: Animal Clinic Vet Heart, Lucario Aura Rings, Gardevoir Fairy Petals, Latias Ocean Swirl, Togekiss Confetti & Animal Paws (Static, Outer Margins Only!) -->
   <div class="theme-backdrop" aria-hidden="true">
@@ -3416,7 +3416,7 @@
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
         wizStep = 0;
-        setImmersion(window.innerWidth <= 759);
+        setImmersion(true);
         applyLoreStateUI();
         updateRailBadges();
         renderWizard();
@@ -3537,7 +3537,7 @@
       applyTheme(prefs.theme || 'light', false);
       updateLiveToggleUI();
       applyLoreStateUI();
-      if (window.innerWidth <= 759) setImmersion(true);
+      setImmersion(true);
       updateRailBadges();
       renderWizard();
     })();

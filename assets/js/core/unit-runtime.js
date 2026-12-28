@@ -913,16 +913,16 @@
         hintOpenMap = {};
         warmupLastTry = {};
         wizStep = 0;
-        setImmersion(global.innerWidth <= 759);
+        setImmersion(true);
         modalCtrl.applyLoreStateUI();
         updateRailBadges();
         renderWizard();
       });
     }
 
-    // Initial Boot
+    // Initial Boot (sidebar closed by default!)
     updateRailBadges();
-    setImmersion(global.innerWidth <= 759);
+    setImmersion(true);
     renderWizard();
   }
 
