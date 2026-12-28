@@ -332,35 +332,30 @@
       object-fit: contain;
       display: block;
     }
-    .st-chart-svg {
+    .st-stage-frame img.st-img-after {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .st-stage-frame img.st-img-after.show { opacity: 1; }
+    .st-stage-frame video.st-live-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       display: block;
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
     }
+    .st-stage-frame video.st-live-vid.top-vid { z-index: 3; }
+    .st-stage-frame video.st-live-vid.show { opacity: 1; }
     .st-stage-frame.anim-scene-in { animation: stFadePop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-    /* Smooth GPU-composited SVG Chart Transitions on Beat 3 */
-    .svg-grow-bar {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: barRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--bd, 0ms);
-    }
-    .svg-reveal-pop {
-      animation: revealFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--bd, 0ms);
-    }
-    @keyframes barRise {
-      from { transform: scaleY(0.02); opacity: 0.3; }
-      to { transform: scaleY(1); opacity: 1; }
-    }
-    @keyframes revealFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     .info-deck {
       flex: 1;
@@ -606,6 +601,7 @@
       position: relative;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14);
     }
+    .comp-media-wrap video,
     .comp-media-wrap img {
       width: 100%;
       height: 100%;
@@ -1007,7 +1003,8 @@
       .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; gap: 8px; }
       .img-stage-slot { height: auto; width: 100%; border-radius: 14px; }
       .st-stage-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; }
-      .st-stage-frame img { width: 100%; height: 100%; object-fit: contain; }
+      .st-stage-frame img,
+      .st-stage-frame video.st-live-vid { width: 100%; height: 100%; object-fit: contain; }
       .companion-stage { flex-direction: column; align-items: stretch; gap: 8px; padding: 9px; }
       .comp-media-wrap { width: 100%; }
       .story-bridge-head { flex-wrap: wrap; border-radius: 11px; font-size: 0.74rem; padding: 4px 8px; }
@@ -1057,7 +1054,7 @@
       .wizard-inner, .story-view, .info-deck, .wizard-card-view { overflow: visible; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .side-rail, .svg-grow-bar, .svg-reveal-pop { transition: none !important; animation: none !important; }
+      .side-rail, .st-stage-frame img.st-img-after { transition: none !important; }
       .st-stage-frame.anim-scene-in, .chat-card, .chat-row, .unified-box, .align-conn, .align-math-cell, .wiz-panel, .modal-card { animation: none !important; }
     }
 
@@ -1235,6 +1232,7 @@
       </div>
 
       <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 觀測手札與秘密任務</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
@@ -1248,8 +1246,10 @@
         <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
           <div class="img-stage-slot">
             <div class="st-stage-frame" id="storyStageFrame">
-              <img id="storyImg" src="assets/chart-story-1-bar.jpg" decoding="sync" alt="統計圖冒險故事繪本圖" />
-              <svg id="storyChartSvg" class="st-chart-svg" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+              <img id="storyImg" src="assets/chart-story-1-before.jpg" decoding="sync" alt="統計圖冒險故事繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="assets/chart-story-1-after.jpg" decoding="sync" alt="" aria-hidden="true" />
+              <video id="stageVidA" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+              <video id="stageVidB" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
             </div>
           </div>
           <div class="info-deck" id="storyStageBox"></div>
@@ -1438,9 +1438,12 @@
         try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
       }
 
+      const reducedMotionDefault = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       const prefs = loadJSON(PREFS_KEY, {
-        theme: document.documentElement.getAttribute('data-theme') || 'light'
+        theme: document.documentElement.getAttribute('data-theme') || 'light',
+        liveAnim: !reducedMotionDefault
       });
+      let liveAnim = typeof prefs.liveAnim === 'boolean' ? prefs.liveAnim : !reducedMotionDefault;
 
       const defaultUnit = {
         scenesVisited: [],
@@ -1514,427 +1517,6 @@
       }
       themeBtn.addEventListener('click', () => { applyTheme(isDark() ? 'light' : 'dark', true); themeBtn.blur(); });
 
-      // ============================================================
-      // PRECISION STORYBOOK SVG CHART RENDERER (Exact boardBox coordinates!)
-      // ============================================================
-      const CHART_FONT = '-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-
-      function renderSceneChartSvg(sceneIdx, isSolved) {
-        if (sceneIdx === 0) {
-          // Scene 1: boardBox { x: 718, y: 168, w: 406, h: 294 }
-          // Bar Chart: 1 grid = 2 隻 (0..18). Data: 綠蠵龜 18, 小水獺 10, 小企鵝 12, 小海豹 4
-          const bx = 718, by = 168, bw = 406, bh = 294;
-          const x0 = bx + 54, x1 = bx + bw - 34;
-          const yTop = by + 58, yBot = by + bh - 36;
-          const plotW = x1 - x0, plotH = yBot - yTop;
-          const maxVal = 18;
-          const yOf = (v) => yBot - (v / maxVal) * plotH;
-          const bars = [
-            { name: '綠蠵龜', val: 18, col: '#0d9488', stroke: '#115e59' },
-            { name: '小水獺', val: 10, col: '#38bdf8', stroke: '#0369a1' },
-            { name: '小企鵝', val: 12, col: '#818cf8', stroke: '#4338ca' },
-            { name: '小海豹', val: 4,  col: '#fb923c', stroke: '#c2410c' }
-          ];
-          let out = `<g font-family='${CHART_FONT}'>`;
-          out += `<text x="${bx + bw / 2}" y="${by + 24}" text-anchor="middle" font-size="16" font-weight="900" fill="#10263b">藍莓海濱今日健檢小動物</text>`;
-          out += `<text x="${x0 - 8}" y="${yTop - 16}" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">(隻)</text>`;
-          // Grid lines (0, 2, 4, ..., 18)
-          for (let v = 0; v <= maxVal; v += 2) {
-            const yy = yOf(v);
-            const major = (v === 0);
-            out += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="${major ? '#334155' : '#cbd5e1'}" stroke-width="${major ? 2.2 : 1.1}" />`;
-            out += `<text x="${x0 - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="${(isSolved && (v === 18 || v === 4)) ? '900' : '700'}" fill="${(isSolved && (v === 18 || v === 4)) ? '#dc2626' : '#334155'}">${v}</text>`;
-          }
-          // Y-axis
-          out += `<line x1="${x0}" y1="${yTop - 4}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2.2" />`;
-          // Bars
-          const slotW = plotW / bars.length;
-          const barW = 44;
-          bars.forEach((b, i) => {
-            const cx = x0 + slotW * (i + 0.5);
-            const topY = yOf(b.val);
-            const h = yBot - topY;
-            const dim = isSolved && (i === 1 || i === 2);
-            out += `<g opacity="${dim ? '0.45' : '1'}">`;
-            out += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="5" fill="${b.col}" stroke="${b.stroke}" stroke-width="2" />`;
-            out += `<text x="${cx.toFixed(1)}" y="${yBot + 20}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e293b">${b.name}</text>`;
-            out += `</g>`;
-          });
-
-          if (isSolved) {
-            const y18 = yOf(18), y4 = yOf(4);
-            const cx0 = x0 + slotW * 0.5;
-            const cx3 = x0 + slotW * 3.5;
-            out += `<g class="svg-reveal-pop">`;
-            // Dashed reference lines
-            out += `<line x1="${x0}" y1="${y18.toFixed(1)}" x2="${x1 + 4}" y2="${y18.toFixed(1)}" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4" />`;
-            out += `<line x1="${x0}" y1="${y4.toFixed(1)}" x2="${x1 + 4}" y2="${y4.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" />`;
-            // Top value pills
-            out += `<rect x="${(cx0 - 22).toFixed(1)}" y="${(y18 - 22).toFixed(1)}" width="44" height="19" rx="9" fill="#0d9488" />`;
-            out += `<text x="${cx0.toFixed(1)}" y="${(y18 - 8.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">18 隻</text>`;
-            out += `<rect x="${(cx3 - 20).toFixed(1)}" y="${(y4 - 22).toFixed(1)}" width="40" height="19" rx="9" fill="#ea580c" />`;
-            out += `<text x="${cx3.toFixed(1)}" y="${(y4 - 8.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">4 隻</text>`;
-            // Right-side difference bracket
-            const bxR = x1 + 6;
-            const midY = (y18 + y4) / 2;
-            out += `<path d="M ${bxR - 5} ${y18.toFixed(1)} L ${bxR + 4} ${y18.toFixed(1)} L ${bxR + 4} ${y4.toFixed(1)} L ${bxR - 5} ${y4.toFixed(1)}" fill="none" stroke="#dc2626" stroke-width="2.5" />`;
-            out += `<rect x="${(bxR - 66).toFixed(1)}" y="${(midY - 22).toFixed(1)}" width="66" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />`;
-            out += `<text x="${(bxR - 33).toFixed(1)}" y="${(midY - 4).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b91c1c">差 7 格</text>`;
-            out += `<text x="${(bxR - 33).toFixed(1)}" y="${(midY + 14).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#dc2626">＝14 隻</text>`;
-            out += `</g>`;
-          }
-          out += `</g>`;
-          return out;
-        }
-
-        if (sceneIdx === 1) {
-          // Scene 2: boardBox { x: 738, y: 113, w: 450, h: 491 }
-          // Grouped Bar Chart: 1 grid = 5 份 (0..35). 上午(橘) vs 下午(藍)
-          // 海藻凍 15/10, 小魚乾 5/30, 紅蘿蔔 20/15
-          const bx = 738, by = 113, bw = 450, bh = 491;
-          const x0 = bx + 56, x1 = bx + bw - 26;
-          const yTop = by + 98, yBot = by + bh - 54;
-          const plotW = x1 - x0, plotH = yBot - yTop;
-          const maxVal = 35;
-          const yOf = (v) => yBot - (v / maxVal) * plotH;
-          const groups = [
-            { name: '海藻凍', am: 15, pm: 10 },
-            { name: '小魚乾', am: 5,  pm: 30 },
-            { name: '紅蘿蔔', am: 20, pm: 15 }
-          ];
-          let out = `<g font-family='${CHART_FONT}'>`;
-          out += `<text x="${bx + bw / 2}" y="${by + 36}" text-anchor="middle" font-size="18.5" font-weight="900" fill="#10263b">海濱診療室點心領取份數</text>`;
-          // Legend pill box
-          out += `<rect x="${bx + bw - 196}" y="${by + 50}" width="176" height="30" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />`;
-          out += `<rect x="${bx + bw - 184}" y="${by + 58}" width="14" height="14" rx="3" fill="#fb923c" stroke="#c2410c" stroke-width="1.4" />`;
-          out += `<text x="${bx + bw - 165}" y="${by + 70}" font-size="13.5" font-weight="900" fill="#9a3412">上午</text>`;
-          out += `<rect x="${bx + bw - 104}" y="${by + 58}" width="14" height="14" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4" />`;
-          out += `<text x="${bx + bw - 85}" y="${by + 70}" font-size="13.5" font-weight="900" fill="#075985">下午</text>`;
-
-          out += `<text x="${x0 - 8}" y="${yTop - 10}" text-anchor="end" font-size="12.5" font-weight="800" fill="#475569">(份)</text>`;
-          for (let v = 0; v <= maxVal; v += 5) {
-            const yy = yOf(v);
-            const major = (v === 0);
-            out += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="${major ? '#334155' : '#cbd5e1'}" stroke-width="${major ? 2.4 : 1.2}" />`;
-            const hi = isSolved && (v === 5 || v === 30);
-            out += `<text x="${x0 - 10}" y="${(yy + 5).toFixed(1)}" text-anchor="end" font-size="13.5" font-weight="${hi ? '900' : '700'}" fill="${hi ? '#dc2626' : '#334155'}">${v}</text>`;
-          }
-          out += `<line x1="${x0}" y1="${yTop - 6}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2.4" />`;
-
-          const slotW = plotW / groups.length;
-          const barW = 34;
-          groups.forEach((g, i) => {
-            const cx = x0 + slotW * (i + 0.5);
-            const yAm = yOf(g.am), yPm = yOf(g.pm);
-            const dim = isSolved && i !== 1;
-            out += `<g opacity="${dim ? '0.38' : '1'}">`;
-            out += `<rect x="${(cx - barW - 3).toFixed(1)}" y="${yAm.toFixed(1)}" width="${barW}" height="${(yBot - yAm).toFixed(1)}" rx="5" fill="#fb923c" stroke="#c2410c" stroke-width="2" />`;
-            out += `<rect x="${(cx + 3).toFixed(1)}" y="${yPm.toFixed(1)}" width="${barW}" height="${(yBot - yPm).toFixed(1)}" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="2" />`;
-            out += `<text x="${cx.toFixed(1)}" y="${yBot + 26}" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1e293b">${g.name}</text>`;
-            out += `</g>`;
-          });
-
-          if (isSolved) {
-            const cx = x0 + slotW * 1.5;
-            const y5 = yOf(5), y30 = yOf(30);
-            out += `<g class="svg-reveal-pop">`;
-            out += `<line x1="${x0}" y1="${y30.toFixed(1)}" x2="${(cx + barW + 10).toFixed(1)}" y2="${y30.toFixed(1)}" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4" />`;
-            out += `<line x1="${x0}" y1="${y5.toFixed(1)}" x2="${(cx + barW + 10).toFixed(1)}" y2="${y5.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" />`;
-            // Center each pill accurately over its bar center (orange: cx - 20, blue: cx + 20)
-            out += `<rect x="${(cx - 44).toFixed(1)}" y="${(y5 - 26).toFixed(1)}" width="48" height="21" rx="10" fill="#ea580c" />`;
-            out += `<text x="${(cx - 20).toFixed(1)}" y="${(y5 - 11).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">5 份</text>`;
-            out += `<rect x="${(cx - 7).toFixed(1)}" y="${(y30 - 26).toFixed(1)}" width="54" height="21" rx="10" fill="#0284c7" />`;
-            out += `<text x="${(cx + 20).toFixed(1)}" y="${(y30 - 11).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">30 份</text>`;
-            // Difference highlight banner placed cleanly in empty space above orange bar (never touches blue bar or left group!)
-            const midY = (y30 + y5) / 2;
-            out += `<rect x="${(cx - 78).toFixed(1)}" y="${(midY - 22).toFixed(1)}" width="76" height="44" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2.2" />`;
-            out += `<text x="${(cx - 40).toFixed(1)}" y="${(midY - 3).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803d">多出 5 格</text>`;
-            out += `<text x="${(cx - 40).toFixed(1)}" y="${(midY + 15).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#166534">＝ 25 份</text>`;
-            out += `</g>`;
-          }
-          out += `</g>`;
-          return out;
-        }
-
-        if (sceneIdx === 2) {
-          // Scene 3: boardBox { x: 715, y: 176, w: 445, h: 304 }
-          // Broken Axis Trap! Data: 珊瑚區 22, 淺灘區 26, 海草區 24
-          const bx = 715, by = 176, bw = 445, bh = 304;
-          const items = [
-            { name: '珊瑚區', val: 22, col: '#fb7185', stroke: '#be123c' },
-            { name: '淺灘區', val: 26, col: '#0ea5e9', stroke: '#0369a1' },
-            { name: '海草區', val: 24, col: '#14b8a6', stroke: '#0f766e' }
-          ];
-          let out = `<g font-family='${CHART_FONT}'>`;
-
-          if (!isSolved) {
-            // Beat 1 & 2: Broken axis (0 ~~~ 20, 22, 24, 26, 28) -> 26 looks 3x as tall as 22!
-            const x0 = bx + 62, x1 = bx + bw - 30;
-            const yTop = by + 58, yBot = by + bh - 38;
-            const yBase20 = yBot - 44; // space for 0 ~~~ 20 break!
-            const yOf = (v) => yBase20 - ((v - 20) / 8) * (yBase20 - yTop);
-
-            out += `<text x="${bx + bw / 2}" y="${by + 24}" text-anchor="middle" font-size="16" font-weight="900" fill="#10263b">三個礁岩區的海星數量</text>`;
-            out += `<text x="${x0 - 10}" y="${yTop - 16}" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">(隻)</text>`;
-            // Grid lines for 20, 22, 24, 26, 28
-            for (let v = 20; v <= 28; v += 2) {
-              const yy = yOf(v);
-              out += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.3" />`;
-              out += `<text x="${x0 - 10}" y="${(yy + 4.5).toFixed(1)}" text-anchor="end" font-size="13" font-weight="800" fill="#334155">${v}</text>`;
-            }
-            // Baseline 0
-            out += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#334155" stroke-width="2.2" />`;
-            out += `<text x="${x0 - 10}" y="${yBot + 4.5}" text-anchor="end" font-size="13" font-weight="800" fill="#334155">0</text>`;
-            // Y-axis with bold wavy break symbol between 0 and 20!
-            const wy1 = yBase20 + 12, wy2 = yBot - 12, wym = (wy1 + wy2) / 2;
-            out += `<line x1="${x0}" y1="${yTop - 4}" x2="${x0}" y2="${wy1}" stroke="#334155" stroke-width="2.2" />`;
-            out += `<line x1="${x0}" y1="${wy2}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2.2" />`;
-            // Distinct red-orange wavy break symbol (省略符號)
-            out += `<path d="M ${x0 - 8} ${wy1 + 2} Q ${x0 - 2} ${wy1 - 4} ${x0 + 3} ${wy1 + 2} T ${x0 + 10} ${wy1 + 2}" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" />`;
-            out += `<path d="M ${x0 - 8} ${wy2 - 2} Q ${x0 - 2} ${wy2 - 8} ${x0 + 3} ${wy2 - 2} T ${x0 + 10} ${wy2 - 2}" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" />`;
-            out += `<text x="${x0 - 14}" y="${(wym + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="900" fill="#ea580c">省略</text>`;
-
-            // Bars with clean broken-shaft wavy gap matching textbook broken-axis style
-            const slotW = (x1 - x0) / 3;
-            const barW = 54;
-            items.forEach((it, i) => {
-              const cx = x0 + slotW * (i + 0.5);
-              const lx = cx - barW / 2;
-              const topY = yOf(it.val);
-              out += `<rect x="${lx.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${(yBase20 - topY + 6).toFixed(1)}" rx="5" fill="${it.col}" stroke="${it.stroke}" stroke-width="2" />`;
-              out += `<rect x="${lx.toFixed(1)}" y="${(yBot - 11).toFixed(1)}" width="${barW}" height="11" fill="${it.col}" stroke="${it.stroke}" stroke-width="1.8" opacity="0.55" />`;
-              out += `<path d="M ${lx - 1} ${yBase20 + 6} Q ${lx + 13} ${yBase20 + 1} ${lx + 27} ${yBase20 + 6} T ${lx + barW + 1} ${yBase20 + 6}" fill="none" stroke="#fffdf8" stroke-width="3.2" />`;
-              out += `<path d="M ${lx - 1} ${yBot - 11} Q ${lx + 13} ${yBot - 16} ${lx + 27} ${yBot - 11} T ${lx + barW + 1} ${yBot - 11}" fill="none" stroke="#fffdf8" stroke-width="3.2" />`;
-              out += `<text x="${cx.toFixed(1)}" y="${yBot + 22}" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">${it.name}</text>`;
-            });
-          } else {
-            // Beat 3: UNFOLDED TRUE-ZERO VIEW! Visually proves 22 vs 26 are almost the same height (diff = 4, NOT 3×!)
-            const x0 = bx + 56, x1 = bx + bw - 98;
-            const yTop = by + 58, yBot = by + bh - 36;
-            const plotH = yBot - yTop;
-            const yOf = (v) => yBot - (v / 28) * plotH;
-
-            out += `<g class="svg-reveal-pop">`;
-            out += `<text x="${bx + bw / 2}" y="${by + 23}" text-anchor="middle" font-size="15.5" font-weight="900" fill="#065f46">✨ 把 0～20 展開！原來兩區高度很接近！</text>`;
-            out += `<text x="${x0 - 8}" y="${yTop - 16}" text-anchor="end" font-size="11" font-weight="800" fill="#475569">(隻)</text>`;
-            // True 0..28 gridlines (step 4)
-            for (let v = 0; v <= 28; v += 4) {
-              const yy = yOf(v);
-              out += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="${v === 0 ? '#334155' : (v === 20 ? '#ea580c' : '#cbd5e1')}" stroke-width="${v === 0 ? 2.2 : (v === 20 ? 1.8 : 1.1)}" stroke-dasharray="${v === 20 ? '5 3' : ''}" />`;
-              out += `<text x="${x0 - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="${v === 20 ? '900' : '700'}" fill="${v === 20 ? '#ea580c' : '#334155'}">${v}</text>`;
-            }
-            out += `<line x1="${x0}" y1="${yTop - 4}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2.2" />`;
-
-            // Shared 0..20 base band label
-            const y20 = yOf(20);
-            out += `<rect x="${x0 + 2}" y="${y20.toFixed(1)}" width="${x1 - x0 - 4}" height="${(yBot - y20).toFixed(1)}" fill="#fef3c7" opacity="0.35" />`;
-
-            const slotW = (x1 - x0) / 3;
-            const barW = 46;
-            items.forEach((it, i) => {
-              const cx = x0 + slotW * (i + 0.5);
-              const topY = yOf(it.val);
-              out += `<rect class="svg-grow-bar" style="--bd:${i * 70}ms" x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${(yBot - topY).toFixed(1)}" rx="5" fill="${it.col}" stroke="${it.stroke}" stroke-width="2" />`;
-              // Horizontal white tick showing where 20 sits inside each bar
-              out += `<line x1="${(cx - barW / 2 + 2).toFixed(1)}" y1="${y20.toFixed(1)}" x2="${(cx + barW / 2 - 2).toFixed(1)}" y2="${y20.toFixed(1)}" stroke="#fff" stroke-width="2" stroke-dasharray="4 2" />`;
-              out += `<text x="${cx.toFixed(1)}" y="${(topY - 6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="${it.stroke}">${it.val}</text>`;
-              out += `<text x="${cx.toFixed(1)}" y="${yBot + 20}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e293b">${it.name}</text>`;
-            });
-
-            // Right callout box
-            const rx = x1 + 10;
-            out += `<rect x="${rx}" y="${yTop + 4}" width="84" height="134" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />`;
-            out += `<text x="${rx + 42}" y="${yTop + 28}" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">展開真相</text>`;
-            out += `<text x="${rx + 42}" y="${yTop + 50}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#be123c">珊瑚 22 隻</text>`;
-            out += `<text x="${rx + 42}" y="${yTop + 72}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0369a1">淺灘 26 隻</text>`;
-            out += `<line x1="${rx + 10}" y1="${yTop + 84}" x2="${rx + 74}" y2="${yTop + 84}" stroke="#86efac" stroke-width="1.5" />`;
-            out += `<text x="${rx + 42}" y="${yTop + 105}" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">只多 4 隻！</text>`;
-            out += `<text x="${rx + 42}" y="${yTop + 124}" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">(不是 3 倍!)</text>`;
-            out += `</g>`;
-          }
-          out += `</g>`;
-          return out;
-        }
-
-        if (sceneIdx === 3) {
-          // Scene 4: safe inner screen area (inset cleanly away from slight 3/4 perspective bottom-left frame!)
-          // Left: 東灣小海龜 (1格=1隻, 10..16, data: 11, 12, 14, 16 -> climbs 5 grids, +5 隻)
-          // Right: 西灣小海龜 (1格=10隻, 0..60, data: 10, 20, 20, 40 -> climbs 3 grids, +30 隻)
-          const bx = 678, by = 144, bw = 514, bh = 362;
-          const days = ['週一', '週二', '週三', '週四'];
-          let out = `<g font-family='${CHART_FONT}'>`;
-          out += `<text x="${bx + bw / 2}" y="${by + 23}" text-anchor="middle" font-size="15.5" font-weight="900" fill="#10263b">兩座海灣・星期一到星期四小海龜隻數</text>`;
-
-          // LOCK chartBot identically across Beat 1, 2, 3 -> 0.00px vertical jump!
-          const chartTop = by + 62;
-          const chartBot = by + bh - 80;
-
-          // Helper to draw one line graph panel
-          const drawLinePanel = (opts) => {
-            const { px, pw, title, color, scaleLabel, ticks, minV, maxV, data, broken, deltaText } = opts;
-            const x0 = px + 38, x1 = px + pw - 16;
-            const yTop = chartTop + 16, yBot = chartBot;
-            const pH = yBot - yTop;
-            const yBase = broken ? (yBot - 24) : yBot;
-            const yOf = (v) => broken
-              ? (yBase - ((v - minV) / (maxV - minV)) * (yBase - yTop))
-              : (yBot - ((v - minV) / (maxV - minV)) * pH);
-
-            let s = `<rect x="${px}" y="${by + 34}" width="${pw}" height="${(chartBot - by - 8)}" rx="12" fill="#f8fafc" stroke="${color}" stroke-width="1.8" />`;
-            if (isSolved) {
-              s += `<text x="${px + 12}" y="${by + 53}" text-anchor="start" font-size="13" font-weight="900" fill="${color}">${title}</text>`;
-              s += `<rect x="${px + pw - 94}" y="${by + 38}" width="86" height="20" rx="9" fill="${color}" />`;
-              s += `<text x="${px + pw - 51}" y="${by + 52}" text-anchor="middle" font-size="10.8" font-weight="900" fill="#fff">${scaleLabel}</text>`;
-            } else {
-              s += `<text x="${px + pw / 2}" y="${by + 53}" text-anchor="middle" font-size="13.5" font-weight="900" fill="${color}">${title}</text>`;
-            }
-            // Grid lines
-            ticks.forEach(t => {
-              const yy = yOf(t);
-              s += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="#cbd5e1" stroke-width="1.1" />`;
-              s += `<text x="${x0 - 6}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#334155">${t}</text>`;
-            });
-            if (broken) {
-              s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#334155" stroke-width="2" />`;
-              s += `<text x="${x0 - 6}" y="${yBot + 4}" text-anchor="end" font-size="11" font-weight="800" fill="#334155">0</text>`;
-              const wm = (yBase + yBot) / 2;
-              s += `<path d="M ${x0 - 6} ${wm - 3} Q ${x0} ${wm - 7} ${x0 + 6} ${wm - 3}" fill="none" stroke="#ea580c" stroke-width="2" />`;
-              s += `<path d="M ${x0 - 6} ${wm + 3} Q ${x0} ${wm - 1} ${x0 + 6} ${wm + 3}" fill="none" stroke="#ea580c" stroke-width="2" />`;
-            } else {
-              s += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#334155" stroke-width="2" />`;
-            }
-            s += `<line x1="${x0}" y1="${yTop - 4}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2" />`;
-
-            // Points & polyline
-            const pts = data.map((v, i) => {
-              const x = x0 + ((x1 - x0) / 3) * i;
-              const y = yOf(v);
-              return { x, y, v, d: days[i] };
-            });
-            const polyStr = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            s += `<polyline points="${polyStr}" fill="none" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />`;
-            pts.forEach((p, idx) => {
-              s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="#fff" stroke="${color}" stroke-width="2.8" />`;
-              s += `<text x="${p.x.toFixed(1)}" y="${yBot + 16}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${p.d}</text>`;
-              if (isSolved && (idx === 0 || idx === 3)) {
-                // Place start point label cleanly BELOW-RIGHT so the upward line NEVER cuts through the digits!
-                const lx = idx === 3 ? (p.x - 10) : (p.x + 16);
-                const ly = idx === 3 ? (p.y - 9) : (p.y + 15);
-                s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${color}">${p.v}</text>`;
-              }
-            });
-            if (isSolved) {
-              s += `<rect x="${x0 + 6}" y="${yTop + 2}" width="124" height="23" rx="10" fill="#fff" stroke="${color}" stroke-width="1.9" />`;
-              s += `<text x="${x0 + 68}" y="${yTop + 17.5}" text-anchor="middle" font-size="11.2" font-weight="900" fill="${color}">${deltaText}</text>`;
-            }
-            return s;
-          };
-
-          const halfW = (bw - 20) / 2;
-          out += drawLinePanel({
-            px: bx + 4, pw: halfW, title: '東灣 (隻)', color: '#ea580c',
-            scaleLabel: '1 格＝1 隻', ticks: [10, 11, 12, 13, 14, 15, 16], minV: 10, maxV: 16,
-            data: [11, 12, 14, 16], broken: true, deltaText: '11 → 16 (＋5 隻)'
-          });
-          out += drawLinePanel({
-            px: bx + halfW + 16, pw: halfW, title: '西灣 (隻)', color: '#0284c7',
-            scaleLabel: '1 格＝10 隻', ticks: [0, 10, 20, 30, 40, 50, 60], minV: 0, maxV: 60,
-            data: [10, 20, 20, 40], broken: false, deltaText: '10 → 40 (＋30 隻)'
-          });
-
-          // Bottom strip sits 100% inside white board (safe from angled bottom-left frame!) and flips in-place with 0px shift!
-          const uy = chartBot + 30;
-          if (!isSolved) {
-            out += `<rect x="${bx + 12}" y="${uy}" width="${bw - 20}" height="46" rx="11" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4" />`;
-            out += `<text x="${bx + bw / 2 + 2}" y="${uy + 28}" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">🔍 仔細看兩張圖左邊的縱軸刻度：哪座海灣增加比較多？</text>`;
-          } else {
-            out += `<g class="svg-reveal-pop">`;
-            out += `<rect x="${bx + 12}" y="${uy}" width="${bw - 20}" height="46" rx="11" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />`;
-            out += `<text x="${bx + 24}" y="${uy + 18}" font-size="12" font-weight="900" fill="#166534">✨ 用同樣刻度比增加量：</text>`;
-            // East +5 bar (width 34px) vs West +30 bar (width 204px = EXACTLY 6× of 34px!)
-            out += `<text x="${bx + 24}" y="${uy + 37}" font-size="11.5" font-weight="900" fill="#c2410c">東灣 ＋5</text>`;
-            out += `<rect x="${bx + 84}" y="${uy + 26}" width="34" height="13" rx="5" fill="#fb923c" />`;
-            out += `<text x="${bx + 132}" y="${uy + 37}" font-size="11.5" font-weight="900" fill="#0369a1">西灣 ＋30</text>`;
-            out += `<rect x="${bx + 200}" y="${uy + 26}" width="204" height="13" rx="5" fill="#0ea5e9" />`;
-            out += `<text x="${bx + 414}" y="${uy + 37}" font-size="12" font-weight="900" fill="#15803d">多 6 倍！</text>`;
-            out += `</g>`;
-          }
-          out += `</g>`;
-          return out;
-        }
-
-        // Scene 5: boardBox { x: 722, y: 145, w: 459, h: 376 }
-        // Data Table (left) -> Plotted Bar Chart (right), 1 grid = 2 票 (0..20)
-        // Data: 海藻凍 14, 小魚乾 18, 紅蘿蔔 10, 蘋果片 6 => Total 48 票
-        const bx = 722, by = 145, bw = 459, bh = 376;
-        const rows = [
-          { name: '海藻凍', val: 14, col: '#14b8a6', stroke: '#0f766e' },
-          { name: '小魚乾', val: 18, col: '#0ea5e9', stroke: '#0369a1' },
-          { name: '紅蘿蔔', val: 10, col: '#fb923c', stroke: '#c2410c' },
-          { name: '蘋果片', val: 6,  col: '#f472b6', stroke: '#be185d' }
-        ];
-        let out = `<g font-family='${CHART_FONT}'>`;
-        out += `<text x="${bx + bw / 2}" y="${by + 25}" text-anchor="middle" font-size="16" font-weight="900" fill="#10263b">慶功點心投票：從統計表畫長條圖</text>`;
-
-        // Left Data Table
-        const tx = bx + 10, ty = by + 46, tw = 134, rowH = 38;
-        out += `<rect x="${tx}" y="${ty}" width="${tw}" height="${rowH * 5}" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2" />`;
-        out += `<rect x="${tx}" y="${ty}" width="${tw}" height="${rowH}" rx="8" fill="#ccfbf1" />`;
-        out += `<text x="${tx + 42}" y="${ty + 24}" text-anchor="middle" font-size="13" font-weight="900" fill="#115e59">點心</text>`;
-        out += `<text x="${tx + 105}" y="${ty + 24}" text-anchor="middle" font-size="13" font-weight="900" fill="#115e59">票數</text>`;
-        out += `<line x1="${tx + 78}" y1="${ty}" x2="${tx + 78}" y2="${ty + rowH * 5}" stroke="#99f6e4" stroke-width="1.5" />`;
-        rows.forEach((r, i) => {
-          const ry = ty + rowH * (i + 1);
-          out += `<line x1="${tx}" y1="${ry}" x2="${tx + tw}" y2="${ry}" stroke="#ccfbf1" stroke-width="1.5" />`;
-          out += `<text x="${tx + 40}" y="${ry + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">${r.name}</text>`;
-          out += `<text x="${tx + 106}" y="${ry + 24}" text-anchor="middle" font-size="14" font-weight="900" fill="${r.stroke}">${r.val} 票</text>`;
-        });
-
-        // Arrow from table to chart
-        out += `<text x="${tx + tw + 13}" y="${ty + 104}" text-anchor="middle" font-size="18" font-weight="900" fill="#0284c7">➔</text>`;
-
-        // Right Bar Chart Grid
-        const x0 = tx + tw + 52, x1 = bx + bw - 14;
-        const yTop = by + 64, yBot = by + bh - 62;
-        const plotW = x1 - x0, plotH = yBot - yTop;
-        const maxVal = 20;
-        const yOf = (v) => yBot - (v / maxVal) * plotH;
-        out += `<text x="${x0 - 6}" y="${yTop - 15}" text-anchor="end" font-size="11" font-weight="800" fill="#475569">(票)</text>`;
-        for (let v = 0; v <= maxVal; v += 2) {
-          const yy = yOf(v);
-          out += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="${v === 0 ? '#334155' : '#cbd5e1'}" stroke-width="${v === 0 ? 2.2 : 1}" />`;
-          if (v % 4 === 0 || v === 2 || v === 6 || v === 10 || v === 14 || v === 18) {
-            out += `<text x="${x0 - 6}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${v}</text>`;
-          }
-        }
-        out += `<line x1="${x0}" y1="${yTop - 4}" x2="${x0}" y2="${yBot}" stroke="#334155" stroke-width="2.2" />`;
-
-        const slotW = plotW / rows.length;
-        const barW = 34;
-        rows.forEach((r, i) => {
-          const cx = x0 + slotW * (i + 0.5);
-          out += `<text x="${cx.toFixed(1)}" y="${yBot + 18}" text-anchor="middle" font-size="12" font-weight="900" fill="#1e293b">${r.name}</text>`;
-          if (isSolved) {
-            const topY = yOf(r.val);
-            out += `<rect class="svg-grow-bar" style="--bd:${i * 90}ms" x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${(yBot - topY).toFixed(1)}" rx="4" fill="${r.col}" stroke="${r.stroke}" stroke-width="1.8" />`;
-            out += `<text class="svg-reveal-pop" style="--bd:${i * 90 + 180}ms" x="${cx.toFixed(1)}" y="${(topY - 5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${r.stroke}">${r.val}</text>`;
-          }
-        });
-
-        if (!isSolved) {
-          out += `<rect x="${x0 + 36}" y="${yTop + 74}" width="${plotW - 72}" height="46" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" />`;
-          out += `<text x="${(x0 + x1) / 2}" y="${yTop + 95}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0369a1">準備依左表畫出長條！</text>`;
-          out += `<text x="${(x0 + x1) / 2}" y="${yTop + 112}" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">（每小格代表 2 票）</text>`;
-        } else {
-          out += `<g class="svg-reveal-pop" style="--bd:320ms">`;
-          out += `<rect x="${bx + 14}" y="${yBot + 27}" width="${bw - 28}" height="28" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />`;
-          out += `<text x="${bx + bw / 2}" y="${yBot + 46}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#15803d">🎉 畫好囉！全部共 14 ＋ 18 ＋ 10 ＋ 6 ＝ 48 票！</text>`;
-          out += `</g>`;
-        }
-        out += `</g>`;
-        return out;
-      }
-
       // 2. Story Data (Connected 5-Station Blueberry Academy Coastal Adventure!)
       const AVATARS = {
         mei: { name: '💜 小語', img: 'assets/avatar-xiaomei.jpg', cls: 'speaker-mei', miniCls: '' },
@@ -1949,7 +1531,11 @@
 
       const STORY_SCENES = [
         {
-          img: 'assets/chart-story-1-bar.jpg',
+          img: 'assets/chart-story-1-before.jpg',
+          imgAfter: 'assets/chart-story-1-after.jpg',
+          vidBeforeLoop: 'assets/anim/chart-s1-before-loop.mp4',
+          vidTrans: 'assets/anim/chart-s1-trans.mp4',
+          vidAfterLoop: 'assets/anim/chart-s1-after-loop.mp4',
           title: '第 1 站・海濱接待坪：長條圖刻度（一格代表 2 隻！）',
           step3Btn: '③ 算一算＋看刻度揭曉 (→) ▶',
           calcPill: '🧮 算一算',
@@ -1968,7 +1554,11 @@
           solvedStrip: () => xiaoyuAha('「喔～原來看長條圖絕不能只數格子！這張圖一格代表 2 隻，對齊縱軸刻度一算，18 − 4 ＝ 14 隻超清楚！」')
         },
         {
-          img: 'assets/chart-story-2-grouped.jpg',
+          img: 'assets/chart-story-2-before.jpg',
+          imgAfter: 'assets/chart-story-2-after.jpg',
+          vidBeforeLoop: 'assets/anim/chart-s2-before-loop.mp4',
+          vidTrans: 'assets/anim/chart-s2-trans.mp4',
+          vidAfterLoop: 'assets/anim/chart-s2-after-loop.mp4',
           title: '第 2 站・海濱點心吧台：並列長條圖與圖例（一格代表 5 份！）',
           step3Btn: '③ 算一算＋看雙柱對照 (→) ▶',
           calcPill: '🧮 算一算',
@@ -1987,7 +1577,11 @@
           solvedStrip: () => xiaoyuAha('「懂了！並列長條圖先認圖例顏色，再看縱軸一格是 5 份，就能輕鬆把下午 30 份減上午 5 份算出 25 份！」')
         },
         {
-          img: 'assets/chart-story-3-break.jpg',
+          img: 'assets/chart-story-3-before.jpg',
+          imgAfter: 'assets/chart-story-3-after.jpg',
+          vidBeforeLoop: 'assets/anim/chart-s3-before-loop.mp4',
+          vidTrans: 'assets/anim/chart-s3-trans.mp4',
+          vidAfterLoop: 'assets/anim/chart-s3-after-loop.mp4',
           title: '第 3 站・淺海觀測棧橋：省略符號「〰」的視覺陷阱！',
           step3Btn: '③ 展開 0～20 看真相 (→) ▶',
           calcPill: '🧮 算一算',
@@ -2006,7 +1600,11 @@
           solvedStrip: () => xiaoyuAha('「哇～把 0 到 20 展開後一眼就看破了！26 和 22 其實只差 4 隻、根本不是 3 倍，以後看到省略符號絕對不會上當！」')
         },
         {
-          img: 'assets/chart-story-4-line.jpg',
+          img: 'assets/chart-story-4-before.jpg',
+          imgAfter: 'assets/chart-story-4-after.jpg',
+          vidBeforeLoop: 'assets/anim/chart-s4-before-loop.mp4',
+          vidTrans: 'assets/anim/chart-s4-trans.mp4',
+          vidAfterLoop: 'assets/anim/chart-s4-after-loop.mp4',
           title: '第 4 站・晴空洋流觀測臺：折線圖趨勢 ＆ 線越陡就越多嗎？',
           step3Btn: '③ 統一刻度比一比 (→) ▶',
           calcPill: '🧮 算一算',
@@ -2025,7 +1623,11 @@
           solvedStrip: () => xiaoyuAha('「好險有看刻度！東灣看起來超陡其實只多了 5 隻，西灣雖然有段持平又比較平緩，實際卻大增 30 隻，多增加了 25 隻！」')
         },
         {
-          img: 'assets/chart-story-5-make.jpg',
+          img: 'assets/chart-story-5-before.jpg',
+          imgAfter: 'assets/chart-story-5-after.jpg',
+          vidBeforeLoop: 'assets/anim/chart-s5-before-loop.mp4',
+          vidTrans: 'assets/anim/chart-s5-trans.mp4',
+          vidAfterLoop: 'assets/anim/chart-s5-after-loop.mp4',
           title: '第 5 站・慶功廣場：選對統計圖 ＆ 看表畫長條圖！',
           step3Btn: '③ 畫出長條＋算總票數 (→) ▶',
           calcPill: '🧮 算一算',
@@ -2411,7 +2013,13 @@
       const wizardCardView = document.getElementById('wizardCardView');
       const storyStageFrame = document.getElementById('storyStageFrame');
       const storyImg = document.getElementById('storyImg');
-      const storyChartSvg = document.getElementById('storyChartSvg');
+      const storyImgAfter = document.getElementById('storyImgAfter');
+      const stageVidA = document.getElementById('stageVidA');
+      const stageVidB = document.getElementById('stageVidB');
+      const stageVids = [stageVidA, stageVidB];
+      let activeVidSlot = 0;
+      let videoReqToken = 0;
+      const liveAnimToggleBtn = document.getElementById('liveAnimToggleBtn');
       const storyStageBox = document.getElementById('storyStageBox');
       const wizPrevBtn = document.getElementById('wizPrevBtn');
       const wizNextBtn = document.getElementById('wizNextBtn');
@@ -2419,6 +2027,245 @@
       const kbdHint = document.getElementById('kbdHint');
       const railItems = document.querySelectorAll('.rail-item');
       const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+
+      const COMP_VID_MAP = {
+        'assets/chart-story-1-bar.jpg': 'assets/anim/chart-s1-after-loop.mp4',
+        'assets/chart-story-2-grouped.jpg': 'assets/anim/chart-s2-after-loop.mp4',
+        'assets/chart-story-3-break.jpg': 'assets/anim/chart-s3-after-loop.mp4',
+        'assets/chart-story-4-line.jpg': 'assets/anim/chart-s4-after-loop.mp4',
+        'assets/chart-story-5-make.jpg': 'assets/anim/chart-s5-after-loop.mp4'
+      };
+
+      function updateLiveToggleUI() {
+        if (liveAnimToggleBtn) {
+          liveAnimToggleBtn.textContent = liveAnim
+            ? '🖼️ 改看靜態圖片'
+            : '🖼️ 目前為靜態圖（點我恢復）';
+        }
+      }
+
+      function cleanupVidListeners(v) {
+        if (v && typeof v._cleanupReveal === 'function') {
+          v._cleanupReveal();
+          v._cleanupReveal = null;
+        }
+      }
+
+      function releaseVideoEl(v) {
+        if (!v) return;
+        cleanupVidListeners(v);
+        v.onended = null;
+        v.classList.remove('show');
+        try { v.pause(); } catch (e) {}
+        if (v.hasAttribute('src') || v.dataset.clip) {
+          delete v.dataset.clip;
+          v.removeAttribute('src');
+          try { v.load(); } catch (e) {}
+        }
+      }
+
+      function pauseStageVideos(releaseDecoders) {
+        videoReqToken++;
+        stageVids.forEach(v => {
+          if (!v) return;
+          v.classList.remove('top-vid');
+          if (releaseDecoders) {
+            releaseVideoEl(v);
+          } else {
+            cleanupVidListeners(v);
+            v.onended = null;
+            v.classList.remove('show');
+            try { v.pause(); } catch (e) {}
+          }
+        });
+      }
+
+      function clearCompanionMedia() {
+        const oldVid = wizardCardView.querySelector('video.comp-vid');
+        if (oldVid) releaseVideoEl(oldVid);
+      }
+
+      function warmStandbyClip(slotIdx, clipUrl, loopFlag) {
+        const v = stageVids[slotIdx];
+        if (!v || !clipUrl) return;
+        if (v.dataset.clip === clipUrl) {
+          v.loop = Boolean(loopFlag);
+          return;
+        }
+        cleanupVidListeners(v);
+        v.onended = null;
+        v.classList.remove('show');
+        try { v.pause(); } catch (e) {}
+        v.dataset.clip = clipUrl;
+        v.preload = 'auto';
+        v.loop = Boolean(loopFlag);
+        v.muted = true;
+        v.src = clipUrl;
+        try { v.load(); } catch (e) {}
+      }
+
+      function playClipInStage(desiredClip, desiredLoop, chainAfterClip, preloadNextClip, hooks) {
+        if (!liveAnim || !desiredClip) {
+          pauseStageVideos(true);
+          return;
+        }
+        const curVid = stageVids[activeVidSlot];
+        const otherSlot = 1 - activeVidSlot;
+        const otherVid = stageVids[otherSlot];
+
+        if (desiredLoop && curVid.dataset.clip === desiredClip && curVid.classList.contains('show') && !curVid.paused) {
+          curVid.loop = true;
+          curVid.onended = null;
+          if (preloadNextClip && preloadNextClip !== desiredClip) {
+            warmStandbyClip(otherSlot, preloadNextClip, preloadNextClip !== chainAfterClip && !preloadNextClip.endsWith('-trans.mp4'));
+          }
+          return;
+        }
+
+        let targetSlot = activeVidSlot;
+        if (otherVid.dataset.clip === desiredClip) {
+          targetSlot = otherSlot;
+        } else if (curVid.dataset.clip === desiredClip && !curVid.classList.contains('show')) {
+          targetSlot = activeVidSlot;
+        } else if (curVid.classList.contains('show')) {
+          targetSlot = otherSlot;
+        }
+        activeVidSlot = targetSlot;
+        const nextVid = stageVids[targetSlot];
+        const prevSlot = 1 - targetSlot;
+        const prevVid = stageVids[prevSlot];
+        const tok = ++videoReqToken;
+
+        cleanupVidListeners(nextVid);
+        nextVid.onended = null;
+        nextVid.loop = Boolean(desiredLoop);
+        nextVid.muted = true;
+
+        nextVid.classList.add('top-vid');
+        if (prevVid && prevVid !== nextVid) prevVid.classList.remove('top-vid');
+
+        if (nextVid.dataset.clip !== desiredClip) {
+          nextVid.classList.remove('show');
+          nextVid.dataset.clip = desiredClip;
+          nextVid.preload = 'auto';
+          nextVid.src = desiredClip;
+          try { nextVid.load(); } catch (e) {}
+        } else if (!desiredLoop && nextVid.currentTime > 0.02) {
+          try { nextVid.currentTime = 0; } catch (e) {}
+        }
+
+        const reveal = () => {
+          if (tok !== videoReqToken || nextVid.paused) return;
+          nextVid.classList.add('show');
+          requestAnimationFrame(() => {
+            if (tok !== videoReqToken) return;
+            if (prevVid && prevVid !== nextVid) {
+              cleanupVidListeners(prevVid);
+              prevVid.classList.remove('show', 'top-vid');
+              prevVid.onended = null;
+              try { prevVid.pause(); } catch (e) {}
+            }
+            if (preloadNextClip && preloadNextClip !== desiredClip) {
+              warmStandbyClip(prevSlot, preloadNextClip, !preloadNextClip.endsWith('-trans.mp4'));
+            }
+          });
+        };
+
+        if (!desiredLoop && chainAfterClip) {
+          nextVid.onended = () => {
+            if (tok !== videoReqToken) return;
+            if (hooks && typeof hooks.onTransEnded === 'function') hooks.onTransEnded();
+            playClipInStage(chainAfterClip, true, null, null);
+          };
+        }
+
+        let revealed = false;
+        let rvfcId = 0;
+        const finishReveal = () => {
+          if (revealed) return;
+          revealed = true;
+          cleanupVidListeners(nextVid);
+          reveal();
+        };
+        const waitFirstPaintedFrame = () => {
+          if (revealed || tok !== videoReqToken) return;
+          if (typeof nextVid.requestVideoFrameCallback === 'function') {
+            rvfcId = nextVid.requestVideoFrameCallback(() => {
+              rvfcId = 0;
+              finishReveal();
+            });
+          } else {
+            requestAnimationFrame(finishReveal);
+          }
+        };
+        const onPlaying = () => { waitFirstPaintedFrame(); };
+        nextVid._cleanupReveal = () => {
+          nextVid.removeEventListener('playing', onPlaying);
+          if (rvfcId && typeof nextVid.cancelVideoFrameCallback === 'function') {
+            try { nextVid.cancelVideoFrameCallback(rvfcId); } catch (e) {}
+            rvfcId = 0;
+          }
+        };
+        nextVid.addEventListener('playing', onPlaying);
+
+        const p = nextVid.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (!nextVid.paused) waitFirstPaintedFrame();
+          }).catch(() => {
+            cleanupVidListeners(nextVid);
+            if (tok === videoReqToken) {
+              if (hooks && typeof hooks.onFallback2D === 'function') hooks.onFallback2D();
+              pauseStageVideos(false);
+            }
+          });
+        }
+      }
+
+      function syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2) {
+        if (!liveAnim) {
+          pauseStageVideos(true);
+          return;
+        }
+        const curVid = stageVids[activeVidSlot];
+        if (beat <= 2) {
+          playClipInStage(sc.vidBeforeLoop, true, null, sc.vidTrans || null);
+        } else {
+          if (steppedFromBeat2 && sc.vidTrans) {
+            playClipInStage(sc.vidTrans, false, sc.vidAfterLoop || sc.vidBeforeLoop, sc.vidAfterLoop || null, {
+              onTransEnded: () => {
+                if (sc.imgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              },
+              onFallback2D: () => {
+                if (sc.imgAfter && renderedStoryScene === sceneIdx && renderedStoryBeat >= 3) {
+                  storyImgAfter.classList.add('show');
+                }
+              }
+            });
+          } else if (sc.vidTrans && curVid.dataset.clip === sc.vidTrans && curVid.classList.contains('show') && !curVid.paused && !curVid.ended) {
+            return;
+          } else {
+            if (sc.imgAfter) storyImgAfter.classList.add('show');
+            playClipInStage(sc.vidAfterLoop || sc.vidBeforeLoop, true, null, null);
+          }
+        }
+      }
+
+      function setLiveAnim(on) {
+        liveAnim = Boolean(on);
+        prefs.liveAnim = liveAnim;
+        saveJSON(PREFS_KEY, prefs);
+        updateLiveToggleUI();
+        if (!liveAnim) pauseStageVideos(true);
+        const panel = wizardCardView.querySelector('.wiz-panel');
+        if (panel) panel.removeAttribute('data-comp-mode');
+        renderWizard();
+      }
+      if (liveAnimToggleBtn) {
+        liveAnimToggleBtn.addEventListener('click', () => { setLiveAnim(!liveAnim); liveAnimToggleBtn.blur(); });
+      }
 
       function setImmersion(on) {
         immersion = Boolean(on);
@@ -2500,29 +2347,52 @@
 
       function mountWizardCard(opts) {
         const comp = opts.companion;
+        const compVidUrl = comp.vid || COMP_VID_MAP[comp.poster] || '';
+        const modeTag = (liveAnim && compVidUrl) ? 'vid' : 'img';
         const existingPanel = wizardCardView.querySelector('.wiz-panel');
-        if (existingPanel) {
+
+        if (existingPanel && existingPanel.getAttribute('data-comp-mode') === modeTag) {
           existingPanel.className = `wiz-panel${opts.solved ? ' solved' : ''}`;
           const whoEl = existingPanel.querySelector('.comp-who-pill');
           const epEl = existingPanel.querySelector('.comp-ep-tag');
           const lineEl = existingPanel.querySelector('.comp-line');
           const bodyEl = existingPanel.querySelector('.wiz-card-body');
-          const im = existingPanel.querySelector('.comp-media-wrap img');
           if (whoEl) whoEl.textContent = comp.who;
           if (epEl) epEl.textContent = comp.ep || '星光獸醫旅團・第 5 話';
           if (lineEl) lineEl.textContent = comp.line;
           if (bodyEl) bodyEl.innerHTML = opts.bodyHtml;
-          if (im && im.getAttribute('src') !== comp.poster) {
-            im.setAttribute('src', comp.poster);
-            im.setAttribute('alt', comp.who);
+          if (modeTag === 'vid') {
+            const v = existingPanel.querySelector('video.comp-vid');
+            if (v) {
+              if (v.dataset.clip !== compVidUrl) {
+                v.dataset.clip = compVidUrl;
+                v.poster = comp.poster;
+                v.src = compVidUrl;
+                try { v.load(); } catch (e) {}
+              }
+              if (v.paused) {
+                const p = v.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+              }
+            }
+          } else {
+            const im = existingPanel.querySelector('.comp-media-wrap img');
+            if (im && im.getAttribute('src') !== comp.poster) {
+              im.setAttribute('src', comp.poster);
+              im.setAttribute('alt', comp.who);
+            }
           }
           return;
         }
-        wizardCardView.innerHTML = `<div class="wiz-panel${opts.solved ? ' solved' : ''}">
+
+        clearCompanionMedia();
+        const mediaHtml = modeTag === 'vid'
+          ? `<video class="comp-vid" data-clip="${compVidUrl}" src="${compVidUrl}" poster="${comp.poster}" muted loop playsinline webkit-playsinline autoplay preload="auto" aria-hidden="true"></video>`
+          : `<img src="${comp.poster}" alt="${comp.who}" />`;
+
+        wizardCardView.innerHTML = `<div class="wiz-panel${opts.solved ? ' solved' : ''}" data-comp-mode="${modeTag}">
           <div class="companion-stage">
-            <div class="comp-media-wrap">
-              <img src="${comp.poster}" alt="${comp.who}" />
-            </div>
+            <div class="comp-media-wrap">${mediaHtml}</div>
             <div class="comp-talk">
               <div class="comp-who-row">
                 <span class="comp-who-pill">${comp.who}</span>
@@ -2533,11 +2403,16 @@
           </div>
           <div class="wiz-card-body">${opts.bodyHtml}</div>
         </div>`;
+        const newVid = wizardCardView.querySelector('video.comp-vid');
+        if (newVid && modeTag === 'vid') {
+          const p = newVid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
       }
 
-      let lastChartKey = '';
       function renderStoryStep(sceneIdx, beat) {
         if (!wizardCardView.classList.contains('hidden')) {
+          clearCompanionMedia();
           wizardCardView.innerHTML = '';
         }
         storyView.classList.remove('hidden');
@@ -2545,31 +2420,46 @@
 
         const sc = STORY_SCENES[sceneIdx];
         const sceneChanged = (renderedStoryScene !== sceneIdx);
+        const steppedFromBeat2 = (!sceneChanged && renderedStoryBeat === 2 && beat === 3);
+        const willPlayTransVid = Boolean(liveAnim && steppedFromBeat2 && sc.vidTrans);
+        const showAfterNow = Boolean(sc.imgAfter && beat >= 3 && !willPlayTransVid);
+        const nextVisibleUrl = (sc.imgAfter && beat >= 3) ? sc.imgAfter : sc.img;
         renderedStoryBeat = beat;
 
         if (sceneChanged) {
+          if (liveAnim) pauseStageVideos(false);
           renderedStoryScene = sceneIdx;
           renderedUnifiedScene = -1;
-          const isSameVisibleImg = (lastShownImgUrl === sc.img);
+          const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
           if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
           if (sceneAnimRaf2) cancelAnimationFrame(sceneAnimRaf2);
           storyStageFrame.classList.remove('anim-scene-in');
+
+          storyImgAfter.style.transition = 'none';
           storyImg.src = sc.img;
+          if (sc.imgAfter) {
+            storyImgAfter.src = sc.imgAfter;
+            storyImgAfter.style.display = 'block';
+            storyImgAfter.classList.toggle('show', showAfterNow);
+          } else {
+            storyImgAfter.classList.remove('show');
+            storyImgAfter.style.display = 'none';
+          }
+          void storyImgAfter.offsetWidth;
+          storyImgAfter.style.transition = '';
+
           if (!isSameVisibleImg && lastShownImgUrl !== '') {
             sceneAnimRaf1 = requestAnimationFrame(() => {
               sceneAnimRaf2 = requestAnimationFrame(() => storyStageFrame.classList.add('anim-scene-in'));
             });
           }
-          lastShownImgUrl = sc.img;
+        } else {
+          storyImgAfter.classList.toggle('show', showAfterNow);
         }
+        lastShownImgUrl = nextVisibleUrl;
 
-        // Update precision SVG chart overlay only when scene or solved state changes!
+        syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2);
         const isSolved = beat >= 3;
-        const nextChartKey = `${sceneIdx}-${isSolved ? 1 : 0}`;
-        if (lastChartKey !== nextChartKey) {
-          storyChartSvg.innerHTML = renderSceneChartSvg(sceneIdx, isSolved);
-          lastChartKey = nextChartKey;
-        }
 
         if (beat === 1) {
           renderedUnifiedScene = -1;
@@ -2634,12 +2524,12 @@
       }
 
       function renderWarmupSlide(wIdx) {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
-        lastChartKey = '';
 
         const solved = state.stages[wIdx];
         let bodyHtml = '';
@@ -2754,12 +2644,12 @@
       }
 
       function renderQuizGate() {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
-        lastChartKey = '';
 
         const { ansCount, score } = getQuizStats();
 
@@ -2792,12 +2682,12 @@
       }
 
       function renderQuizSlide(qIdx) {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
-        lastChartKey = '';
 
         const item = getActiveQuizItem(QUIZ[qIdx]);
         const picked = state.quizPicks[item.id];
@@ -2858,12 +2748,12 @@
       }
 
       function renderQuizSummary() {
+        pauseStageVideos(true);
         storyView.classList.add('hidden');
         wizardCardView.classList.remove('hidden');
         renderedStoryScene = -1;
         renderedStoryBeat = -1;
         renderedUnifiedScene = -1;
-        lastChartKey = '';
 
         const { ansCount, score } = getQuizStats();
         const allDone = ansCount >= QUIZ.length || Boolean(state.partnerUnlocked);
@@ -3006,10 +2896,12 @@
 
       // Preload all illustrations smoothly in idle time
       (window.requestIdleCallback || (fn => setTimeout(fn, 250)))(() => {
-        STORY_SCENES.forEach(s => {
+        const urls = new Set();
+        STORY_SCENES.forEach(s => { urls.add(s.img); if (s.imgAfter) urls.add(s.imgAfter); });
+        urls.forEach(u => {
           const im = new Image();
           im.decoding = 'async';
-          im.src = s.img;
+          im.src = u;
           if (im.decode) im.decode().catch(() => {});
         });
       });
@@ -3424,6 +3316,7 @@
 
       // Init
       applyTheme(prefs.theme || 'light', false);
+      updateLiveToggleUI();
       applyLoreStateUI();
       updateRailBadges();
       setImmersion(window.innerWidth <= 759);
