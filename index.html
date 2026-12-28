@@ -1477,7 +1477,7 @@
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
 
-    // 3b. Read-only Codex Preview Flag (configured strictly via admin.html — zero URL query hacks!)
+    // 3b. Read-only Codex Preview Flag (configured strictly via /admin — zero URL query hacks!)
     function isCodexPreviewEnabled() {
       try {
         const raw = localStorage.getItem(ADMIN_KEY);

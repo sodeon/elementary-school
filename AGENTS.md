@@ -73,7 +73,7 @@
 - **深／淺色主題與 `localStorage` 持久化**：
   - 共用偏好 Key：`el_prefs_v1`（同步 `{ theme, examFilter, viewMode }`）。
   - 永久圖鑑收服 Key：`el_codex_unlocked_v1`（只增不減，記錄每個已收服單元的 `{ unlocked: true, bestScore, quizTotal, unlockedAt }`，並與各單元 `partnerUnlocked` 雙向同步，確保重刷、重開單元、重做錯題或重玩故事絕不遺失已收服的寶可夢！）。
-  - 家長後台設定 Key：`el_admin_settings_v1`（由獨立後台頁 `admin.html` 統一控管 `{ previewAllCodex }` 等管理設定，不影響小語的真實學習與圖鑑紀錄）。
+  - 家長後台設定 Key：`el_admin_settings_v1`（由獨立後台頁 `/admin`〔`admin/index.html`〕統一控管 `{ previewAllCodex }` 等管理設定，不影響小語的真實學習與圖鑑紀錄）。
   - 總目錄 Key：`el_index_v1`（同步科目篩選）。
   - 單元紀錄 Key：`el_unit_<短名>_v1`（同步關卡勾選、詳解展開、遮字狀態、互動參數、提問紀錄、測驗作答與分數），一律以 `try/catch` 保護。
 - **首頁「3D 星光寶可夢圖鑑」姿態、招式按鈕與網路版同步規範**：
@@ -83,7 +83,7 @@
     - 凡載入舊世代非真 PBR 模型（`userData.fromFBX.isTruePBR === false` 或 `MeshBasicMaterial`），材質升級管線須**自動於 GPU Shader 端執行受光前 Albedo 色深與彩度校準**並壓低 `clearcoat`／環境反射／白色高光疊加，徹底杜絕未來任何寶可夢發色反白（嚴禁只寫單一寶可夢特例）。
     - 變身／超級進化系寶可夢（如烈空座 ➔ 超級烈空座、基格爾德 10% ➔ 50% ➔ 100% ➔ 超級基格爾德、拉帝亞斯／路卡利歐／沙奈朵超級進化）須依**核心骨架或主體比例**做遞增取景，**嚴禁因長飄帶或寬翼展把超級進化後的本體拉遠縮得比原本還小**。
     - 3D 圖鑑視窗桌機高度鎖定且切換形態／異色時保留招式列佔位、延遲載入遮罩，確保切換零縮放閃爍（0px layout shift）。
-  - **跨裝置手勢、網路版同步與獨立家長後台頁（`admin.html`，嚴禁網址參數 Hack！）**：圖鑑舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）；**首頁 `index.html` 上嚴禁放任何解鎖／設定／大人工具按鈕，也嚴禁使用 `?preview=1`、`?parent=1`、`?admin=1`、`?done=...` 等網址參數 Hack**，所有家長設定一律統一進入獨立後台頁 `admin.html` 管理（開關唯讀全圖鑑預覽、勾選／重置各單元完成進度、全站主題與繪本微動偏好、JSON 備份與還原；每次新增單元時須同步更新 `admin.html` 的 `UNITS` 清單）。
+  - **跨裝置手勢、網路版同步與獨立家長後台頁（`/admin`〔`admin/index.html`〕，嚴禁網址參數 Hack！）**：圖鑑舞台同時支援滑鼠拖曳／滾輪縮放、觸控板雙指滑動平移＋捏合縮放與平板觸控；`assets/models/*.glb.js` 納入 Git 版本控管以便 GitHub Pages 網路版同步檢視（僅私人參考照 `assets/chloe/` 與 `.env*` 排除於 `.gitignore`）；**首頁 `index.html` 上嚴禁放任何解鎖／設定／大人工具按鈕，也嚴禁使用 `?preview=1`、`?parent=1`、`?admin=1`、`?done=...` 等網址參數 Hack**，所有家長設定一律統一進入獨立後台頁 `/admin`（`admin/index.html`）管理（開關唯讀全圖鑑預覽、勾選／重置各單元完成進度、全站主題與繪本微動偏好、JSON 備份與還原；每次新增單元時須同步更新 `admin/index.html` 的 `UNITS` 清單）。
   - **WebGL 實拍目視驗收**：每次新增或調整 3D 寶可夢模型、姿態或動作時，必須以無頭瀏覽器實際擷取 WebGL 截圖並用 `read_file` 逐隻目視確認（零直條、零 T-pose、零穿模反折、取景飽滿、按鈕齊全）。
 - **內建「💬 問 Gemini 老師」浮動提問抽屜**：
   - 右下角固定浮動鈕，自動帶入「親切國小老師人設＋目前單元＋目前互動台設定＋剛剛答錯的題目」，提供 `file://` 安全複製與一鍵開啟 `https://gemini.google.com/app`（共用 Gemini 網頁版額度、免 API Key）。
