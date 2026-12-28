@@ -214,9 +214,10 @@
 
     if (askFab && askDrawer) {
       askFab.addEventListener('click', function () {
+        const wasOpen = askDrawer.classList.contains('open');
         if (onEnsureMobileImmersion) onEnsureMobileImmersion();
-        askDrawer.classList.toggle('open');
-        if (askDrawer.classList.contains('open') && askInput) askInput.focus();
+        askDrawer.classList.toggle('open', !wasOpen);
+        if (!wasOpen && askInput) askInput.focus();
         else askFab.blur();
       });
     }

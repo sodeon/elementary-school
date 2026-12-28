@@ -165,6 +165,7 @@
         <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 森林觀察手札與秘密任務</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn" id="askFab">👩‍🏫 問 Gemini 老師</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
       </div>
     </aside>
@@ -228,8 +229,7 @@
     </div>
   </div>
 
-  <!-- Ask Gemini Icon FAB & Drawer -->
-  <button type="button" class="ask-fab" id="askFab" aria-label="問 Gemini 老師" title="問 Gemini 老師"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3C6.8 3 2.8 6.7 2.8 11.2c0 2.1.9 4 2.4 5.5-.2 1.5-.9 2.9-1.8 3.9 1.9-.1 3.7-.7 5.1-1.6 1.1.3 2.3.5 3.5.5 5.2 0 9.2-3.7 9.2-8.3S17.2 3 12 3Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.8l1.1 2.9 2.9 1.1-2.9 1.1L12 14.8l-1.1-2.9-2.9-1.1 2.9-1.1L12 6.8Z" fill="#fff"/></svg></button>
+  <!-- Ask Gemini Drawer (triggered from sidebar menu or quiz gate) -->
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">

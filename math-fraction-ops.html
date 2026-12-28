@@ -289,7 +289,7 @@
     @media (min-width: 760px) and (max-width: 1120px) {
       body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
       body.immersion .wizard-main { padding-left: 108px; padding-right: 28px; }
-      .wiz-footer { padding: 0 64px 0 4px; }
+      .wiz-footer { padding: 0 4px; }
     }
     .wizard-main {
       flex: 1;
@@ -794,7 +794,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 64px 0 4px;
+      padding: 0 4px;
     }
     @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
     .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
@@ -900,27 +900,6 @@
     .clock-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.78; font-size: 0.96rem; }
 
     /* Always-Available Bottom-Right Ask Gemini FAB (Icon-Only) & Drawer (Works on EVERY Step & Immersion Mode!) */
-    .ask-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 12px;
-      z-index: 95;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ec4899 0%, #7c3aed 100%);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.34);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .ask-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 22px rgba(219, 39, 119, 0.38); }
-    .ask-fab svg { display: block; }
     .ask-drawer { position: fixed; right: 16px; bottom: 62px; width: min(380px, calc(100vw - 32px)); max-height: 75dvh; background: var(--card); border: 2px solid #d8b4fe; border-radius: 18px; box-shadow: 0 18px 46px rgba(35, 25, 66, 0.25); z-index: 110; display: none; flex-direction: column; overflow: hidden; }
     .ask-drawer.open { display: flex; }
     .ask-head { padding: 11px 14px; background: linear-gradient(135deg, #db2777 0%, #7c3aed 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; }
@@ -1023,20 +1002,6 @@
       .next-btn { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 12px; font-size: 0.84rem; }
       .beat-dots { padding: 0 2px; gap: 4px; flex-shrink: 0; }
       .kbd-mini { display: none; }
-      .ask-fab {
-        top: 6px;
-        right: 8px;
-        bottom: auto;
-        width: 34px;
-        height: 34px;
-        padding: 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
-      }
-      .ask-fab .ask-fab-label { display: none; }
       .ask-drawer {
         top: 46px;
         right: 8px;
@@ -1261,6 +1226,7 @@
         <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
         <button type="button" class="rail-util-btn" id="openClockModalBtn">🕐 借 1 為什麼不是加 10？</button>
         <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn" id="askFab">👩‍🏫 問 Gemini 老師</button>
         <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
       </div>
     </aside>
@@ -1351,7 +1317,6 @@
   </div>
 
   <!-- Always-Available Bottom-Right Ask Gemini FAB & Drawer -->
-  <button type="button" class="ask-fab" id="askFab" aria-label="問 Gemini 老師" title="問 Gemini 老師"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M12 3C6.8 3 2.8 6.7 2.8 11.2c0 2.1.9 4 2.4 5.5-.2 1.5-.9 2.9-1.8 3.9 1.9-.1 3.7-.7 5.1-1.6 1.1.3 2.3.5 3.5.5 5.2 0 9.2-3.7 9.2-8.3S17.2 3 12 3Z" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.8l1.1 2.9 2.9 1.1-2.9 1.1L12 14.8l-1.1-2.9-2.9-1.1 2.9-1.1L12 6.8Z" fill="#fff"/></svg></button>
   <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
     <div class="ask-head">
       <div class="ask-head-title">
@@ -3167,9 +3132,10 @@
       const askFallbackText = document.getElementById('askFallbackText');
 
       askFab.addEventListener('click', () => {
+        const wasOpen = askDrawer.classList.contains('open');
         if (window.innerWidth <= 759 && !immersion) setImmersion(true);
-        askDrawer.classList.toggle('open');
-        if (askDrawer.classList.contains('open')) askInput.focus();
+        askDrawer.classList.toggle('open', !wasOpen);
+        if (!wasOpen) askInput.focus();
         else askFab.blur();
       });
       askCloseBtn.addEventListener('click', () => { askDrawer.classList.remove('open'); askCloseBtn.blur(); });
