@@ -48,12 +48,20 @@
       }
     },
 
+    compVidMap: {
+      'assets/zh-rhetoric-s1.jpg': 'assets/anim/zh-rhetoric-s1-loop.mp4',
+      'assets/zh-rhetoric-s2.jpg': 'assets/anim/zh-rhetoric-s2-loop.mp4',
+      'assets/zh-rhetoric-s3.jpg': 'assets/anim/zh-rhetoric-s3-loop.mp4',
+      'assets/zh-rhetoric-s4.jpg': 'assets/anim/zh-rhetoric-s4-loop.mp4'
+    },
+
     scenes: [
       /* ==================== SCENE 1: 五感摹寫 ＋ 動靜態描寫 ==================== */
       {
         navLabel: '🐦 1. 樹梢棧道：看與聽的立體描寫',
         title: '第 1 站・樹梢木棧道：把「很可愛」寫出五感畫面',
         img: 'assets/zh-rhetoric-s1.jpg',
+        vidBeforeLoop: 'assets/anim/zh-rhetoric-s1-loop.mp4',
         alt: '小語在右側樹梢木棧道舉起筆記本觀察左側枝頭唱歌的白頭翁，拉帝歐斯在右上晴空盤旋',
         beats: [
           {
@@ -102,6 +110,7 @@
         navLabel: '🦦 2. 月牙湖畔：讓景物變身好朋友',
         title: '第 2 站・月牙湖畔：幫湖水與動物加上「人的動作和心情」',
         img: 'assets/zh-rhetoric-s2.jpg',
+        vidBeforeLoop: 'assets/anim/zh-rhetoric-s2-loop.mp4',
         alt: '小語蹲在月牙湖畔木棧橋中央偏右寫筆記，左邊湖面小水獺探頭和兩尾錦鯉跳躍，右側蘆葦叢站著小白鷺，拉帝歐斯飛過左上湖面',
         beats: [
           {
@@ -147,6 +156,7 @@
         navLabel: '🌾 3. 芒草山丘：明喻、暗喻與假譬喻',
         title: '第 3 站・芒草山丘：找不同類事物的共通點（破解「有像就選」陷阱！）',
         img: 'assets/zh-rhetoric-s3.jpg',
+        vidBeforeLoop: 'assets/anim/zh-rhetoric-s3-loop.mp4',
         alt: '小語站在左側山丘前景與腳邊垂耳兔一起指向右側隨風翻湧的銀白芒草海，拉帝歐斯在右側藍天白雲間飛翔',
         beats: [
           {
@@ -193,6 +203,7 @@
         navLabel: '⛺ 4. 星光營地：映襯反差與排比節奏',
         title: '第 4 站・星光營地：用「反差感」吸睛、用「整齊節奏」收尾！',
         img: 'assets/zh-rhetoric-s4.jpg',
+        vidBeforeLoop: 'assets/anim/zh-rhetoric-s4-loop.mp4',
         alt: '傍晚微灰帶金邊的雲朵天空下，小語抱著小柴犬坐在中央偏左野餐墊上寫日記，右側拉帝歐斯在營地旁灑下星光',
         beats: [
           {
