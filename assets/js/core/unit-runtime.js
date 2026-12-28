@@ -91,7 +91,7 @@
     const wizNextBtn = document.getElementById('wizNextBtn');
     const beatDotsEl = document.getElementById('beatDots');
     const kbdHint = document.getElementById('kbdHint');
-    const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
     const liveAnimToggleBtn = document.getElementById('liveAnimToggleBtn');
 
     // Populate Sidebar Header & Nav Declaratively
@@ -231,13 +231,12 @@
         const drawer = document.getElementById('askDrawer');
         if (drawer) drawer.classList.remove('open');
       }
-      if (wizStep === 0) {
-        wizPrevBtn.disabled = !immersion;
-        wizPrevBtn.textContent = immersion ? '◀ 顯示選單' : '◀ 上一步';
-      } else if (wizStep === QUIZ_END_STEP) {
-        wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 站 ▶';
+      if (menuToggleBtn) {
+        menuToggleBtn.classList.toggle('is-open', !immersion);
+        menuToggleBtn.setAttribute('aria-expanded', String(!immersion));
+        menuToggleBtn.setAttribute('aria-label', immersion ? '打開側邊選單' : '收合側邊選單');
       }
-      kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab / Esc 選單' : '⌨️ 按 → 看故事・Tab 收選單';
+      kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab 開選單' : '⌨️ 按 → 看故事・Tab 收選單';
     }
 
     function renderDots(count, currentIndex) {
@@ -332,8 +331,8 @@
         storyStageBox.innerHTML = '<div class="chat-card">找不到對應的舞台渲染器：' + beat.kind + '</div>';
       }
 
-      wizPrevBtn.disabled = (wizStep === 0 && !immersion);
-      wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+      wizPrevBtn.disabled = (wizStep === 0);
+      wizPrevBtn.textContent = '◀ 上一步';
       renderDots(stepInfo.beatCount, stepInfo.beatIdx);
       wizNextBtn.classList.remove('soft-skip');
 
@@ -638,7 +637,7 @@
       renderDots(1, 0);
       wizNextBtn.classList.remove('soft-skip');
       wizNextBtn.classList.add('done');
-      wizNextBtn.textContent = immersion ? '☰ 打開選單 ▶' : '🔁 回到第 1 站 ▶';
+      wizNextBtn.textContent = '🔁 回到第 1 站 ▶';
     }
 
     // 12. Progress Tracking & Main Dispatcher
@@ -709,9 +708,6 @@
       if (wizStep < QUIZ_END_STEP) {
         wizStep += 1;
         renderWizard();
-      } else if (immersion) {
-        setImmersion(false);
-        renderWizard();
       } else {
         wizStep = 0;
         renderWizard();
@@ -722,16 +718,19 @@
       if (wizStep > 0) {
         wizStep -= 1;
         renderWizard();
-      } else if (immersion) {
-        setImmersion(false);
-        renderWizard();
       }
     }
 
     // 13. Event Wiring
     wizNextBtn.addEventListener('click', function () { stepForward(); wizNextBtn.blur(); });
     wizPrevBtn.addEventListener('click', function () { stepBackward(); wizPrevBtn.blur(); });
-    exitImmersionBtn.addEventListener('click', function () { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
+    if (menuToggleBtn) {
+      menuToggleBtn.addEventListener('click', function () {
+        setImmersion(!immersion);
+        renderWizard();
+        menuToggleBtn.blur();
+      });
+    }
 
     railItems.forEach(function (btn) {
       btn.addEventListener('click', function () {

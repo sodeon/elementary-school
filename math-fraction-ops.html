@@ -259,6 +259,10 @@
       top: 10px;
       left: 10px;
       z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
       border: 1.5px solid var(--line);
       background: rgba(255, 255, 255, 0.85);
       color: var(--muted);
@@ -284,8 +288,8 @@
 
     @media (min-width: 760px) and (max-width: 1120px) {
       body.immersion .exit-immersion-btn { top: 8px; left: 8px; padding: 4px 9px; font-size: 0.74rem; }
-      body.immersion .wizard-main { padding-left: 68px; padding-right: 28px; }
-      .wiz-footer { padding: 0 168px 0 4px; }
+      body.immersion .wizard-main { padding-left: 108px; padding-right: 28px; }
+      .wiz-footer { padding: 0 64px 0 4px; }
     }
     .wizard-main {
       flex: 1;
@@ -790,7 +794,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 148px 0 4px;
+      padding: 0 64px 0 4px;
     }
     @media (min-width: 1320px) { .wiz-footer { padding: 0 4px; } }
     .wiz-foot-group { display: flex; align-items: center; gap: 8px; }
@@ -811,6 +815,20 @@
     }
     .action-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
     .action-pill:disabled { opacity: 0.38; cursor: default; }
+    .menu-toggle-pill {
+      padding: 7px 11px;
+      min-width: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .menu-toggle-pill.is-open {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .next-btn {
       border: none;
@@ -1209,7 +1227,7 @@
   </div>
 
   <!-- Whisper-Quiet Corner Escape Pill (Only shown in Immersion Mode) -->
-  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" title="回到選單 (Tab / Esc)">☰ 選單</button>
+  <a class="exit-immersion-btn" href="index.html" aria-label="回到故事屋首頁">← 回故事屋</a>
 
   <div class="app-shell">
     <!-- LEFT SCENARIO RAIL (Auto-hides completely when first ArrowRight enters Immersion Mode!) -->
@@ -1272,6 +1290,7 @@
       <!-- ULTRA-CLEAN BOTTOM WIZARD CONTROLS (← / Primary Next / Beat Dots / Hint) -->
       <footer class="wiz-footer">
         <div class="wiz-foot-group">
+          <button type="button" class="action-pill menu-toggle-pill" id="menuToggleBtn" aria-label="打開側邊選單" aria-expanded="false" title="打開／收合選單 (Tab)">☰</button>
           <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
           <button type="button" class="next-btn" id="wizNextBtn">② 翻譯成數學 (→) ▶</button>
           <span class="beat-dots" id="beatDots" aria-hidden="true">
@@ -2052,7 +2071,7 @@
       const beatDotsEl = document.getElementById('beatDots');
       const kbdHint = document.getElementById('kbdHint');
       const railItems = document.querySelectorAll('.rail-item');
-      const exitImmersionBtn = document.getElementById('exitImmersionBtn');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
 
       function updateLiveToggleUI() {
         if (liveAnimToggleBtn) {
@@ -2356,7 +2375,12 @@
         if (immersion) {
           document.getElementById('askDrawer').classList.remove('open');
         }
-        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab / Esc 選單' : '⌨️ 按 → 看故事・Tab 收選單';
+        if (menuToggleBtn) {
+          menuToggleBtn.classList.toggle('is-open', !immersion);
+          menuToggleBtn.setAttribute('aria-expanded', String(!immersion));
+          menuToggleBtn.setAttribute('aria-label', immersion ? '打開側邊選單' : '收合側邊選單');
+        }
+        kbdHint.textContent = immersion ? '⌨️ ← / → 切換・Tab 開選單' : '⌨️ 按 → 看故事・Tab 收選單';
       }
 
       function updateRailBadges() {
@@ -2528,8 +2552,8 @@
           }
         }
 
-        wizPrevBtn.disabled = (wizStep === 0 && !immersion);
-        wizPrevBtn.textContent = (wizStep === 0 && immersion) ? '◀ 顯示選單' : '◀ 上一步';
+        wizPrevBtn.disabled = (wizStep === 0);
+        wizPrevBtn.textContent = '◀ 上一步';
         renderDots(3, beat - 1);
         wizNextBtn.classList.remove('soft-skip');
 
@@ -2892,9 +2916,6 @@
         if (wizStep < QUIZ_END_STEP) {
           wizStep += 1;
           renderWizard();
-        } else if (immersion) {
-          setImmersion(false);
-          renderWizard();
         } else {
           wizStep = 0;
           renderWizard();
@@ -2904,9 +2925,6 @@
       function stepBackward() {
         if (wizStep > 0) {
           wizStep -= 1;
-          renderWizard();
-        } else if (immersion) {
-          setImmersion(false);
           renderWizard();
         }
       }
@@ -2926,7 +2944,7 @@
       // Controls & Sidebar Navigation
       wizNextBtn.addEventListener('click', () => { stepForward(); wizNextBtn.blur(); });
       wizPrevBtn.addEventListener('click', () => { stepBackward(); wizPrevBtn.blur(); });
-      exitImmersionBtn.addEventListener('click', () => { setImmersion(false); renderWizard(); exitImmersionBtn.blur(); });
+      if (menuToggleBtn) menuToggleBtn.addEventListener('click', () => { setImmersion(!immersion); renderWizard(); menuToggleBtn.blur(); });
 
       railItems.forEach(btn => {
         btn.addEventListener('click', () => {
