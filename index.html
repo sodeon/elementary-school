@@ -537,130 +537,6 @@
     .topic-chip.alt { background: var(--sem-5a-bg); color: var(--sem-5a-ink); }
     .topic-chip.mint { background: var(--ok-bg); color: var(--ok); }
 
-    /* Hidden Parent Backdoor Modal (?parent=1 / ?admin=1 ONLY — zero UI trace on normal page!) */
-    .pback-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(15, 23, 42, 0.72);
-    }
-    .pback-modal.open { display: flex; }
-    .pback-dialog {
-      width: min(560px, 100%);
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--card);
-      color: var(--ink);
-      border: 1.5px solid var(--line);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-    }
-    .pback-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 18px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-    .pback-head h2 { margin: 0; font-size: 1.02rem; font-weight: 900; }
-    .pback-body {
-      padding: 14px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pback-note {
-      margin: 0;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--muted);
-      background: var(--primary-soft);
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
-    .pback-list { display: flex; flex-direction: column; gap: 8px; }
-    .pback-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      background: var(--bg);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .pback-row:hover { border-color: var(--primary); }
-    .pback-row.checked {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
-    .pback-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--ok);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .pback-row-info { flex: 1; min-width: 0; }
-    .pback-row-title { font-size: 0.9rem; font-weight: 900; color: var(--ink); }
-    .pback-row-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .pback-foot {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 18px;
-      border-top: 1px solid var(--line);
-      background: var(--bg);
-    }
-    .pback-foot-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pback-btn {
-      border: 1.5px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .pback-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .pback-btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .pback-btn.primary:hover { filter: brightness(1.08); color: #fff; }
-    .pback-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 1050;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .pback-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     @media (max-width: 768px) {
       body { padding: 12px 10px 44px; }
       .hero { padding: 14px 16px; border-radius: 18px; }
@@ -1501,34 +1377,11 @@
     </div>
   </div>
 
-  <!-- Hidden Parent Progress Backdoor Modal (?parent=1 / ?admin=1 ONLY) -->
-  <div class="pback-modal" id="parentAdminModal" role="dialog" aria-modal="true" aria-labelledby="parentAdminTitle">
-    <div class="pback-dialog">
-      <header class="pback-head">
-        <h2 id="parentAdminTitle">⚙️ 家長進度設定（隱藏後門）</h2>
-        <button class="pback-btn" type="button" id="pbackCloseBtn">✕ 關閉</button>
-      </header>
-      <div class="pback-body">
-        <p class="pback-note">勾選已完成的單元後按「💾 儲存設定」，對應的星光寶可夢圖鑑會永久保留（小語重刷、重開或重玩單元都不會消失）。關閉時會自動清除網址上的後門參數。</p>
-        <div class="pback-list" id="pbackUnitList"></div>
-      </div>
-      <footer class="pback-foot">
-        <div class="pback-foot-group">
-          <button class="pback-btn" type="button" id="pbackAllBtn">✅ 全部完成</button>
-          <button class="pback-btn" type="button" id="pbackNoneBtn">🧹 全部重置</button>
-        </div>
-        <div class="pback-foot-group">
-          <button class="pback-btn primary" type="button" id="pbackSaveBtn">💾 儲存設定</button>
-        </div>
-      </footer>
-    </div>
-  </div>
-  <div class="pback-toast" id="parentToast" role="status" aria-live="polite"></div>
-
   <script>
     const PREFS_KEY = 'el_prefs_v1';
     const INDEX_KEY = 'el_index_v1';
     const CODEX_KEY = 'el_codex_unlocked_v1';
+    const ADMIN_KEY = 'el_admin_settings_v1';
 
     function loadJSON(key, fallback) {
       try {
@@ -1624,14 +1477,20 @@
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
     applySubject(indexState.subject || 'all', false);
 
-    // 3b. Parent Preview Mode (?preview=1 URL param ONLY — no UI button on page, never alters Chloe's localStorage!)
-    const parentPreviewMode = (function () {
-      try { return new URLSearchParams(window.location.search).get('preview') === '1'; }
-      catch (e) { return false; }
-    })();
+    // 3b. Read-only Codex Preview Flag (configured strictly via admin.html — zero URL query hacks!)
+    function isCodexPreviewEnabled() {
+      try {
+        const raw = localStorage.getItem(ADMIN_KEY);
+        const cfg = raw ? JSON.parse(raw) : null;
+        return Boolean(cfg && cfg.previewAllCodex);
+      } catch (e) {
+        return false;
+      }
+    }
 
     // 3. Auto-read each unit's saved progress + permanent Pokédex unlocks (refreshes on Back/bfcache too!)
     function refreshUnitProgress() {
+      const previewOn = isCodexPreviewEnabled();
       const codexMap = loadCodexUnlocked();
       document.querySelectorAll('[data-unit-key]').forEach(el => {
         const key = el.dataset.unitKey;
@@ -1689,15 +1548,15 @@
         try { const raw = localStorage.getItem(key); if (raw) u = JSON.parse(raw); } catch (e) {}
         const qTot = (u && u.quizTotal) || Number(item.dataset.quizTotal) || 8;
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
-        const isUnlocked = parentPreviewMode || isUnitUnlockedPersistent(key, u, qTot);
+        const isUnlocked = previewOn || isUnitUnlockedPersistent(key, u, qTot);
         item.classList.toggle('unlocked', isUnlocked);
         const star = item.querySelector('.codex-star');
         if (star) star.textContent = isUnlocked ? '★' : '？';
         const nameEl = item.querySelector('.codex-name');
         const pName = nameEl ? nameEl.textContent : '夥伴';
         const epNum = item.dataset.ep || '';
-        item.title = parentPreviewMode
-          ? `${pName}（驗收預覽中！點我打開寶可夢圖鑑）`
+        item.title = previewOn
+          ? `${pName}（後台預覽模式！點我打開寶可夢圖鑑）`
           : (isUnlocked
               ? `${pName}（已收服！點我打開寶可夢圖鑑）`
               : `做完第 ${epNum} 話全部 ${qTot} 題就能解鎖 ${pName} 的星光圖鑑！（目前已完成 ${qAns}/${qTot} 題）`);
@@ -1705,8 +1564,8 @@
       });
       const codexCountEl = document.getElementById('codexCountPill');
       if (codexCountEl) {
-        codexCountEl.textContent = parentPreviewMode
-          ? `👁️ 驗收預覽：全部 ${codexItems.length} 隻寶可夢圖鑑暫時開放（不影響小語紀錄）`
+        codexCountEl.textContent = previewOn
+          ? `👁️ 預覽模式：全部 ${codexItems.length} 隻寶可夢圖鑑暫時開放（不影響小語紀錄）`
           : (unlockedPartners === codexItems.length
               ? `🏆 已收齊 ${unlockedPartners} / ${codexItems.length} 隻！點頭像看寶可夢圖鑑`
               : (unlockedPartners > 0
@@ -1714,194 +1573,19 @@
                   : `已收服 0 / ${codexItems.length} 隻寶可夢（做完各話問題即可點亮圖鑑）`));
       }
     }
+    function syncExternalState() {
+      const latestPrefs = loadJSON(PREFS_KEY, {});
+      if (latestPrefs.theme === 'dark' || latestPrefs.theme === 'light') {
+        applyTheme(latestPrefs.theme, false);
+      }
+      const latestIdx = loadJSON(INDEX_KEY, {});
+      if (latestIdx.subject) applySubject(latestIdx.subject, false);
+      refreshUnitProgress();
+    }
     refreshUnitProgress();
-    window.addEventListener('pageshow', refreshUnitProgress);
-    window.addEventListener('focus', refreshUnitProgress);
-    window.addEventListener('storage', refreshUnitProgress);
-
-    // 4. Hidden Parent Backdoor (?parent=1 / ?admin=1 modal, OR ?done=1,2 / ?done=all / ?done=none shortcut — ZERO visible UI for Chloe!)
-    (function initParentBackdoor() {
-      const modal = document.getElementById('parentAdminModal');
-      const listEl = document.getElementById('pbackUnitList');
-      const toastEl = document.getElementById('parentToast');
-      const closeBtn = document.getElementById('pbackCloseBtn');
-      const allBtn = document.getElementById('pbackAllBtn');
-      const noneBtn = document.getElementById('pbackNoneBtn');
-      const saveBtn = document.getElementById('pbackSaveBtn');
-
-      function getAllUnitsMeta() {
-        const units = [];
-        document.querySelectorAll('[data-unit-key]').forEach((card, idx) => {
-          const key = card.dataset.unitKey;
-          const ep = idx + 1;
-          const semEl = card.querySelector('.sem-pill');
-          const h2 = card.querySelector('h2');
-          const partners = [];
-          document.querySelectorAll(`[data-codex-unit="${key}"] .codex-name`).forEach(n => partners.push(n.textContent.trim()));
-          units.push({
-            ep,
-            key,
-            epLabel: semEl ? semEl.textContent.trim() : `第 ${ep} 話`,
-            title: h2 ? h2.textContent.trim() : key,
-            partners
-          });
-        });
-        return units;
-      }
-
-      function showToast(msg) {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
-      }
-
-      function stripBackdoorParams() {
-        try {
-          const u = new URL(window.location.href);
-          let changed = false;
-          ['parent', 'admin', 'done'].forEach(k => {
-            if (u.searchParams.has(k)) { u.searchParams.delete(k); changed = true; }
-          });
-          if (changed && window.history && window.history.replaceState) {
-            window.history.replaceState({}, '', u.pathname + (u.search ? u.search : '') + u.hash);
-          }
-        } catch (e) {}
-      }
-
-      function setCompletedUnits(epNumbers) {
-        const units = getAllUnitsMeta();
-        const doneSet = new Set((epNumbers || []).map(Number).filter(n => n >= 1 && n <= units.length));
-        const codex = loadCodexUnlocked();
-
-        units.forEach(meta => {
-          const isDone = doneSet.has(meta.ep);
-          let cur = null;
-          try { const raw = localStorage.getItem(meta.key); if (raw) cur = JSON.parse(raw); } catch (e) {}
-          const qTot = (cur && cur.quizTotal) || 8;
-          if (isDone) {
-            codex[meta.key] = {
-              unlocked: true,
-              bestScore: Math.max((codex[meta.key] && codex[meta.key].bestScore) || 0, (cur && typeof cur.quizScore === 'number' && cur.quizScore > 0) ? cur.quizScore : qTot),
-              quizTotal: qTot,
-              unlockedAt: (codex[meta.key] && codex[meta.key].unlockedAt) || Date.now()
-            };
-            const merged = Object.assign({
-              quizVer: 2,
-              storyFinished: true,
-              stages: [true, true, true],
-              stagesDone: 3,
-              stagesTotal: 3,
-              quizPicks: {},
-              quizVariants: {},
-              quizRetried: {}
-            }, cur || {}, {
-              quizVer: 2,
-              partnerUnlocked: true,
-              storyFinished: true,
-              quizAnswered: Math.max((cur && typeof cur.quizAnswered === 'number') ? cur.quizAnswered : 0, qTot),
-              quizScore: Math.max((cur && typeof cur.quizScore === 'number' && cur.quizScore > 0) ? cur.quizScore : qTot, 0),
-              quizTotal: qTot
-            });
-            saveJSON(meta.key, merged);
-          } else {
-            delete codex[meta.key];
-            if (cur) {
-              cur.partnerUnlocked = false;
-              cur.quizAnswered = 0;
-              cur.quizScore = 0;
-              cur.quizPicks = {};
-              cur.quizVariants = {};
-              cur.quizRetried = {};
-              saveJSON(meta.key, cur);
-            }
-          }
-        });
-
-        saveCodexUnlocked(codex);
-        refreshUnitProgress();
-        return [...doneSet].sort((a, b) => a - b);
-      }
-
-      function renderBackdoorList() {
-        const units = getAllUnitsMeta();
-        listEl.innerHTML = units.map(meta => {
-          const checked = isUnitUnlockedPersistent(meta.key, undefined, 8);
-          const pText = meta.partners.length ? `解鎖夥伴：${meta.partners.join('、')}` : '';
-          return `
-            <label class="pback-row${checked ? ' checked' : ''}">
-              <input type="checkbox" data-ep="${meta.ep}"${checked ? ' checked' : ''} />
-              <div class="pback-row-info">
-                <div class="pback-row-title">${meta.epLabel} · ${meta.title}</div>
-                <div class="pback-row-sub">${pText}</div>
-              </div>
-            </label>
-          `;
-        }).join('');
-      }
-
-      function openBackdoorModal() {
-        renderBackdoorList();
-        modal.classList.add('open');
-      }
-      function closeBackdoorModal() {
-        modal.classList.remove('open');
-        stripBackdoorParams();
-      }
-
-      listEl.addEventListener('change', (e) => {
-        const cb = e.target.closest('input[type="checkbox"]');
-        if (!cb) return;
-        const row = cb.closest('.pback-row');
-        if (row) row.classList.toggle('checked', cb.checked);
-      });
-      allBtn.addEventListener('click', () => {
-        listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-          cb.checked = true;
-          cb.closest('.pback-row').classList.add('checked');
-        });
-      });
-      noneBtn.addEventListener('click', () => {
-        listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-          cb.checked = false;
-          cb.closest('.pback-row').classList.remove('checked');
-        });
-      });
-      saveBtn.addEventListener('click', () => {
-        const picked = [];
-        listEl.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => picked.push(Number(cb.dataset.ep)));
-        const saved = setCompletedUnits(picked);
-        closeBackdoorModal();
-        showToast(saved.length ? `✅ 已儲存完成單元：第 ${saved.join('、')} 話` : '🧹 已重置全部單元完成狀態');
-      });
-      closeBtn.addEventListener('click', closeBackdoorModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeBackdoorModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeBackdoorModal(); });
-
-      window.__setCompletedUnits = setCompletedUnits;
-      window.__openParentBackdoor = openBackdoorModal;
-
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const doneParam = params.get('done');
-        if (doneParam !== null) {
-          const units = getAllUnitsMeta();
-          let eps = [];
-          const norm = doneParam.trim().toLowerCase();
-          if (norm === 'all') eps = units.map(u => u.ep);
-          else if (norm && norm !== 'none' && norm !== '0') {
-            eps = norm.split(/[,\s]+/).map(s => parseInt(s, 10)).filter(n => !Number.isNaN(n));
-          }
-          const saved = setCompletedUnits(eps);
-          stripBackdoorParams();
-          showToast(saved.length ? `✅ 已設為完成：第 ${saved.join('、')} 話` : '🧹 已清除全部單元完成狀態');
-        }
-        if (params.get('parent') === '1' || params.get('admin') === '1') {
-          openBackdoorModal();
-        }
-      } catch (e) {}
-    })();
+    window.addEventListener('pageshow', syncExternalState);
+    window.addEventListener('focus', syncExternalState);
+    window.addEventListener('storage', syncExternalState);
 
     // 4b. Ambient Unit Cover Animations (viewport-gated, zero-flash fade-in, auto-paused when modal/tab hidden)
     const setCoverVideosPaused = (function initCoverAnimations() {
@@ -2380,7 +2064,7 @@
         try { const raw = localStorage.getItem(d.unitKey); if (raw) u = JSON.parse(raw); } catch (e) {}
         const qTot = (u && u.quizTotal) || d.quizTotal;
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
-        return { unlocked: parentPreviewMode || isUnitUnlockedPersistent(d.unitKey, u, qTot), qAns, qTot };
+        return { unlocked: isCodexPreviewEnabled() || isUnitUnlockedPersistent(d.unitKey, u, qTot), qAns, qTot };
       }
 
       function renderTypePill(typeName, mult) {

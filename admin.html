@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f8fafc" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>家長後台設定｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var prefs = raw ? JSON.parse(raw) : {};
+        var t = prefs.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0f172a' : '#f8fafc');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #6366f1;
+      --accent-2: #db2777;
+      --accent-soft: #eef2ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-line: #86efac;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-line: #fcd34d;
+      --danger: #be123c;
+      --danger-bg: #ffe4e6;
+      --danger-line: #fda4af;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #263452;
+      --accent: #818cf8;
+      --accent-2: #f472b6;
+      --accent-soft: #1e2752;
+      --ok: #4ade80;
+      --ok-bg: #0f2e1f;
+      --ok-line: #166534;
+      --warn: #fbbf24;
+      --warn-bg: #31230c;
+      --warn-line: #92400e;
+      --danger: #fb7185;
+      --danger-bg: #361320;
+      --danger-line: #9f1239;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(ellipse 65% 45% at 8% 0%, rgba(99, 102, 241, 0.11) 0%, transparent 56%),
+        radial-gradient(ellipse 60% 42% at 92% 4%, rgba(219, 39, 119, 0.09) 0%, transparent 54%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 16px 64px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #1e293b 0%, #312e81 55%, #6d28d9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: 0 12px 32px rgba(30, 41, 59, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .topbar-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(1.22rem, 2.6vw, 1.58rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    .topbar p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: rgba(241, 245, 249, 0.88);
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(15, 23, 42, 0.32);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .top-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+    .top-btn.primary {
+      background: #fff;
+      color: #312e81;
+      border-color: #fff;
+    }
+    .top-btn.primary:hover { background: #eef2ff; }
+
+    /* Stats Overview */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.warn { color: var(--warn); }
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-desc {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .panel-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .switch-row.active-warn {
+      border-color: var(--warn-line);
+      background: var(--warn-bg);
+    }
+    .switch-info { flex: 1; min-width: 220px; }
+    .switch-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .switch-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .switch-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #94a3b8;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle input:checked + .toggle-slider { background: var(--ok); }
+    .toggle.warn-tone input:checked + .toggle-slider { background: var(--warn); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(22px); }
+    .toggle input:focus-visible + .toggle-slider { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s, transform 0.14s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { filter: brightness(1.08); color: #fff; }
+    .btn.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-line);
+      color: var(--ok);
+    }
+    .btn.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-line);
+      color: var(--danger);
+    }
+    .btn.danger:hover { filter: brightness(0.96); }
+    .btn.sm { padding: 5px 11px; font-size: 0.78rem; }
+
+    /* Unit List */
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .unit-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .unit-row.done {
+      border-color: var(--ok-line);
+      background: linear-gradient(135deg, var(--ok-bg) 0%, var(--bg) 52%);
+    }
+    .unit-thumb {
+      width: 112px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+      background: var(--surface-soft);
+    }
+    .unit-main { min-width: 0; }
+    .unit-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ep-pill {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .status-pill.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .status-pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-line);
+    }
+    .unit-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .unit-meta {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .partner-chips {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .partner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .partner-chip img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(0.7) opacity(0.7);
+    }
+    .partner-chip.unlocked {
+      border-color: var(--ok-line);
+      color: var(--ink);
+    }
+    .partner-chip.unlocked img { filter: none; }
+    .unit-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .unit-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Prefs Grid */
+    .prefs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .pref-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pref-card strong { font-size: 0.9rem; }
+    .pref-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .seg-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Backup Box */
+    .backup-area {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 1000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 780px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .unit-row {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .unit-thumb { width: 100%; height: 140px; }
+      .unit-side {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-icon" aria-hidden="true">⚙️</div>
+        <div>
+          <h1>家長後台設定</h1>
+          <p>管理《小語的故事屋》學習進度、星光圖鑑預覽與閱讀偏好（首頁保持純淨給小語使用）</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="top-btn" type="button" id="themeToggleBtn">🌙 深色模式</button>
+        <a class="top-btn primary" href="index.html">🏠 前往小語首頁</a>
+      </div>
+    </header>
+
+    <!-- Live Overview KPIs -->
+    <section class="stats-grid" aria-label="目前進度總覽">
+      <div class="stat-card">
+        <div class="stat-label">📚 已完成單元</div>
+        <div class="stat-val ok" id="statUnits">0 / 5 話</div>
+        <div class="stat-sub">永久記憶同步於圖鑑</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🌟 已正式收服寶可夢</div>
+        <div class="stat-val" id="statCodex">0 / 12 隻</div>
+        <div class="stat-sub">實際紀錄（不含預覽模式）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">👁️ 圖鑑預覽模式</div>
+        <div class="stat-val" id="statPreview">關閉</div>
+        <div class="stat-sub" id="statPreviewSub">首頁顯示小語真實收服狀態</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✨ 繪本顯示設定</div>
+        <div class="stat-val" id="statDisplay">晴天 · 微動</div>
+        <div class="stat-sub">全單元自動同步</div>
+      </div>
+    </section>
+
+    <!-- Section 1: Codex Preview Mode -->
+    <section class="panel" aria-labelledby="secPreviewTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="secPreviewTitle">👁️ 星光寶可夢圖鑑預覽模式</h2>
+          <p class="panel-desc">取代舊版網址參數，開關隨時切換；開啟時僅唯讀開放圖鑑檢視，絕不改動小語的真實學習與收服紀錄。</p>
+        </div>
+        <a class="btn primary" href="index.html">🏠 回首頁看圖鑑 →</a>
+      </div>
+      <div class="panel-body">
+        <div class="switch-row" id="previewRow">
+          <div class="switch-info">
+            <strong>開放預覽全部 12 隻寶可夢圖鑑（唯讀，不改寫小語紀錄）</strong>
+            <span id="previewHelpText">目前為正常模式：首頁只會開放小語實際做完題目收服的寶可夢。</span>
+          </div>
+          <div class="switch-ctrl">
+            <span id="previewStateTag" class="status-pill">已關閉</span>
+            <label class="toggle warn-tone" aria-label="切換星光寶可夢圖鑑預覽模式">
+              <input type="checkbox" id="previewToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Unit Completion & Permanent Pokédex Management -->
+    <section class="panel" aria-labelledby="secUnitsTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="secUnitsTitle">📚 單元完成進度與永久圖鑑管理</h2>
+          <p class="panel-desc">勾選「已點亮／完成」會寫入永久記憶（el_codex_unlocked_v1），小語重刷或重玩故事也不會遺失夥伴。</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn ok" type="button" id="markAllDoneBtn">✅ 全部設為完成</button>
+          <button class="btn danger" type="button" id="resetAllUnitsBtn">🧹 全部設為未完成</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="unit-list" id="unitList"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Display & Reading Preferences -->
+    <section class="panel" aria-labelledby="secPrefsTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="secPrefsTitle">🎨 全站閱讀體驗與預設偏好</h2>
+          <p class="panel-desc">即時同步至首頁與所有單元頁（el_prefs_v1 / el_index_v1）。</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="prefs-grid">
+          <div class="pref-card">
+            <strong>☀️ 畫面主題</strong>
+            <p>切換全站晴天淺色或星空深色模式。</p>
+            <div class="seg-group" id="themeSeg">
+              <button class="seg-btn" type="button" data-theme-val="light">☀️ 晴天淺色</button>
+              <button class="seg-btn" type="button" data-theme-val="dark">🌙 星空深色</button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <strong>🎞️ 單元繪本顯示方式</strong>
+            <p>預設播放柔和微動繪本，若想省電或專心看靜態圖可在此切換。</p>
+            <div class="seg-group" id="animSeg">
+              <button class="seg-btn" type="button" data-anim-val="true">✨ 微動繪本（預設）</button>
+              <button class="seg-btn" type="button" data-anim-val="false">🖼️ 靜態繪本圖片</button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <strong>🗂️ 首頁預設顯示分類</strong>
+            <p>設定打開首頁時預設選中的連載篩選按鈕。</p>
+            <div class="seg-group" id="subjSeg">
+              <button class="seg-btn" type="button" data-subj-val="all">✨ 全部</button>
+              <button class="seg-btn" type="button" data-subj-val="math">📖 數學旅團</button>
+              <button class="seg-btn" type="button" data-subj-val="science">🌿 自然</button>
+              <button class="seg-btn" type="button" data-subj-val="chinese">📖 國語</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Backup / Restore / Danger Zone -->
+    <section class="panel" aria-labelledby="secBackupTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="secBackupTitle">💾 學習紀錄備份、移轉與重置</h2>
+          <p class="panel-desc">跨電腦／iPad 移轉小語進度時，可將 JSON 備份複製貼上或下載還原。</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn" type="button" id="copyBackupBtn">📋 複製備份 JSON</button>
+          <button class="btn" type="button" id="downloadBackupBtn">⬇️ 下載 .json 檔</button>
+          <button class="btn primary" type="button" id="importBackupBtn">📥 還原貼上的 JSON</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <textarea class="backup-area" id="backupTextarea" aria-label="學習紀錄 JSON 備份內容" spellcheck="false" placeholder="按上方按鈕會自動產生目前備份，或將另一台裝置的備份 JSON 貼在這裡後按「📥 還原貼上的 JSON」。"></textarea>
+        <div class="switch-row" style="border-color: var(--danger-line); background: var(--danger-bg);">
+          <div class="switch-info">
+            <strong style="color: var(--danger);">⚠️ 危險操作：清空全站本機資料</strong>
+            <span>將刪除這台瀏覽器上的全部單元作答、圖鑑收服、預覽設定與閱讀偏好，恢復成全新初始狀態。</span>
+          </div>
+          <button class="btn danger" type="button" id="factoryResetBtn">🗑️ 清空全部資料</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PREFS_KEY = 'el_prefs_v1';
+      const INDEX_KEY = 'el_index_v1';
+      const CODEX_KEY = 'el_codex_unlocked_v1';
+      const ADMIN_KEY = 'el_admin_settings_v1';
+
+      const UNITS = [
+        {
+          ep: 1,
+          epLabel: '第 1 話・啟程篇',
+          title: '草莓蛋糕、馬卡龍與阿爾宙斯',
+          topic: '等值分數・異分母比較・分數與小數',
+          href: 'math-fractions.html',
+          cover: 'assets/frac-story-3-ribbon.jpg',
+          key: 'el_unit_math_fractions_v1',
+          storyTotal: 4,
+          quizTotal: 8,
+          quizVer: 2,
+          partners: [
+            { name: '阿爾宙斯', avatar: 'assets/avatar-arceus.jpg' }
+          ]
+        },
+        {
+          ep: 2,
+          epLabel: '第 2 話・天空露臺篇',
+          title: '夢幻、烈空座與披薩借 1 大作戰',
+          topic: '同分母加減・借 1 拆盤・分數整數倍',
+          href: 'math-fraction-ops.html',
+          cover: 'assets/ops-story-4-waffle.jpg',
+          key: 'el_unit_math_fraction_ops_v1',
+          storyTotal: 5,
+          quizTotal: 8,
+          quizVer: 2,
+          partners: [
+            { name: '夢幻', avatar: 'assets/avatar-mew.jpg' },
+            { name: '烈空座', avatar: 'assets/avatar-rayquaza.jpg' }
+          ]
+        },
+        {
+          ep: 3,
+          epLabel: '第 3 話・陽光醫院篇',
+          title: '路卡利歐、沙奈朵與動物醫院大點名',
+          topic: '整數四則・由左而右・先乘除後加減・括號',
+          href: 'math-four-ops.html',
+          cover: 'assets/four-story-1-before.jpg',
+          key: 'el_unit_math_four_ops_v1',
+          storyTotal: 5,
+          quizTotal: 8,
+          quizVer: 2,
+          partners: [
+            { name: '路卡利歐', avatar: 'assets/avatar-lucario.jpg' },
+            { name: '沙奈朵', avatar: 'assets/avatar-gardevoir.jpg' },
+            { name: '拉帝亞斯', avatar: 'assets/avatar-latias.jpg' },
+            { name: '波克基斯', avatar: 'assets/avatar-togekiss.jpg' }
+          ]
+        },
+        {
+          ep: 4,
+          epLabel: '第 4 話・密阿雷天空篇',
+          title: '喚醒超級基格爾德！密阿雷市小數天空冒險',
+          topic: '二位小數・小數點對齊加減・小數乘整數',
+          href: 'math-decimals.html',
+          cover: 'assets/dec-story-5-mega.jpg',
+          key: 'el_unit_math_decimals_v1',
+          storyTotal: 5,
+          quizTotal: 8,
+          quizVer: 2,
+          partners: [
+            { name: '超級基格爾德', avatar: 'assets/avatar-megazygarde.jpg' },
+            { name: '密勒頓', avatar: 'assets/avatar-miraidon.jpg' }
+          ]
+        },
+        {
+          ep: 5,
+          epLabel: '第 5 話・藍莓海濱篇',
+          title: '厄鬼椪、蓋歐卡與藍莓海洋觀測站',
+          topic: '長條圖・並列圖例・省略符號・折線圖',
+          href: 'math-charts.html',
+          cover: 'assets/chart-cover-5.jpg',
+          key: 'el_unit_math_charts_v1',
+          storyTotal: 5,
+          quizTotal: 8,
+          quizVer: 1,
+          partners: [
+            { name: '厄鬼椪', avatar: 'assets/avatar-ogerpon.jpg' },
+            { name: '蓋歐卡', avatar: 'assets/avatar-kyogre.jpg' },
+            { name: '快龍', avatar: 'assets/avatar-dragonite.jpg' }
+          ]
+        }
+      ];
+
+      const TOTAL_PARTNERS = UNITS.reduce((sum, u) => sum + u.partners.length, 0);
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign({}, fallback, JSON.parse(raw)) : Object.assign({}, fallback);
+        } catch (e) {
+          return Object.assign({}, fallback);
+        }
+      }
+      function loadRawJSON(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function saveJSON(key, obj) {
+        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function getAdminSettings() {
+        return loadJSON(ADMIN_KEY, { previewAllCodex: false });
+      }
+      function saveAdminSettings(next) {
+        saveJSON(ADMIN_KEY, next);
+      }
+
+      function getCodexMap() {
+        const raw = loadRawJSON(CODEX_KEY);
+        return (raw && typeof raw === 'object') ? raw : {};
+      }
+
+      function isUnitUnlocked(unit) {
+        const codex = getCodexMap();
+        if (codex[unit.key] && codex[unit.key].unlocked) return true;
+        const u = loadRawJSON(unit.key);
+        if (!u) return false;
+        const qTot = u.quizTotal || unit.quizTotal;
+        const qAns = typeof u.quizAnswered === 'number' ? u.quizAnswered : (u.quizPicks ? Object.keys(u.quizPicks).length : 0);
+        return Boolean(u.partnerUnlocked || (qTot > 0 && qAns >= qTot));
+      }
+
+      function setUnitCompleted(unit, completed) {
+        const codex = getCodexMap();
+        const cur = loadRawJSON(unit.key);
+        const qTot = (cur && cur.quizTotal) || unit.quizTotal;
+
+        if (completed) {
+          const existingScore = (cur && typeof cur.quizScore === 'number' && cur.quizScore > 0) ? cur.quizScore : qTot;
+          const prevBest = (codex[unit.key] && typeof codex[unit.key].bestScore === 'number') ? codex[unit.key].bestScore : 0;
+          codex[unit.key] = {
+            unlocked: true,
+            bestScore: Math.max(prevBest, existingScore),
+            quizTotal: qTot,
+            unlockedAt: (codex[unit.key] && codex[unit.key].unlockedAt) || Date.now()
+          };
+          const merged = Object.assign({
+            quizVer: unit.quizVer,
+            storyScenesSeen: unit.storyTotal,
+            storyTotal: unit.storyTotal,
+            storyFinished: true,
+            stages: [true, true, true],
+            stagesDone: 3,
+            stagesTotal: 3,
+            quizPicks: {},
+            quizVariants: {},
+            quizRetried: {}
+          }, cur || {}, {
+            quizVer: unit.quizVer,
+            partnerUnlocked: true,
+            storyFinished: true,
+            storyScenesSeen: Math.max((cur && typeof cur.storyScenesSeen === 'number') ? cur.storyScenesSeen : 0, unit.storyTotal),
+            quizAnswered: Math.max((cur && typeof cur.quizAnswered === 'number') ? cur.quizAnswered : 0, qTot),
+            quizScore: Math.max((cur && typeof cur.quizScore === 'number' && cur.quizScore > 0) ? cur.quizScore : qTot, 0),
+            quizTotal: qTot
+          });
+          saveJSON(unit.key, merged);
+        } else {
+          delete codex[unit.key];
+          if (cur) {
+            cur.partnerUnlocked = false;
+            cur.quizAnswered = 0;
+            cur.quizScore = 0;
+            cur.quizPicks = {};
+            cur.quizVariants = {};
+            cur.quizRetried = {};
+            saveJSON(unit.key, cur);
+          }
+        }
+        saveJSON(CODEX_KEY, codex);
+      }
+
+      function resetQuizKeepCodex(unit) {
+        const unlocked = isUnitUnlocked(unit);
+        try { localStorage.removeItem(unit.key); } catch (e) {}
+        if (unlocked) {
+          saveJSON(unit.key, {
+            quizVer: unit.quizVer,
+            storyScenesSeen: 0,
+            storyTotal: unit.storyTotal,
+            storyFinished: false,
+            stages: [false, false, false],
+            stagesDone: 0,
+            stagesTotal: 3,
+            partnerUnlocked: true,
+            quizPicks: {},
+            quizVariants: {},
+            quizRetried: {},
+            quizAnswered: 0,
+            quizScore: 0,
+            quizTotal: unit.quizTotal
+          });
+        }
+      }
+
+      function clearUnitCompletely(unit) {
+        const codex = getCodexMap();
+        delete codex[unit.key];
+        saveJSON(CODEX_KEY, codex);
+        try { localStorage.removeItem(unit.key); } catch (e) {}
+      }
+
+      // Theme sync
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0f172a' : '#f8fafc');
+        themeToggleBtn.textContent = t === 'dark' ? '☀️ 淺色模式' : '🌙 深色模式';
+        if (persist) {
+          const p = loadJSON(PREFS_KEY, {});
+          p.theme = t;
+          saveJSON(PREFS_KEY, p);
+        }
+      }
+      themeToggleBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+        renderAll();
+        showToast(next === 'dark' ? '🌙 已切換全站星空深色模式' : '☀️ 已切換全站晴天淺色模式');
+      });
+
+      // Preview Mode Toggle
+      const previewToggle = document.getElementById('previewToggle');
+      const previewRow = document.getElementById('previewRow');
+      const previewStateTag = document.getElementById('previewStateTag');
+      const previewHelpText = document.getElementById('previewHelpText');
+
+      previewToggle.addEventListener('change', () => {
+        const cur = getAdminSettings();
+        cur.previewAllCodex = previewToggle.checked;
+        saveAdminSettings(cur);
+        renderAll();
+        showToast(cur.previewAllCodex
+          ? '👁️ 已開啟全圖鑑預覽模式（唯讀，不影響小語紀錄）'
+          : '✅ 已關閉圖鑑預覽模式，首頁恢復正常狀態');
+      });
+
+      // Bulk Unit Actions
+      document.getElementById('markAllDoneBtn').addEventListener('click', () => {
+        UNITS.forEach(u => setUnitCompleted(u, true));
+        renderAll();
+        showToast('✅ 已將全部 5 話設為完成並點亮 12 隻圖鑑夥伴');
+      });
+
+      document.getElementById('resetAllUnitsBtn').addEventListener('click', () => {
+        if (!confirm('確定要將全部 5 話設為未完成並取消所有圖鑑點亮狀態嗎？')) return;
+        UNITS.forEach(u => setUnitCompleted(u, false));
+        renderAll();
+        showToast('🧹 已重置全部單元的完成與圖鑑狀態');
+      });
+
+      // Unit List Events (delegated)
+      const unitListEl = document.getElementById('unitList');
+      unitListEl.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[data-unit-toggle]');
+        if (!cb) return;
+        const ep = Number(cb.dataset.unitToggle);
+        const unit = UNITS.find(u => u.ep === ep);
+        if (!unit) return;
+        setUnitCompleted(unit, cb.checked);
+        renderAll();
+        showToast(cb.checked
+          ? `🌟 已標記第 ${unit.ep} 話完成（點亮 ${unit.partners.map(p => p.name).join('、')}）`
+          : `↺ 已取消第 ${unit.ep} 話完成狀態`);
+      });
+
+      unitListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-unit-action]');
+        if (!btn) return;
+        const action = btn.dataset.unitAction;
+        const ep = Number(btn.dataset.ep);
+        const unit = UNITS.find(u => u.ep === ep);
+        if (!unit) return;
+
+        if (action === 'reset-quiz') {
+          if (!confirm(`要重設「${unit.epLabel}」的閱讀與題目紀錄讓小語重玩嗎？（已點亮的寶可夢圖鑑會保留）`)) return;
+          resetQuizKeepCodex(unit);
+          renderAll();
+          showToast(`↺ 已重設第 ${unit.ep} 話題目（圖鑑保留）`);
+        } else if (action === 'clear-all') {
+          if (!confirm(`確定要完全清除「${unit.epLabel}」的所有進度與圖鑑收服紀錄嗎？`)) return;
+          clearUnitCompletely(unit);
+          renderAll();
+          showToast(`🗑️ 已完全清除第 ${unit.ep} 話紀錄`);
+        }
+      });
+
+      // Preference Segment Controls
+      document.getElementById('themeSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-theme-val]');
+        if (!b) return;
+        const val = b.dataset.themeVal;
+        applyTheme(val, true);
+        renderAll();
+        showToast(val === 'dark' ? '🌙 全站已設為星空深色' : '☀️ 全站已設為晴天淺色');
+      });
+
+      document.getElementById('animSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-anim-val]');
+        if (!b) return;
+        const val = b.dataset.animVal === 'true';
+        const p = loadJSON(PREFS_KEY, {});
+        p.liveAnim = val;
+        saveJSON(PREFS_KEY, p);
+        renderAll();
+        showToast(val ? '✨ 全單元已設為微動繪本' : '🖼️ 全單元已設為靜態繪本圖片');
+      });
+
+      document.getElementById('subjSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-subj-val]');
+        if (!b) return;
+        const val = b.dataset.subjVal;
+        const idx = loadJSON(INDEX_KEY, {});
+        idx.subject = val;
+        saveJSON(INDEX_KEY, idx);
+        renderAll();
+        showToast('✅ 已更新首頁預設分類');
+      });
+
+      // Backup & Restore
+      const backupTextarea = document.getElementById('backupTextarea');
+      function buildBackupPayload() {
+        const keys = [PREFS_KEY, INDEX_KEY, CODEX_KEY, ADMIN_KEY].concat(UNITS.map(u => u.key));
+        const data = {};
+        keys.forEach(k => {
+          const val = loadRawJSON(k);
+          if (val !== null) data[k] = val;
+        });
+        return {
+          schema: 'elementary_backup_v1',
+          exportedAt: new Date().toISOString(),
+          data
+        };
+      }
+
+      function refreshBackupText() {
+        backupTextarea.value = JSON.stringify(buildBackupPayload(), null, 2);
+      }
+
+      document.getElementById('copyBackupBtn').addEventListener('click', async () => {
+        refreshBackupText();
+        const text = backupTextarea.value;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            backupTextarea.select();
+            document.execCommand('copy');
+          }
+          showToast('📋 已複製學習紀錄 JSON 到剪貼簿');
+        } catch (e) {
+          backupTextarea.select();
+          showToast('已選取備份文字，請按 Cmd/Ctrl+C 複製');
+        }
+      });
+
+      document.getElementById('downloadBackupBtn').addEventListener('click', () => {
+        refreshBackupText();
+        const blob = new Blob([backupTextarea.value], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `xiaoyu-storyhouse-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('⬇️ 已下載進度備份檔案');
+      });
+
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        const raw = backupTextarea.value.trim();
+        if (!raw) {
+          showToast('請先在文字框貼上備份 JSON');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const payload = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+          if (!payload || typeof payload !== 'object') throw new Error('格式無效');
+          const allowed = new Set([PREFS_KEY, INDEX_KEY, CODEX_KEY, ADMIN_KEY].concat(UNITS.map(u => u.key)));
+          let restoredCount = 0;
+          Object.keys(payload).forEach(k => {
+            if (allowed.has(k) && payload[k] && typeof payload[k] === 'object') {
+              saveJSON(k, payload[k]);
+              restoredCount++;
+            }
+          });
+          if (restoredCount === 0) {
+            showToast('⚠️ 找不到可還原的學習紀錄欄位');
+            return;
+          }
+          const p = loadJSON(PREFS_KEY, {});
+          if (p.theme === 'dark' || p.theme === 'light') applyTheme(p.theme, false);
+          renderAll();
+          showToast(`✅ 已成功還原 ${restoredCount} 項紀錄！`);
+        } catch (err) {
+          showToast('❌ JSON 格式有誤，請檢查後重試');
+        }
+      });
+
+      document.getElementById('factoryResetBtn').addEventListener('click', () => {
+        if (!confirm('確定要清空這台瀏覽器上的所有學習進度、圖鑑收服與設定嗎？建議先下載一份備份再清除。')) return;
+        const keys = [PREFS_KEY, INDEX_KEY, CODEX_KEY, ADMIN_KEY].concat(UNITS.map(u => u.key));
+        keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        applyTheme('light', false);
+        renderAll();
+        showToast('🗑️ 已清空全部本機資料');
+      });
+
+      // Main Render Function
+      function renderAll() {
+        const admin = getAdminSettings();
+        const codex = getCodexMap();
+        const prefs = loadJSON(PREFS_KEY, {
+          theme: document.documentElement.getAttribute('data-theme') || 'light',
+          liveAnim: true
+        });
+        const idxState = loadJSON(INDEX_KEY, { subject: 'all' });
+
+        applyTheme(prefs.theme === 'dark' ? 'dark' : 'light', false);
+
+        // Preview UI
+        const previewOn = Boolean(admin.previewAllCodex);
+        previewToggle.checked = previewOn;
+        previewRow.classList.toggle('active-warn', previewOn);
+        previewStateTag.textContent = previewOn ? '👁️ 開啟中' : '已關閉';
+        previewStateTag.className = previewOn ? 'status-pill warn' : 'status-pill';
+        previewHelpText.textContent = previewOn
+          ? '目前首頁正處於「全圖鑑預覽模式」，全部 12 隻寶可夢都可點開檢視；給小語使用前請記得切回關閉。'
+          : '目前為正常模式：首頁只會開放小語實際做完題目收服的寶可夢。';
+
+        // Units & Stats
+        let doneUnits = 0;
+        let unlockedPartners = 0;
+
+        unitListEl.innerHTML = UNITS.map(unit => {
+          const u = loadRawJSON(unit.key);
+          const unlocked = isUnitUnlocked(unit);
+          if (unlocked) {
+            doneUnits++;
+            unlockedPartners += unit.partners.length;
+          }
+          const qTot = (u && u.quizTotal) || unit.quizTotal;
+          const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
+          const qScore = (u && typeof u.quizScore === 'number') ? u.quizScore : 0;
+          const bestScore = (codex[unit.key] && typeof codex[unit.key].bestScore === 'number') ? codex[unit.key].bestScore : null;
+          const scenesSeen = (u && typeof u.storyScenesSeen === 'number') ? u.storyScenesSeen : 0;
+          const storyDone = Boolean(u && u.storyFinished) || (scenesSeen >= unit.storyTotal);
+
+          let detailText = '尚未開始';
+          if (unlocked) {
+            const scoreStr = bestScore !== null && bestScore > 0 ? `最高答對 ${bestScore}/${qTot} 題` : `已完成`;
+            detailText = `🌟 已點亮圖鑑 · ${scoreStr}`;
+          } else if (qAns > 0) {
+            detailText = `✏️ 題目進行中 ${qAns}/${qTot}（答對 ${qScore}）`;
+          } else if (storyDone) {
+            detailText = `📖 故事已看完 · 尚待完成 ${qTot} 題`;
+          } else if (scenesSeen > 0) {
+            detailText = `📖 故事讀到第 ${scenesSeen}/${unit.storyTotal} 幕`;
+          }
+
+          const partnerHtml = unit.partners.map(p => `
+            <span class="partner-chip${unlocked ? ' unlocked' : ''}">
+              <img src="${p.avatar}" alt="${p.name}" />
+              ${p.name}
+            </span>
+          `).join('');
+
+          return `
+            <article class="unit-row${unlocked ? ' done' : ''}">
+              <img class="unit-thumb" src="${unit.cover}" alt="${unit.title}" />
+              <div class="unit-main">
+                <div class="unit-top">
+                  <span class="ep-pill">${unit.epLabel}</span>
+                  <span class="status-pill${unlocked ? ' done' : ''}">${unlocked ? '🌟 已完成' : '未完成'}</span>
+                </div>
+                <h3 class="unit-title">${unit.title}</h3>
+                <div class="unit-meta">
+                  <span>${unit.topic}</span>
+                  <span>·</span>
+                  <span>${detailText}</span>
+                </div>
+                <div class="partner-chips">${partnerHtml}</div>
+              </div>
+              <div class="unit-side">
+                <label class="unit-toggle-wrap">
+                  <span>完成／點亮</span>
+                  <span class="toggle">
+                    <input type="checkbox" data-unit-toggle="${unit.ep}"${unlocked ? ' checked' : ''} />
+                    <span class="toggle-slider"></span>
+                  </span>
+                </label>
+                <div class="btn-group">
+                  <a class="btn sm" href="${unit.href}">📖 開啟</a>
+                  <button class="btn sm" type="button" data-unit-action="reset-quiz" data-ep="${unit.ep}" title="清掉閱讀與題目作答，但保留已收服的圖鑑夥伴">↺ 重玩題目</button>
+                  <button class="btn sm danger" type="button" data-unit-action="clear-all" data-ep="${unit.ep}" title="完全清除本話進度與圖鑑點亮">🗑️</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // KPI Cards
+        document.getElementById('statUnits').textContent = `${doneUnits} / ${UNITS.length} 話`;
+        document.getElementById('statCodex').textContent = `${unlockedPartners} / ${TOTAL_PARTNERS} 隻`;
+        const statPreviewEl = document.getElementById('statPreview');
+        statPreviewEl.textContent = previewOn ? '👁️ 開啟中' : '關閉';
+        statPreviewEl.className = previewOn ? 'stat-val warn' : 'stat-val';
+        document.getElementById('statPreviewSub').textContent = previewOn
+          ? '首頁正唯讀開放全部 12 隻圖鑑'
+          : '首頁顯示小語真實收服狀態';
+
+        const isDark = prefs.theme === 'dark';
+        const isLive = prefs.liveAnim !== false;
+        document.getElementById('statDisplay').textContent = `${isDark ? '星空' : '晴天'} · ${isLive ? '微動' : '靜態'}`;
+
+        // Preference segments active state
+        document.querySelectorAll('#themeSeg [data-theme-val]').forEach(b => {
+          b.classList.toggle('active', b.dataset.themeVal === (isDark ? 'dark' : 'light'));
+        });
+        document.querySelectorAll('#animSeg [data-anim-val]').forEach(b => {
+          b.classList.toggle('active', (b.dataset.animVal === 'true') === isLive);
+        });
+        document.querySelectorAll('#subjSeg [data-subj-val]').forEach(b => {
+          b.classList.toggle('active', b.dataset.subjVal === (idxState.subject || 'all'));
+        });
+
+        refreshBackupText();
+      }
+
+      renderAll();
+      window.addEventListener('storage', renderAll);
+      window.addEventListener('focus', renderAll);
+      window.addEventListener('pageshow', renderAll);
+    })();
+  </script>
+</body>
+</html>
