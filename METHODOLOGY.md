@@ -126,7 +126,15 @@ elementary/
 ├── math-four-ops.html               # [計算專攻] 四年級數學：整數四則計算（兩步驟併式、由左而右、先乘除後加減、有括號先算）
 ├── math-decimals.html               # [連貫冒險] 四年級數學：小數（二位小數十分位／百分位、小數點對齊加減、借位＆小數乘以整數）
 ├── math-charts.html                 # [連貫冒險] 四年級數學：統計圖（長條圖、並列長條圖與圖例、省略符號防騙、折線圖趨勢與刻度對決、看表製作長條圖）
+├── chinese-rhetoric.html            # [模組化新架構範本] 南一四上國語第三單元：五感與動靜態描寫、擬人、明喻暗喻與假譬喻、映襯與排比
 ├── assets/
+│   ├── css/
+│   │   ├── unit-shell.css           # Layer 1 科目無關共用殼層樣式
+│   │   └── subjects/chinese.css     # Layer 2 國語專屬透視鏡與微互動樣式
+│   ├── js/
+│   │   ├── core/                    # Layer 1 科目無關核心平台（storage / registry / stage-media / modal-gemini / widgets-basic / unit-runtime）
+│   │   ├── subjects/chinese/        # Layer 2 國語外掛（speech / beats / widgets，零修改 core）
+│   │   └── units/                   # Layer 3 純宣告式單元資料清單（zh-4a-u3-rhetoric.js）
 │   ├── avatar-xiaomei.jpg           # 小語圓形大頭貼（依惠語神韻繪製之溫暖插畫）
 │   ├── avatar-xiaoqing.jpg          # 小晴圓形大頭貼
 │   ├── avatar-mew.jpg               # 夢幻圓形大頭貼
@@ -173,6 +181,10 @@ elementary/
   - [ ] 四下後半｜昆蟲的一生（完全變態 vs 不完全變態）（`science-insects.html`）
   - [ ] 四下後半｜奇妙的電路（通路、斷路、串並聯燈泡）（`science-simple-circuit.html`）
   - [ ] 四下後半｜水的毛細現象與虹吸現象（`science-water-capillary.html`）
-- **國語／英語／社會（四下後半）**
-  - [ ] 國語｜修辭小偵探（譬喻、擬人、排比、誇飾）與閱讀抓重點（`chinese-rhetoric.html`）
+- **國語（已確認學校版本：南一版，四上後半起）**
+  - [x] 南一四上第三單元｜修辭與動物觀察描寫：五感摹寫、動靜態、擬人、明喻暗喻與假譬喻、映襯與排比（`chinese-rhetoric.html`，模組化四層架構首發範本）
+  - [ ] 南一四上後半｜複句邏輯、病句捉蟲與進階標點（`chinese-sentences.html`）
+  - [ ] 南一四上後半｜字詞與成語語境偵探（形近字、多音字）（`chinese-words.html`）
+  - [ ] 南一四上後半｜閱讀理解、非連續文本與故事結構（`chinese-reading.html`）
+- **社會（四下後半）**
   - [ ] 社會｜家鄉的交通、產業與文化變遷（`social-hometown.html`）

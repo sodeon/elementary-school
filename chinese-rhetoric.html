@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f4fbf7" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>🍃 拉帝歐斯與森林動物觀察日記｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var p = raw ? JSON.parse(raw) : null;
+        var t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0c1b18' : '#f4fbf7');
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Layer 1: Subject-Agnostic Core Shell CSS -->
+  <link rel="stylesheet" href="assets/css/unit-shell.css" />
+  <!-- Layer 2: Mandarin Chinese Subject Plugin CSS -->
+  <link rel="stylesheet" href="assets/css/subjects/chinese.css" />
+  <!-- Unit Theme Palette (Forest Mint & Latios Sky Blue) -->
+  <style>
+    :root {
+      --bg: #f4fbf7;
+      --rail-bg: rgba(235, 248, 242, 0.94);
+      --card: #ffffff;
+      --ink: #132a24;
+      --muted: #466960;
+      --line: #c4e6d8;
+      --primary: #0f766e;
+      --primary-2: #2563eb;
+      --primary-soft: #e0f5ef;
+      --accent-border: #7fd4be;
+      --surface-grad-a: #f0fbf6;
+      --surface-grad-b: #eff6ff;
+      --stage-grad-a: #e2f6ef;
+      --stage-grad-b: #eaf4ff;
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(167, 243, 208, 0.68) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(191, 219, 254, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(254, 240, 138, 0.50) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(186, 230, 253, 0.56) 0%, transparent 42%),
+        var(--bg);
+    }
+    [data-theme="dark"] {
+      --bg: #0c1b18;
+      --rail-bg: rgba(14, 31, 28, 0.95);
+      --card: #132824;
+      --ink: #ecfbf5;
+      --muted: #9fd0c2;
+      --line: #234a42;
+      --primary: #2dd4bf;
+      --primary-2: #60a5fa;
+      --primary-soft: #113530;
+      --accent-border: #2c6e63;
+      --surface-grad-a: #102623;
+      --surface-grad-b: #102038;
+      --stage-grad-a: #0d221f;
+      --stage-grad-b: #0d1d33;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.46);
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(15, 118, 110, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(37, 99, 235, 0.30) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(217, 119, 6, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .chat-bubble { background: #142b27; border-color: #3b6f66; color: var(--ink); }
+    [data-theme="dark"] .chat-row.align-right .chat-bubble { background: #10223b; border-color: #2563eb; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .chat-row.align-right .chat-name { background: #172554; color: #93c5fd; }
+  </style>
+</head>
+<body>
+
+  <!-- Unit Signature Thematic Backdrop: Forest Leaves, Bulbul Feather, Latios Wing Crest, Miscanthus Grass & Paw Prints (Static, Outer Margins Only!) -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Leafy Twig & Tiny Songbird Silhouette -->
+      <g class="bg-motif" transform="translate(36 128)">
+        <path d="M4,46 Q34,16 74,24" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="26" cy="24" rx="12" ry="6" transform="rotate(-24 26 24)" fill="#6ee7b7" stroke="#0f766e" stroke-width="1.6"/>
+        <ellipse cx="56" cy="34" rx="11" ry="5.5" transform="rotate(20 56 34)" fill="#a7f3d0" stroke="#0f766e" stroke-width="1.6"/>
+      </g>
+      <!-- Left Margin Middle: Open Notebook + Cute Bunny Paw -->
+      <g class="bg-motif">
+        <g transform="translate(52 356) rotate(-8)">
+          <rect x="0" y="0" width="46" height="34" rx="6" fill="#fef9c3" stroke="#d97706" stroke-width="1.8"/>
+          <line x1="23" y1="2" x2="23" y2="32" stroke="#d97706" stroke-width="1.6"/>
+          <line x1="7" y1="12" x2="18" y2="12" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="7" y1="20" x2="18" y2="20" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="28" y1="12" x2="39" y2="12" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(66 544) rotate(-14)" fill="#34d399">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+      <!-- Bottom-Left: Sweeping Miscanthus Plumes -->
+      <g class="bg-soft" transform="translate(38 726)">
+        <path d="M12,72 Q26,34 52,8" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M36,72 Q46,42 74,22" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="52" cy="10" rx="11" ry="4" transform="rotate(-38 52 10)" fill="#bae6fd"/>
+        <ellipse cx="74" cy="22" rx="10" ry="3.8" transform="rotate(-28 74 22)" fill="#fde68a"/>
+      </g>
+      <!-- Top-Right: Latios Sleek Wing Triangle Crest & Starlight -->
+      <g class="bg-motif" transform="translate(1312 114)">
+        <polygon points="34,0 64,22 34,36 4,22" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="34,11 45,22 34,29 23,22" fill="#fb7185"/>
+        <path d="M78,4 L81,13 L90,16 L81,19 L78,28 L75,19 L66,16 L75,13 Z" fill="#fbbf24" class="bg-spark"/>
+      </g>
+      <!-- Right Margin Middle: Feather Quill + Gentle Lake Ripples -->
+      <g class="bg-motif">
+        <g transform="translate(1344 374) rotate(18)">
+          <path d="M0,48 Q6,18 28,0 Q34,26 14,48 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/>
+          <line x1="4" y1="54" x2="26" y2="4" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(1320 532)">
+          <path d="M0,12 Q18,2 36,12 T72,12" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10,28 Q28,18 46,28 T82,28" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- Bottom-Right: Binoculars & Sparkles -->
+      <g class="bg-soft" transform="translate(1348 746)">
+        <circle cx="-14" cy="0" r="14" fill="#d1fae5" stroke="#0f766e" stroke-width="2.2"/>
+        <circle cx="14" cy="0" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+        <line x1="-2" y1="-4" x2="2" y2="-4" stroke="#0f766e" stroke-width="3"/>
+        <circle cx="-38" cy="-22" r="5" fill="#fbbf24"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Whisper-Quiet Escape Button in Immersion Mode -->
+  <button type="button" class="exit-immersion-btn" id="exitImmersionBtn" aria-label="顯示側邊劇幕選單">☰ 選單</button>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO SIDEBAR -->
+    <aside class="side-rail" id="sideRail" aria-label="單元劇幕導覽">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
+        </div>
+
+        <div class="unit-badge">
+          <span class="ep-chip" id="unitEpChip">📖 國語觀察筆記・第 1 話</span>
+          <h1 id="unitTitle">🍃 拉帝歐斯與森林動物觀察日記</h1>
+          <p id="unitSubtitle">樹梢棧道・月牙湖畔・芒草山丘・星光營地</p>
+        </div>
+
+        <div class="rail-group-label">連貫冒險小劇場（按 → 專心看）</div>
+        <nav class="rail-nav" id="railNav"></nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
+        <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 森林觀察手札與秘密任務</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/zh-rhetoric-s1.jpg" decoding="sync" alt="拉帝歐斯與森林動物觀察日記繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="" decoding="sync" alt="" aria-hidden="true" />
+              <video id="stageVidA" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+              <video id="stageVidB" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 打開畫面透視鏡 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true"></span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Story-Driven Adventure Journal + Interactive Pokémon Secret Missions -->
+  <div class="modal-backdrop" id="journalModal" role="dialog" aria-modal="true" aria-label="小語的森林觀察手札">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="journal-title">📖 小語的森林觀察手札</h2>
+        <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" data-tab="log" role="tab" aria-selected="true">🍃 觀察手札</button>
+        <button type="button" class="modal-tab-btn" data-tab="lore" role="tab" aria-selected="false">💙 拉帝歐斯秘密任務</button>
+      </div>
+      <div class="modal-pane active" id="paneLog"></div>
+      <div class="modal-pane" id="paneLore"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Relaxed Scope Note -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著學">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="skip-title">😌 放輕鬆！這 3 種現在還不用急著學</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div id="skipModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Ask Gemini FAB & Drawer -->
+  <button type="button" class="ask-fab" id="askFab" aria-label="開啟問 Gemini 老師抽屜" title="問 Gemini 老師">💬<span class="ask-fab-label"> 問 Gemini 老師</span></button>
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的練習題</label>
+      </div>
+      <div class="ask-quick" id="askQuickWrap"></div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一句還有點模糊？直接打進來，老師陪你一步步看畫面～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Layer 1: Subject-Agnostic Core Platform -->
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/registry.js"></script>
+  <script src="assets/js/core/stage-media.js"></script>
+  <script src="assets/js/core/modal-gemini.js"></script>
+  <script src="assets/js/core/widgets-basic.js"></script>
+  <script src="assets/js/core/unit-runtime.js"></script>
+
+  <!-- Layer 2: Mandarin Chinese Subject Plugin -->
+  <script src="assets/js/subjects/chinese/speech.js"></script>
+  <script src="assets/js/subjects/chinese/beats.js"></script>
+  <script src="assets/js/subjects/chinese/widgets.js"></script>
+
+  <!-- Layer 3: Declarative Unit Manifest -->
+  <script src="assets/js/units/zh-4a-u3-rhetoric.js"></script>
+
+  <!-- Layer 4: Boot -->
+  <script>
+    window.Storyhouse.boot(window.Storyhouse.units.zhRhetoric);
+  </script>
+</body>
+</html>
