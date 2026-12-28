@@ -1966,10 +1966,11 @@
       let hintOpenMap = {};
       function getActiveQuizItem(baseItem) {
         const vIdx = (state.quizVariants && state.quizVariants[baseItem.id]) || 0;
-        if (vIdx === 0 || !baseItem.variants || !baseItem.variants[vIdx - 1]) {
-          return Object.assign({}, baseItem, { _vIdx: 0 });
+        if (vIdx > 0 && Array.isArray(baseItem.variants) && baseItem.variants.length > 0) {
+          const vd = baseItem.variants[(vIdx - 1) % baseItem.variants.length];
+          return Object.assign({}, baseItem, vd, { _vIdx: vIdx });
         }
-        return Object.assign({}, baseItem, baseItem.variants[vIdx - 1], { _vIdx: vIdx });
+        return Object.assign({}, baseItem, { _vIdx: 0 });
       }
       function renderHintBlock(key, hintText) {
         if (!hintText) return '';
