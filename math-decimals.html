@@ -1521,6 +1521,29 @@
     (function () {
       const PREFS_KEY = 'el_prefs_v1';
       const UNIT_KEY = 'el_unit_math_decimals_v1';
+      const CODEX_KEY = 'el_codex_unlocked_v1';
+      function isPartnerUnlocked() {
+        try {
+          const raw = localStorage.getItem(CODEX_KEY);
+          const map = raw ? JSON.parse(raw) : {};
+          return Boolean(map && map[UNIT_KEY] && map[UNIT_KEY].unlocked);
+        } catch (e) { return false; }
+      }
+      function markPartnerUnlocked(score, total) {
+        try {
+          const raw = localStorage.getItem(CODEX_KEY);
+          const map = raw ? JSON.parse(raw) : {};
+          const prev = map[UNIT_KEY] || {};
+          const qTot = total || 8;
+          map[UNIT_KEY] = {
+            unlocked: true,
+            bestScore: Math.max(typeof prev.bestScore === 'number' ? prev.bestScore : 0, typeof score === 'number' ? score : 0),
+            quizTotal: qTot,
+            unlockedAt: prev.unlockedAt || Date.now()
+          };
+          localStorage.setItem(CODEX_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
 
       function loadJSON(key, fallback) {
         try {
@@ -1555,7 +1578,8 @@
         quizRetried: {},
         quizAnswered: 0,
         quizScore: 0,
-        quizTotal: 8
+        quizTotal: 8,
+        partnerUnlocked: false
       };
       let _hadSavedUnit = false, _rawQuizVer = 2;
       try {
@@ -1566,6 +1590,16 @@
       if (!Array.isArray(state.scenesVisited)) state.scenesVisited = [];
       if (!Array.isArray(state.stages) || state.stages.length !== 3) state.stages = [false, false, false];
       if (!Array.isArray(state.loreSolved) || state.loreSolved.length !== 3) state.loreSolved = [false, false, false];
+      // Permanently protect already-earned Pokédex partners across refreshes, reopens & version upgrades!
+      const _preUnlocked = Boolean(
+        isPartnerUnlocked()
+        || state.partnerUnlocked
+        || (state.quizTotal > 0 && typeof state.quizAnswered === 'number' && state.quizAnswered >= state.quizTotal)
+      );
+      if (_preUnlocked) {
+        state.partnerUnlocked = true;
+        markPartnerUnlocked(typeof state.quizScore === 'number' ? state.quizScore : 0, state.quizTotal || 8);
+      }
       if (_hadSavedUnit && _rawQuizVer !== 2) {
         state.quizVer = 2;
         state.quizPicks = {};
@@ -1587,6 +1621,12 @@
         state.quizAnswered = ansCount;
         state.quizScore = score;
         state.quizTotal = QUIZ.length;
+        if (ansCount >= QUIZ.length && QUIZ.length > 0) {
+          state.partnerUnlocked = true;
+          markPartnerUnlocked(score, QUIZ.length);
+        } else if (isPartnerUnlocked()) {
+          state.partnerUnlocked = true;
+        }
         saveJSON(UNIT_KEY, state);
         updateRailBadges();
       }
@@ -3355,9 +3395,11 @@
       // Clear Save
       document.getElementById('clearSaveBtn').addEventListener('click', (e) => {
         e.currentTarget.blur();
-        if (!confirm('確定要重玩這一本故事、把暖身和修復任務清成全新的嗎？（晴天／星空背景不會變喔）')) return;
-        try { localStorage.removeItem(UNIT_KEY); } catch (e) {}
+        if (!confirm('確定要重玩這一本故事、把暖身和修復任務清成全新的嗎？（已經收服的寶可夢圖鑑與晴天／星空背景都會好好留著喔）')) return;
+        const wasUnlocked = Boolean(state.partnerUnlocked || isPartnerUnlocked());
+        try { localStorage.removeItem(UNIT_KEY); } catch (err) {}
         state = JSON.parse(JSON.stringify(defaultUnit));
+        if (wasUnlocked) { state.partnerUnlocked = true; saveJSON(UNIT_KEY, state); }
         hintOpenMap = {};
         warmup3aSolved = false;
         warmupLastTry = { 0: null, 1: null, '3a': null, '3b': null };
