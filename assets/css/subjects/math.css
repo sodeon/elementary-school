@@ -18,6 +18,25 @@
 .mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-weight: 900; }
 .mixed .w { font-size: 1.12em; }
 
+/* ---- Compact Data Table inside Math Quiz Questions ---- */
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+}
+.mini-table th, .mini-table td {
+  padding: 5px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.mini-table th { background: var(--primary-soft); color: var(--primary); }
+.mini-table td { background: var(--card); color: var(--ink); }
+
 /* ---- Beat 2 & 3: Unified Left-Dialogue ━━➔ Right-Math Alignment Box ---- */
 .math-unified-box {
   border-radius: 17px;

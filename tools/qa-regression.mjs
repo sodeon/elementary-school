@@ -26,10 +26,10 @@ const SHOT_DIR = shotIdx >= 0 ? args[shotIdx + 1] : '';
 if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 const UNITS = [
-  { file: 'math-fractions.html', key: 'el_unit_math_fractions_v1', hasBoard: false, modular: false },
+  { file: 'math-fractions.html', key: 'el_unit_math_fractions_v1', hasBoard: false, modular: true, schemaVer: 2 },
   { file: 'math-fraction-ops.html', key: 'el_unit_math_fraction_ops_v1', hasBoard: false, modular: true, schemaVer: 2 },
-  { file: 'math-four-ops.html', key: 'el_unit_math_four_ops_v1', hasBoard: false, modular: false },
-  { file: 'math-decimals.html', key: 'el_unit_math_decimals_v1', hasBoard: false, modular: false },
+  { file: 'math-four-ops.html', key: 'el_unit_math_four_ops_v1', hasBoard: false, modular: true, schemaVer: 2 },
+  { file: 'math-decimals.html', key: 'el_unit_math_decimals_v1', hasBoard: false, modular: true, schemaVer: 2 },
   { file: 'math-charts.html', key: 'el_unit_math_charts_v1', hasBoard: true, modular: true, schemaVer: 2 },
   { file: 'math-triangles.html', key: 'el_unit_triangles_v1', hasBoard: true, modular: true },
   { file: 'chinese-rhetoric.html', key: 'el_unit_zh_rhetoric_v1', hasBoard: false, modular: true },

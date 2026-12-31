@@ -50,8 +50,9 @@
             '<div>' + variant.passage + '</div>' +
           '</div>'
         : '';
+      const extraHtml = variant.extraHtml || '';
 
-      return passageHtml + '<div class="wiz-opts' + colsCls + '">' +
+      return passageHtml + extraHtml + '<div class="wiz-opts' + colsCls + '">' +
         opts.map(function (opt, idx) {
           let cls = 'wiz-opt-btn' + centerCls;
           if (ctx.locked) {
