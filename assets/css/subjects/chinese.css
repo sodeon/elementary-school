@@ -321,9 +321,24 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 759px) {
-  .zh-compare-grid { grid-template-columns: 1fr; }
-  .zh-arrow-col { transform: rotate(90deg); height: 22px; }
-  .zh-cmp-grid, .zh-token-grid.vertical { grid-template-columns: 1fr; }
+  .zh-lens-box { padding: 7px 9px 8px; border-radius: 14px; gap: 5px; }
+  .zh-lens-head { gap: 5px; margin-bottom: 2px; }
+  .zh-lens-title { font-size: 0.78rem; }
+  .zh-compare-grid { grid-template-columns: 1fr; gap: 4px; }
+  .zh-arrow-col { transform: rotate(90deg); height: 15px; font-size: 0.82rem; }
+  .zh-card-plain, .zh-card-vivid { padding: 6px 9px; border-radius: 11px; }
+  .zh-card-label { font-size: 0.70rem; margin-bottom: 2px; }
+  .zh-card-text, .zh-card-vivid .zh-card-text { font-size: 0.84rem; line-height: 1.4; }
+  .zh-tag-row { gap: 4px; }
+  .zh-tag { padding: 2px 7px; font-size: 0.70rem; }
+  .zh-why-strip, .zh-aha-strip, .zh-counter-box { padding: 5px 8px; font-size: 0.78rem; line-height: 1.38; margin-top: 2px; }
+  .zh-aha-av { width: 32px; height: 32px; }
+  .zh-cmp-grid, .zh-token-grid.vertical { grid-template-columns: 1fr; gap: 6px; }
+  .zh-cmp-card, .zh-token-btn { padding: 7px 9px; font-size: 0.84rem; line-height: 1.38; }
+  .zh-slot-box, .zh-passage-box { padding: 7px 9px; font-size: 0.83rem; line-height: 1.42; margin-bottom: 6px; }
+  .zh-info-table { font-size: 0.74rem; }
+  .zh-info-table th, .zh-info-table td { padding: 3px 5px; }
+  .zh-info-note { font-size: 0.72rem; padding: 4px 7px; }
 }
 
 @media (min-width: 760px) and (max-height: 760px) {
