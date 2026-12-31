@@ -215,6 +215,7 @@
     let immersion = false;
     let hintOpenMap = {};
     let warmupLastTry = {};
+    let quizStreak = 0;
     let activeCleanup = null;
 
     function runCleanup() {
@@ -451,6 +452,7 @@
             ? '<br /><span style="color:var(--primary);font-size:0.92rem;">📌 目前紀錄：已完成 ' + stats.ansCount + ' / ' + quiz.length + ' 關，答對 ' + stats.score + ' 關</span>'
             : '') +
         '</p>' +
+        (global.StoryhousePartyCameo ? global.StoryhousePartyCameo.renderSquadStrip('gate') : '') +
         '<div class="gate-actions">' +
           '<button type="button" class="next-btn" id="startQuizBtn">' + (gate.startLabel || ('🚀 開始 ' + quiz.length + ' 關任務 (→) ▶')) + '</button>' +
           '<button type="button" class="action-pill" id="gateOpenLoreBtn">⚡ 先玩冒險手札＆秘密任務</button>' +
@@ -540,8 +542,23 @@
           if (answered) return;
           state.quizPicks[item.id] = val;
           hintOpenMap[item.id] = false;
+          const gotRight = Boolean(widget.isCorrect(item, val));
+          if (gotRight) {
+            quizStreak++;
+          } else {
+            quizStreak = 0;
+          }
           persistUnit();
           renderWizard();
+          if (gotRight && global.StoryhousePartyCameo) {
+            if (wasRetried) {
+              global.StoryhousePartyCameo.cheer('comeback');
+            } else if (isAdv) {
+              global.StoryhousePartyCameo.cheer('adv');
+            } else if (quizStreak >= 2) {
+              global.StoryhousePartyCameo.cheer('streak');
+            }
+          }
         };
         if (typeof widget.bind === 'function') {
           activeCleanup = widget.bind(slotEl, item, Object.assign({}, widgetCtx, { onPick: onPick })) || null;
@@ -611,6 +628,7 @@
             : '🔒 做完本話全部 ' + quiz.length + ' 關問題（還剩 <strong>' + remain + '</strong> 關），即可點亮 ' + namesBold + '！') +
           '</span>' +
         '</div>' +
+        (allDone && global.StoryhousePartyCameo ? global.StoryhousePartyCameo.renderSquadStrip('summary') : '') +
         (sum.nextTeaser ? '<div class="next-ep-box">' + sum.nextTeaser + '</div>' : '') +
         '<div class="gate-actions">' +
           (allDone

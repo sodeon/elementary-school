@@ -225,18 +225,18 @@ html, body {
 .party-dock {
   background: var(--card);
   border: 1.5px solid var(--line);
-  border-radius: 20px;
-  padding: 13px 16px;
-  margin-bottom: 14px;
+  border-radius: 18px;
+  padding: 9px 13px;
+  margin-bottom: 11px;
   box-shadow: var(--shadow);
 }
 .party-dock-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 .party-dock-title {
   display: inline-flex;

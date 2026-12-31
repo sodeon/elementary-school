@@ -621,6 +621,19 @@
             </label>
           </div>
         </div>
+        <div class="switch-row" id="resumeToggleRow">
+          <div class="switch-info">
+            <strong>首頁顯示「▶️ 接著上次繼續玩」捷徑（預設關閉）</strong>
+            <span id="resumeToggleHelp">已關閉：維持首頁最精簡高度，小語直接從下方故事卡片點選。</span>
+          </div>
+          <div class="switch-ctrl">
+            <span id="resumeStateTag" class="status-pill">已關閉</span>
+            <label class="toggle" aria-label="切換首頁接續上次捷徑">
+              <input type="checkbox" id="resumeToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -910,7 +923,7 @@
       }
 
       function getAdminSettings() {
-        return loadJSON(ADMIN_KEY, { previewAllCodex: false });
+        return loadJSON(ADMIN_KEY, { previewAllCodex: false, showResumeStrip: false });
       }
       function saveAdminSettings(next) {
         saveJSON(ADMIN_KEY, next);
@@ -1036,6 +1049,9 @@
       const previewRow = document.getElementById('previewRow');
       const previewStateTag = document.getElementById('previewStateTag');
       const previewHelpText = document.getElementById('previewHelpText');
+      const resumeToggle = document.getElementById('resumeToggle');
+      const resumeStateTag = document.getElementById('resumeStateTag');
+      const resumeToggleHelp = document.getElementById('resumeToggleHelp');
 
       previewToggle.addEventListener('change', () => {
         const cur = getAdminSettings();
@@ -1046,6 +1062,18 @@
           ? '👁️ 已開啟全圖鑑預覽模式（唯讀，不影響小語紀錄）'
           : '✅ 已關閉圖鑑預覽模式，首頁恢復正常狀態');
       });
+
+      if (resumeToggle) {
+        resumeToggle.addEventListener('change', () => {
+          const cur = getAdminSettings();
+          cur.showResumeStrip = resumeToggle.checked;
+          saveAdminSettings(cur);
+          renderAll();
+          showToast(cur.showResumeStrip
+            ? '▶️ 已開啟首頁「接著上次繼續玩」捷徑'
+            : '✅ 已關閉首頁「接著上次繼續玩」捷徑');
+        });
+      }
 
       // Bulk Unit Actions
       document.getElementById('markAllDoneBtn').addEventListener('click', () => {
@@ -1235,13 +1263,24 @@
 
         // Preview UI
         const previewOn = Boolean(admin.previewAllCodex);
+        const totalPartnersAll = UNITS.reduce((s, u) => s + u.partners.length, 0);
         previewToggle.checked = previewOn;
         previewRow.classList.toggle('active-warn', previewOn);
         previewStateTag.textContent = previewOn ? '👁️ 開啟中' : '已關閉';
         previewStateTag.className = previewOn ? 'status-pill warn' : 'status-pill';
         previewHelpText.textContent = previewOn
-          ? '目前首頁正處於「全圖鑑預覽模式」，全部 12 隻寶可夢都可點開檢視；給小語使用前請記得切回關閉。'
+          ? `目前首頁正處於「全圖鑑預覽模式」，全部 ${totalPartnersAll} 隻寶可夢都可點開檢視；給小語使用前請記得切回關閉。`
           : '目前為正常模式：首頁只會開放小語實際做完題目收服的寶可夢。';
+
+        if (resumeToggle) {
+          const resumeOn = Boolean(admin.showResumeStrip);
+          resumeToggle.checked = resumeOn;
+          resumeStateTag.textContent = resumeOn ? '▶️ 開啟中' : '已關閉';
+          resumeStateTag.className = resumeOn ? 'status-pill ok' : 'status-pill';
+          resumeToggleHelp.textContent = resumeOn
+            ? '開啟中：有進行中單元時，首頁會顯示「▶️ 接著上次繼續玩」捷徑條。'
+            : '已關閉：維持首頁最精簡高度，小語直接從下方故事卡片點選。';
+        }
 
         // Units & Stats
         let doneUnits = 0;
