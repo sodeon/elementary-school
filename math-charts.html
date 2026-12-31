@@ -1450,6 +1450,7 @@
     </div>
   </aside>
 
+  <script src="assets/js/units/math-4a-charts-boards.js"></script>
   <script>
     (function () {
       const PREFS_KEY = 'el_prefs_v1';
@@ -2488,7 +2489,23 @@
         }
         lastShownImgUrl = nextVisibleUrl;
 
-        syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2);
+        const boardHandled = Boolean(
+          window.MathChartsBoard && window.MathChartsBoard.sync(
+            storyStageFrame,
+            sc,
+            sceneIdx,
+            beat,
+            steppedFromBeat2,
+            () => pauseStageVideos(false),
+            () => {
+              if (sc.imgAfter && beat >= 3) storyImgAfter.classList.add('show');
+              syncStageVideo(sc, sceneIdx, beat, false);
+            }
+          )
+        );
+        if (!boardHandled) {
+          syncStageVideo(sc, sceneIdx, beat, steppedFromBeat2);
+        }
         const isSolved = beat >= 3;
 
         if (beat === 1) {
