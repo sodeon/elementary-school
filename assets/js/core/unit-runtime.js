@@ -349,6 +349,15 @@
       } else {
         wizNextBtn.textContent = '✅ ' + scenes.length + ' 站全破！按 → 玩小暖身 ▶';
       }
+
+      if (global.StoryhousePartyCameo && typeof global.StoryhousePartyCameo.maybeStoryCheer === 'function') {
+        const myStep = wizStep;
+        setTimeout(function () {
+          if (wizStep === myStep && global.StoryhousePartyCameo) {
+            global.StoryhousePartyCameo.maybeStoryCheer(stepInfo.sceneIdx, stepInfo.beatIdx, stepInfo.beatCount);
+          }
+        }, 420);
+      }
     }
 
     // 8. Warmup Slide Renderer (delegates 100% to Storyhouse.widgets registry)
@@ -551,12 +560,14 @@
           persistUnit();
           renderWizard();
           if (gotRight && global.StoryhousePartyCameo) {
-            if (wasRetried) {
-              global.StoryhousePartyCameo.cheer('comeback');
-            } else if (isAdv) {
-              global.StoryhousePartyCameo.cheer('adv');
-            } else if (quizStreak >= 2) {
-              global.StoryhousePartyCameo.cheer('streak');
+            const cheerCtx = { qIdx: qIdx, total: quiz.length, streak: quizStreak, isAdv: isAdv, wasRetried: wasRetried };
+            const cheerReason = wasRetried ? 'comeback' : (isAdv ? 'adv' : (quizStreak >= 2 ? 'streak' : ''));
+            if (cheerReason) {
+              if (typeof global.StoryhousePartyCameo.maybeQuizCheer === 'function') {
+                global.StoryhousePartyCameo.maybeQuizCheer(cheerReason, cheerCtx);
+              } else {
+                global.StoryhousePartyCameo.cheer(cheerReason);
+              }
             }
           }
         };
@@ -677,10 +688,15 @@
       if (changed) persistUnit();
     }
 
+    let lastRenderedStep = -1;
     function renderWizard() {
       if (global.speechSynthesis && typeof global.speechSynthesis.cancel === 'function') {
         try { global.speechSynthesis.cancel(); } catch (e) {}
       }
+      if (wizStep !== lastRenderedStep && global.StoryhousePartyCameo && typeof global.StoryhousePartyCameo.hide === 'function') {
+        global.StoryhousePartyCameo.hide();
+      }
+      lastRenderedStep = wizStep;
       recordStoryProgress();
       syncRailActive();
       if (wizStep < TOTAL_STORY_STEPS) {

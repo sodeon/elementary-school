@@ -285,10 +285,6 @@ html, body {
   border-color: color-mix(in srgb, var(--slot-col, #ec4899) 42%, var(--line));
 }
 .party-slot.filled:active { cursor: grabbing; }
-.party-slot.filled.is-leader {
-  border-color: #f59e0b;
-  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.18);
-}
 .party-slot.filled.dragging { opacity: 0.48; transform: scale(0.97); }
 .party-slot.filled.drag-over {
   border-color: var(--primary-2);
@@ -301,19 +297,6 @@ html, body {
   align-items: center;
   gap: 8px;
   min-width: 0;
-}
-.party-leader-badge {
-  position: absolute;
-  top: -8px;
-  left: 9px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-  color: #451a03;
-  font-size: 0.64rem;
-  font-weight: 900;
-  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.34);
-  pointer-events: none;
 }
 .party-slot-foot {
   display: flex;

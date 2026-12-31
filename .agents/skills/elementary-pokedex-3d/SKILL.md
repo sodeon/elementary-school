@@ -11,7 +11,7 @@ description: >-
 ## 1. Playground Positioning (Zero Course/School Feel)
 - `pokedex.html` is a **pure Pokémon Playground** for 10-year-old 小語 — never organize it by math/Chinese unit lists or school dashboard tabs.
 - Organize strictly by authentic Pokémon dimensions: **Official Type Pills**, **Feature Filters** (`已收服` / `同行隊伍` / `傳說・幻之` / `超級進化` / `異色形態`), **Sort** (`遇見順序` / `最近收服` / `全國編號` / `身高從高到矮`), **Search**, **Height Comparison Playground (`📏 身高排排站` with `1.4 m 小語` reference)**, **Surprise Encounter (`🎲 驚喜遇見！`)**, and **Who's That Pokémon silhouettes** for locked entries.
-- `index.html` top Pokédex area stays ultra-compact: 6-slot **Party Bar** (`❤️ 小語的同行夥伴`, Slot #1 wears `👑 隊長`) + single **`⚡ 打開星光圖鑑大廳 →`** CTA.
+- `index.html` top Pokédex area stays ultra-compact: **unified single-row New-Catch + 6-slot Party Bar** (`❤️ 同行夥伴`, zero captain hierarchy, 0px extra height when new catches appear) + single **`⚡ 圖鑑大廳 (N) →`** CTA.
 
 ## 2. Single Source of Truth (`assets/js/pokedex/`)
 - **`assets/js/pokedex/catalog.js`** (`window.PokedexCatalog`):
@@ -19,9 +19,9 @@ description: >-
   - Never hardcode Pokémon lists in `index.html` or `pokedex.html`.
   - Persistent keys:
     - `el_codex_unlocked_v1`: permanent monotonic unlock map (`{ unlocked, bestScore, quizTotal, unlockedAt }`).
-    - `el_pokedex_party_v1`: ordered array of up to 6 chosen `dexId`s (Slot #0 = `👑 隊長`).
-    - `el_pokedex_seen_v1`: tracks greeted/dismissed newly earned partners.
-  - **Non-evicting new-catch rule**: If Xiaoyu's Party has `< 6` slots, auto-invite newly earned partners; if full (`6/6`), **never evict her custom team** — surface clean `[頭像] 名字` chips (no redundant verbs/icons like `👀 立刻見`) in `#newCatchBar` (paired side-by-side with `#resumeStrip` inside `.activity-dock` on desktop) until she opens the partner or clicks `✕ 收起來`.
+    - `el_pokedex_party_v1`: ordered array of up to 6 chosen `dexId`s (no captain hierarchy).
+    - `el_pokedex_seen_v1`: tracks greeted newly earned partners.
+  - **Non-evicting unified new-catch rule**: If Xiaoyu's Party has `< 6` slots, auto-invite newly earned partners; if full (`6/6`), **never evict her custom team** — merge newly earned partners directly into the **same single horizontal Party Bar row** (`0px` extra height, with `NEW` badge and session-only `✕` dismiss) until she opens the partner in 3D.
 - **`assets/js/pokedex/viewer.js`** (`window.PokedexViewer`) + **`assets/css/pokedex-viewer.css`**:
   - Single shared WebGL renderer (lazily created on modal open, disposed on close).
   - Opening an earned partner automatically calls `Catalog.markPartnerSeen(dexId)`.
@@ -50,4 +50,4 @@ description: >-
 Run headless Chrome (Metal ANGLE WebGL) on offline `file://` and visually inspect via `read_file`:
 1. Desktop (`1280×860`): every new form + shiny/mega in `#dexModal` — confirm non-T-pose idle, correct arm/wing rotation signs, centered framing, all clip buttons populated, 0 console errors.
 2. Mobile (`390×844`): `#dexModal` full-bleed `56dvh` canvas, `47px` header, zero dock/info overlap, zero horizontal overflow.
-3. Party reorder (`◀`/`▶` + drag), `👑 隊長` sync to `index.html`, and `🆕 最近收服` sort.
+3. Party reorder (`◀`/`▶` + drag), unified New-Catch + Party Bar `0px` height delta on `index.html`, and `🆕 最近收服` sort.

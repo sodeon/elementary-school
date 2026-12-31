@@ -73,7 +73,7 @@
           <span>❤️ 小語的同行隊伍</span>
           <span class="party-pill" id="partyCountPill">0 / 6 隻</span>
         </div>
-        <span class="party-dock-tip">點下方卡片右上角的 ♡ 加入隊伍，可<strong>拖曳或點 ◀ / ▶ 調整順序</strong>（第 1 隻就是 👑 隊長，會同步出現在首頁！）</span>
+        <span class="party-dock-tip">點下方卡片右上角的 ♡ 加入隊伍，可<strong>拖曳或點 ◀ / ▶ 調整順序</strong>，會同步出現在首頁！</span>
       </div>
       <div class="party-slots" id="partySlots"></div>
     </section>
@@ -228,7 +228,7 @@
         typeFilterRow.innerHTML = chips.join('');
       }
 
-      // 5. Render 6-Slot Trainer Party Dock (with Drag-and-Drop + ◀/▶ Reorder + 👑 Leader!)
+      // 5. Render 6-Slot Trainer Party Dock (with Drag-and-Drop + ◀/▶ Reorder)
       function renderPartyDock() {
         const party = Catalog.getDisplayParty();
         partyCountPill.textContent = `${party.length} / ${Catalog.MAX_PARTY} 隻`;
@@ -239,10 +239,8 @@
             const d = DEX_DATA[id];
             const mainType = d.types[0];
             const col = (TYPE_STYLE[mainType] && TYPE_STYLE[mainType].bg) || '#ec4899';
-            const isLeader = i === 0;
             html.push(`
-              <div class="party-slot filled${isLeader ? ' is-leader' : ''}" draggable="true" role="button" tabindex="0" data-open-id="${id}" data-party-idx="${i}" style="--slot-col:${col}">
-                ${isLeader ? '<span class="party-leader-badge">👑 隊長</span>' : ''}
+              <div class="party-slot filled" draggable="true" role="button" tabindex="0" data-open-id="${id}" data-party-idx="${i}" style="--slot-col:${col}">
                 <div class="party-slot-main">
                   <div class="party-av"><img src="${d.avatar}" alt="${d.name}" /></div>
                   <div class="party-meta">
@@ -544,9 +542,7 @@
         renderView();
         const moved = DEX_DATA[res.movedId];
         if (moved) {
-          viewer.showToast(toIdx === 0
-            ? `👑 ${moved.name} 成為你的先發隊長囉！`
-            : `已將 ${moved.name} 調整到同行第 ${toIdx + 1} 位！`);
+          viewer.showToast(`已將 ${moved.name} 調整到同行第 ${toIdx + 1} 位！`);
         }
       }
 
