@@ -111,6 +111,205 @@
       '</svg>'
   };
 
+  /* ---- Scheme A: Full-Width Crisp Vector Teaching Whiteboards (Beat 2 -> Beat 3 Progressive Reveal!) ---- */
+  const BOARD = {
+    s1:
+      '<svg viewBox="0 0 880 495" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A號正三角形與斜放的B號等腰三角形教學白板">' +
+        /* Center subtle divider */
+        '<line x1="440" y1="68" x2="440" y2="458" stroke="var(--bd-muted)" stroke-width="2" stroke-dasharray="7,7" opacity="0.32"/>' +
+        /* ---- LEFT: A號木架 (Exact Equilateral 6-6-6 cm, rotated) ---- */
+        '<text x="235" y="96" text-anchor="middle" font-size="28" font-weight="900" fill="var(--bd-rose)">A 號木架</text>' +
+        '<polygon points="259,138 321,327 126,286" fill="var(--bd-rose-soft)" stroke="var(--bd-rose)" stroke-width="6" stroke-linejoin="round"/>' +
+        '<text x="150" y="200" text-anchor="end" font-size="26" font-weight="900" fill="var(--bd-rose)">6 cm</text>' +
+        '<text x="318" y="232" text-anchor="start" font-size="26" font-weight="900" fill="var(--bd-rose)">6 cm</text>' +
+        '<text x="218" y="346" text-anchor="middle" font-size="26" font-weight="900" fill="var(--bd-rose)">6 cm</text>' +
+        /* Beat 3 Solve Reveal: A */
+        '<g class="b-solve" style="--d:0.06s">' +
+          '<line x1="183" y1="204" x2="201" y2="220" stroke="var(--bd-rose)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="279" y1="236" x2="302" y2="229" stroke="var(--bd-rose)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="226" y1="295" x2="221" y2="318" stroke="var(--bd-rose)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M243,156 A26,26 0 0,0 267,163" fill="none" stroke="var(--bd-rose)" stroke-width="4"/>' +
+          '<path d="M313,302 A26,26 0 0,0 296,321" fill="none" stroke="var(--bd-rose)" stroke-width="4"/>' +
+          '<path d="M151,291 A26,26 0 0,0 143,267" fill="none" stroke="var(--bd-rose)" stroke-width="4"/>' +
+          '<text x="224" y="264" text-anchor="middle" font-size="20" font-weight="900" fill="var(--bd-ink)">三個角皆 60°</text>' +
+        '</g>' +
+        '<g class="b-solve" style="--d:0.20s">' +
+          '<rect x="76" y="394" width="318" height="54" rx="27" fill="var(--bd-pill-bg)" stroke="var(--bd-rose)" stroke-width="3.5"/>' +
+          '<text x="235" y="430" text-anchor="middle" font-size="25" font-weight="900" fill="var(--bd-rose)">正三角形（3 邊等長）</text>' +
+        '</g>' +
+
+        /* ---- RIGHT: B號木架 (Exact Euclidean 7-7-4 cm, slanted!) ---- */
+        '<text x="655" y="96" text-anchor="middle" font-size="28" font-weight="900" fill="var(--bd-sky)">B 號木架（斜放）</text>' +
+        '<polygon points="565,171 496,289 728,344" fill="var(--bd-sky-soft)" stroke="var(--bd-sky)" stroke-width="6" stroke-linejoin="round"/>' +
+        '<text x="502" y="218" text-anchor="end" font-size="26" font-weight="900" fill="var(--bd-orange)">4 cm</text>' +
+        '<text x="664" y="238" text-anchor="start" font-size="26" font-weight="900" fill="var(--bd-sky)">7 cm</text>' +
+        '<text x="580" y="358" text-anchor="middle" font-size="26" font-weight="900" fill="var(--bd-sky)">7 cm</text>' +
+        /* Beat 3 Solve Reveal: B */
+        '<g class="b-solve" style="--d:0.12s">' +
+          /* Highlight base in orange */
+          '<line x1="565" y1="171" x2="496" y2="289" stroke="var(--bd-orange)" stroke-width="7.5" stroke-linecap="round"/>' +
+          '<text x="502" y="186" text-anchor="end" font-size="23" font-weight="900" fill="var(--bd-orange)">底邊</text>' +
+          /* Double ticks on the two 7cm legs */
+          '<line x1="635" y1="262" x2="651" y2="246" stroke="var(--bd-sky)" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<line x1="644" y1="271" x2="660" y2="255" stroke="var(--bd-sky)" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<line x1="605" y1="304" x2="599" y2="325" stroke="var(--bd-sky)" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<line x1="617" y1="307" x2="611" y2="328" stroke="var(--bd-sky)" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<text x="728" y="238" text-anchor="start" font-size="22" font-weight="900" fill="var(--bd-sky)">（腰）</text>' +
+          '<text x="626" y="358" text-anchor="start" font-size="22" font-weight="900" fill="var(--bd-sky)">（腰）</text>' +
+          /* Equal base angles + apex label */
+          '<path d="M551,195 A28,28 0 0,0 584,191" fill="none" stroke="var(--bd-mint)" stroke-width="4.5"/>' +
+          '<path d="M523,295 A28,28 0 0,0 510,265" fill="none" stroke="var(--bd-mint)" stroke-width="4.5"/>' +
+          '<text x="582" y="275" text-anchor="middle" font-size="22" font-weight="900" fill="var(--bd-mint)">兩底角相等</text>' +
+          '<text x="748" y="354" text-anchor="start" font-size="23" font-weight="900" fill="var(--bd-amber)">頂角</text>' +
+        '</g>' +
+        '<g class="b-solve" style="--d:0.26s">' +
+          '<rect x="496" y="394" width="318" height="54" rx="27" fill="var(--bd-pill-bg)" stroke="var(--bd-sky)" stroke-width="3.5"/>' +
+          '<text x="655" y="430" text-anchor="middle" font-size="25" font-weight="900" fill="var(--bd-sky)">等腰三角形（2 邊等長）</text>' +
+        '</g>' +
+      '</svg>',
+
+    s2:
+      '<svg viewBox="0 0 880 495" preserveAspectRatio="xMidYMid meet" role="img" aria-label="銳角、直角與鈍角三角形以最大角分類教學白板">' +
+        /* ---- ① 號帆：銳角三角形 (Top-Left) ---- */
+        '<text x="92" y="106" font-size="26" font-weight="900" fill="var(--bd-mint)">① 號帆</text>' +
+        '<polygon points="222,94 134,234 316,222" fill="var(--bd-mint-soft)" stroke="var(--bd-mint)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<g class="b-solve" style="--d:0.06s">' +
+          '<path d="M208,116 A25,25 0 0,0 237,114" fill="none" stroke="var(--bd-mint)" stroke-width="4"/>' +
+          '<path d="M159,232 A25,25 0 0,0 148,212" fill="none" stroke="var(--bd-mint)" stroke-width="4"/>' +
+          '<path d="M300,202 A25,25 0 0,0 291,223" fill="none" stroke="var(--bd-mint)" stroke-width="4"/>' +
+          '<rect x="78" y="248" width="290" height="44" rx="22" fill="var(--bd-pill-bg)" stroke="var(--bd-mint)" stroke-width="3"/>' +
+          '<text x="223" y="278" text-anchor="middle" font-size="23" font-weight="900" fill="var(--bd-mint)">3 銳角 ➔ 銳角三角形</text>' +
+        '</g>' +
+
+        /* ---- ② 號帆：旋轉直角三角形 (Top-Right, exact 90° at 622,100) ---- */
+        '<text x="742" y="106" font-size="26" font-weight="900" fill="var(--bd-sky)">② 號帆</text>' +
+        '<polygon points="622,100 507,192 724,229" fill="var(--bd-sky-soft)" stroke="var(--bd-sky)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<g class="b-solve" style="--d:0.14s">' +
+          /* Exact rotated right-angle square at (622,100) */
+          '<polyline points="605,114 619,131 636,117" fill="none" stroke="var(--bd-red)" stroke-width="4.5" stroke-linejoin="round"/>' +
+          '<text x="622" y="164" text-anchor="middle" font-size="22" font-weight="900" fill="var(--bd-red)">90°</text>' +
+          '<rect x="488" y="248" width="290" height="44" rx="22" fill="var(--bd-pill-bg)" stroke="var(--bd-sky)" stroke-width="3"/>' +
+          '<text x="633" y="278" text-anchor="middle" font-size="23" font-weight="900" fill="var(--bd-sky)">1 直角 ➔ 直角三角形</text>' +
+        '</g>' +
+
+        /* ---- ③ 號帆：鈍角三角形＋藍色三角板實測超出 90° (Bottom-Center) ---- */
+        '<text x="110" y="366" font-size="26" font-weight="900" fill="var(--bd-orange)">③ 號帆</text>' +
+        '<polygon points="222,324 442,406 668,324" fill="var(--bd-orange-soft)" stroke="var(--bd-orange)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<g class="b-solve" style="--d:0.22s">' +
+          /* Blue 90° set-square flush on left leg at (442,406) + dashed perpendicular line */
+          '<polygon points="442,406 322,361 482,300" fill="rgba(14,165,233,0.18)" stroke="var(--bd-sky)" stroke-width="3" stroke-linejoin="round"/>' +
+          '<line x1="442" y1="406" x2="486" y2="290" stroke="var(--bd-sky)" stroke-width="3.5" stroke-dasharray="7,5"/>' +
+          '<path d="M407,393 A38,38 0 0,1 478,393" fill="none" stroke="var(--bd-orange)" stroke-width="5"/>' +
+          '<text x="502" y="346" font-size="23" font-weight="900" fill="var(--bd-red)">超出 90°！</text>' +
+          '<rect x="206" y="424" width="468" height="48" rx="24" fill="var(--bd-pill-bg)" stroke="var(--bd-orange)" stroke-width="3.2"/>' +
+          '<text x="440" y="456" text-anchor="middle" font-size="24" font-weight="900" fill="var(--bd-orange)">1 鈍角（最大角 ＞ 90°）➔ 鈍角三角形</text>' +
+        '</g>' +
+      '</svg>',
+
+    s3:
+      '<svg viewBox="0 0 880 495" preserveAspectRatio="xMidYMid meet" role="img" aria-label="等腰直角三角形、鈍角等腰三角形與兩個直角不可能合攏證明白板">' +
+        '<line x1="316" y1="74" x2="316" y2="458" stroke="var(--bd-muted)" stroke-width="2" stroke-dasharray="7,7" opacity="0.28"/>' +
+        '<line x1="604" y1="74" x2="604" y2="458" stroke="var(--bd-muted)" stroke-width="2" stroke-dasharray="7,7" opacity="0.28"/>' +
+
+        /* ---- Col 1: 甲支架 (Exact 5-5 Isosceles Right Triangle) ---- */
+        '<text x="176" y="102" text-anchor="middle" font-size="27" font-weight="900" fill="var(--bd-mint)">甲支架</text>' +
+        '<polygon points="104,158 104,344 290,344" fill="var(--bd-mint-soft)" stroke="var(--bd-mint)" stroke-width="6" stroke-linejoin="round"/>' +
+        '<polyline points="104,316 132,316 132,344" fill="none" stroke="var(--bd-red)" stroke-width="4.5"/>' +
+        '<text x="90" y="258" text-anchor="end" font-size="25" font-weight="900" fill="var(--bd-mint)">5 cm</text>' +
+        '<text x="197" y="382" text-anchor="middle" font-size="25" font-weight="900" fill="var(--bd-mint)">5 cm</text>' +
+        '<g class="b-solve" style="--d:0.06s">' +
+          '<line x1="94" y1="250" x2="114" y2="250" stroke="var(--bd-mint)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="197" y1="334" x2="197" y2="354" stroke="var(--bd-mint)" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<text x="114" y="232" font-size="20" font-weight="900" fill="var(--bd-sky)">45°</text>' +
+          '<text x="224" y="330" font-size="21" font-weight="900" fill="var(--bd-sky)">45°</text>' +
+          '<rect x="50" y="404" width="248" height="50" rx="25" fill="var(--bd-pill-bg)" stroke="var(--bd-mint)" stroke-width="3.2"/>' +
+          '<text x="174" y="438" text-anchor="middle" font-size="24" font-weight="900" fill="var(--bd-mint)">等腰直角三角形</text>' +
+        '</g>' +
+
+        /* ---- Col 2: 乙支架 (Exact 6-6 Obtuse Isosceles Triangle) ---- */
+        '<text x="460" y="102" text-anchor="middle" font-size="27" font-weight="900" fill="var(--bd-rose)">乙支架</text>' +
+        '<polygon points="460,248 342,344 578,344" fill="var(--bd-rose-soft)" stroke="var(--bd-rose)" stroke-width="6" stroke-linejoin="round"/>' +
+        '<text x="394" y="276" text-anchor="end" font-size="25" font-weight="900" fill="var(--bd-rose)">6 cm</text>' +
+        '<text x="526" y="276" text-anchor="start" font-size="25" font-weight="900" fill="var(--bd-rose)">6 cm</text>' +
+        '<g class="b-solve" style="--d:0.14s">' +
+          /* Obtuse arc at apex */
+          '<path d="M432,271 A36,36 0 0,0 488,271" fill="var(--bd-amber-soft)" stroke="var(--bd-orange)" stroke-width="4.5"/>' +
+          '<text x="460" y="226" text-anchor="middle" font-size="22" font-weight="900" fill="var(--bd-orange)">鈍角 ＞ 90°</text>' +
+          /* Double ticks on both 6cm legs */
+          '<line x1="392" y1="286" x2="404" y2="302" stroke="var(--bd-rose)" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="402" y1="278" x2="414" y2="294" stroke="var(--bd-rose)" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="528" y1="286" x2="516" y2="302" stroke="var(--bd-rose)" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="518" y1="278" x2="506" y2="294" stroke="var(--bd-rose)" stroke-width="4" stroke-linecap="round"/>' +
+          '<rect x="336" y="404" width="248" height="50" rx="25" fill="var(--bd-pill-bg)" stroke="var(--bd-rose)" stroke-width="3.2"/>' +
+          '<text x="460" y="438" text-anchor="middle" font-size="24" font-weight="900" fill="var(--bd-rose)">鈍角等腰三角形</text>' +
+        '</g>' +
+
+        /* ---- Col 3: 2 個直角？ (Visual Parallel Proof!) ---- */
+        '<text x="742" y="102" text-anchor="middle" font-size="27" font-weight="900" fill="var(--bd-amber)">2 個直角？</text>' +
+        '<polyline points="670,276 670,344 814,344 814,276" fill="none" stroke="var(--bd-amber)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<polyline points="670,318 696,318 696,344" fill="none" stroke="var(--bd-amber)" stroke-width="4"/>' +
+        '<polyline points="814,318 788,318 788,344" fill="none" stroke="var(--bd-amber)" stroke-width="4"/>' +
+        '<text class="b-pre" x="742" y="220" text-anchor="middle" font-size="44" font-weight="900" fill="var(--bd-muted)">？</text>' +
+        '<g class="b-solve" style="--d:0.22s">' +
+          '<line x1="670" y1="272" x2="670" y2="146" stroke="var(--bd-red)" stroke-width="5.5" stroke-dasharray="10,8"/>' +
+          '<polygon points="670,130 658,154 682,154" fill="var(--bd-red)"/>' +
+          '<line x1="814" y1="272" x2="814" y2="146" stroke="var(--bd-red)" stroke-width="5.5" stroke-dasharray="10,8"/>' +
+          '<polygon points="814,130 802,154 826,154" fill="var(--bd-red)"/>' +
+          '<rect x="652" y="196" width="180" height="40" rx="12" fill="var(--bd-pill-bg)" stroke="var(--bd-red)" stroke-width="2.5"/>' +
+          '<text x="742" y="224" text-anchor="middle" font-size="22" font-weight="900" fill="var(--bd-red)">平行合不攏 ✕</text>' +
+          '<rect x="654" y="404" width="176" height="50" rx="25" fill="var(--bd-pill-bg)" stroke="var(--bd-red)" stroke-width="3.2"/>' +
+          '<text x="742" y="438" text-anchor="middle" font-size="24" font-weight="900" fill="var(--bd-red)">不可能 ✕</text>' +
+        '</g>' +
+      '</svg>',
+
+    s4:
+      '<svg viewBox="0 0 880 495" preserveAspectRatio="xMidYMid meet" role="img" aria-label="全等三角形ABC與翻轉旋轉的DEF對應邊與對應頂點教學白板">' +
+        /* ---- Left: △ABC (Exact 5-7-8 cm: B=108,342 C=380,342 A=193,195) ---- */
+        '<text x="236" y="102" text-anchor="middle" font-size="28" font-weight="900" fill="var(--bd-sky)">△ABC</text>' +
+        '<polygon points="193,195 108,342 380,342" fill="var(--bd-sky-soft)" stroke="var(--bd-sky)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<text x="193" y="176" text-anchor="middle" font-size="28" font-weight="900" fill="var(--bd-rose)">A</text>' +
+        '<text x="86" y="354" text-anchor="end" font-size="28" font-weight="900" fill="var(--bd-sky)">B</text>' +
+        '<text x="396" y="354" text-anchor="start" font-size="28" font-weight="900" fill="var(--bd-mint)">C</text>' +
+        '<text x="136" y="264" text-anchor="end" font-size="25" font-weight="900" fill="var(--bd-rose)">5 cm</text>' +
+        '<text x="302" y="254" text-anchor="start" font-size="25" font-weight="900" fill="var(--bd-mint)">7 cm</text>' +
+        '<text x="244" y="378" text-anchor="middle" font-size="25" font-weight="900" fill="var(--bd-sky)">8 cm</text>' +
+
+        /* ---- Right: △DEF (Exact congruent flipped + rotated: D=500,294 E=722,136 F=655,365) ---- */
+        '<text x="642" y="102" text-anchor="middle" font-size="28" font-weight="900" fill="var(--bd-rose)">△DEF（翻轉＋旋轉）</text>' +
+        '<polygon points="500,294 722,136 655,365" fill="var(--bd-rose-soft)" stroke="var(--bd-rose)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<text x="484" y="306" text-anchor="end" font-size="28" font-weight="900" fill="var(--bd-sky)">D</text>' +
+        '<text x="740" y="142" text-anchor="start" font-size="28" font-weight="900" fill="var(--bd-mint)">E</text>' +
+        '<text x="668" y="392" text-anchor="start" font-size="28" font-weight="900" fill="var(--bd-rose)">F</text>' +
+        '<text x="598" y="200" text-anchor="end" font-size="25" font-weight="900" fill="var(--bd-sky)">8 cm</text>' +
+        '<text x="708" y="274" text-anchor="start" font-size="25" font-weight="900" fill="var(--bd-mint)">7 cm</text>' +
+        '<text x="562" y="362" text-anchor="end" font-size="25" font-weight="900" fill="var(--bd-rose)">5 cm</text>' +
+
+        /* ---- Beat 3 Solve Reveal: Color-Matched Corresponding Edges + Vertices + Answer Pill ---- */
+        '<g class="b-solve" style="--d:0.08s">' +
+          /* 5 cm Rose pair: AB <-> DF */
+          '<line x1="193" y1="195" x2="108" y2="342" stroke="var(--bd-rose)" stroke-width="8" stroke-linecap="round"/>' +
+          '<line x1="500" y1="294" x2="655" y2="365" stroke="var(--bd-rose)" stroke-width="8" stroke-linecap="round"/>' +
+          /* 7 cm Mint pair: AC <-> EF */
+          '<line x1="193" y1="195" x2="380" y2="342" stroke="var(--bd-mint)" stroke-width="8" stroke-linecap="round"/>' +
+          '<line x1="722" y1="136" x2="655" y2="365" stroke="var(--bd-mint)" stroke-width="8" stroke-linecap="round"/>' +
+          /* 8 cm Sky pair: BC <-> DE */
+          '<line x1="108" y1="342" x2="380" y2="342" stroke="var(--bd-sky)" stroke-width="8" stroke-linecap="round"/>' +
+          '<line x1="500" y1="294" x2="722" y2="136" stroke="var(--bd-sky)" stroke-width="8" stroke-linecap="round"/>' +
+          /* Color-matched vertex dots: A/F rose, B/D sky, C/E mint */
+          '<circle cx="193" cy="195" r="9" fill="var(--bd-rose)" stroke="#fff" stroke-width="2.5"/>' +
+          '<circle cx="655" cy="365" r="9" fill="var(--bd-rose)" stroke="#fff" stroke-width="2.5"/>' +
+          '<circle cx="108" cy="342" r="9" fill="var(--bd-sky)" stroke="#fff" stroke-width="2.5"/>' +
+          '<circle cx="500" cy="294" r="9" fill="var(--bd-sky)" stroke="#fff" stroke-width="2.5"/>' +
+          '<circle cx="380" cy="342" r="9" fill="var(--bd-mint)" stroke="#fff" stroke-width="2.5"/>' +
+          '<circle cx="722" cy="136" r="9" fill="var(--bd-mint)" stroke="#fff" stroke-width="2.5"/>' +
+        '</g>' +
+        '<g class="b-solve" style="--d:0.22s">' +
+          '<rect x="134" y="416" width="612" height="54" rx="27" fill="var(--bd-pill-bg)" stroke="var(--bd-amber)" stroke-width="3.5"/>' +
+          '<text x="440" y="452" text-anchor="middle" font-size="26" font-weight="900" fill="var(--bd-ink)">對應頂點：<tspan fill="var(--bd-rose)">A ↔ F</tspan>  •  <tspan fill="var(--bd-sky)">B ↔ D</tspan>  •  <tspan fill="var(--bd-mint)">C ↔ E</tspan></text>' +
+        '</g>' +
+      '</svg>'
+  };
+
   const UNIT_DATA = {
     meta: {
       unitKey: 'el_unit_triangles_v1',
@@ -182,6 +381,15 @@
         vidBeforeLoop: 'assets/anim/tri-s1-before-loop.mp4',
         vidTrans: 'assets/anim/tri-s1-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s1-after-loop.mp4',
+        board: {
+          badge: '📐 第 1 站・依邊分類白板',
+          woodTone: 'oak',
+          guides: [
+            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
+            { img: 'assets/avatar-metagross.jpg', name: '巨金怪' }
+          ],
+          svg: BOARD.s1
+        },
         alt: '小語在密阿雷屋頂花園右側拿木尺和垂耳兔一起觀察左側畫板上的兩塊斜放三角形木架，巨金怪在右上晴空盤旋',
         beats: [
           {
@@ -227,6 +435,15 @@
         vidBeforeLoop: 'assets/anim/tri-s2-before-loop.mp4',
         vidTrans: 'assets/anim/tri-s2-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s2-after-loop.mp4',
+        board: {
+          badge: '📐 第 2 站・依角分類白板',
+          woodTone: 'rose',
+          guides: [
+            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
+            { img: 'assets/avatar-diancie.jpg', name: '蒂安希' }
+          ],
+          svg: BOARD.s2
+        },
         alt: '小語在左側陽光水晶露臺舉著透明藍色直角三角板，與蒂安希和三花貓一起測量右側粉金展板上的三片旋轉水晶三角形',
         beats: [
           {
@@ -272,6 +489,15 @@
         vidBeforeLoop: 'assets/anim/tri-s3-before-loop.mp4',
         vidTrans: 'assets/anim/tri-s3-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s3-after-loop.mp4',
+        board: {
+          badge: '📐 第 3 站・雙重身分藍圖',
+          woodTone: 'workshop',
+          guides: [
+            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
+            { img: 'assets/avatar-metagross.jpg', name: '巨金怪' }
+          ],
+          svg: BOARD.s3
+        },
         alt: '小語在右側陽光木工坊拿木尺與小柴犬、巨金怪一起看左側藍圖畫板上的三種屋頂支架草圖',
         beats: [
           {
@@ -317,6 +543,15 @@
         vidBeforeLoop: 'assets/anim/tri-s4-before-loop.mp4',
         vidTrans: 'assets/anim/tri-s4-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s4-after-loop.mp4',
+        board: {
+          badge: '📐 第 4 站・全等配對白板',
+          woodTone: 'sky',
+          guides: [
+            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
+            { img: 'assets/avatar-diancie.jpg', name: '蒂安希' }
+          ],
+          svg: BOARD.s4
+        },
         alt: '小語在星光廣場左側拿放大鏡與站立在板角的白頭翁一起觀察中央展板上翻轉旋轉的兩枚全等星光徽章，右側有蒂安希與巨金怪',
         beats: [
           {

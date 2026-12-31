@@ -24,6 +24,47 @@
     let renderedBeat = -1;
     let sceneAnimRaf1 = 0;
     let sceneAnimRaf2 = 0;
+    let boardLayerEl = null;
+    let boardToggleEl = null;
+    let boardSceneIdx = -1;
+    let boardOverride = null; // null | 'scene' | 'board'
+    let lastSyncedSc = null;
+    let lastSyncedSceneIdx = -1;
+    let lastSyncedBeatIdx = -1;
+
+    function ensureBoardNodes() {
+      if (!stageFrame) return;
+      if (!boardLayerEl) {
+        boardLayerEl = document.createElement('div');
+        boardLayerEl.className = 'st-board-layer';
+        boardLayerEl.setAttribute('aria-hidden', 'true');
+        stageFrame.appendChild(boardLayerEl);
+      }
+      if (!boardToggleEl) {
+        boardToggleEl = document.createElement('button');
+        boardToggleEl.type = 'button';
+        boardToggleEl.className = 'st-board-toggle';
+        boardToggleEl.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (!lastSyncedSc || !lastSyncedSc.board) return;
+          const currentlyBoard = boardLayerEl && boardLayerEl.classList.contains('active');
+          boardOverride = currentlyBoard ? 'scene' : 'board';
+          syncScene(lastSyncedSc, lastSyncedSceneIdx, lastSyncedBeatIdx);
+          boardToggleEl.blur();
+        });
+        stageFrame.appendChild(boardToggleEl);
+      }
+    }
+
+    function hideBoardLayer() {
+      if (boardLayerEl) {
+        boardLayerEl.classList.remove('active', 'solved');
+        boardLayerEl.setAttribute('aria-hidden', 'true');
+      }
+      if (boardToggleEl) {
+        boardToggleEl.classList.remove('show');
+      }
+    }
 
     function cleanupVidListeners(v) {
       if (v && v._cleanupReveal) {
@@ -195,10 +236,18 @@
     }
 
     function syncScene(sc, sceneIdx, beatIdx) {
+      lastSyncedSc = sc;
+      lastSyncedSceneIdx = sceneIdx;
+      lastSyncedBeatIdx = beatIdx;
+
       const beatNum = beatIdx + 1;
       const sceneChanged = (renderedScene !== sceneIdx);
+      if (sceneChanged) boardOverride = null;
+
+      const hasBoard = Boolean(sc && sc.board && sc.board.svg);
+      const showBoardNow = hasBoard && beatNum >= 2 && (boardOverride !== 'scene');
       const steppedFromBeat2 = (!sceneChanged && renderedBeat === 2 && beatNum === 3);
-      const willPlayTransVid = Boolean(liveAnim && steppedFromBeat2 && sc.vidTrans);
+      const willPlayTransVid = Boolean(liveAnim && !showBoardNow && steppedFromBeat2 && sc.vidTrans);
       const showAfterNow = Boolean(sc.imgAfter && beatNum >= 3 && !willPlayTransVid);
       const nextVisibleUrl = (sc.imgAfter && beatNum >= 3) ? sc.imgAfter : sc.img;
       renderedBeat = beatNum;
@@ -237,6 +286,64 @@
       }
       lastShownImgUrl = nextVisibleUrl;
 
+      // Scheme A: Beat-Driven Cinematic Cut to Full-Width Crisp Vector Whiteboard
+      if (hasBoard) {
+        ensureBoardNodes();
+        if (boardSceneIdx !== sceneIdx) {
+          boardSceneIdx = sceneIdx;
+          const bd = sc.board;
+          const guidesHtml = Array.isArray(bd.guides) && bd.guides.length
+            ? '<span class="st-board-guides">' + bd.guides.map(function (g) {
+                return '<img src="' + g.img + '" alt="' + (g.name || '') + '" title="' + (g.name || '') + '" />';
+              }).join('') + '</span>'
+            : '';
+          const headHtml = (guidesHtml || bd.badge)
+            ? '<div class="st-board-head">' + guidesHtml + (bd.badge ? '<span class="st-board-badge">' + bd.badge + '</span>' : '') + '</div>'
+            : '';
+          boardLayerEl.dataset.wood = bd.woodTone || 'oak';
+          boardLayerEl.classList.remove('solved');
+          boardLayerEl.innerHTML =
+            '<div class="st-board-surface">' +
+              headHtml +
+              '<div class="st-board-canvas">' + bd.svg + '</div>' +
+            '</div>';
+        }
+
+        if (beatNum >= 2) {
+          boardToggleEl.classList.add('show');
+          boardToggleEl.textContent = showBoardNow ? '🎨 看全景' : '📐 看大白板';
+          boardToggleEl.title = showBoardNow ? '切回繪本全景畫面' : '切回滿版高清教學白板';
+        } else {
+          boardToggleEl.classList.remove('show');
+        }
+
+        if (showBoardNow) {
+          boardLayerEl.classList.add('active');
+          boardLayerEl.setAttribute('aria-hidden', 'false');
+          if (beatNum >= 3) {
+            if (steppedFromBeat2 && !boardLayerEl.classList.contains('solved')) {
+              requestAnimationFrame(function () {
+                if (boardLayerEl && renderedScene === sceneIdx && renderedBeat >= 3) {
+                  boardLayerEl.classList.add('solved');
+                }
+              });
+            } else {
+              boardLayerEl.classList.add('solved');
+            }
+          } else {
+            boardLayerEl.classList.remove('solved');
+          }
+          // Pause hidden background video while crisp vector whiteboard owns the stage
+          pauseStageVideos(false);
+          return;
+        } else {
+          boardLayerEl.classList.remove('active');
+          boardLayerEl.setAttribute('aria-hidden', 'true');
+        }
+      } else {
+        hideBoardLayer();
+      }
+
       if (!liveAnim || !sc.vidBeforeLoop) {
         pauseStageVideos(true);
         return;
@@ -268,8 +375,11 @@
 
     function clearSceneState() {
       pauseStageVideos(true);
+      hideBoardLayer();
       renderedScene = -1;
       renderedBeat = -1;
+      boardSceneIdx = -1;
+      boardOverride = null;
     }
 
     function clearCompanion(cardView) {
