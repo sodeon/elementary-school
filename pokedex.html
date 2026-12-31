@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f4fb" id="metaThemeColor" />
+  <title>⚡ 小語的星光洛托姆圖鑑</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var p = raw ? JSON.parse(raw) : null;
+        if (p && p.theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var mt = document.getElementById('metaThemeColor');
+          if (mt) mt.setAttribute('content', '#0c1020');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/pokedex-viewer.css" />
+  <link rel="stylesheet" href="assets/css/pokedex-hall.css" />
+</head>
+<body>
+  <!-- Subtle Static Poké-Ball Ambient Backdrop -->
+  <div class="hall-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(86, 110) rotate(-14)" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.12">
+        <circle cx="0" cy="0" r="56" />
+        <line x1="-56" y1="0" x2="-16" y2="0" />
+        <line x1="16" y1="0" x2="56" y2="0" />
+        <circle cx="0" cy="0" r="16" />
+      </g>
+      <g transform="translate(1355, 220) rotate(18)" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.13">
+        <circle cx="0" cy="0" r="68" />
+        <line x1="-68" y1="0" x2="-20" y2="0" />
+        <line x1="20" y1="0" x2="68" y2="0" />
+        <circle cx="0" cy="0" r="20" />
+      </g>
+      <g transform="translate(1310, 790) rotate(-18)" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0.11">
+        <circle cx="0" cy="0" r="74" />
+        <line x1="-74" y1="0" x2="-22" y2="0" />
+        <line x1="22" y1="0" x2="74" y2="0" />
+        <circle cx="0" cy="0" r="22" />
+      </g>
+    </svg>
+  </div>
+
+  <main class="hall-wrap">
+    <!-- Rotom Pokédex Command Header -->
+    <header class="rotom-hero">
+      <div class="rotom-left">
+        <a class="rotom-back" href="index.html">← 回故事屋</a>
+        <div class="rotom-lens" aria-hidden="true">⚡</div>
+        <div class="rotom-title-box">
+          <h1>
+            <span>小語的星光洛托姆圖鑑</span>
+            <span class="rotom-count-badge" id="hallCountBadge">⭐ 0 / 18</span>
+          </h1>
+          <p class="rotom-sub" id="hallSubText">點開任何夥伴都能自由轉動、換形態、放招式，還能挑選 6 隻最愛組隊同行喔！</p>
+        </div>
+      </div>
+      <div class="rotom-actions">
+        <button type="button" class="rotom-btn surprise" id="surpriseBtn">🎲 驚喜遇見！</button>
+        <button type="button" class="rotom-btn" id="themeToggleBtn">🌙 星空模式</button>
+      </div>
+    </header>
+
+    <!-- 6-Slot Trainer Party Dock (Shared with Homepage!) -->
+    <section class="party-dock" aria-label="小語的 6 隻同行隊伍">
+      <div class="party-dock-head">
+        <div class="party-dock-title">
+          <span>❤️ 小語的同行隊伍</span>
+          <span class="party-pill" id="partyCountPill">0 / 6 隻</span>
+        </div>
+        <span class="party-dock-tip">點下方卡片右上角的 ♡ 就能加入隊伍，這 6 隻夥伴也會出現在故事屋首頁陪你！</span>
+      </div>
+      <div class="party-slots" id="partySlots"></div>
+    </section>
+
+    <!-- Pokémon Playground Explorer Controls (100% Pokémon dimensions!) -->
+    <section class="dex-controls" aria-label="探索寶可夢圖鑑">
+      <div class="controls-top">
+        <div class="mode-tabs" role="tablist" aria-label="切換探索模式">
+          <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="grid">📖 圖鑑百科</button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="height">📏 身高排排站</button>
+        </div>
+        <div class="search-sort-wrap">
+          <div class="dex-search-box">
+            <span class="dex-search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="dexSearchInput" placeholder="找名字或編號（例：烈空座、0251）" autocomplete="off" />
+            <button type="button" class="dex-search-clear" id="dexSearchClear" aria-label="清除搜尋">✕</button>
+          </div>
+          <select class="dex-sort-select" id="dexSortSelect" aria-label="排序方式">
+            <option value="order">✨ 遇見順序</option>
+            <option value="no">🔢 全國編號（小 ➔ 大）</option>
+            <option value="height">📏 身高（高 ➔ 矮）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-row" id="featFilterRow" aria-label="特色篩選">
+        <span class="filter-label">✨ 特色：</span>
+        <button type="button" class="feat-pill active" data-feat="all">全部夥伴</button>
+        <button type="button" class="feat-pill" data-feat="unlocked">⭐ 已收服</button>
+        <button type="button" class="feat-pill" data-feat="party">❤️ 同行隊伍</button>
+        <button type="button" class="feat-pill" data-feat="legend">👑 傳說・幻之</button>
+        <button type="button" class="feat-pill" data-feat="mega">⚡ 超級進化</button>
+        <button type="button" class="feat-pill" data-feat="shiny">🌸 異色形態</button>
+      </div>
+
+      <div class="filter-row" id="typeFilterRow" aria-label="屬性篩選"></div>
+    </section>
+
+    <div class="result-bar">
+      <span id="resultSummary">顯示 18 隻寶可夢</span>
+      <button type="button" class="reset-filter-btn hidden" id="resetFilterBtn">↺ 重設篩選</button>
+    </div>
+
+    <!-- Mode 1: Collectible Pokémon Card Grid -->
+    <section class="dex-grid" id="dexGrid" aria-label="寶可夢圖鑑卡片清單"></section>
+
+    <!-- Mode 2: Real-Size Height Comparison Playground -->
+    <section class="height-arena hidden" id="heightArena" aria-label="寶可夢身高排排站">
+      <div class="height-intro">
+        <h2>📏 誰最高？誰最迷你？跟小語一起排排站比身高！</h2>
+        <span class="height-ref-badge">👧 粉紅虛線 ＝ 10 歲小語（約 1.4 m）</span>
+      </div>
+      <div class="height-rows" id="heightRows"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/pokedex/catalog.js"></script>
+  <script src="assets/js/pokedex/viewer.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PREFS_KEY = 'el_prefs_v1';
+      const Catalog = window.PokedexCatalog;
+      const DEX_DATA = Catalog.DEX_DATA;
+      const DEX_ORDER = Catalog.DEX_ORDER;
+      const DEX_META = Catalog.DEX_META;
+      const TYPE_STYLE = Catalog.TYPE_STYLE;
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(PREFS_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+      function savePrefs(obj) {
+        try { localStorage.setItem(PREFS_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      // 1. Theme Sync
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function applyTheme(t, persist) {
+        document.documentElement.setAttribute('data-theme', t);
+        const mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0c1020' : '#f6f4fb');
+        themeBtn.textContent = t === 'dark' ? '☀️ 晴天模式' : '🌙 星空模式';
+        if (persist) {
+          const p = loadPrefs();
+          p.theme = t;
+          savePrefs(p);
+        }
+      }
+      const initPrefs = loadPrefs();
+      applyTheme(initPrefs.theme === 'dark' ? 'dark' : 'light', false);
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+      });
+
+      // 2. Playground Filter State
+      const state = {
+        mode: 'grid', // 'grid' | 'height'
+        search: '',
+        sort: 'order', // 'order' | 'no' | 'height'
+        feat: 'all',   // 'all' | 'unlocked' | 'party' | 'legend' | 'mega' | 'shiny'
+        type: 'all'
+      };
+
+      const hallCountBadge = document.getElementById('hallCountBadge');
+      const hallSubText = document.getElementById('hallSubText');
+      const partyCountPill = document.getElementById('partyCountPill');
+      const partySlotsEl = document.getElementById('partySlots');
+      const typeFilterRow = document.getElementById('typeFilterRow');
+      const featFilterRow = document.getElementById('featFilterRow');
+      const searchInput = document.getElementById('dexSearchInput');
+      const searchClear = document.getElementById('dexSearchClear');
+      const sortSelect = document.getElementById('dexSortSelect');
+      const resultSummary = document.getElementById('resultSummary');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+      const dexGrid = document.getElementById('dexGrid');
+      const heightArena = document.getElementById('heightArena');
+      const heightRows = document.getElementById('heightRows');
+      const surpriseBtn = document.getElementById('surpriseBtn');
+
+      // 3. Init Shared Interactive Viewer
+      const viewer = window.PokedexViewer.init({
+        onPartyChange: () => {
+          renderPartyDock();
+          renderView();
+        }
+      });
+
+      // 4. Build Official Pokémon Type Filter Pills dynamically
+      function renderTypeFilters() {
+        const types = Catalog.getAllPresentTypes();
+        const chips = [
+          `<span class="filter-label">🏷️ 屬性：</span>`,
+          `<button type="button" class="type-pill${state.type === 'all' ? ' active' : ''}" data-type="all" style="--t-bg:#7c3aed">全部屬性</button>`
+        ];
+        types.forEach(t => {
+          const st = TYPE_STYLE[t] || { bg: '#64748b', icon: '✦' };
+          const act = state.type === t ? ' active' : '';
+          chips.push(
+            `<button type="button" class="type-pill${act}" data-type="${t}" style="--t-bg:${st.bg}">${st.icon} ${t}</button>`
+          );
+        });
+        typeFilterRow.innerHTML = chips.join('');
+      }
+
+      // 5. Render 6-Slot Trainer Party Dock
+      function renderPartyDock() {
+        const party = Catalog.getDisplayParty();
+        partyCountPill.textContent = `${party.length} / ${Catalog.MAX_PARTY} 隻`;
+        const html = [];
+        for (let i = 0; i < Catalog.MAX_PARTY; i++) {
+          const id = party[i];
+          if (id && DEX_DATA[id]) {
+            const d = DEX_DATA[id];
+            const mainType = d.types[0];
+            const col = (TYPE_STYLE[mainType] && TYPE_STYLE[mainType].bg) || '#ec4899';
+            html.push(`
+              <div class="party-slot filled" role="button" tabindex="0" data-open-id="${id}" style="--slot-col:${col}">
+                <div class="party-av"><img src="${d.avatar}" alt="${d.name}" /></div>
+                <div class="party-meta">
+                  <div class="party-name">${d.name}</div>
+                  <div class="party-sub">${d.no} · ${d.types.join(' / ')}</div>
+                </div>
+                <button type="button" class="party-rm" data-rm-party="${id}" title="移出同行隊伍" aria-label="移出 ${d.name}">✕</button>
+              </div>
+            `);
+          } else {
+            html.push(`
+              <div class="party-slot empty">
+                <div class="party-empty-ball" aria-hidden="true">＋</div>
+                <div class="party-meta">
+                  <div class="party-name">同行空位 ${i + 1}</div>
+                  <div class="party-sub">點卡片 ♡ 加入</div>
+                </div>
+              </div>
+            `);
+          }
+        }
+        partySlotsEl.innerHTML = html.join('');
+      }
+
+      // 6. Filter + Sort Pipeline
+      function getFilteredIds() {
+        const q = state.search.trim().toLowerCase();
+        const partySet = new Set(Catalog.getDisplayParty());
+        const list = DEX_ORDER.filter(id => {
+          const d = DEX_DATA[id];
+          const m = DEX_META[id];
+          const st = Catalog.getUnlockStatus(id);
+
+          if (state.feat === 'unlocked' && !st.unlocked) return false;
+          if (state.feat === 'party' && !partySet.has(id)) return false;
+          if (state.feat === 'legend' && !m.isLegend) return false;
+          if (state.feat === 'mega' && !m.hasMega) return false;
+          if (state.feat === 'shiny' && !m.hasShiny) return false;
+
+          if (state.type !== 'all' && !m.allTypes.includes(state.type)) return false;
+
+          if (q) {
+            const hay = `${d.name} ${d.en} ${d.no} ${d.cat} ${d.types.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === 'no') {
+          list.sort((a, b) => DEX_META[a].noNum - DEX_META[b].noNum);
+        } else if (state.sort === 'height') {
+          list.sort((a, b) => DEX_META[b].heightM - DEX_META[a].heightM);
+        } else {
+          list.sort((a, b) => DEX_META[a].orderIdx - DEX_META[b].orderIdx);
+        }
+        return list;
+      }
+
+      // 7. Render Header Stats + Grid / Height Arena
+      function renderHeaderStats() {
+        const unlockedCount = Catalog.getUnlockedIds().length;
+        const total = DEX_ORDER.length;
+        const preview = Catalog.isPreviewAll();
+        hallCountBadge.textContent = preview
+          ? `👁️ 預覽開放 ${total} / ${total}`
+          : `⭐ 已收服 ${unlockedCount} / ${total}`;
+        hallSubText.textContent = preview
+          ? '目前全圖鑑夥伴都已開放欣賞！點開轉動看招式、切異色與超級進化，也能挑 6 隻組隊同行喔！'
+          : (unlockedCount === total
+              ? '太厲害了！全部星光夥伴都已到齊，快來幫牠們換形態、比身高、挑選你的夢幻 6 隻隊伍吧！'
+              : '點開已收服的夥伴就能自由轉動、換形態、放招式，還能挑選 6 隻最愛組隊同行喔！');
+      }
+
+      function renderView() {
+        renderHeaderStats();
+        const ids = getFilteredIds();
+        viewer.setNavOrder(ids.length ? ids : DEX_ORDER);
+
+        const isFiltered = Boolean(state.search.trim() || state.feat !== 'all' || state.type !== 'all');
+        resetFilterBtn.classList.toggle('hidden', !isFiltered);
+        resultSummary.textContent = isFiltered
+          ? `找到 ${ids.length} / ${DEX_ORDER.length} 隻符合條件的寶可夢`
+          : `星光樂園共有 ${DEX_ORDER.length} 隻寶可夢夥伴`;
+
+        dexGrid.classList.toggle('hidden', state.mode !== 'grid');
+        heightArena.classList.toggle('hidden', state.mode !== 'height');
+
+        if (state.mode === 'grid') {
+          renderGrid(ids);
+        } else {
+          renderHeightArena(ids);
+        }
+      }
+
+      function renderGrid(ids) {
+        if (!ids.length) {
+          dexGrid.innerHTML = `
+            <div class="dex-empty">
+              <div style="font-size:2rem;">🔎</div>
+              <p>沒有找到符合這些條件的寶可夢喔～試試看換個屬性或清掉搜尋字！</p>
+              <button type="button" class="reset-filter-btn" id="emptyResetBtn">↺ 顯示全部寶可夢</button>
+            </div>
+          `;
+          const btn = document.getElementById('emptyResetBtn');
+          if (btn) btn.addEventListener('click', resetFilters);
+          return;
+        }
+
+        const partySet = new Set(Catalog.getDisplayParty());
+        dexGrid.innerHTML = ids.map(id => {
+          const d = DEX_DATA[id];
+          const m = DEX_META[id];
+          const st = Catalog.getUnlockStatus(id);
+          const mainType = d.types[0];
+          const col = (TYPE_STYLE[mainType] && TYPE_STYLE[mainType].bg) || '#8b5cf6';
+          const inParty = partySet.has(id);
+
+          const typeHtml = d.types.map(t => {
+            const ts = TYPE_STYLE[t] || { bg: '#64748b', icon: '' };
+            return `<span class="pkm-type-chip" style="background:${ts.bg}">${ts.icon} ${t}</span>`;
+          }).join('');
+
+          const tags = [];
+          if (st.unlocked) {
+            if (m.hasMega) tags.push(`<span class="pkm-mini-tag mega">⚡ 超級進化</span>`);
+            if (m.hasShiny) tags.push(`<span class="pkm-mini-tag shiny">🌸 異色</span>`);
+            if (m.formCount > 1 && !m.hasMega && !m.hasShiny) tags.push(`<span class="pkm-mini-tag">${m.formCount} 形態</span>`);
+            if (m.isLegend) tags.push(`<span class="pkm-mini-tag legend">👑 傳說</span>`);
+          } else {
+            tags.push(`<span class="pkm-mini-tag">🔒 尚未遇見</span>`);
+          }
+
+          return `
+            <article class="pkm-card ${st.unlocked ? 'unlocked' : 'locked'}" role="button" tabindex="0" data-open-id="${id}" style="--p-col:${col}">
+              <div class="pkm-card-top">
+                <span class="pkm-no">${d.no}</span>
+                ${st.unlocked
+                  ? `<button type="button" class="pkm-heart${inParty ? ' active' : ''}" data-heart-id="${id}" title="${inParty ? '移出同行隊伍' : '加入同行隊伍'}" aria-label="${inParty ? '移出同行隊伍' : '加入同行隊伍'}">${inParty ? '❤️' : '♡'}</button>`
+                  : `<span class="pkm-heart locked-mark" aria-hidden="true">🔒</span>`}
+              </div>
+              <div class="pkm-portrait-wrap">
+                <img src="${d.avatar}" alt="${st.unlocked ? d.name : '神秘寶可夢'}" loading="lazy" />
+                ${st.unlocked ? '' : '<span class="pkm-sil-q" aria-hidden="true">？</span>'}
+              </div>
+              <h3 class="pkm-name">${st.unlocked ? d.name : '？？？'}</h3>
+              <div class="pkm-en">${st.unlocked ? d.en : '點擊查看遇見線索'}</div>
+              <div class="pkm-types">${typeHtml}</div>
+              <div class="pkm-badges">${tags.join('')}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderHeightArena(ids) {
+        if (!ids.length) {
+          heightRows.innerHTML = `<div class="dex-empty"><p>目前篩選沒有寶可夢可以排排站，點上方「重設篩選」看看全部夥伴吧！</p></div>`;
+          return;
+        }
+        const sorted = ids.slice().sort((a, b) => DEX_META[b].heightM - DEX_META[a].heightM);
+        const XIAOYU_H = 1.4;
+        const maxH = Math.max(XIAOYU_H, ...sorted.map(id => DEX_META[id].heightM));
+        const xiaoyuPct = (XIAOYU_H / maxH) * 100;
+
+        // Interleave Xiaoyu (1.4 m) right at her true height rank!
+        const items = [];
+        let insertedRef = false;
+        sorted.forEach(id => {
+          const h = DEX_META[id].heightM;
+          if (!insertedRef && h < XIAOYU_H) {
+            items.push({ isRef: true, h: XIAOYU_H });
+            insertedRef = true;
+          }
+          items.push({ isRef: false, id, h });
+        });
+        if (!insertedRef) items.push({ isRef: true, h: XIAOYU_H });
+
+        heightRows.innerHTML = items.map(it => {
+          if (it.isRef) {
+            return `
+              <div class="height-row xiaoyu-ref">
+                <div class="height-who">
+                  <img src="assets/avatar-xiaomei.jpg" alt="小語" />
+                  <span class="height-who-name">👧 小語（你！）</span>
+                </div>
+                <div class="height-track">
+                  <div class="height-bar" style="width:${xiaoyuPct.toFixed(1)}%"></div>
+                </div>
+                <div class="height-val">1.4 m</div>
+              </div>
+            `;
+          }
+          const d = DEX_DATA[it.id];
+          const st = Catalog.getUnlockStatus(it.id);
+          const col = (TYPE_STYLE[d.types[0]] && TYPE_STYLE[d.types[0]].bg) || '#8b5cf6';
+          const pct = Math.max(4, (it.h / maxH) * 100);
+          return `
+            <div class="height-row" role="button" tabindex="0" data-open-id="${it.id}" style="--p-col:${col}">
+              <div class="height-who${st.unlocked ? '' : ' locked'}">
+                <img src="${d.avatar}" alt="${st.unlocked ? d.name : '神秘寶可夢'}" loading="lazy" />
+                <span class="height-who-name">${st.unlocked ? d.name : '？？？'}</span>
+              </div>
+              <div class="height-track">
+                <div class="height-bar" style="width:${pct.toFixed(1)}%"></div>
+                <div class="height-xiaoyu-line" style="left:${xiaoyuPct.toFixed(1)}%" title="小語的身高 1.4 m"></div>
+              </div>
+              <div class="height-val">${it.h.toFixed(1)} m</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function resetFilters() {
+        state.search = '';
+        state.feat = 'all';
+        state.type = 'all';
+        searchInput.value = '';
+        searchClear.classList.remove('show');
+        featFilterRow.querySelectorAll('.feat-pill').forEach(b => b.classList.toggle('active', b.dataset.feat === 'all'));
+        renderTypeFilters();
+        renderView();
+      }
+
+      // 8. Wire Events
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.mode = tab.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach(t => {
+            const act = t === tab;
+            t.classList.toggle('active', act);
+            t.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          renderView();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        searchClear.classList.toggle('show', state.search.length > 0);
+        renderView();
+      });
+      searchClear.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClear.classList.remove('show');
+        searchInput.focus();
+        renderView();
+      });
+
+      sortSelect.addEventListener('change', () => {
+        state.sort = sortSelect.value;
+        renderView();
+      });
+
+      featFilterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.feat-pill');
+        if (!btn) return;
+        state.feat = btn.dataset.feat;
+        featFilterRow.querySelectorAll('.feat-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderView();
+      });
+
+      typeFilterRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.type-pill');
+        if (!btn) return;
+        state.type = btn.dataset.type;
+        typeFilterRow.querySelectorAll('.type-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderView();
+      });
+
+      resetFilterBtn.addEventListener('click', resetFilters);
+
+      // Party Dock clicks (open partner or remove)
+      partySlotsEl.addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-rm-party]');
+        if (rm) {
+          e.stopPropagation();
+          const id = rm.dataset.rmParty;
+          const d = DEX_DATA[id];
+          Catalog.removeFromParty(id);
+          renderPartyDock();
+          renderView();
+          if (d) viewer.showToast(`已將 ${d.name} 放回星光牧場`);
+          return;
+        }
+        const slot = e.target.closest('[data-open-id]');
+        if (slot) viewer.open(slot.dataset.openId);
+      });
+
+      // Card Grid clicks (heart toggle or open viewer)
+      dexGrid.addEventListener('click', (e) => {
+        const heart = e.target.closest('[data-heart-id]');
+        if (heart) {
+          e.stopPropagation();
+          const id = heart.dataset.heartId;
+          const d = DEX_DATA[id];
+          const res = Catalog.toggleParty(id);
+          if (res.ok) {
+            renderPartyDock();
+            renderView();
+            viewer.showToast(res.action === 'added'
+              ? `❤️ ${d.name} 加入同行隊伍！（${res.party.length}/${Catalog.MAX_PARTY}）`
+              : `已將 ${d.name} 放回星光牧場（${res.party.length}/${Catalog.MAX_PARTY}）`);
+          } else if (res.reason === 'full') {
+            viewer.showToast(`同行隊伍已滿 ${Catalog.MAX_PARTY} 隻！先點上方 ✕ 移出一隻再加入喔～`);
+          }
+          return;
+        }
+        const card = e.target.closest('[data-open-id]');
+        if (card) viewer.open(card.dataset.openId);
+      });
+
+      // Height Arena clicks
+      heightRows.addEventListener('click', (e) => {
+        const row = e.target.closest('[data-open-id]');
+        if (row) viewer.open(row.dataset.openId);
+      });
+
+      // Keyboard Enter / Space accessibility on cards & party slots
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const target = e.target.closest('[data-open-id]');
+        if (!target || e.target.closest('button')) return;
+        e.preventDefault();
+        viewer.open(target.dataset.openId);
+      });
+
+      // 🎲 Surprise Encounter! (Randomly summons an unlocked Pokémon with greeting cheer!)
+      let lastSurpriseId = '';
+      surpriseBtn.addEventListener('click', () => {
+        const unlocked = Catalog.getUnlockedIds();
+        if (!unlocked.length) {
+          viewer.showToast('先去故事屋完成任何一話的 8 題挑戰，就能召喚第一位夥伴囉！');
+          return;
+        }
+        surpriseBtn.classList.remove('shaking');
+        void surpriseBtn.offsetWidth;
+        surpriseBtn.classList.add('shaking');
+        let pool = unlocked.length > 1 ? unlocked.filter(id => id !== lastSurpriseId) : unlocked;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        lastSurpriseId = pick;
+        setTimeout(() => {
+          viewer.open(pick, { autoCheer: true });
+        }, 260);
+      });
+
+      // Cross-tab / bfcache live sync
+      function syncAll() {
+        const p = loadPrefs();
+        if (p.theme === 'dark' || p.theme === 'light') applyTheme(p.theme, false);
+        renderPartyDock();
+        renderView();
+      }
+      window.addEventListener('pageshow', syncAll);
+      window.addEventListener('focus', syncAll);
+      window.addEventListener('storage', syncAll);
+
+      // Initial render
+      renderTypeFilters();
+      renderPartyDock();
+      renderView();
+
+      // Support optional deep-link #pokemonId (e.g., pokedex.html#celebi)
+      const hashId = (window.location.hash || '').replace(/^#/, '');
+      if (hashId && DEX_DATA[hashId]) {
+        setTimeout(() => viewer.open(hashId), 80);
+      }
+    })();
+  </script>
+</body>
+</html>
