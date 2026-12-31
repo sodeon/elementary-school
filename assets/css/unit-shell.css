@@ -783,11 +783,23 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
 .journal-card h3 { margin: 0 0 4px; font-size: 0.93rem; color: var(--ink); }
 .journal-card p { margin: 0; color: var(--muted); font-weight: 700; }
 
-.lore-list { display: flex; flex-direction: column; gap: 8px; }
-.lore-card { border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 12px; background: var(--surface-grad-a); }
-.lore-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
-.lore-av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); flex-shrink: 0; }
-.lore-q { margin: 0; font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.48; }
+.lore-list { display: flex; flex-direction: column; gap: 10px; }
+.lore-card { border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 13px; background: var(--surface-grad-a); }
+.lore-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+.lore-head-text { min-width: 0; flex: 1; }
+.lore-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.lore-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--primary); flex-shrink: 0; background: #fff; }
+.lore-q { margin: 0; font-size: 0.9rem; font-weight: 800; color: var(--ink); line-height: 1.5; }
+.skip-intro { margin: 0 0 10px; font-size: 0.86rem; font-weight: 800; color: var(--muted); line-height: 1.5; }
 .lore-opts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .lore-opt-btn {
   border: 1.5px solid var(--accent-border);
@@ -946,6 +958,13 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
   .beat-dots { flex-shrink: 0; gap: 4px; padding: 0 2px; }
   .kbd-mini { display: none; }
   .ask-drawer { bottom: 56px; }
+  .modal-backdrop { padding: 10px; }
+  .modal-card { padding: 13px 14px; border-radius: 16px; max-height: 88dvh; }
+  .modal-head h2 { font-size: 0.98rem; }
+  .modal-tab-btn { padding: 5px 11px; font-size: 0.78rem; }
+  .lore-av { width: 34px; height: 34px; }
+  .lore-q { font-size: 0.84rem; }
+  .lore-opt-btn { font-size: 0.78rem; padding: 5px 9px; }
 }
 
 @media (min-width: 760px) and (max-height: 760px) {

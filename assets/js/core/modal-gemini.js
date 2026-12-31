@@ -19,22 +19,29 @@
     const skipModal = document.getElementById('skipModal');
     const askDrawer = document.getElementById('askDrawer');
 
-    // Render Journal & Lore & Skip modals declaratively from unit manifest
+    const partners = (unit.meta && Array.isArray(unit.meta.partners)) ? unit.meta.partners : [];
+
+    // Render Journal & Lore & Skip modals declaratively from unit manifest (supports both entries/logs & scopeNote/skip schemas!)
     if (journalModal && unit.journal) {
       const titleEl = journalModal.querySelector('[data-slot="journal-title"]');
-      if (titleEl) titleEl.textContent = unit.journal.title;
+      if (titleEl && unit.journal.title) titleEl.textContent = unit.journal.title;
       const tabLogBtn = journalModal.querySelector('[data-tab="log"]');
       if (tabLogBtn && unit.journal.logTabLabel) tabLogBtn.textContent = unit.journal.logTabLabel;
       const tabLoreBtn = journalModal.querySelector('[data-tab="lore"]');
       if (tabLoreBtn && unit.journal.loreTabLabel) tabLoreBtn.textContent = unit.journal.loreTabLabel;
 
       const paneLog = document.getElementById('paneLog');
-      if (paneLog && Array.isArray(unit.journal.entries)) {
-        paneLog.innerHTML = '<div class="grid-2">' + unit.journal.entries.map(function (e) {
+      const logEntries = Array.isArray(unit.journal.entries)
+        ? unit.journal.entries
+        : (Array.isArray(unit.journal.logs) ? unit.journal.logs : []);
+      if (paneLog && logEntries.length) {
+        paneLog.innerHTML = '<div class="grid-2">' + logEntries.map(function (e) {
+          const tagHtml = e.tag ? '<span class="journal-tag">' + e.tag + '</span>' : '';
+          const bodyHtml = e.body || e.text || '';
           return '<div class="journal-card">' +
-            '<span class="journal-tag">' + e.tag + '</span>' +
-            '<h3>' + e.title + '</h3>' +
-            '<p>' + e.body + '</p>' +
+            tagHtml +
+            '<h3>' + (e.title || '') + '</h3>' +
+            '<p>' + bodyHtml + '</p>' +
           '</div>';
         }).join('') + '</div>';
       }
@@ -42,13 +49,22 @@
       const paneLore = document.getElementById('paneLore');
       if (paneLore && Array.isArray(unit.journal.lore)) {
         paneLore.innerHTML = '<div class="lore-list">' + unit.journal.lore.map(function (item, qi) {
+          const fallbackPartner = partners.length ? partners[qi % partners.length] : null;
+          const avSrc = item.avatar || (fallbackPartner && fallbackPartner.avatar) || '';
+          const whoName = item.who || (fallbackPartner && fallbackPartner.name) || '夥伴';
+          const qText = item.q || item.story || item.prompt || '';
+          const badgeHtml = item.badge ? '<span class="lore-badge">' + item.badge + '</span>' : '';
+          const avHtml = avSrc ? '<img class="lore-av" src="' + avSrc + '" alt="' + whoName + '" />' : '';
           return '<div class="lore-card" data-lore="' + qi + '">' +
             '<div class="lore-head">' +
-              '<img class="lore-av" src="' + item.avatar + '" alt="' + item.who + '" />' +
-              '<p class="lore-q">' + item.q + '</p>' +
+              avHtml +
+              '<div class="lore-head-text">' +
+                badgeHtml +
+                '<p class="lore-q">' + qText + '</p>' +
+              '</div>' +
             '</div>' +
             '<div class="lore-opts">' +
-              item.opts.map(function (opt, oi) {
+              (item.opts || []).map(function (opt, oi) {
                 return '<button type="button" class="lore-opt-btn" data-lore-q="' + qi + '" data-ok="' + (oi === item.ans ? '1' : '0') + '">' + opt + '</button>';
               }).join('') +
             '</div>' +
@@ -58,16 +74,23 @@
       }
     }
 
-    if (skipModal && unit.scopeNote) {
+    const scopeObj = unit.scopeNote || unit.skip;
+    if (skipModal && scopeObj) {
       const st = skipModal.querySelector('[data-slot="skip-title"]');
-      if (st) st.textContent = unit.scopeNote.title;
+      if (st && scopeObj.title) st.textContent = scopeObj.title;
       const body = document.getElementById('skipModalBody');
-      if (body && Array.isArray(unit.scopeNote.cards)) {
-        body.innerHTML = '<div class="grid-3">' + unit.scopeNote.cards.map(function (c) {
+      const scopeCards = Array.isArray(scopeObj.cards)
+        ? scopeObj.cards
+        : (Array.isArray(scopeObj.items) ? scopeObj.items : []);
+      if (body && scopeCards.length) {
+        const introHtml = scopeObj.intro ? '<p class="skip-intro">' + scopeObj.intro + '</p>' : '';
+        body.innerHTML = introHtml + '<div class="grid-3">' + scopeCards.map(function (c) {
+          const descHtml = c.body || c.desc || '';
+          const noteHtml = c.note ? '<div class="skip-note">' + c.note + '</div>' : '';
           return '<div class="skip-card">' +
-            '<h3>' + c.title + '</h3>' +
-            '<p>' + c.body + '</p>' +
-            '<div class="skip-note">' + c.note + '</div>' +
+            '<h3>' + (c.title || '') + '</h3>' +
+            '<p>' + descHtml + '</p>' +
+            noteHtml +
           '</div>';
         }).join('') + '</div>';
       }
@@ -99,7 +122,7 @@
         if (reply && loreItems[qi]) {
           if (solved) {
             reply.className = 'lore-reply show ok';
-            reply.textContent = loreItems[qi].okReply;
+            reply.innerHTML = loreItems[qi].okReply || loreItems[qi].ok || '';
           } else {
             reply.className = 'lore-reply';
             reply.textContent = '';
@@ -134,11 +157,11 @@
           });
           btn.classList.add('ok');
           reply.className = 'lore-reply show ok';
-          reply.textContent = loreItem.okReply;
+          reply.innerHTML = loreItem.okReply || loreItem.ok || '';
         } else {
           btn.classList.add('try');
           reply.className = 'lore-reply show try';
-          reply.textContent = loreItem.tryReply;
+          reply.innerHTML = loreItem.tryReply || loreItem.try || '';
         }
         btn.blur();
       });
