@@ -441,12 +441,96 @@
 .dex-ep-link:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
 @media (max-width: 820px) {
-  .dex-modal { padding: 8px; }
-  .dex-dialog { height: auto; max-height: 95dvh; }
-  .dex-body { grid-template-columns: 1fr; overflow-y: auto; }
-  .dex-stage-col { border-right: 0; border-bottom: 1.5px solid var(--line); }
-  .dex-canvas-wrap { min-height: 260px; height: 270px; flex: none; }
-  .dex-info-col { overflow-y: visible; }
+  .dex-modal { padding: 0; }
+  .dex-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  .dex-head {
+    padding: 8px 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .dex-head-left {
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .dex-no {
+    font-size: 0.70rem;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+  .dex-title {
+    font-size: 1.02rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-wrap: nowrap;
+  }
+  .dex-en, .dex-cat { display: none; }
+  .dex-head-right { gap: 5px; }
+  .dex-nav-btn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 8px;
+    font-size: 0.78rem;
+  }
+  .dex-nav-btn.party-btn { padding: 0 9px; gap: 0; }
+  .dex-nav-btn .dex-btn-txt { display: none; }
+  .dex-body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dex-stage-col {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1.5px solid var(--line);
+  }
+  .dex-canvas-wrap {
+    flex: none;
+    min-height: 360px;
+    height: clamp(380px, 56dvh, 520px);
+  }
+  .dex-gesture-hint { display: none; }
+  .dex-stage-tools {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    gap: 5px;
+    justify-content: center;
+  }
+  .dex-tool-btn {
+    padding: 4px 8px;
+    font-size: 0.70rem;
+  }
+  .dex-stage-dock {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .dex-dock-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-height: 26px;
+  }
+  .dex-dock-row::-webkit-scrollbar { display: none; }
+  .dex-chip-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 3px 9px;
+    font-size: 0.73rem;
+  }
+  .dex-info-col {
+    flex: none;
+    overflow-y: visible;
+    padding: 12px 12px 24px;
+  }
 }
 
 /* Party Recruit Button inside Pokédex Modal */
