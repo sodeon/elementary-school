@@ -766,13 +766,31 @@
   function getUnseenNewIds() {
     const seen = loadSeenMap();
     const earned = getEarnedIds();
-    const unseen = earned.filter(id => !seen[id]);
+    // In preview-only mode (0 real unlocks), only highlight the 2 newest preview catches not in default party
+    const source = earned.length > 0
+      ? earned
+      : (isPreviewAll() ? getRecentCatches(["rayquaza", "arceus", "mewtwo", "celebi", "diancie", "gengar"], 2) : []);
+    const unseen = source.filter(id => !seen[id]);
     // Sort newest unlocked first; tie-break by reverse DEX_ORDER
     unseen.sort((a, b) => {
       const diff = getUnlockTimestamp(b) - getUnlockTimestamp(a);
       return diff !== 0 ? diff : (DEX_META[b].orderIdx - DEX_META[a].orderIdx);
     });
     return unseen;
+  }
+
+  // Latest unlocked Pokémon not already sitting in the 6-slot party (always available for quick access!)
+  function getRecentCatches(excludeIds, maxCount) {
+    const cap = typeof maxCount === "number" ? maxCount : 2;
+    const excludeSet = new Set(Array.isArray(excludeIds) ? excludeIds : []);
+    const earned = getEarnedIds();
+    const pool = earned.length > 0 ? earned.slice() : (isPreviewAll() ? getUnlockedIds() : []);
+    if (!pool.length) return [];
+    pool.sort((a, b) => {
+      const diff = getUnlockTimestamp(b) - getUnlockTimestamp(a);
+      return diff !== 0 ? diff : (DEX_META[b].orderIdx - DEX_META[a].orderIdx);
+    });
+    return pool.filter(id => !excludeSet.has(id) && DEX_DATA[id]).slice(0, cap);
   }
 
   // Party of up to 6 chosen favorite Pokémon!
@@ -900,6 +918,7 @@
     getUnlockedIds,
     getEarnedIds,
     getUnseenNewIds,
+    getRecentCatches,
     markPartnerSeen,
     markAllNewSeen,
     getSavedParty,
