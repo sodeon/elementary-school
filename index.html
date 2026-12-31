@@ -1059,7 +1059,7 @@
     <section class="codex-bar" aria-label="小語的星光寶可夢圖鑑">
       <div class="codex-head">
         <span class="codex-title">🌟 小語的星光寶可夢圖鑑</span>
-        <span class="codex-count" id="codexCountPill">已收服 0 / 16 隻寶可夢（做完各話問題即可點亮）</span>
+        <span class="codex-count" id="codexCountPill">已收服 0 / 17 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
         <a class="codex-item" href="math-fractions.html" data-dex-id="arceus" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
@@ -1126,13 +1126,17 @@
           <span class="codex-av-wrap"><img src="assets/avatar-gengar.jpg" alt="耿鬼" /><span class="codex-star">？</span></span>
           <span class="codex-name">耿鬼</span>
         </a>
+        <a class="codex-item" href="chinese-sentences.html" data-dex-id="mewtwo" data-codex-unit="el_unit_zh_sentences_v1" data-ep="國語3" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-mewtwo.jpg" alt="超夢" /><span class="codex-star">？</span></span>
+          <span class="codex-name">超夢</span>
+        </a>
       </div>
     </section>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
       <button class="subj-btn" data-subj="math">📖 數學：星光獸醫旅團 (6 話)</button>
-      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (2 話)</button>
+      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (3 話)</button>
       <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
     </nav>
 
@@ -1362,6 +1366,32 @@
             <div class="tier-links">
               <div class="tier-btn">
                 <span class="tier-title">👻 翻開國語第 2 話 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="unit-card" href="chinese-sentences.html" data-order="4a-zh-sentences" data-unit-key="el_unit_zh_sentences_v1">
+            <div>
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/zh-sent-s1.jpg" style="object-position: center 26%;" alt="小語與小貓頭鷹、超夢在帕底亞雲端廣播飛艇審稿的繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/zh-sent-s1-loop.mp4" style="object-position: center 26%;" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">📖 國語篇・第 3 話</span>
+                <span>🛸 雲端廣播艙・氣象甲板・夕陽慶功</span>
+              </div>
+              <h2>超夢與雲端廣播飛艇</h2>
+              <p class="unit-desc">登上帕底亞雲海廣播飛艇當總主編！跟超夢分清承接、轉折、假設與條件複句，直接點掉重複冗詞抓病句，再解鎖分號「；」與對話引號三種擺法！</p>
+              <div class="tags">
+                <span class="topic-chip">🎙️ 複句邏輯</span>
+                <span class="topic-chip alt">🐛 病句捉蟲</span>
+                <span class="topic-chip mint">✨ 分號與引號</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <div class="tier-btn">
+                <span class="tier-title">🛸 翻開國語第 3 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -2273,6 +2303,80 @@
               formTip: '🤍 全寶可夢界人氣數一數二的異色超級進化！潔白如雪的身軀搭上淡粉紅漸層，超夢幻超可愛！'
             }
           ]
+        },
+        mewtwo: {
+          no: 'No.0150', name: '超夢', en: 'Mewtwo', cat: '基因寶可夢',
+          ep: '國語3', epUrl: 'chinese-sentences.html', epName: '國語第 3 話・雲端廣播飛艇',
+          unitKey: 'el_unit_zh_sentences_v1', quizTotal: 8,
+          avatar: 'assets/avatar-mewtwo.jpg',
+          glow: '#c7d2fe', bg: '#4f46e5', glowDark: '#1b1d52',
+          types: ['超能力'],
+          weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+          resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+          ability: '壓迫感（超級 X：不屈之心 ／ 超級 Y：不眠！）',
+          move: '精神擊破 ／ 波導彈',
+          size: '2.0 m ／ 122.0 kg',
+          formTip: '🔮 超罕見擁有「超級超夢 X」與「超級超夢 Y」雙重超級進化，而且全 6 種形態都支援 6 種原版遊戲動作與翡翠綠異色喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>國語第 3 話在帕底亞雲端廣播飛艇陪你審核廣播稿，修好複句邏輯、抓出病句冗詞，還點亮了分號與對話標點！',
+          forms: [
+            {
+              id: 'mewtwo', label: '🔮 傳說原貌',
+              glow: '#c7d2fe', bg: '#4f46e5', glowDark: '#1b1d52',
+              size: '2.0 m ／ 122.0 kg',
+              types: ['超能力'],
+              weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+              ability: '壓迫感（讓對手消耗雙倍招式 PP）'
+            },
+            {
+              id: 'mewtwo-shiny', label: '💚 異色翡翠尾',
+              glow: '#86efac', bg: '#15803d', glowDark: '#0b381e',
+              size: '2.0 m ／ 122.0 kg',
+              types: ['超能力'],
+              weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+              ability: '壓迫感（讓對手消耗雙倍招式 PP）',
+              formTip: '💚 異色超夢換上清亮翡翠綠尾巴與明亮雙眼，散發超獨特的清爽能量！'
+            },
+            {
+              id: 'mewtwo-mega-x', label: '🥊 超級超夢 X',
+              glow: '#a5b4fc', bg: '#3730a3', glowDark: '#17154a',
+              size: '2.3 m ／ 127.0 kg',
+              types: ['超能力', '格鬥'],
+              weak: [{ t: '飛行', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '妖精', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '岩石', m: '0.5×' }],
+              ability: '不屈之心（畏縮時速度提升！）',
+              formTip: '🥊 新增「格鬥」屬性！強壯雙肩與近戰氣場讓物理攻擊力飆上寶可夢界巔峰！'
+            },
+            {
+              id: 'mewtwo-mega-x-shiny', label: '✨ 異色超級 X',
+              glow: '#6ee7b7', bg: '#047857', glowDark: '#063327',
+              size: '2.3 m ／ 127.0 kg',
+              types: ['超能力', '格鬥'],
+              weak: [{ t: '飛行', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '妖精', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '岩石', m: '0.5×' }],
+              ability: '不屈之心（畏縮時速度提升！）'
+            },
+            {
+              id: 'mewtwo-mega-y', label: '⚡ 超級超夢 Y',
+              glow: '#f0abfc', bg: '#7e22ce', glowDark: '#2e0b4f',
+              size: '1.5 m ／ 33.0 kg',
+              types: ['超能力'],
+              weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+              ability: '不眠（完全不會陷入睡眠狀態！）',
+              formTip: '⚡ 尾巴移到頭頂化為超流線浮游型態，體重變得輕盈無比、精神擊破的念力威力直衝雲霄！'
+            },
+            {
+              id: 'mewtwo-mega-y-shiny', label: '✨ 異色超級 Y',
+              glow: '#86efac', bg: '#0f766e', glowDark: '#08332f',
+              size: '1.5 m ／ 33.0 kg',
+              types: ['超能力'],
+              weak: [{ t: '蟲', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+              resist: [{ t: '格鬥', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+              ability: '不眠（完全不會陷入睡眠狀態！）'
+            }
+          ]
         }
       };
 
@@ -2318,7 +2422,8 @@
         diancie:   { rim: 0xfbcfe8, ring: 0xec4899, flare: 0xf472b6, shadowTint: 0x8c688a, rimStr: 0.94, clearcoat: 0.56, sheen: 0.14, envMul: 0.98, emisMul: 1.15 },
         metagross: { rim: 0x93c5fd, ring: 0x0284c7, flare: 0x38bdf8, shadowTint: 0x526b8c, rimStr: 0.92, clearcoat: 0.52, sheen: 0.04, envMul: 0.96, emisMul: 1.10 },
         latios:    { rim: 0x93c5fd, ring: 0x3b82f6, flare: 0x60a5fa, shadowTint: 0x5c72a6, rimStr: 0.90, clearcoat: 0.42, sheen: 0.14, envMul: 0.84, emisMul: 0.95 },
-        gengar:    { rim: 0xe9d5ff, ring: 0x9333ea, flare: 0xc084fc, shadowTint: 0x5b467a, rimStr: 0.92, clearcoat: 0.36, sheen: 0.20, envMul: 0.84, emisMul: 1.20 }
+        gengar:    { rim: 0xe9d5ff, ring: 0x9333ea, flare: 0xc084fc, shadowTint: 0x5b467a, rimStr: 0.92, clearcoat: 0.36, sheen: 0.20, envMul: 0.84, emisMul: 1.20 },
+        mewtwo:    { rim: 0xc7d2fe, ring: 0x6366f1, flare: 0xa78bfa, shadowTint: 0x56548a, rimStr: 0.96, clearcoat: 0.44, sheen: 0.14, envMul: 0.90, emisMul: 1.15 }
       };
 
       let currentDexId = 'arceus';
@@ -4125,6 +4230,9 @@
           'metagross-mega-shiny': 'metagross-mega',
           'gengar-shiny': 'gengar',
           'gengar-mega-shiny': 'gengar-mega',
+          'mewtwo-shiny': 'mewtwo',
+          'mewtwo-mega-x-shiny': 'mewtwo-mega-x',
+          'mewtwo-mega-y-shiny': 'mewtwo-mega-y',
           'ogerpon-teal': 'ogerpon',
           'ogerpon-wellspring': 'ogerpon',
           'ogerpon-hearthflame': 'ogerpon',
