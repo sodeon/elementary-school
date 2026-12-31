@@ -162,17 +162,23 @@
       font-size: clamp(1.3rem, 2.6vw, 1.72rem);
     }
     .theme-btn {
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      background: rgba(35, 25, 66, 0.34);
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      background: rgba(35, 25, 66, 0.32);
       color: #fff;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      border-radius: 50%;
+      font-size: 1.02rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.15s;
     }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.06); }
     .theme-btn.accent {
       background: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.48);
@@ -823,7 +829,7 @@
       .hero-brand { gap: 9px; }
       .hero-avatar { width: 38px; height: 38px; border-width: 2px; }
       .hero h1 { font-size: 1.02rem; line-height: 1.28; }
-      .theme-btn { padding: 5px 10px; font-size: 0.75rem; white-space: nowrap; }
+      .theme-btn { width: 32px; height: 32px; font-size: 0.94rem; }
       .filter-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -894,7 +900,7 @@
           </div>
         </div>
         <div class="hero-actions">
-          <button class="theme-btn" id="themeToggleBtn" aria-label="切換晴天或星空主題">🌙 星空模式</button>
+          <button class="theme-btn" id="themeToggleBtn" title="切換星空模式" aria-label="切換星空模式">🌙</button>
         </div>
       </div>
     </header>
@@ -1297,7 +1303,11 @@
       document.documentElement.setAttribute('data-theme', t);
       const mt = document.getElementById('metaThemeColor');
       if (mt) mt.setAttribute('content', t === 'dark' ? '#100e1c' : '#fdf9fc');
-      themeBtn.textContent = t === 'dark' ? '☀️ 晴天模式' : '🌙 星空模式';
+      const isDark = t === 'dark';
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+      const label = isDark ? '切換晴天模式' : '切換星空模式';
+      themeBtn.title = label;
+      themeBtn.setAttribute('aria-label', label);
       if (persist) {
         prefs.theme = t;
         saveJSON(PREFS_KEY, prefs);

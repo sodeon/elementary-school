@@ -62,7 +62,7 @@
       </div>
       <div class="rotom-actions">
         <button type="button" class="rotom-btn surprise" id="surpriseBtn">🎲 驚喜遇見！</button>
-        <button type="button" class="rotom-btn" id="themeToggleBtn">🌙 星空模式</button>
+        <button type="button" class="rotom-btn icon-only" id="themeToggleBtn" title="切換星空模式" aria-label="切換星空模式">🌙</button>
       </div>
     </header>
 
@@ -160,7 +160,11 @@
         document.documentElement.setAttribute('data-theme', t);
         const mt = document.getElementById('metaThemeColor');
         if (mt) mt.setAttribute('content', t === 'dark' ? '#0c1020' : '#f6f4fb');
-        themeBtn.textContent = t === 'dark' ? '☀️ 晴天模式' : '🌙 星空模式';
+        const isDark = t === 'dark';
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        const label = isDark ? '切換晴天模式' : '切換星空模式';
+        themeBtn.title = label;
+        themeBtn.setAttribute('aria-label', label);
         if (persist) {
           const p = loadPrefs();
           p.theme = t;

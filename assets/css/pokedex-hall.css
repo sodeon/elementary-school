@@ -193,6 +193,14 @@ html, body {
   transition: transform 0.14s, background 0.14s, box-shadow 0.14s;
 }
 .rotom-btn:hover { background: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
+.rotom-btn.icon-only {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  font-size: 1.02rem;
+  line-height: 1;
+}
 .rotom-btn.surprise {
   background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
   color: #451a03;
@@ -969,6 +977,7 @@ html, body {
   .rotom-title-box h1 { font-size: 1.06rem; }
   .rotom-back { padding: 5px 10px; font-size: 0.78rem; }
   .rotom-btn { padding: 6px 11px; font-size: 0.78rem; }
+  .rotom-btn.icon-only { width: 32px; height: 32px; padding: 0; font-size: 0.94rem; }
   .party-dock { padding: 9px 11px; border-radius: 16px; margin-bottom: 10px; }
   .party-dock-head { margin-bottom: 4px; }
   .party-dock-tip { display: none; }
