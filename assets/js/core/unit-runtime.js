@@ -665,8 +665,8 @@
       wizPrevBtn.textContent = '◀ 回第 ' + quiz.length + ' 關';
       renderDots(1, 0);
       wizNextBtn.classList.remove('soft-skip');
-      wizNextBtn.classList.add('done');
-      wizNextBtn.textContent = '🔁 回到第 1 站 ▶';
+      wizNextBtn.classList.toggle('done', allDone);
+      wizNextBtn.textContent = allDone ? '🏠 回故事屋 ▶' : ('✏️ 補完 ' + remain + ' 關 ▶');
     }
 
     // 12. Progress Tracking & Main Dispatcher
@@ -743,8 +743,18 @@
         wizStep += 1;
         renderWizard();
       } else {
-        wizStep = 0;
-        renderWizard();
+        const stats = getQuizStats();
+        const allDone = stats.ansCount >= quiz.length || Boolean(state.partnerUnlocked);
+        if (allDone) {
+          if (!fromKeyboard) global.location.href = 'index.html';
+        } else {
+          const missIdx = quiz.findIndex(function (q) {
+            const p = state.quizPicks[q.id];
+            return p === undefined || p === null;
+          });
+          wizStep = QUIZ_START_STEP + (missIdx >= 0 ? missIdx : 0);
+          renderWizard();
+        }
       }
     }
 

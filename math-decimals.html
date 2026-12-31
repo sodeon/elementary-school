@@ -3044,8 +3044,8 @@
         wizPrevBtn.textContent = '◀ 回第 8 關';
         renderDots(1, 0);
         wizNextBtn.classList.remove('soft-skip');
-        wizNextBtn.classList.add('done');
-        wizNextBtn.textContent = '🔁 回到第 1 站 ▶';
+        wizNextBtn.classList.toggle('done', allDone);
+        wizNextBtn.textContent = allDone ? '🏠 回故事屋 ▶' : `✏️ 補完 ${remain} 關 ▶`;
       }
 
       function recordStoryProgress() {
@@ -3111,8 +3111,14 @@
           wizStep += 1;
           renderWizard();
         } else {
-          wizStep = 0;
-          renderWizard();
+          const { ansCount } = getQuizStats();
+          if (ansCount >= QUIZ.length) {
+            if (!fromKeyboard) window.location.href = 'index.html';
+          } else {
+            const missIdx = QUIZ.findIndex(q => typeof state.quizPicks[q.id] !== 'number');
+            wizStep = QUIZ_START_STEP + (missIdx >= 0 ? missIdx : 0);
+            renderWizard();
+          }
         }
       }
 

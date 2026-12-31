@@ -8,77 +8,6 @@
 
   const SH = global.Storyhouse = global.Storyhouse || {};
 
-  const BOARD_DECOR = {
-    oak:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        /* Top-right & bottom-left gentle rooftop botanical vines + bunny paw print */
-        '<g opacity="0.22" fill="none" stroke="var(--bd-mint)" stroke-width="3" stroke-linecap="round">' +
-          '<path d="M24,470 Q58,448 92,462 M40,460 Q46,436 62,438 M64,458 Q74,438 88,444"/>' +
-          '<path d="M856,470 Q822,448 788,462 M840,460 Q834,436 818,438 M816,458 Q806,438 792,444"/>' +
-        '</g>' +
-        '<g transform="translate(816,406) rotate(-14)" fill="var(--bd-rose)" opacity="0.16">' +
-          '<ellipse cx="18" cy="22" rx="9" ry="7"/><circle cx="8" cy="11" r="3.8"/><circle cx="17" cy="7" r="3.8"/><circle cx="26" cy="10" r="3.8"/><circle cx="31" cy="18" r="3.4"/>' +
-        '</g>' +
-        '<g transform="translate(26,410) rotate(12)" fill="var(--bd-amber)" opacity="0.18">' +
-          '<circle cx="14" cy="14" r="5"/><circle cx="24" cy="10" r="4"/><circle cx="22" cy="20" r="4"/><circle cx="10" cy="22" r="4"/><circle cx="16" cy="16" r="3" fill="#fff"/>' +
-        '</g>' +
-      '</svg>',
-    rose:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        /* Diancie sparkling crystal facets & delicate rose-gold inner corner filigree */
-        '<g fill="var(--bd-rose)" opacity="0.15">' +
-          '<polygon points="36,440 52,418 68,440 52,468"/>' +
-          '<polygon points="62,456 72,442 82,456 72,474" opacity="0.7"/>' +
-          '<polygon points="844,438 828,414 812,438 828,468"/>' +
-          '<polygon points="816,456 806,442 796,456 806,474" opacity="0.7"/>' +
-        '</g>' +
-        '<g fill="var(--bd-amber)" opacity="0.26">' +
-          '<path d="M52,392 L55,400 L63,403 L55,406 L52,414 L49,406 L41,403 L49,400 Z"/>' +
-          '<path d="M826,388 L829,396 L837,399 L829,402 L826,410 L823,402 L815,399 L823,396 Z"/>' +
-          '<path d="M778,446 L780,452 L786,454 L780,456 L778,462 L776,456 L770,454 L776,452 Z"/>' +
-        '</g>' +
-        '<rect x="14" y="14" width="852" height="467" rx="14" fill="none" stroke="var(--bd-rose)" stroke-width="1.6" stroke-dasharray="6,6" opacity="0.22"/>' +
-      '</svg>',
-    workshop:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        /* Cozy carpenter blueprint: brass corner tack pins + faint bottom wooden ruler ticks + Shiba paw */
-        '<g fill="var(--bd-amber)" opacity="0.45">' +
-          '<circle cx="22" cy="22" r="5"/><circle cx="858" cy="22" r="5"/><circle cx="22" cy="473" r="5"/><circle cx="858" cy="473" r="5"/>' +
-        '</g>' +
-        '<g stroke="var(--bd-amber)" stroke-width="2" opacity="0.24">' +
-          '<line x1="60" y1="486" x2="820" y2="486"/>' +
-          '<line x1="80" y1="486" x2="80" y2="474"/><line x1="120" y1="486" x2="120" y2="479"/><line x1="160" y1="486" x2="160" y2="474"/><line x1="200" y1="486" x2="200" y2="479"/>' +
-          '<line x1="240" y1="486" x2="240" y2="474"/><line x1="280" y1="486" x2="280" y2="479"/><line x1="320" y1="486" x2="320" y2="474"/><line x1="360" y1="486" x2="360" y2="479"/>' +
-          '<line x1="400" y1="486" x2="400" y2="474"/><line x1="440" y1="486" x2="440" y2="479"/><line x1="480" y1="486" x2="480" y2="474"/><line x1="520" y1="486" x2="520" y2="479"/>' +
-          '<line x1="560" y1="486" x2="560" y2="474"/><line x1="600" y1="486" x2="600" y2="479"/><line x1="640" y1="486" x2="640" y2="474"/><line x1="680" y1="486" x2="680" y2="479"/>' +
-          '<line x1="720" y1="486" x2="720" y2="474"/><line x1="760" y1="486" x2="760" y2="479"/><line x1="800" y1="486" x2="800" y2="474"/>' +
-        '</g>' +
-        '<g transform="translate(812,412) rotate(-10)" fill="var(--bd-amber)" opacity="0.18">' +
-          '<ellipse cx="18" cy="22" rx="9" ry="7"/><circle cx="8" cy="11" r="3.8"/><circle cx="17" cy="7" r="3.8"/><circle cx="26" cy="10" r="3.8"/><circle cx="31" cy="18" r="3.4"/>' +
-        '</g>' +
-      '</svg>',
-    sky:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        /* Starlight Plaza festive pastel bunting flags along top corners + gentle stars */
-        '<g opacity="0.28">' +
-          '<path d="M0,36 Q95,72 195,12" fill="none" stroke="var(--bd-sky)" stroke-width="2"/>' +
-          '<polygon points="18,41 44,47 26,68" fill="var(--bd-rose)"/>' +
-          '<polygon points="56,48 84,48 70,71" fill="var(--bd-amber)"/>' +
-          '<polygon points="96,46 122,40 113,65" fill="var(--bd-mint)"/>' +
-          '<polygon points="134,36 158,26 153,51" fill="var(--bd-sky)"/>' +
-          '<path d="M880,36 Q785,72 685,12" fill="none" stroke="var(--bd-sky)" stroke-width="2"/>' +
-          '<polygon points="862,41 836,47 854,68" fill="var(--bd-sky)"/>' +
-          '<polygon points="824,48 796,48 810,71" fill="var(--bd-rose)"/>' +
-          '<polygon points="784,46 758,40 767,65" fill="var(--bd-amber)"/>' +
-          '<polygon points="746,36 722,26 727,51" fill="var(--bd-mint)"/>' +
-        '</g>' +
-        '<g fill="var(--bd-amber)" opacity="0.28">' +
-          '<path d="M46,432 L49,441 L58,444 L49,447 L46,456 L43,447 L34,444 L43,441 Z"/>' +
-          '<path d="M834,430 L837,439 L846,442 L837,445 L834,454 L831,445 L822,442 L831,439 Z"/>' +
-        '</g>' +
-      '</svg>'
-  };
-
   function createStageMedia(opts) {
     const stageFrame = opts.stageFrame;
     const storyImg = opts.storyImg;
@@ -95,47 +24,9 @@
     let renderedBeat = -1;
     let sceneAnimRaf1 = 0;
     let sceneAnimRaf2 = 0;
-    let boardLayerEl = null;
-    let boardToggleEl = null;
-    let boardSceneIdx = -1;
-    let boardOverride = null; // null | 'scene' | 'board'
-    let lastSyncedSc = null;
-    let lastSyncedSceneIdx = -1;
-    let lastSyncedBeatIdx = -1;
-
-    function ensureBoardNodes() {
-      if (!stageFrame) return;
-      if (!boardLayerEl) {
-        boardLayerEl = document.createElement('div');
-        boardLayerEl.className = 'st-board-layer';
-        boardLayerEl.setAttribute('aria-hidden', 'true');
-        stageFrame.appendChild(boardLayerEl);
-      }
-      if (!boardToggleEl) {
-        boardToggleEl = document.createElement('button');
-        boardToggleEl.type = 'button';
-        boardToggleEl.className = 'st-board-toggle';
-        boardToggleEl.addEventListener('click', function (e) {
-          e.stopPropagation();
-          if (!lastSyncedSc || !lastSyncedSc.board) return;
-          const currentlyBoard = boardLayerEl && boardLayerEl.classList.contains('active');
-          boardOverride = currentlyBoard ? 'scene' : 'board';
-          syncScene(lastSyncedSc, lastSyncedSceneIdx, lastSyncedBeatIdx);
-          boardToggleEl.blur();
-        });
-        stageFrame.appendChild(boardToggleEl);
-      }
-    }
-
-    function hideBoardLayer() {
-      if (boardLayerEl) {
-        boardLayerEl.classList.remove('active', 'solved');
-        boardLayerEl.setAttribute('aria-hidden', 'true');
-      }
-      if (boardToggleEl) {
-        boardToggleEl.classList.remove('show');
-      }
-    }
+    const boardCtrl = (global.StoryhouseStageBoard && stageFrame)
+      ? global.StoryhouseStageBoard.createController(stageFrame)
+      : null;
 
     function cleanupVidListeners(v) {
       if (v && v._cleanupReveal) {
@@ -307,16 +198,10 @@
     }
 
     function syncScene(sc, sceneIdx, beatIdx) {
-      lastSyncedSc = sc;
-      lastSyncedSceneIdx = sceneIdx;
-      lastSyncedBeatIdx = beatIdx;
-
       const beatNum = beatIdx + 1;
       const sceneChanged = (renderedScene !== sceneIdx);
-      if (sceneChanged) boardOverride = null;
-
-      const hasBoard = Boolean(sc && sc.board && sc.board.svg);
-      const showBoardNow = hasBoard && beatNum >= 2 && (boardOverride !== 'scene');
+      const hasBoard = Boolean(sc && sc.board && sc.board.svg && boardCtrl);
+      const showBoardNow = hasBoard && boardCtrl.willShow(sc.board, beatNum, sceneChanged);
       const steppedFromBeat2 = (!sceneChanged && renderedBeat === 2 && beatNum === 3);
       const willPlayTransVid = Boolean(liveAnim && !showBoardNow && steppedFromBeat2 && sc.vidTrans);
       const showAfterNow = Boolean(sc.imgAfter && beatNum >= 3 && !willPlayTransVid);
@@ -359,67 +244,21 @@
 
       // Scheme A: Beat-Driven Cinematic Cut to Full-Width Crisp Vector Whiteboard
       if (hasBoard) {
-        ensureBoardNodes();
-        if (boardSceneIdx !== sceneIdx) {
-          boardSceneIdx = sceneIdx;
-          const bd = sc.board;
-          const guidesHtml = Array.isArray(bd.guides) && bd.guides.length
-            ? '<span class="st-board-guides">' + bd.guides.map(function (g) {
-                return '<img src="' + g.img + '" alt="' + (g.name || '') + '" title="' + (g.name || '') + '" />';
-              }).join('') + '</span>'
-            : '';
-          const headHtml = (guidesHtml || bd.badge)
-            ? '<div class="st-board-head">' + guidesHtml + (bd.badge ? '<span class="st-board-badge">' + bd.badge + '</span>' : '') + '</div>'
-            : '';
-          const tone = bd.woodTone || 'oak';
-          const decorHtml = bd.decor || BOARD_DECOR[tone] || BOARD_DECOR.oak;
-          const backdropUrl = bd.backdrop || sc.img || '';
-          boardLayerEl.dataset.wood = tone;
-          boardLayerEl.classList.remove('solved');
-          boardLayerEl.innerHTML =
-            (backdropUrl ? '<div class="st-board-backdrop" style="background-image:url(\'' + backdropUrl + '\')" aria-hidden="true"></div>' : '') +
-            '<div class="st-board-easel">' +
-              '<div class="st-board-surface">' +
-                decorHtml +
-                headHtml +
-                '<div class="st-board-canvas">' + bd.svg + '</div>' +
-              '</div>' +
-            '</div>';
-        }
-
-        if (beatNum >= 2) {
-          boardToggleEl.classList.add('show');
-          boardToggleEl.textContent = showBoardNow ? '🎨 看全景' : '📐 看大白板';
-          boardToggleEl.title = showBoardNow ? '切回繪本全景畫面' : '切回滿版高清教學白板';
-        } else {
-          boardToggleEl.classList.remove('show');
-        }
-
-        if (showBoardNow) {
-          boardLayerEl.classList.add('active');
-          boardLayerEl.setAttribute('aria-hidden', 'false');
-          if (beatNum >= 3) {
-            if (steppedFromBeat2 && !boardLayerEl.classList.contains('solved')) {
-              requestAnimationFrame(function () {
-                if (boardLayerEl && renderedScene === sceneIdx && renderedBeat >= 3) {
-                  boardLayerEl.classList.add('solved');
-                }
-              });
-            } else {
-              boardLayerEl.classList.add('solved');
-            }
-          } else {
-            boardLayerEl.classList.remove('solved');
-          }
-          // Pause hidden background video while crisp vector whiteboard owns the stage
+        const boardActive = boardCtrl.sync({
+          sceneIdx: sceneIdx,
+          beatNum: beatNum,
+          steppedFromBeat2: steppedFromBeat2,
+          board: sc.board,
+          backdropUrl: sc.img || '',
+          defaultTone: 'oak',
+          onToggle: function () { syncScene(sc, sceneIdx, beatIdx); }
+        });
+        if (boardActive) {
           pauseStageVideos(false);
           return;
-        } else {
-          boardLayerEl.classList.remove('active');
-          boardLayerEl.setAttribute('aria-hidden', 'true');
         }
-      } else {
-        hideBoardLayer();
+      } else if (boardCtrl) {
+        boardCtrl.hide();
       }
 
       if (!liveAnim || !sc.vidBeforeLoop) {
@@ -453,11 +292,9 @@
 
     function clearSceneState() {
       pauseStageVideos(true);
-      hideBoardLayer();
+      if (boardCtrl) boardCtrl.reset();
       renderedScene = -1;
       renderedBeat = -1;
-      boardSceneIdx = -1;
-      boardOverride = null;
     }
 
     function clearCompanion(cardView) {

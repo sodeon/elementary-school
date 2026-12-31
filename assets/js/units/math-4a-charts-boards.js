@@ -8,65 +8,6 @@
 (function (global) {
   'use strict';
 
-  const DECOR = {
-    beach:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        '<g opacity="0.18" fill="none" stroke="var(--bd-sky)" stroke-width="3" stroke-linecap="round">' +
-          '<path d="M18,468 Q46,454 74,468 T130,468"/>' +
-          '<path d="M748,468 Q776,454 804,468 T860,468"/>' +
-        '</g>' +
-        '<g opacity="0.16" fill="var(--bd-mint)">' +
-          '<path d="M22,22 Q56,14 78,42 Q46,38 22,22 Z"/>' +
-          '<path d="M22,22 Q36,52 18,76 Q14,48 22,22 Z"/>' +
-        '</g>' +
-        '<g transform="translate(822,404) rotate(12)" fill="var(--bd-orange)" opacity="0.17">' +
-          '<path d="M18,2 L22,13 L34,14 L25,22 L28,34 L18,27 L8,34 L11,22 L2,14 L14,13 Z"/>' +
-        '</g>' +
-      '</svg>',
-    clinic:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        '<g fill="var(--bd-mint)" opacity="0.14">' +
-          '<circle cx="34" cy="454" r="14"/><circle cx="62" cy="466" r="8"/>' +
-          '<circle cx="844" cy="454" r="14"/><circle cx="816" cy="466" r="8"/>' +
-        '</g>' +
-        '<g transform="translate(816,400) rotate(-14)" fill="var(--bd-amber)" opacity="0.18">' +
-          '<ellipse cx="18" cy="22" rx="9" ry="7"/><circle cx="8" cy="11" r="3.6"/><circle cx="17" cy="7" r="3.6"/><circle cx="26" cy="10" r="3.6"/><circle cx="31" cy="18" r="3.2"/>' +
-        '</g>' +
-      '</svg>',
-    reef:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        '<g opacity="0.20" fill="none" stroke="var(--bd-sky)" stroke-width="2.6">' +
-          '<circle cx="34" cy="444" r="10"/><circle cx="52" cy="420" r="6"/><circle cx="24" cy="414" r="4.5"/>' +
-          '<circle cx="844" cy="444" r="10"/><circle cx="826" cy="420" r="6"/><circle cx="852" cy="414" r="4.5"/>' +
-        '</g>' +
-        '<g opacity="0.16" fill="none" stroke="var(--bd-mint)" stroke-width="3" stroke-linecap="round">' +
-          '<path d="M18,474 Q50,460 82,474 T146,474"/>' +
-          '<path d="M734,474 Q766,460 798,474 T862,474"/>' +
-        '</g>' +
-      '</svg>',
-    bay:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        '<g opacity="0.16" fill="none" stroke="var(--bd-sky)" stroke-width="2.8" stroke-linecap="round">' +
-          '<path d="M22,42 Q40,26 58,40 Q76,26 94,42"/>' +
-          '<path d="M786,42 Q804,26 822,40 Q840,26 858,42"/>' +
-        '</g>' +
-      '</svg>',
-    fest:
-      '<svg class="st-board-decor" viewBox="0 0 880 495" preserveAspectRatio="none" aria-hidden="true">' +
-        '<g opacity="0.24">' +
-          '<path d="M0,26 Q84,58 176,8" fill="none" stroke="var(--bd-sky)" stroke-width="2"/>' +
-          '<polygon points="18,32 42,38 26,56" fill="var(--bd-rose)"/>' +
-          '<polygon points="54,39 80,39 67,59" fill="var(--bd-amber)"/>' +
-          '<polygon points="92,37 116,31 108,53" fill="var(--bd-mint)"/>' +
-          '<polygon points="128,27 150,18 145,41" fill="var(--bd-sky)"/>' +
-        '</g>' +
-        '<g fill="var(--bd-amber)" opacity="0.24">' +
-          '<path d="M40,438 L43,446 L51,449 L43,452 L40,460 L37,452 L29,449 L37,446 Z"/>' +
-          '<path d="M840,438 L843,446 L851,449 L843,452 L840,460 L837,452 L829,449 L837,446 Z"/>' +
-        '</g>' +
-      '</svg>'
-  };
-
   /* Helper to generate Y-axis gridlines & labels cleanly */
   function buildYGrid(x1, x2, yBottom, yTop, values, unitText, labelX) {
     const n = values.length - 1;
@@ -405,145 +346,40 @@
     }
   ];
 
-  let cssInjected = false;
-  function ensureStyles() {
-    if (cssInjected) return;
-    cssInjected = true;
-    const style = document.createElement('style');
-    style.id = 'mathChartsBoardStyles';
-    style.textContent =
-      '.st-board-layer{--bd-frame-a:#dfaf76;--bd-frame-b:#a36e3b;--bd-paper-a:#fffdf8;--bd-paper-b:#f5f9fc;--bd-grid:rgba(100,116,139,0.24);--bd-ink:#1e293b;--bd-muted:#64748b;--bd-rose:#f43f5e;--bd-sky:#0ea5e9;--bd-mint:#0d9488;--bd-mint-soft:rgba(13,148,136,0.14);--bd-amber:#d97706;--bd-orange:#f97316;--bd-violet:#818cf8;--bd-red:#dc2626;--bd-pill-bg:#ffffff;position:absolute;inset:0;z-index:5;padding:13px 18px;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;transform:scale(0.97);pointer-events:none;transition:opacity 0.30s cubic-bezier(0.22,1,0.36,1),transform 0.34s cubic-bezier(0.22,1,0.36,1);}' +
-      '.st-board-layer[data-wood="clinic"]{--bd-frame-a:#9ecbb8;--bd-frame-b:#5f9482;--bd-paper-a:#fffefb;--bd-paper-b:#f2faf6;}' +
-      '.st-board-layer[data-wood="reef"]{--bd-frame-a:#92c0d2;--bd-frame-b:#4f8198;--bd-paper-a:#fcfeff;--bd-paper-b:#edf7fb;}' +
-      '.st-board-layer[data-wood="bay"]{--bd-frame-a:#8db6d8;--bd-frame-b:#486f96;--bd-paper-a:#fbfdff;--bd-paper-b:#eef5fd;}' +
-      '.st-board-layer[data-wood="fest"]{--bd-frame-a:#e5b293;--bd-frame-b:#b07152;--bd-paper-a:#fffdf9;--bd-paper-b:#fdf4ec;}' +
-      '.st-board-layer.active{opacity:1;transform:scale(1);pointer-events:auto;}' +
-      '.st-board-backdrop{position:absolute;inset:-14px;background-size:cover;background-position:center;filter:blur(5px) saturate(1.16) brightness(0.96);transform:scale(1.04);z-index:0;pointer-events:none;}' +
-      '.st-board-backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,252,245,0.12) 0%,rgba(15,30,45,0.24) 100%);}' +
-      '.st-board-easel{position:relative;z-index:2;width:100%;height:100%;padding:7px;border-radius:16px;background:repeating-linear-gradient(96deg,rgba(255,255,255,0.08) 0px,rgba(255,255,255,0.08) 3px,rgba(45,35,20,0.06) 3px,rgba(45,35,20,0.06) 9px),linear-gradient(135deg,var(--bd-frame-a) 0%,var(--bd-frame-b) 100%);box-shadow:0 12px 30px rgba(15,28,42,0.32),inset 0 1.5px 0 rgba(255,255,255,0.45),inset 0 -2px 0 rgba(35,30,20,0.26);}' +
-      '.st-board-surface{position:relative;width:100%;height:100%;border-radius:11px;background:radial-gradient(circle at 18% 16%,rgba(255,255,255,0.75) 0%,transparent 56%),linear-gradient(160deg,var(--bd-paper-a) 0%,var(--bd-paper-b) 100%);box-shadow:inset 0 2px 12px rgba(30,55,75,0.09),inset 0 0 0 1.5px color-mix(in srgb,var(--bd-frame-b) 26%,transparent);overflow:hidden;display:flex;align-items:center;justify-content:center;}' +
-      '.st-board-decor{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}' +
-      '.st-board-canvas{position:relative;z-index:3;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}' +
-      '.st-board-canvas svg{width:100%;height:100%;display:block;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;}' +
-      '.st-board-layer .b-solve{opacity:0;transform:translateY(6px);transition:opacity 0.34s ease var(--d,0s),transform 0.42s cubic-bezier(0.34,1.56,0.64,1) var(--d,0s);}' +
-      '.st-board-layer.solved .b-solve{opacity:1;transform:translateY(0);}' +
-      '.st-board-layer .b-pre{opacity:1;transition:opacity 0.24s ease;}' +
-      '.st-board-layer.solved .b-pre{opacity:0;pointer-events:none;}' +
-      '.st-board-toggle{position:absolute;top:24px;right:30px;z-index:8;display:none;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1.5px solid rgba(15,23,42,0.16);background:rgba(255,253,248,0.92);color:#1e293b;font-size:0.72rem;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,0.14);transition:transform 0.14s ease,background 0.14s ease;}' +
-      '.st-board-toggle.show{display:inline-flex;}' +
-      '.st-board-toggle:hover{transform:translateY(-1px);background:#ffffff;}' +
-      '[data-theme="dark"] .st-board-layer{--bd-frame-a:#8e6842;--bd-frame-b:#52381f;--bd-paper-a:#132136;--bd-paper-b:#0c1728;--bd-grid:rgba(148,163,184,0.22);--bd-ink:#f1f5f9;--bd-muted:#94a3b8;--bd-rose:#fb7185;--bd-sky:#38bdf8;--bd-mint:#2dd4bf;--bd-mint-soft:rgba(45,212,191,0.18);--bd-amber:#fbbf24;--bd-orange:#fb923c;--bd-violet:#a5b4fc;--bd-red:#f87171;--bd-pill-bg:#182b44;}' +
-      '[data-theme="dark"] .st-board-layer[data-wood="clinic"]{--bd-frame-a:#4c7d6d;--bd-frame-b:#2c4d43;--bd-paper-a:#112427;--bd-paper-b:#0b181b;}' +
-      '[data-theme="dark"] .st-board-layer[data-wood="reef"]{--bd-frame-a:#49758d;--bd-frame-b:#284658;--bd-paper-a:#102236;--bd-paper-b:#0a1726;}' +
-      '[data-theme="dark"] .st-board-layer[data-wood="bay"]{--bd-frame-a:#4b7399;--bd-frame-b:#294461;--bd-paper-a:#112038;--bd-paper-b:#0b1526;}' +
-      '[data-theme="dark"] .st-board-backdrop{filter:blur(5px) saturate(1.08) brightness(0.45);}' +
-      '[data-theme="dark"] .st-board-surface{background:radial-gradient(circle at 20% 16%,rgba(148,163,184,0.08) 0%,transparent 56%),linear-gradient(160deg,var(--bd-paper-a) 0%,var(--bd-paper-b) 100%);}' +
-      '[data-theme="dark"] .st-board-toggle{background:rgba(16,32,54,0.90);color:#f1f5f9;border-color:rgba(148,163,184,0.36);}' +
-      '@media (max-width:759px){.st-board-layer{padding:6px 8px;}.st-board-easel{padding:4px;border-radius:12px;}.st-board-surface{border-radius:8px;}.st-board-toggle{top:13px;right:16px;padding:2px 7px;font-size:0.64rem;}}' +
-      '@media (prefers-reduced-motion:reduce){.st-board-layer,.st-board-layer .b-solve,.st-board-layer .b-pre{transition:none !important;}}';
-    document.head.appendChild(style);
-  }
+  let ctrl = null;
+  let boundFrame = null;
 
-  let layerEl = null;
-  let toggleEl = null;
-  let renderedIdx = -1;
-  let override = null; // null | 'scene' | 'board'
-  let lastCtx = null;
-
-  function ensureNodes(stageFrame) {
-    ensureStyles();
-    if (!layerEl) {
-      layerEl = document.createElement('div');
-      layerEl.className = 'st-board-layer';
-      layerEl.setAttribute('aria-hidden', 'true');
-      stageFrame.appendChild(layerEl);
+  function ensureCtrl(stageFrame) {
+    if (!stageFrame || !global.StoryhouseStageBoard) return null;
+    if (!ctrl || boundFrame !== stageFrame) {
+      boundFrame = stageFrame;
+      ctrl = global.StoryhouseStageBoard.createController(stageFrame);
     }
-    if (!toggleEl) {
-      toggleEl = document.createElement('button');
-      toggleEl.type = 'button';
-      toggleEl.className = 'st-board-toggle';
-      toggleEl.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!lastCtx) return;
-        const currentlyBoard = layerEl && layerEl.classList.contains('active');
-        override = currentlyBoard ? 'scene' : 'board';
-        sync(lastCtx.stageFrame, lastCtx.sc, lastCtx.sceneIdx, lastCtx.beat, lastCtx.steppedFromBeat2, lastCtx.onPauseVideo, lastCtx.onResumeVideo);
-        toggleEl.blur();
-      });
-      stageFrame.appendChild(toggleEl);
-    }
+    return ctrl;
   }
 
   function hide() {
-    if (layerEl) {
-      layerEl.classList.remove('active', 'solved');
-      layerEl.setAttribute('aria-hidden', 'true');
-    }
-    if (toggleEl) toggleEl.classList.remove('show');
-    override = null;
+    if (ctrl) ctrl.reset();
   }
 
   function sync(stageFrame, sc, sceneIdx, beat, steppedFromBeat2, onPauseVideo, onResumeVideo) {
+    const c = ensureCtrl(stageFrame);
     const bd = BOARDS[sceneIdx];
-    if (!stageFrame || !bd) {
-      hide();
+    if (!c || !bd) {
+      if (c) c.hide();
       return false;
     }
-    const sceneChanged = renderedIdx !== sceneIdx;
-    if (sceneChanged) override = null;
-    lastCtx = { stageFrame: stageFrame, sc: sc, sceneIdx: sceneIdx, beat: beat, steppedFromBeat2: steppedFromBeat2, onPauseVideo: onPauseVideo, onResumeVideo: onResumeVideo };
-    ensureNodes(stageFrame);
-
-    if (sceneChanged) {
-      renderedIdx = sceneIdx;
-      const tone = bd.woodTone || 'beach';
-      const decorHtml = DECOR[tone] || DECOR.beach;
-      const bgUrl = (sc && sc.img) ? sc.img : '';
-      layerEl.dataset.wood = tone;
-      layerEl.classList.remove('solved');
-      layerEl.innerHTML =
-        (bgUrl ? '<div class="st-board-backdrop" style="background-image:url(\'' + bgUrl + '\')" aria-hidden="true"></div>' : '') +
-        '<div class="st-board-easel">' +
-          '<div class="st-board-surface">' +
-            decorHtml +
-            '<div class="st-board-canvas">' + bd.svg + '</div>' +
-          '</div>' +
-        '</div>';
-    }
-
-    const showBoardNow = beat >= 2 && override !== 'scene';
-    if (beat >= 2) {
-      toggleEl.classList.add('show');
-      toggleEl.textContent = showBoardNow ? '🎨 看全景' : '📐 看大白板';
-      toggleEl.title = showBoardNow ? '切回繪本全景畫面' : '切回滿版高清統計圖表白板';
-    } else {
-      toggleEl.classList.remove('show');
-    }
-
-    if (showBoardNow) {
-      layerEl.classList.add('active');
-      layerEl.setAttribute('aria-hidden', 'false');
-      if (beat >= 3) {
-        if (steppedFromBeat2 && !layerEl.classList.contains('solved')) {
-          requestAnimationFrame(function () {
-            if (layerEl && lastCtx && lastCtx.sceneIdx === sceneIdx && lastCtx.beat >= 3) {
-              layerEl.classList.add('solved');
-            }
-          });
-        } else {
-          layerEl.classList.add('solved');
-        }
-      } else {
-        layerEl.classList.remove('solved');
-      }
-      if (typeof onPauseVideo === 'function') onPauseVideo();
-      return true;
-    } else {
-      layerEl.classList.remove('active');
-      layerEl.setAttribute('aria-hidden', 'true');
-      if (typeof onResumeVideo === 'function') onResumeVideo();
-      return false;
-    }
+    return c.sync({
+      sceneIdx: sceneIdx,
+      beatNum: beat,
+      steppedFromBeat2: steppedFromBeat2,
+      board: bd,
+      backdropUrl: (sc && sc.img) ? sc.img : '',
+      defaultTone: 'beach',
+      toggleTitleBoard: '切回滿版高清統計圖表白板',
+      onActive: onPauseVideo,
+      onHidden: onResumeVideo
+    });
   }
 
   global.MathChartsBoard = { sync: sync, hide: hide };

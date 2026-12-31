@@ -1165,6 +1165,7 @@
     [data-theme="dark"] .unlock-strip { background: linear-gradient(135deg, #10324f 0%, #2a200d 100%); border-color: #38bdf8; color: #bae6fd; }
     [data-theme="dark"] .next-ep-box { background: #0e2c2e; border-color: #14b8a6; color: #99f6e4; }
   </style>
+  <link rel="stylesheet" href="assets/css/stage-board.css" />
 </head>
 <body class="immersion">
 
@@ -1450,6 +1451,7 @@
     </div>
   </aside>
 
+  <script src="assets/js/core/stage-board.js"></script>
   <script src="assets/js/units/math-4a-charts-boards.js"></script>
   <script>
     (function () {
@@ -2856,8 +2858,8 @@
         wizPrevBtn.textContent = '◀ 回第 8 關';
         renderDots(1, 0);
         wizNextBtn.classList.remove('soft-skip');
-        wizNextBtn.classList.add('done');
-        wizNextBtn.textContent = '🔁 回到第 1 站 ▶';
+        wizNextBtn.classList.toggle('done', allDone);
+        wizNextBtn.textContent = allDone ? '🏠 回故事屋 ▶' : `✏️ 補完 ${remain} 關 ▶`;
       }
 
       function recordStoryProgress() {
@@ -2923,8 +2925,14 @@
           wizStep += 1;
           renderWizard();
         } else {
-          wizStep = 0;
-          renderWizard();
+          const { ansCount } = getQuizStats();
+          if (ansCount >= QUIZ.length || Boolean(state.partnerUnlocked)) {
+            if (!fromKeyboard) window.location.href = 'index.html';
+          } else {
+            const missIdx = QUIZ.findIndex(q => typeof state.quizPicks[q.id] !== 'number');
+            wizStep = QUIZ_START_STEP + (missIdx >= 0 ? missIdx : 0);
+            renderWizard();
+          }
         }
       }
 
