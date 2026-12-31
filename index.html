@@ -1495,7 +1495,7 @@
         if (unseenNew.length > 0) {
           const pills = unseenNew.slice(0, 4).map(id => {
             const d = Catalog.DEX_DATA[id];
-            return `<button type="button" class="new-catch-btn" data-greet-id="${id}"><img src="${d.avatar}" alt="${d.name}" />👀 立刻見 ${d.name}</button>`;
+            return `<button type="button" class="new-catch-btn" data-greet-id="${id}"><img src="${d.avatar}" alt="${d.name}" />${d.name}</button>`;
           }).join("");
           newBar.innerHTML = `
             <div class="new-catch-left">
