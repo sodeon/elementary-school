@@ -250,6 +250,7 @@
       gap: 9px;
     }
     .party-chip {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -267,6 +268,199 @@
       border-color: color-mix(in srgb, var(--chip-col, #ec4899) 38%, var(--line));
       background: linear-gradient(135deg, color-mix(in srgb, var(--chip-col, #ec4899) 9%, var(--card)) 0%, var(--card) 100%);
     }
+    .party-chip.filled.is-leader {
+      border-color: #f59e0b;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
+    }
+    .party-chip-crown {
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #451a03;
+      font-size: 0.62rem;
+      font-weight: 900;
+      box-shadow: 0 2px 5px rgba(245, 158, 11, 0.30);
+      pointer-events: none;
+    }
+    .party-chip-new {
+      position: absolute;
+      top: -7px;
+      right: 7px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
+      color: #fff;
+      font-size: 0.60rem;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    /* Newly-Caught Partner Welcome Bar (appears ONLY when brand-new earned partner is unseen!) */
+    .new-catch-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(135deg, rgba(254, 240, 138, 0.34) 0%, rgba(251, 113, 133, 0.16) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    [data-theme="dark"] .new-catch-bar {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.20) 0%, rgba(244, 63, 94, 0.18) 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .new-catch-bar.hidden { display: none; }
+    .new-catch-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .new-catch-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .new-catch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px 4px 5px;
+      border-radius: 999px;
+      border: 1.5px solid #f43f5e;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.80rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.18);
+      transition: transform 0.14s, background 0.14s, color 0.14s;
+    }
+    .new-catch-btn:hover {
+      transform: translateY(-1px);
+      background: #f43f5e;
+      color: #fff;
+    }
+    .new-catch-btn img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+    .new-catch-dismiss {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .new-catch-dismiss:hover { background: rgba(15, 23, 42, 0.08); color: var(--ink); }
+
+    /* Resume In-Progress Episode Banner (appears ONLY when an episode is mid-way!) */
+    .resume-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      border: 1.5px solid color-mix(in srgb, var(--primary-2) 45%, var(--line));
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--card) 70%);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .resume-strip:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .resume-strip.hidden { display: none; }
+    .resume-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .resume-thumb {
+      width: 72px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid var(--line);
+    }
+    .resume-kicker {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .resume-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .resume-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Lightweight Unfinished Toggle inside Filter Bar */
+    .unfin-toggle {
+      margin-left: auto;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .unfin-toggle:hover { border-color: var(--primary); color: var(--primary); }
+    .unfin-toggle.active {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .unit-card.hidden { display: none; }
+    .all-done-banner {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1.5px dashed var(--primary-2);
+      background: var(--card);
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .all-done-banner.hidden { display: none; }
     .party-chip.filled:hover {
       transform: translateY(-2px);
       border-color: var(--chip-col, var(--primary));
@@ -670,14 +864,32 @@
         <a class="codex-hall-btn" id="openPokedexHallBtn" href="pokedex.html">⚡ 打開星光圖鑑大廳（18 隻）→</a>
       </div>
       <div class="codex-party-grid" id="codexPartyGrid"></div>
+      <div class="new-catch-bar hidden" id="newCatchBar" aria-live="polite"></div>
     </section>
+
+    <!-- Resume In-Progress Episode Shortcut (only visible when mid-way through a story!) -->
+    <a class="resume-strip hidden" id="resumeStrip" href="#">
+      <div class="resume-left">
+        <img class="resume-thumb" id="resumeThumb" src="" alt="" />
+        <div style="min-width:0;">
+          <div class="resume-kicker" id="resumeKicker">▶️ 接著上次繼續玩</div>
+          <div class="resume-title" id="resumeTitle"></div>
+        </div>
+      </div>
+      <span class="resume-cta">▶️ 繼續冒險 →</span>
+    </a>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
       <button class="subj-btn" data-subj="math">📖 數學：星光獸醫旅團 (6 話)</button>
       <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (4 話)</button>
       <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
+      <button class="unfin-toggle" id="uncompletedBtn" type="button" aria-pressed="false">🎯 只看還沒破關</button>
     </nav>
+
+    <div class="all-done-banner hidden" id="allDoneBanner">
+      🏆 太強了小語！這個分類裡的每一話你都破關收服夥伴囉！想重溫故事的話，再點一下右上角「🎯 只看還沒破關」就會全部出現喔！
+    </div>
 
     <!-- Math -->
     <section class="subject-block" data-subj="math">
@@ -1052,29 +1264,67 @@
     });
     applyTheme(prefs.theme || 'light', false);
 
-    // 2. Subject Filter Persistence
-    const indexState = loadJSON(INDEX_KEY, { subject: 'all' });
+    // 2. Subject Filter + "Only Unfinished" Toggle Persistence
+    const indexState = loadJSON(INDEX_KEY, { subject: 'all', onlyUnfinished: false });
     const btns = document.querySelectorAll('.subj-btn');
+    const uncompletedBtn = document.getElementById('uncompletedBtn');
+    const allDoneBanner = document.getElementById('allDoneBanner');
     const blocks = document.querySelectorAll('.subject-block[data-subj]:not([data-subj="other"])');
     const emptyBlock = document.querySelector('.subject-block[data-subj="other"]');
 
-    function applySubject(target, persist) {
+    function applyCardFilters() {
+      const target = indexState.subject || 'all';
+      const onlyUnfin = Boolean(indexState.onlyUnfinished);
       btns.forEach(b => b.classList.toggle('active', b.dataset.subj === target));
-      let visibleCount = 0;
+      if (uncompletedBtn) {
+        uncompletedBtn.classList.toggle('active', onlyUnfin);
+        uncompletedBtn.setAttribute('aria-pressed', onlyUnfin ? 'true' : 'false');
+      }
+
+      let visibleBlocks = 0;
+      let visibleCards = 0;
+      let matchedSubjectHasAnyCards = false;
       blocks.forEach(bl => {
-        const show = (target === 'all' || bl.dataset.subj === target);
-        bl.classList.toggle('hidden', !show);
-        if (show) visibleCount++;
+        const subjectMatch = (target === 'all' || bl.dataset.subj === target);
+        if (!subjectMatch) {
+          bl.classList.add('hidden');
+          return;
+        }
+        const cards = bl.querySelectorAll('.unit-card[data-unit-key]');
+        if (cards.length > 0) matchedSubjectHasAnyCards = true;
+        let blockVisibleCards = 0;
+        cards.forEach(c => {
+          const isDone = c.dataset.unitDone === '1';
+          const showCard = !onlyUnfin || !isDone;
+          c.classList.toggle('hidden', !showCard);
+          if (showCard) blockVisibleCards++;
+        });
+        const showBlock = cards.length === 0 || blockVisibleCards > 0;
+        bl.classList.toggle('hidden', !showBlock);
+        if (showBlock) visibleBlocks++;
+        visibleCards += blockVisibleCards;
       });
-      emptyBlock.classList.toggle('hidden', target !== 'all' && visibleCount > 0);
-      if (persist) {
-        indexState.subject = target;
-        saveJSON(INDEX_KEY, indexState);
+      emptyBlock.classList.toggle('hidden', (target !== 'all' && (visibleBlocks > 0 || matchedSubjectHasAnyCards)) || (onlyUnfin && matchedSubjectHasAnyCards));
+      if (allDoneBanner) {
+        allDoneBanner.classList.toggle('hidden', !(onlyUnfin && matchedSubjectHasAnyCards && visibleCards === 0));
       }
       if (typeof window.__syncCoverVideos === 'function') window.__syncCoverVideos();
     }
+
+    function applySubject(target, persist) {
+      indexState.subject = target;
+      if (persist) saveJSON(INDEX_KEY, indexState);
+      applyCardFilters();
+    }
     btns.forEach(btn => btn.addEventListener('click', () => applySubject(btn.dataset.subj, true)));
-    applySubject(indexState.subject || 'all', false);
+    if (uncompletedBtn) {
+      uncompletedBtn.addEventListener('click', () => {
+        indexState.onlyUnfinished = !indexState.onlyUnfinished;
+        saveJSON(INDEX_KEY, indexState);
+        applyCardFilters();
+      });
+    }
+    applyCardFilters();
 
     // 3b. Read-only Codex Preview Flag (configured strictly via /admin — zero URL query hacks!)
     function isCodexPreviewEnabled() {
@@ -1087,11 +1337,12 @@
       }
     }
 
-    // 3. Auto-read each unit's saved progress + permanent Pokédex unlocks (refreshes on Back/bfcache too!)
+    // 3. Auto-read each unit's saved progress + permanent Pokédex unlocks + Resume Shortcut
     function refreshUnitProgress() {
-      const previewOn = isCodexPreviewEnabled();
       const codexMap = loadCodexUnlocked();
-      document.querySelectorAll('[data-unit-key]').forEach(el => {
+      let resumeCandidate = null;
+
+      document.querySelectorAll('[data-unit-key]').forEach((el, idx) => {
         const key = el.dataset.unitKey;
         const slot = el.querySelector('[data-progress-slot]');
         if (!key || !slot) return;
@@ -1105,6 +1356,7 @@
         const qAns = (u && typeof u.quizAnswered === 'number') ? u.quizAnswered : (u && u.quizPicks ? Object.keys(u.quizPicks).length : 0);
         const qScore = (u && typeof u.quizScore === 'number') ? u.quizScore : 0;
         const stickyUnlocked = isUnitUnlockedPersistent(key, u, qTot);
+        el.dataset.unitDone = stickyUnlocked ? '1' : '0';
 
         if (stickyUnlocked) {
           const rec = codexMap[key] || loadCodexUnlocked()[key];
@@ -1125,23 +1377,60 @@
         const done = typeof u.stagesDone === 'number' ? u.stagesDone : (Array.isArray(u.stages) ? u.stages.filter(Boolean).length : 0);
         const total = u.stagesTotal || (Array.isArray(u.stages) ? u.stages.length : 3);
 
+        let progLabel = '還沒翻過';
+        let hasProgress = false;
         if (qAns > 0) {
-          slot.textContent = `✏️ 題目完成 ${qAns}/${qTot}（答對 ${qScore}）`;
+          progLabel = `✏️ 題目完成 ${qAns}/${qTot}（答對 ${qScore}）`;
+          hasProgress = true;
         } else if (storyDone || done >= total) {
-          slot.textContent = `📖 故事看完 · 做完 ${qTot} 題收服夥伴`;
+          progLabel = `📖 故事看完 · 做完 ${qTot} 題收服夥伴`;
+          hasProgress = true;
         } else if (seen > 0) {
-          slot.textContent = `📖 翻到第 ${seen}/${sTotal} 幕`;
+          progLabel = `📖 翻到第 ${seen}/${sTotal} 幕`;
+          hasProgress = true;
         } else if (done > 0) {
-          slot.textContent = `✨ 玩到 ${done}/${total} · 做完 ${qTot} 題收服夥伴`;
-        } else {
-          slot.textContent = '還沒翻過';
+          progLabel = `✨ 玩到 ${done}/${total} · 做完 ${qTot} 題收服夥伴`;
+          hasProgress = true;
+        }
+        slot.textContent = progLabel;
+
+        if (hasProgress) {
+          const ts = Number(u.updatedAt || u.lastSavedAt || 0);
+          const cand = {
+            href: el.getAttribute('href') || '#',
+            title: (el.querySelector('h2') && el.querySelector('h2').textContent) || '',
+            thumb: (el.querySelector('.unit-cover') && el.querySelector('.unit-cover').getAttribute('src')) || '',
+            progLabel,
+            ts,
+            idx
+          };
+          if (!resumeCandidate || cand.ts > resumeCandidate.ts || (cand.ts === resumeCandidate.ts && cand.idx > resumeCandidate.idx)) {
+            resumeCandidate = cand;
+          }
         }
       });
 
+      const resumeStrip = document.getElementById('resumeStrip');
+      if (resumeStrip) {
+        if (resumeCandidate) {
+          resumeStrip.href = resumeCandidate.href;
+          const th = document.getElementById('resumeThumb');
+          if (th) { th.src = resumeCandidate.thumb; th.alt = resumeCandidate.title; }
+          const rk = document.getElementById('resumeKicker');
+          if (rk) rk.textContent = `▶️ 接著上次繼續玩 · ${resumeCandidate.progLabel}`;
+          const rt = document.getElementById('resumeTitle');
+          if (rt) rt.textContent = resumeCandidate.title;
+          resumeStrip.classList.remove('hidden');
+        } else {
+          resumeStrip.classList.add('hidden');
+        }
+      }
+
+      applyCardFilters();
       renderHomePartyBar();
     }
 
-    // Render 6-Slot Scalable Trainer Party Bar on Homepage (synced with pokedex.html!)
+    // Render 6-Slot Scalable Trainer Party Bar + Newly-Caught Welcome Strip (synced with pokedex.html!)
     function renderHomePartyBar() {
       const Catalog = window.PokedexCatalog;
       if (!Catalog) return;
@@ -1149,6 +1438,8 @@
       const unlockedIds = Catalog.getUnlockedIds();
       const previewOn = Catalog.isPreviewAll();
       const party = Catalog.getDisplayParty();
+      const unseenNew = Catalog.getUnseenNewIds();
+      const unseenSet = new Set(unseenNew);
 
       const hallBtn = document.getElementById("openPokedexHallBtn");
       if (hallBtn) hallBtn.textContent = `⚡ 打開星光圖鑑大廳（${total} 隻）→`;
@@ -1163,35 +1454,62 @@
       }
 
       const grid = document.getElementById("codexPartyGrid");
-      if (!grid) return;
-      const slots = [];
-      for (let i = 0; i < Catalog.MAX_PARTY; i++) {
-        const id = party[i];
-        if (id && Catalog.DEX_DATA[id]) {
-          const d = Catalog.DEX_DATA[id];
-          const col = (Catalog.TYPE_STYLE[d.types[0]] && Catalog.TYPE_STYLE[d.types[0]].bg) || "#ec4899";
-          slots.push(`
-            <button type="button" class="party-chip filled" data-dex-id="${id}" style="--chip-col:${col}" title="點我打開 ${d.name} 的星光圖鑑！">
-              <span class="party-chip-av"><img src="${d.avatar}" alt="${d.name}" /></span>
-              <span class="party-chip-meta">
-                <span class="party-chip-name">${d.name}</span>
-                <span class="party-chip-sub">${d.types.join(" / ")}</span>
-              </span>
-            </button>
-          `);
+      if (grid) {
+        const slots = [];
+        for (let i = 0; i < Catalog.MAX_PARTY; i++) {
+          const id = party[i];
+          if (id && Catalog.DEX_DATA[id]) {
+            const d = Catalog.DEX_DATA[id];
+            const col = (Catalog.TYPE_STYLE[d.types[0]] && Catalog.TYPE_STYLE[d.types[0]].bg) || "#ec4899";
+            const isLeader = i === 0;
+            const isNew = unseenSet.has(id);
+            slots.push(`
+              <button type="button" class="party-chip filled${isLeader ? " is-leader" : ""}" data-dex-id="${id}" style="--chip-col:${col}" title="點我打開 ${d.name} 的星光圖鑑！">
+                ${isLeader ? '<span class="party-chip-crown">👑 隊長</span>' : ''}
+                ${isNew ? '<span class="party-chip-new">🆕 NEW</span>' : ''}
+                <span class="party-chip-av"><img src="${d.avatar}" alt="${d.name}" /></span>
+                <span class="party-chip-meta">
+                  <span class="party-chip-name">${d.name}</span>
+                  <span class="party-chip-sub">${d.types.join(" / ")}</span>
+                </span>
+              </button>
+            `);
+          } else {
+            slots.push(`
+              <a class="party-chip empty" href="pokedex.html" title="打開星光圖鑑大廳挑選同行夥伴">
+                <span class="party-chip-ball" aria-hidden="true">＋</span>
+                <span class="party-chip-meta">
+                  <span class="party-chip-name">同行空位 ${i + 1}</span>
+                  <span class="party-chip-sub">${unlockedIds.length > 0 ? "去圖鑑挑選 ❤️" : "破關即可收服"}</span>
+                </span>
+              </a>
+            `);
+          }
+        }
+        grid.innerHTML = slots.join("");
+      }
+
+      // Render "✨ 剛收服新夥伴" quick-greet strip (never kicks Xiaoyu's 6-slot team!)
+      const newBar = document.getElementById("newCatchBar");
+      if (newBar) {
+        if (unseenNew.length > 0) {
+          const pills = unseenNew.slice(0, 4).map(id => {
+            const d = Catalog.DEX_DATA[id];
+            return `<button type="button" class="new-catch-btn" data-greet-id="${id}"><img src="${d.avatar}" alt="${d.name}" />👀 立刻見 ${d.name}</button>`;
+          }).join("");
+          newBar.innerHTML = `
+            <div class="new-catch-left">
+              <span>🎉 剛收服新夥伴！</span>
+              <div class="new-catch-pills">${pills}</div>
+            </div>
+            <button type="button" class="new-catch-dismiss" id="dismissNewCatchBtn" title="知道了，先收起來">✕ 收起來</button>
+          `;
+          newBar.classList.remove("hidden");
         } else {
-          slots.push(`
-            <a class="party-chip empty" href="pokedex.html" title="打開星光圖鑑大廳挑選同行夥伴">
-              <span class="party-chip-ball" aria-hidden="true">＋</span>
-              <span class="party-chip-meta">
-                <span class="party-chip-name">同行空位 ${i + 1}</span>
-                <span class="party-chip-sub">${unlockedIds.length > 0 ? "去圖鑑挑選 ❤️" : "破關即可收服"}</span>
-              </span>
-            </a>
-          `);
+          newBar.classList.add("hidden");
+          newBar.innerHTML = "";
         }
       }
-      grid.innerHTML = slots.join("");
     }
     function syncExternalState() {
       const latestPrefs = loadJSON(PREFS_KEY, {});
@@ -1286,6 +1604,20 @@
         if (!btn) return;
         e.preventDefault();
         dexViewer.open(btn.dataset.dexId);
+      });
+    }
+    const newCatchBarEl = document.getElementById("newCatchBar");
+    if (newCatchBarEl && dexViewer) {
+      newCatchBarEl.addEventListener("click", (e) => {
+        const greet = e.target.closest("[data-greet-id]");
+        if (greet) {
+          dexViewer.open(greet.dataset.greetId, { autoCheer: true });
+          return;
+        }
+        if (e.target.closest("#dismissNewCatchBtn")) {
+          if (window.PokedexCatalog) window.PokedexCatalog.markAllNewSeen();
+          renderHomePartyBar();
+        }
       });
     }
   </script>

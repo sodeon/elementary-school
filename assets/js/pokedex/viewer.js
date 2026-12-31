@@ -2524,6 +2524,12 @@
     const _origOpenDexModal = openDexModal;
     openDexModal = function (dexId, openOpts) {
       _origOpenDexModal(dexId);
+      const st = Catalog.getUnlockStatus(dexId);
+      if (st.earned) {
+        const wasUnseen = Catalog.getUnseenNewIds().includes(dexId);
+        Catalog.markPartnerSeen(dexId);
+        if (wasUnseen && hooks.onPartyChange) hooks.onPartyChange(Catalog.getDisplayParty());
+      }
       syncPartyButton(dexId);
       if (openOpts && openOpts.autoCheer) {
         setTimeout(() => {

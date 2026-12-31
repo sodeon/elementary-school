@@ -73,7 +73,7 @@
           <span>❤️ 小語的同行隊伍</span>
           <span class="party-pill" id="partyCountPill">0 / 6 隻</span>
         </div>
-        <span class="party-dock-tip">點下方卡片右上角的 ♡ 就能加入隊伍，這 6 隻夥伴也會出現在故事屋首頁陪你！</span>
+        <span class="party-dock-tip">點下方卡片右上角的 ♡ 加入隊伍，可<strong>拖曳或點 ◀ / ▶ 調整順序</strong>（第 1 隻就是 👑 隊長，會同步出現在首頁！）</span>
       </div>
       <div class="party-slots" id="partySlots"></div>
     </section>
@@ -93,6 +93,7 @@
           </div>
           <select class="dex-sort-select" id="dexSortSelect" aria-label="排序方式">
             <option value="order">✨ 遇見順序</option>
+            <option value="recent">🆕 最近收服（新 ➔ 舊）</option>
             <option value="no">🔢 全國編號（小 ➔ 大）</option>
             <option value="height">📏 身高（高 ➔ 矮）</option>
           </select>
@@ -223,7 +224,7 @@
         typeFilterRow.innerHTML = chips.join('');
       }
 
-      // 5. Render 6-Slot Trainer Party Dock
+      // 5. Render 6-Slot Trainer Party Dock (with Drag-and-Drop + ◀/▶ Reorder + 👑 Leader!)
       function renderPartyDock() {
         const party = Catalog.getDisplayParty();
         partyCountPill.textContent = `${party.length} / ${Catalog.MAX_PARTY} 隻`;
@@ -234,12 +235,23 @@
             const d = DEX_DATA[id];
             const mainType = d.types[0];
             const col = (TYPE_STYLE[mainType] && TYPE_STYLE[mainType].bg) || '#ec4899';
+            const isLeader = i === 0;
             html.push(`
-              <div class="party-slot filled" role="button" tabindex="0" data-open-id="${id}" style="--slot-col:${col}">
-                <div class="party-av"><img src="${d.avatar}" alt="${d.name}" /></div>
-                <div class="party-meta">
-                  <div class="party-name">${d.name}</div>
-                  <div class="party-sub">${d.no} · ${d.types.join(' / ')}</div>
+              <div class="party-slot filled${isLeader ? ' is-leader' : ''}" draggable="true" role="button" tabindex="0" data-open-id="${id}" data-party-idx="${i}" style="--slot-col:${col}">
+                ${isLeader ? '<span class="party-leader-badge">👑 隊長</span>' : ''}
+                <div class="party-slot-main">
+                  <div class="party-av"><img src="${d.avatar}" alt="${d.name}" /></div>
+                  <div class="party-meta">
+                    <div class="party-name">${d.name}</div>
+                    <div class="party-sub">${d.no} · ${d.types.join(' / ')}</div>
+                  </div>
+                </div>
+                <div class="party-slot-foot">
+                  <span class="party-order-tag">#${i + 1}</span>
+                  <div class="party-move-btns">
+                    <button type="button" class="party-mv" data-move-from="${i}" data-move-to="${i - 1}" ${i === 0 ? 'disabled' : ''} title="往前排一格" aria-label="把 ${d.name} 往前移">◀</button>
+                    <button type="button" class="party-mv" data-move-from="${i}" data-move-to="${i + 1}" ${i === party.length - 1 ? 'disabled' : ''} title="往後排一格" aria-label="把 ${d.name} 往後移">▶</button>
+                  </div>
                 </div>
                 <button type="button" class="party-rm" data-rm-party="${id}" title="移出同行隊伍" aria-label="移出 ${d.name}">✕</button>
               </div>
@@ -247,10 +259,12 @@
           } else {
             html.push(`
               <div class="party-slot empty">
-                <div class="party-empty-ball" aria-hidden="true">＋</div>
-                <div class="party-meta">
-                  <div class="party-name">同行空位 ${i + 1}</div>
-                  <div class="party-sub">點卡片 ♡ 加入</div>
+                <div class="party-slot-main">
+                  <div class="party-empty-ball" aria-hidden="true">＋</div>
+                  <div class="party-meta">
+                    <div class="party-name">同行空位 ${i + 1}</div>
+                    <div class="party-sub">點卡片 ♡ 加入</div>
+                  </div>
                 </div>
               </div>
             `);
@@ -287,6 +301,16 @@
           list.sort((a, b) => DEX_META[a].noNum - DEX_META[b].noNum);
         } else if (state.sort === 'height') {
           list.sort((a, b) => DEX_META[b].heightM - DEX_META[a].heightM);
+        } else if (state.sort === 'recent') {
+          list.sort((a, b) => {
+            const ta = Catalog.getUnlockTimestamp(a);
+            const tb = Catalog.getUnlockTimestamp(b);
+            if (ta !== tb) return tb - ta;
+            const ua = Catalog.getUnlockStatus(a).unlocked ? 1 : 0;
+            const ub = Catalog.getUnlockStatus(b).unlocked ? 1 : 0;
+            if (ua !== ub) return ub - ua;
+            return DEX_META[b].orderIdx - DEX_META[a].orderIdx;
+          });
         } else {
           list.sort((a, b) => DEX_META[a].orderIdx - DEX_META[b].orderIdx);
         }
@@ -344,6 +368,7 @@
         }
 
         const partySet = new Set(Catalog.getDisplayParty());
+        const unseenNewSet = new Set(Catalog.getUnseenNewIds());
         dexGrid.innerHTML = ids.map(id => {
           const d = DEX_DATA[id];
           const m = DEX_META[id];
@@ -359,6 +384,7 @@
 
           const tags = [];
           if (st.unlocked) {
+            if (unseenNewSet.has(id)) tags.push(`<span class="pkm-mini-tag new-catch">🆕 新夥伴</span>`);
             if (m.hasMega) tags.push(`<span class="pkm-mini-tag mega">⚡ 超級進化</span>`);
             if (m.hasShiny) tags.push(`<span class="pkm-mini-tag shiny">🌸 異色</span>`);
             if (m.formCount > 1 && !m.hasMega && !m.hasShiny) tags.push(`<span class="pkm-mini-tag">${m.formCount} 形態</span>`);
@@ -506,8 +532,27 @@
 
       resetFilterBtn.addEventListener('click', resetFilters);
 
-      // Party Dock clicks (open partner or remove)
+      // Party Dock clicks (move ◀/▶, remove ✕, or open partner) + Drag-and-Drop Reorder
+      function applyPartyMove(fromIdx, toIdx) {
+        const res = Catalog.moveParty(fromIdx, toIdx);
+        if (!res.ok) return;
+        renderPartyDock();
+        renderView();
+        const moved = DEX_DATA[res.movedId];
+        if (moved) {
+          viewer.showToast(toIdx === 0
+            ? `👑 ${moved.name} 成為你的先發隊長囉！`
+            : `已將 ${moved.name} 調整到同行第 ${toIdx + 1} 位！`);
+        }
+      }
+
       partySlotsEl.addEventListener('click', (e) => {
+        const mv = e.target.closest('[data-move-from]');
+        if (mv) {
+          e.stopPropagation();
+          applyPartyMove(Number(mv.dataset.moveFrom), Number(mv.dataset.moveTo));
+          return;
+        }
         const rm = e.target.closest('[data-rm-party]');
         if (rm) {
           e.stopPropagation();
@@ -521,6 +566,49 @@
         }
         const slot = e.target.closest('[data-open-id]');
         if (slot) viewer.open(slot.dataset.openId);
+      });
+
+      let dragFromIdx = -1;
+      partySlotsEl.addEventListener('dragstart', (e) => {
+        const slot = e.target.closest('.party-slot.filled');
+        if (!slot) return;
+        dragFromIdx = Number(slot.dataset.partyIdx);
+        slot.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(dragFromIdx));
+        }
+      });
+      partySlotsEl.addEventListener('dragover', (e) => {
+        const slot = e.target.closest('.party-slot.filled');
+        if (!slot || dragFromIdx < 0) return;
+        e.preventDefault();
+        partySlotsEl.querySelectorAll('.party-slot.drag-over').forEach(el => {
+          if (el !== slot) el.classList.remove('drag-over');
+        });
+        if (Number(slot.dataset.partyIdx) !== dragFromIdx) slot.classList.add('drag-over');
+      });
+      partySlotsEl.addEventListener('dragleave', (e) => {
+        const slot = e.target.closest('.party-slot.filled');
+        if (slot && !slot.contains(e.relatedTarget)) slot.classList.remove('drag-over');
+      });
+      partySlotsEl.addEventListener('drop', (e) => {
+        const slot = e.target.closest('.party-slot.filled');
+        partySlotsEl.querySelectorAll('.party-slot.drag-over, .party-slot.dragging').forEach(el => {
+          el.classList.remove('drag-over', 'dragging');
+        });
+        if (!slot || dragFromIdx < 0) return;
+        e.preventDefault();
+        const toIdx = Number(slot.dataset.partyIdx);
+        const from = dragFromIdx;
+        dragFromIdx = -1;
+        if (from !== toIdx) applyPartyMove(from, toIdx);
+      });
+      partySlotsEl.addEventListener('dragend', () => {
+        dragFromIdx = -1;
+        partySlotsEl.querySelectorAll('.party-slot.drag-over, .party-slot.dragging').forEach(el => {
+          el.classList.remove('drag-over', 'dragging');
+        });
       });
 
       // Card Grid clicks (heart toggle or open viewer)

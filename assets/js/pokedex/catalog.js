@@ -8,6 +8,7 @@
   const CODEX_KEY = "el_codex_unlocked_v1";
   const ADMIN_KEY = "el_admin_settings_v1";
   const PARTY_KEY = "el_pokedex_party_v1";
+  const SEEN_KEY = "el_pokedex_seen_v1";
   const MAX_PARTY = 6;
 
   const TYPE_STYLE = {
@@ -728,6 +729,52 @@
     return DEX_ORDER.filter(id => getUnlockStatus(id).earned);
   }
 
+  function getUnlockTimestamp(dexId) {
+    const d = DEX_DATA[dexId];
+    if (!d) return 0;
+    const codex = loadCodexUnlocked();
+    const rec = codex[d.unitKey];
+    return (rec && rec.unlocked && typeof rec.unlockedAt === "number") ? rec.unlockedAt : 0;
+  }
+
+  function loadSeenMap() {
+    const raw = loadJSON(SEEN_KEY, {});
+    return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  }
+
+  function markPartnerSeen(dexId) {
+    if (!DEX_DATA[dexId]) return;
+    const seen = loadSeenMap();
+    if (!seen[dexId]) {
+      seen[dexId] = Date.now();
+      saveJSON(SEEN_KEY, seen);
+    }
+  }
+
+  function markAllNewSeen() {
+    const seen = loadSeenMap();
+    let changed = false;
+    getEarnedIds().forEach(id => {
+      if (!seen[id]) {
+        seen[id] = Date.now();
+        changed = true;
+      }
+    });
+    if (changed) saveJSON(SEEN_KEY, seen);
+  }
+
+  function getUnseenNewIds() {
+    const seen = loadSeenMap();
+    const earned = getEarnedIds();
+    const unseen = earned.filter(id => !seen[id]);
+    // Sort newest unlocked first; tie-break by reverse DEX_ORDER
+    unseen.sort((a, b) => {
+      const diff = getUnlockTimestamp(b) - getUnlockTimestamp(a);
+      return diff !== 0 ? diff : (DEX_META[b].orderIdx - DEX_META[a].orderIdx);
+    });
+    return unseen;
+  }
+
   // Party of up to 6 chosen favorite Pokémon!
   function getSavedParty() {
     const raw = loadJSON(PARTY_KEY, null);
@@ -741,18 +788,42 @@
     return valid;
   }
 
+  // Auto-invite newly earned partners ONLY if party still has empty slots (never kicks existing 6!)
+  function syncAutoRecruitNew() {
+    const unseen = getUnseenNewIds();
+    if (!unseen.length) return;
+    const saved = getSavedParty();
+    if (saved === null) return; // default mode already surfaces latest unlocked!
+    if (saved.length >= MAX_PARTY) return; // never evict Xiaoyu's full 6-Pokémon squad!
+    let changed = false;
+    unseen.forEach(id => {
+      if (saved.length < MAX_PARTY && !saved.includes(id)) {
+        saved.unshift(id); // put brand-new catch right up front while slots are free!
+        changed = true;
+      }
+    });
+    if (changed) saveJSON(PARTY_KEY, saved);
+  }
+
   function getDisplayParty() {
+    syncAutoRecruitNew();
     const saved = getSavedParty();
     if (saved !== null) return saved;
     // Smart default before Xiaoyu customizes her dream team:
-    // Show up to 6 most recently unlocked partners (or 6 iconic starters in preview mode!)
-    const unlocked = getUnlockedIds();
-    if (unlocked.length === 0) return [];
-    if (isPreviewAll() && getEarnedIds().length === 0) {
+    // Show up to 6 most recently earned partners (newest first!), or 6 iconic starters in preview mode!
+    const earned = getEarnedIds();
+    if (earned.length > 0) {
+      const sortedEarned = earned.slice().sort((a, b) => {
+        const diff = getUnlockTimestamp(b) - getUnlockTimestamp(a);
+        return diff !== 0 ? diff : (DEX_META[b].orderIdx - DEX_META[a].orderIdx);
+      });
+      return sortedEarned.slice(0, MAX_PARTY);
+    }
+    if (isPreviewAll()) {
       const iconic = ["rayquaza", "arceus", "mewtwo", "celebi", "diancie", "gengar"];
       return iconic.filter(id => DEX_DATA[id]).slice(0, MAX_PARTY);
     }
-    return unlocked.slice(-MAX_PARTY).reverse();
+    return [];
   }
 
   function isInParty(dexId) {
@@ -790,6 +861,18 @@
     return { ok: false, party };
   }
 
+  function moveParty(fromIdx, toIdx) {
+    let party = getSavedParty();
+    if (party === null) party = getDisplayParty().slice();
+    if (fromIdx < 0 || fromIdx >= party.length || toIdx < 0 || toIdx >= party.length || fromIdx === toIdx) {
+      return { ok: false, party };
+    }
+    const [moved] = party.splice(fromIdx, 1);
+    party.splice(toIdx, 0, moved);
+    saveJSON(PARTY_KEY, party);
+    return { ok: true, party, movedId: moved };
+  }
+
   function getAllPresentTypes() {
     const typeOrder = Object.keys(TYPE_STYLE);
     const present = new Set();
@@ -803,6 +886,7 @@
     CODEX_KEY,
     ADMIN_KEY,
     PARTY_KEY,
+    SEEN_KEY,
     MAX_PARTY,
     TYPE_STYLE,
     DEX_DATA,
@@ -812,13 +896,18 @@
     isUnitUnlockedPersistent,
     isPreviewAll,
     getUnlockStatus,
+    getUnlockTimestamp,
     getUnlockedIds,
     getEarnedIds,
+    getUnseenNewIds,
+    markPartnerSeen,
+    markAllNewSeen,
     getSavedParty,
     getDisplayParty,
     isInParty,
     toggleParty,
     removeFromParty,
+    moveParty,
     getAllPresentTypes
   };
 })(window);
