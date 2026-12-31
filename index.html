@@ -302,18 +302,28 @@
       font-weight: 900;
       pointer-events: none;
     }
+    /* Unified Activity Dock: merges Newly-Caught Partner + Resume Episode side-by-side on desktop! */
+    .activity-dock {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .activity-dock.hidden { display: none; }
+
     /* Newly-Caught Partner Welcome Bar (appears ONLY when brand-new earned partner is unseen!) */
     .new-catch-bar {
-      margin-top: 7px;
-      padding: 6px 10px;
-      border-radius: 12px;
+      padding: 7px 12px;
+      border-radius: 15px;
       border: 1.5px solid #fbbf24;
       background: linear-gradient(135deg, rgba(254, 240, 138, 0.34) 0%, rgba(251, 113, 133, 0.16) 100%);
+      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     [data-theme="dark"] .new-catch-bar {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.20) 0%, rgba(244, 63, 94, 0.18) 100%);
@@ -380,15 +390,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       padding: 7px 12px;
-      margin-bottom: 10px;
       border-radius: 15px;
       border: 1.5px solid color-mix(in srgb, var(--primary-2) 45%, var(--line));
       background: linear-gradient(135deg, var(--primary-soft) 0%, var(--card) 70%);
       box-shadow: var(--shadow);
       text-decoration: none;
       color: var(--ink);
+      min-width: 0;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .resume-strip:hover {
@@ -537,6 +547,10 @@
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 5px;
       }
+      .activity-dock { grid-template-columns: 1fr; gap: 7px; }
+      .resume-thumb { width: 58px; height: 36px; }
+      .resume-title { font-size: 0.84rem; }
+      .resume-cta { padding: 5px 10px; font-size: 0.76rem; }
       .party-chip {
         flex-direction: column;
         justify-content: center;
@@ -915,20 +929,22 @@
         <a class="codex-hall-btn" id="openPokedexHallBtn" href="pokedex.html">⚡ 打開星光圖鑑大廳（18 隻）→</a>
       </div>
       <div class="codex-party-grid" id="codexPartyGrid"></div>
-      <div class="new-catch-bar hidden" id="newCatchBar" aria-live="polite"></div>
     </section>
 
-    <!-- Resume In-Progress Episode Shortcut (only visible when mid-way through a story!) -->
-    <a class="resume-strip hidden" id="resumeStrip" href="#">
-      <div class="resume-left">
-        <img class="resume-thumb" id="resumeThumb" src="" alt="" />
-        <div style="min-width:0;">
-          <div class="resume-kicker" id="resumeKicker">▶️ 接著上次繼續玩</div>
-          <div class="resume-title" id="resumeTitle"></div>
+    <!-- Merged Activity Dock (Desktop: side-by-side when both active; single full-width when one active) -->
+    <div class="activity-dock hidden" id="activityDock">
+      <div class="new-catch-bar hidden" id="newCatchBar" aria-live="polite"></div>
+      <a class="resume-strip hidden" id="resumeStrip" href="#">
+        <div class="resume-left">
+          <img class="resume-thumb" id="resumeThumb" src="" alt="" />
+          <div style="min-width:0;">
+            <div class="resume-kicker" id="resumeKicker">▶️ 接著上次繼續玩</div>
+            <div class="resume-title" id="resumeTitle"></div>
+          </div>
         </div>
-      </div>
-      <span class="resume-cta">▶️ 繼續冒險 →</span>
-    </a>
+        <span class="resume-cta">▶️ 繼續 →</span>
+      </a>
+    </div>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
@@ -1564,6 +1580,13 @@
           newBar.classList.add("hidden");
           newBar.innerHTML = "";
         }
+      }
+      const dock = document.getElementById("activityDock");
+      const resumeEl = document.getElementById("resumeStrip");
+      if (dock) {
+        const hasNew = Boolean(newBar && !newBar.classList.contains("hidden"));
+        const hasResume = Boolean(resumeEl && !resumeEl.classList.contains("hidden"));
+        dock.classList.toggle("hidden", !(hasNew || hasResume));
       }
     }
     function syncExternalState() {
