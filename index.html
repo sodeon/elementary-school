@@ -1059,7 +1059,7 @@
     <section class="codex-bar" aria-label="小語的星光寶可夢圖鑑">
       <div class="codex-head">
         <span class="codex-title">🌟 小語的星光寶可夢圖鑑</span>
-        <span class="codex-count" id="codexCountPill">已收服 0 / 15 隻寶可夢（做完各話問題即可點亮）</span>
+        <span class="codex-count" id="codexCountPill">已收服 0 / 16 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
         <a class="codex-item" href="math-fractions.html" data-dex-id="arceus" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
@@ -1122,13 +1122,17 @@
           <span class="codex-av-wrap"><img src="assets/avatar-latios.jpg" alt="拉帝歐斯" /><span class="codex-star">？</span></span>
           <span class="codex-name">拉帝歐斯</span>
         </a>
+        <a class="codex-item" href="chinese-words.html" data-dex-id="gengar" data-codex-unit="el_unit_zh_words_v1" data-ep="國語2" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-gengar.jpg" alt="耿鬼" /><span class="codex-star">？</span></span>
+          <span class="codex-name">耿鬼</span>
+        </a>
       </div>
     </section>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
       <button class="subj-btn" data-subj="math">📖 數學：星光獸醫旅團 (6 話)</button>
-      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (1 話)</button>
+      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (2 話)</button>
       <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
     </nav>
 
@@ -1310,7 +1314,7 @@
       </div>
 
       <div class="grade-group" data-grade="4a">
-        <div class="unit-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 456px));">
+        <div class="unit-grid">
           <a class="unit-card" href="chinese-rhetoric.html" data-order="4a-zh-rhetoric" data-unit-key="el_unit_zh_rhetoric_v1">
             <div>
               <div class="unit-cover-wrap">
@@ -1332,6 +1336,32 @@
             <div class="tier-links">
               <div class="tier-btn">
                 <span class="tier-title">🍃 翻開國語第 1 話 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="unit-card" href="chinese-words.html" data-order="4a-zh-words" data-unit-key="el_unit_zh_words_v1">
+            <div>
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/zh-words-s1.jpg" style="object-position: center 26%;" alt="小語在陽光動物醫院檔案室拿放大鏡抓錯別字、調皮耿鬼在木櫃旁探頭的繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/zh-words-s1-loop.mp4" style="object-position: center 26%;" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">📖 國語篇・第 2 話</span>
+                <span>👻 陽光檔案室・鸚鵡診間・點心室</span>
+              </div>
+              <h2>耿鬼與動物醫院病歷偵探</h2>
+              <p class="unit-desc">耿鬼把動物醫院病歷上的字偷偷調包啦！靠部首抓「辨辯瓣」、讀語境分「在再做作」、教灰鸚鵡唸準多音字，再一起揪出搞笑翻車成語！</p>
+              <div class="tags">
+                <span class="topic-chip">🔍 形近與同音字</span>
+                <span class="topic-chip alt">🦜 多音字讀音</span>
+                <span class="topic-chip mint">🍪 近義詞與成語</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <div class="tier-btn">
+                <span class="tier-title">👻 翻開國語第 2 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -2199,6 +2229,50 @@
               formTip: '✨ 異色超級拉帝歐斯以碧綠機翼劃破長空，發出潔淨光芒與流星群超帥氣！'
             }
           ]
+        },
+        gengar: {
+          no: 'No.0094', name: '耿鬼', en: 'Gengar', cat: '影子寶可夢',
+          ep: '國語2', epUrl: 'chinese-words.html', epName: '國語第 2 話・動物醫院病歷偵探',
+          unitKey: 'el_unit_zh_words_v1', quizTotal: 8,
+          avatar: 'assets/avatar-gengar.jpg',
+          glow: '#ddd6fe', bg: '#6d28d9', glowDark: '#26114d',
+          types: ['幽靈', '毒'],
+          weak: [{ t: '地面', m: '2×' }, { t: '超能力', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+          resist: [{ t: '一般', m: '0× 無效' }, { t: '格鬥', m: '0× 無效' }, { t: '毒', m: '0.25×' }, { t: '蟲', m: '0.25×' }, { t: '草', m: '0.5×' }, { t: '妖精', m: '0.5×' }],
+          ability: '詛咒之軀（超級進化：踩影！）',
+          move: '暗影球 ／ 污泥炸彈',
+          size: '1.5 m ／ 40.5 kg',
+          formTip: '👻 全部形態都支援 6 種原版遊戲動作！一定要切換看看超高人氣的「✨ 異色超級耿鬼」——會從紫色大變身成雪白夢幻公主配色喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>國語第 2 話在動物醫院檔案室裡調皮考你形近字、同音字、多音字與成語，全都被小語偵探抓包啦！',
+          forms: [
+            {
+              id: 'gengar', label: '👻 調皮紫影原貌',
+              glow: '#ddd6fe', bg: '#6d28d9', glowDark: '#26114d',
+              size: '1.5 m ／ 40.5 kg',
+              ability: '詛咒之軀（被擊中時有機會封鎖對手招式）'
+            },
+            {
+              id: 'gengar-shiny', label: '✨ 異色霧紫',
+              glow: '#e9d5ff', bg: '#581c87', glowDark: '#210d38',
+              size: '1.5 m ／ 40.5 kg',
+              ability: '詛咒之軀（被擊中時有機會封鎖對手招式）',
+              formTip: '✨ 異色耿鬼帶著低調的冷灰霧紫，但千萬別小看它——按右邊「異色超級耿鬼」會出現驚天大變身！'
+            },
+            {
+              id: 'gengar-mega', label: '🔮 超級耿鬼',
+              glow: '#f5d0fe', bg: '#86198f', glowDark: '#360a3b',
+              size: '1.4 m ／ 40.5 kg',
+              ability: '踩影（讓非幽靈屬性的對手無法替換退場！）',
+              formTip: '🔮 下半身潛入次元影子、額頭睜開第三隻金色眼睛，特攻飆升到極致的超級耿鬼！'
+            },
+            {
+              id: 'gengar-mega-shiny', label: '🤍 異色雪白超級耿鬼',
+              glow: '#fbcfe8', bg: '#db2777', glowDark: '#4a1230',
+              size: '1.4 m ／ 40.5 kg',
+              ability: '踩影（讓非幽靈屬性的對手無法替換退場！）',
+              formTip: '🤍 全寶可夢界人氣數一數二的異色超級進化！潔白如雪的身軀搭上淡粉紅漸層，超夢幻超可愛！'
+            }
+          ]
         }
       };
 
@@ -2243,7 +2317,8 @@
         dragonite: { rim: 0xfde68a, ring: 0xf59e0b, flare: 0xfbbf24, shadowTint: 0x8a6d58, rimStr: 0.88, clearcoat: 0.34, sheen: 0.18, envMul: 0.82, emisMul: 0.90 },
         diancie:   { rim: 0xfbcfe8, ring: 0xec4899, flare: 0xf472b6, shadowTint: 0x8c688a, rimStr: 0.94, clearcoat: 0.56, sheen: 0.14, envMul: 0.98, emisMul: 1.15 },
         metagross: { rim: 0x93c5fd, ring: 0x0284c7, flare: 0x38bdf8, shadowTint: 0x526b8c, rimStr: 0.92, clearcoat: 0.52, sheen: 0.04, envMul: 0.96, emisMul: 1.10 },
-        latios:    { rim: 0x93c5fd, ring: 0x3b82f6, flare: 0x60a5fa, shadowTint: 0x5c72a6, rimStr: 0.90, clearcoat: 0.42, sheen: 0.14, envMul: 0.84, emisMul: 0.95 }
+        latios:    { rim: 0x93c5fd, ring: 0x3b82f6, flare: 0x60a5fa, shadowTint: 0x5c72a6, rimStr: 0.90, clearcoat: 0.42, sheen: 0.14, envMul: 0.84, emisMul: 0.95 },
+        gengar:    { rim: 0xe9d5ff, ring: 0x9333ea, flare: 0xc084fc, shadowTint: 0x5b467a, rimStr: 0.92, clearcoat: 0.36, sheen: 0.20, envMul: 0.84, emisMul: 1.20 }
       };
 
       let currentDexId = 'arceus';
@@ -4048,6 +4123,8 @@
           'diancie-mega-shiny': 'diancie-mega',
           'metagross-shiny': 'metagross',
           'metagross-mega-shiny': 'metagross-mega',
+          'gengar-shiny': 'gengar',
+          'gengar-mega-shiny': 'gengar-mega',
           'ogerpon-teal': 'ogerpon',
           'ogerpon-wellspring': 'ogerpon',
           'ogerpon-hearthflame': 'ogerpon',

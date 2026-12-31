@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#faf5ff" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>👻 耿鬼與動物醫院病歷偵探｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var p = raw ? JSON.parse(raw) : null;
+        var t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#151024' : '#faf5ff');
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Layer 1: Subject-Agnostic Core Shell CSS -->
+  <link rel="stylesheet" href="assets/css/unit-shell.css" />
+  <!-- Layer 2: Mandarin Chinese Subject Plugin CSS -->
+  <link rel="stylesheet" href="assets/css/subjects/chinese.css" />
+  <!-- Unit Theme Palette (Playful Gengar Lavender & Sunny Clinic Peach-Mint) -->
+  <style>
+    :root {
+      --bg: #faf5ff;
+      --rail-bg: rgba(246, 239, 255, 0.94);
+      --card: #ffffff;
+      --ink: #211533;
+      --muted: #5b4978;
+      --line: #e4d4f7;
+      --primary: #7c3aed;
+      --primary-2: #db2777;
+      --primary-soft: #f3e8ff;
+      --accent-border: #c4b5fd;
+      --surface-grad-a: #faf5ff;
+      --surface-grad-b: #fff7ed;
+      --stage-grad-a: #f3e8ff;
+      --stage-grad-b: #ffedd5;
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(221, 214, 254, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(254, 215, 170, 0.68) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(251, 207, 232, 0.56) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(167, 243, 208, 0.54) 0%, transparent 42%),
+        var(--bg);
+    }
+    [data-theme="dark"] {
+      --bg: #151024;
+      --rail-bg: rgba(23, 17, 40, 0.95);
+      --card: #1f1736;
+      --ink: #f8f5ff;
+      --muted: #cbb8eb;
+      --line: #3d2e63;
+      --primary: #c084fc;
+      --primary-2: #f472b6;
+      --primary-soft: #311f52;
+      --accent-border: #6d47a6;
+      --surface-grad-a: #22183a;
+      --surface-grad-b: #2b1d2e;
+      --stage-grad-a: #201638;
+      --stage-grad-b: #291a2e;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(124, 58, 237, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(234, 88, 12, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(219, 39, 119, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(16, 185, 129, 0.20) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .chat-bubble { background: #221a3b; border-color: #6b46a3; color: var(--ink); }
+    [data-theme="dark"] .chat-row.align-right .chat-bubble { background: #2c1e4a; border-color: #a855f7; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .chat-row.align-right .chat-name { background: #3b1c69; color: #d8b4fe; }
+  </style>
+</head>
+<body class="immersion">
+
+  <!-- Unit Signature Thematic Backdrop: Detective Magnifier, Clinic Clipboard, Playful Bubbles, Tangerine Slice & Paw Prints (Static, Outer Margins Only!) -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Detective Magnifying Glass -->
+      <g class="bg-motif" transform="translate(36 116)">
+        <circle cx="28" cy="28" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.4"/>
+        <circle cx="28" cy="28" r="15" fill="#ffffff" stroke="#a78bfa" stroke-width="1.4"/>
+        <line x1="44" y1="44" x2="64" y2="64" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- Left Margin Middle: Vet Clipboard + Cute Paw -->
+      <g class="bg-motif">
+        <g transform="translate(46 352) rotate(-8)">
+          <rect x="0" y="6" width="44" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <rect x="12" y="0" width="20" height="11" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="1.6"/>
+          <line x1="10" y1="24" x2="34" y2="24" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="36" x2="28" y2="36" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="48" x2="32" y2="48" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(64 562) rotate(-14)" fill="#c084fc">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+      <!-- Bottom-Left: Tangerine Slices -->
+      <g class="bg-soft" transform="translate(38 738)">
+        <circle cx="34" cy="34" r="28" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>
+        <line x1="34" y1="6" x2="34" y2="62" stroke="#fb923c" stroke-width="1.8"/>
+        <line x1="6" y1="34" x2="62" y2="34" stroke="#fb923c" stroke-width="1.8"/>
+        <line x1="14" y1="14" x2="54" y2="54" stroke="#fb923c" stroke-width="1.8"/>
+        <line x1="54" y1="14" x2="14" y2="54" stroke="#fb923c" stroke-width="1.8"/>
+      </g>
+      <!-- Top-Right: Playful Gengar Cheeky Ear Silhouette & Sparkles -->
+      <g class="bg-motif" transform="translate(1312 110)">
+        <path d="M12,56 Q10,20 26,8 L36,24 Q48,18 60,24 L70,8 Q86,20 84,56 Q48,72 12,56 Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M28,44 Q48,54 68,44" fill="none" stroke="#6d28d9" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M94,8 L97,17 L106,20 L97,23 L94,32 L91,23 L82,20 L91,17 Z" fill="#fbbf24" class="bg-spark"/>
+      </g>
+      <!-- Right Margin Middle: Iridescent Bubbles & Speech Wave -->
+      <g class="bg-motif">
+        <g transform="translate(1332 360)">
+          <circle cx="20" cy="24" r="18" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+          <circle cx="52" cy="48" r="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <circle cx="14" cy="18" r="4" fill="#ffffff"/>
+        </g>
+        <g transform="translate(1328 538)">
+          <path d="M4,22 Q16,8 28,22 T52,22" fill="none" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M12,38 Q24,24 36,38 T60,38" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- Bottom-Right: Cute Heart Stethoscope -->
+      <g class="bg-soft" transform="translate(1324 736)">
+        <path d="M22,30 C22,14 44,14 44,30 C44,46 22,58 22,58 C22,58 0,46 0,30 C0,14 22,14 22,30 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2.2"/>
+        <circle cx="58" cy="46" r="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top-Left Back to Portal Pill (visible when sidebar is collapsed) -->
+  <a class="exit-immersion-btn" href="index.html" aria-label="回到故事屋首頁">← 回故事屋</a>
+
+  <div class="app-shell">
+    <!-- LEFT SCENARIO SIDEBAR -->
+    <aside class="side-rail" id="sideRail" aria-label="單元劇幕導覽">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
+        </div>
+
+        <div class="unit-badge">
+          <span class="ep-chip" id="unitEpChip">📖 國語觀察筆記・第 2 話</span>
+          <h1 id="unitTitle">👻 耿鬼與動物醫院病歷偵探</h1>
+          <p id="unitSubtitle">陽光檔案室・候診大廳・鸚鵡診間・點心藥草室</p>
+        </div>
+
+        <div class="rail-group-label">連貫冒險小劇場（按 → 專心看）</div>
+        <nav class="rail-nav" id="railNav"></nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
+        <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 病歷偵探手札與秘密任務</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn" id="askFab">👩‍🏫 問 Gemini 老師</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT / FULL-SCREEN WIZARD STAGE -->
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/zh-words-s1.jpg" decoding="sync" alt="耿鬼與動物醫院病歷偵探繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="" decoding="sync" alt="" aria-hidden="true" />
+              <video id="stageVidA" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+              <video id="stageVidB" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill menu-toggle-pill" id="menuToggleBtn" aria-label="打開側邊選單" aria-expanded="false" title="打開／收合選單 (Tab)">☰</button>
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 打開字義透視鏡 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true"></span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1: Story-Driven Adventure Journal + Interactive Pokémon Secret Missions -->
+  <div class="modal-backdrop" id="journalModal" role="dialog" aria-modal="true" aria-label="小語的動物醫院字詞偵探手札">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="journal-title">📖 小語的動物醫院字詞偵探手札</h2>
+        <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" data-tab="log" role="tab" aria-selected="true">🔎 字詞偵探手札</button>
+        <button type="button" class="modal-tab-btn" data-tab="lore" role="tab" aria-selected="false">👻 耿鬼秘密任務</button>
+      </div>
+      <div class="modal-pane active" id="paneLog"></div>
+      <div class="modal-pane" id="paneLore"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Relaxed Scope Note -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著背">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="skip-title">😌 放輕鬆！這 3 件事現在還不用急著背</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div id="skipModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Ask Gemini Drawer -->
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的練習題</label>
+      </div>
+      <div class="ask-quick" id="askQuickWrap"></div>
+      <textarea class="ask-input" id="askInput" placeholder="哪個字或成語還有點模糊？直接打進來，老師陪你一步步看懂～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Layer 1: Subject-Agnostic Core Platform -->
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/registry.js"></script>
+  <script src="assets/js/core/stage-media.js"></script>
+  <script src="assets/js/core/modal-gemini.js"></script>
+  <script src="assets/js/core/widgets-basic.js"></script>
+  <script src="assets/js/core/unit-runtime.js"></script>
+
+  <!-- Layer 2: Mandarin Chinese Subject Plugin -->
+  <script src="assets/js/subjects/chinese/speech.js"></script>
+  <script src="assets/js/subjects/chinese/beats.js"></script>
+  <script src="assets/js/subjects/chinese/widgets.js"></script>
+
+  <!-- Layer 3: Declarative Unit Manifest -->
+  <script src="assets/js/units/zh-4a-words.js"></script>
+
+  <!-- Layer 4: Boot -->
+  <script>
+    window.Storyhouse.boot(window.Storyhouse.units.zhWords);
+  </script>
+</body>
+</html>
