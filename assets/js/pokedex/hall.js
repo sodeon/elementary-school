@@ -57,9 +57,7 @@
   };
 
   const hallCountBadge = document.getElementById('hallCountBadge');
-  const hallSubText = document.getElementById('hallSubText');
   const partyDockEl = document.getElementById('partyDock');
-  const partyCountPill = document.getElementById('partyCountPill');
   const partySlotsEl = document.getElementById('partySlots');
   const partyEditBtn = document.getElementById('partyEditBtn');
   const typeFilterRow = document.getElementById('typeFilterRow');
@@ -111,7 +109,6 @@
   // 5. Render Compact 6-Slot Trainer Party Dock (Drag-and-Drop + Hover/Edit ◀/▶ & ✕)
   function renderPartyDock() {
     const party = Catalog.getDisplayParty();
-    partyCountPill.textContent = `${party.length} / ${Catalog.MAX_PARTY}`;
     if (!party.length && state.partyEditing) {
       state.partyEditing = false;
     }
@@ -200,11 +197,6 @@
     hallCountBadge.textContent = preview
       ? `👁️ 預覽開放 ${total} / ${total}`
       : `⭐ 已收服 ${unlockedCount} / ${total}`;
-    hallSubText.textContent = preview
-      ? '目前全圖鑑夥伴都已開放欣賞！點開轉動看招式、切異色與超級進化，也能挑 6 隻組隊同行喔！'
-      : (unlockedCount === total
-          ? '太厲害了！全部星光夥伴都已到齊，快來幫牠們換形態、比身高、挑選你的夢幻 6 隻隊伍吧！'
-          : '點開已收服的夥伴就能自由轉動、換形態、放招式，還能挑選 6 隻最愛組隊同行喔！');
   }
 
   function renderView() {
