@@ -335,7 +335,46 @@
   .zh-slot-box { padding: 8px 11px; font-size: 0.94rem; }
 }
 
+/* ---- Non-Continuous Text Visual Schedule / Info Table Card ---- */
+.zh-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 5px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--accent-border);
+}
+.zh-info-table th,
+.zh-info-table td {
+  padding: 5px 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+  line-height: 1.35;
+}
+.zh-info-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 900;
+}
+.zh-info-table td {
+  background: var(--card);
+  color: var(--ink);
+}
+.zh-info-note {
+  margin-top: 5px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--warm);
+  background: var(--warm-bg);
+  border: 1px dashed var(--warm-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
 /* ---- Dark Theme ---- */
+[data-theme="dark"] .zh-info-note { background: #2e220d; border-color: #b45309; color: #fde68a; }
 [data-theme="dark"] .zh-lens-box.insight-mode .zh-lens-head { background: rgba(20, 83, 45, 0.86); color: #bbf7d0; }
 [data-theme="dark"] .zh-card-vivid { background: linear-gradient(135deg, #102a29 0%, #0f2538 100%); }
 [data-theme="dark"] .zh-card-plain { border-color: #475569; }

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f2fcf6" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/avatar-xiaomei.jpg" />
+  <title>🌿 時拉比與藍莓動物圖書館｜小語的故事屋</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('el_prefs_v1');
+        var p = raw ? JSON.parse(raw) : null;
+        var t = (p && (p.theme === 'dark' || p.theme === 'light'))
+          ? p.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var mt = document.getElementById('metaThemeColor');
+        if (mt) mt.setAttribute('content', t === 'dark' ? '#0d1c16' : '#f2fcf6');
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Layer 1: Subject-Agnostic Core Shell CSS -->
+  <link rel="stylesheet" href="assets/css/unit-shell.css" />
+  <!-- Layer 2: Mandarin Chinese Subject Plugin CSS -->
+  <link rel="stylesheet" href="assets/css/subjects/chinese.css" />
+  <!-- Unit Theme Palette (Celebi Spring Emerald & Blueberry Ocean Turquoise) -->
+  <style>
+    :root {
+      --bg: #f2fcf6;
+      --rail-bg: rgba(234, 249, 240, 0.94);
+      --card: #ffffff;
+      --ink: #122920;
+      --muted: #42695b;
+      --line: #c0e8d3;
+      --primary: #15803d;
+      --primary-2: #0284c7;
+      --primary-soft: #dcfce7;
+      --accent-border: #86efac;
+      --surface-grad-a: #f0fdf4;
+      --surface-grad-b: #f0f9ff;
+      --stage-grad-a: #dcfce7;
+      --stage-grad-b: #e0f2fe;
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(187, 247, 208, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(186, 230, 253, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(254, 240, 138, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 90% 86%, rgba(251, 207, 232, 0.48) 0%, transparent 42%),
+        var(--bg);
+    }
+    [data-theme="dark"] {
+      --bg: #0d1c16;
+      --rail-bg: rgba(15, 31, 25, 0.95);
+      --card: #132920;
+      --ink: #ecfdf5;
+      --muted: #9fd1bc;
+      --line: #234d3c;
+      --primary: #4ade80;
+      --primary-2: #38bdf8;
+      --primary-soft: #143828;
+      --accent-border: #2e7d57;
+      --surface-grad-a: #11291f;
+      --surface-grad-b: #102436;
+      --stage-grad-a: #0e241b;
+      --stage-grad-b: #0d2033;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.48);
+      --page-bg:
+        radial-gradient(circle at 8% 12%, rgba(21, 128, 61, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(2, 132, 199, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(217, 119, 6, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 90% 86%, rgba(219, 39, 119, 0.20) 0%, transparent 44%),
+        var(--bg);
+    }
+    [data-theme="dark"] .chat-bubble { background: #142c22; border-color: #2e6e52; color: var(--ink); }
+    [data-theme="dark"] .chat-row.align-right .chat-bubble { background: #102b22; border-color: #22c55e; }
+    [data-theme="dark"] .chat-name { background: #4a1533; color: #f9a8d4; }
+    [data-theme="dark"] .chat-row.align-right .chat-name { background: #14532d; color: #bbf7d0; }
+  </style>
+</head>
+<body class="immersion">
+
+  <!-- Unit Signature Thematic Backdrop: Time-Travel Hourglass, Open Storybook, Celebi Spring Leaves, Turtle Shell & Ocean Waves (Static, Outer Margins Only!) -->
+  <div class="theme-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-Left: Golden Time-Travel Hourglass -->
+      <g class="bg-motif" transform="translate(40 114)">
+        <line x1="8" y1="4" x2="48" y2="4" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="60" x2="48" y2="60" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12,6 L44,6 L28,32 L44,58 L12,58 L28,32 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <!-- Left Margin Middle: Open Storybook + Cute Paw -->
+      <g class="bg-motif">
+        <g transform="translate(36 356) rotate(-6)">
+          <path d="M4,8 Q26,2 34,12 Q42,2 64,8 L64,46 Q42,40 34,50 Q26,40 4,46 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <line x1="34" y1="12" x2="34" y2="49" stroke="#15803d" stroke-width="1.8"/>
+        </g>
+        <g transform="translate(64 562) rotate(-14)" fill="#4ade80">
+          <ellipse cx="0" cy="10" rx="13" ry="10"/>
+          <circle cx="-13" cy="-4" r="5.5"/><circle cx="-4.5" cy="-10" r="5.5"/>
+          <circle cx="5.5" cy="-10" r="5.5"/><circle cx="13.5" cy="-4" r="5.5"/>
+        </g>
+      </g>
+      <!-- Bottom-Left: Mini Schedule Grid Icon -->
+      <g class="bg-soft" transform="translate(36 738)">
+        <rect x="4" y="4" width="54" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <line x1="4" y1="18" x2="58" y2="18" stroke="#0284c7" stroke-width="1.8"/>
+        <line x1="22" y1="18" x2="22" y2="48" stroke="#0284c7" stroke-width="1.6"/>
+        <line x1="40" y1="18" x2="40" y2="48" stroke="#0284c7" stroke-width="1.6"/>
+      </g>
+      <!-- Top-Right: Celebi Spring Leaf & Starlight -->
+      <g class="bg-motif" transform="translate(1316 112)">
+        <path d="M12,48 Q16,10 56,8 Q50,46 12,48 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+        <path d="M14,46 Q34,28 52,12" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M78,4 L81,13 L90,16 L81,19 L78,28 L75,19 L66,16 L75,13 Z" fill="#fbbf24" class="bg-spark"/>
+      </g>
+      <!-- Right Margin Middle: Clock Wheel & Gentle Ocean Ripples -->
+      <g class="bg-motif">
+        <g transform="translate(1328 356)">
+          <circle cx="30" cy="30" r="24" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+          <line x1="30" y1="30" x2="30" y2="15" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="30" y1="30" x2="42" y2="34" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(1320 538)">
+          <path d="M0,12 Q18,2 36,12 T72,12" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M10,28 Q28,18 46,28 T82,28" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- Bottom-Right: Sakura Blossom & Sparkle (Shiny Celebi Easter Egg!) -->
+      <g class="bg-soft" transform="translate(1338 746)">
+        <circle cx="0" cy="-12" r="9" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+        <circle cx="11" cy="-3" r="9" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+        <circle cx="7" cy="10" r="9" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+        <circle cx="-7" cy="10" r="9" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+        <circle cx="-11" cy="-3" r="9" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+        <circle cx="0" cy="1" r="5" fill="#fde047"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top-Left Back to Portal Pill -->
+  <a class="exit-immersion-btn" href="index.html" aria-label="回到故事屋首頁">← 回故事屋</a>
+
+  <div class="app-shell">
+    <aside class="side-rail" id="sideRail" aria-label="單元劇幕導覽">
+      <div class="rail-top">
+        <div class="rail-head">
+          <a class="back-link" href="index.html">← 回故事屋</a>
+          <button type="button" class="theme-btn" id="themeToggleBtn">🌙 星空</button>
+        </div>
+
+        <div class="unit-badge">
+          <span class="ep-chip" id="unitEpChip">📖 國語觀察筆記・第 4 話</span>
+          <h1 id="unitTitle">🌿 時拉比與藍莓動物圖書館</h1>
+          <p id="unitSubtitle">海濱資訊廳・時光穹頂館・摘要閱讀角・溫室露臺</p>
+        </div>
+
+        <div class="rail-group-label">連貫冒險小劇場（按 → 專心看）</div>
+        <nav class="rail-nav" id="railNav"></nav>
+      </div>
+
+      <div class="rail-bottom">
+        <button type="button" class="rail-util-btn" id="liveAnimToggleBtn">🖼️ 改看靜態圖片</button>
+        <button type="button" class="rail-util-btn" id="openJournalModalBtn">📖 閱讀偵探手札與祕密任務</button>
+        <button type="button" class="rail-util-btn" id="openSkipModalBtn">😌 哪些現在還不用急？</button>
+        <button type="button" class="rail-util-btn" id="askFab">👩‍🏫 問 Gemini 老師</button>
+        <button type="button" class="rail-util-btn reset-rail" id="clearSaveBtn">↺ 重玩這一本故事</button>
+      </div>
+    </aside>
+
+    <main class="wizard-main">
+      <div class="wizard-inner">
+        <section class="story-view" id="storyView" aria-label="繪本故事主舞台">
+          <div class="img-stage-slot">
+            <div class="st-stage-frame" id="storyStageFrame">
+              <img id="storyImg" src="assets/zh-read-s1.jpg" decoding="sync" alt="時拉比與藍莓動物圖書館繪本圖" />
+              <img id="storyImgAfter" class="st-img-after" src="" decoding="sync" alt="" aria-hidden="true" />
+              <video id="stageVidA" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+              <video id="stageVidB" class="st-live-vid" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <div class="info-deck" id="storyStageBox"></div>
+        </section>
+
+        <section class="wizard-card-view hidden" id="wizardCardView" aria-label="互動練習精靈"></section>
+      </div>
+
+      <footer class="wiz-footer">
+        <div class="wiz-foot-group">
+          <button type="button" class="action-pill menu-toggle-pill" id="menuToggleBtn" aria-label="打開側邊選單" aria-expanded="false" title="打開／收合選單 (Tab)">☰</button>
+          <button type="button" class="action-pill" id="wizPrevBtn">◀ 上一步</button>
+          <button type="button" class="next-btn" id="wizNextBtn">② 打開查表透視鏡 (→) ▶</button>
+          <span class="beat-dots" id="beatDots" aria-hidden="true"></span>
+        </div>
+        <div class="wiz-foot-group">
+          <span class="kbd-mini" id="kbdHint">⌨️ 按 → 專心看故事</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL 1 -->
+  <div class="modal-backdrop" id="journalModal" role="dialog" aria-modal="true" aria-label="小語的藍莓圖書館閱讀偵探手札">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="journal-title">📖 小語的藍莓圖書館閱讀偵探手札</h2>
+        <button type="button" class="modal-close" data-close-modal="journalModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" data-tab="log" role="tab" aria-selected="true">📚 閱讀神功手札</button>
+        <button type="button" class="modal-tab-btn" data-tab="lore" role="tab" aria-selected="false">🌿 時拉比祕密任務</button>
+      </div>
+      <div class="modal-pane active" id="paneLog"></div>
+      <div class="modal-pane" id="paneLore"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2 -->
+  <div class="modal-backdrop" id="skipModal" role="dialog" aria-modal="true" aria-label="哪些現在還不用急著學">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 data-slot="skip-title">😌 放輕鬆！這 3 件事現在還不用急著學</h2>
+        <button type="button" class="modal-close" data-close-modal="skipModal" aria-label="關閉">✕</button>
+      </div>
+      <div id="skipModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Ask Gemini Drawer -->
+  <aside class="ask-drawer" id="askDrawer" aria-label="問 Gemini 老師抽屜">
+    <div class="ask-head">
+      <div class="ask-head-title">
+        <span>👩‍🏫 問 Gemini 老師</span>
+        <span class="ask-head-sub">一步一步慢慢聊・不會也沒關係</span>
+      </div>
+      <button type="button" class="ask-close" id="askCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="ask-body">
+      <div class="ask-ctx-box">
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncLab" checked /> 帶入目前正在看的故事畫面</label>
+        <label class="ask-ctx-pill"><input type="checkbox" id="askIncWrong" checked /> 帶入剛答錯的練習題</label>
+      </div>
+      <div class="ask-quick" id="askQuickWrap"></div>
+      <textarea class="ask-input" id="askInput" placeholder="哪一題閱讀或表格還有點模糊？直接打進來，老師陪你一起找線索～"></textarea>
+      <div class="ask-actions">
+        <button type="button" class="ask-send-btn" id="askSendBtn">✨ 複製提問並開 Gemini ↗</button>
+        <button type="button" class="ask-copy-only" id="askCopyBtn">📋 只複製</button>
+      </div>
+      <div class="ask-toast" id="askToast"></div>
+      <div class="ask-fallback-box" id="askFallbackBox">
+        <span>若瀏覽器未自動複製，請全選下方文字複製：</span>
+        <textarea id="askFallbackText" readonly></textarea>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Layer 1: Subject-Agnostic Core Platform -->
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/registry.js"></script>
+  <script src="assets/js/core/stage-media.js"></script>
+  <script src="assets/js/core/modal-gemini.js"></script>
+  <script src="assets/js/core/widgets-basic.js"></script>
+  <script src="assets/js/core/unit-runtime.js"></script>
+
+  <!-- Layer 2: Mandarin Chinese Subject Plugin -->
+  <script src="assets/js/subjects/chinese/speech.js"></script>
+  <script src="assets/js/subjects/chinese/beats.js"></script>
+  <script src="assets/js/subjects/chinese/widgets.js"></script>
+
+  <!-- Layer 3: Declarative Unit Manifest -->
+  <script src="assets/js/units/zh-4a-reading.js"></script>
+
+  <!-- Layer 4: Boot -->
+  <script>
+    window.Storyhouse.boot(window.Storyhouse.units.zhReading);
+  </script>
+</body>
+</html>

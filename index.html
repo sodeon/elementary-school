@@ -1059,7 +1059,7 @@
     <section class="codex-bar" aria-label="小語的星光寶可夢圖鑑">
       <div class="codex-head">
         <span class="codex-title">🌟 小語的星光寶可夢圖鑑</span>
-        <span class="codex-count" id="codexCountPill">已收服 0 / 17 隻寶可夢（做完各話問題即可點亮）</span>
+        <span class="codex-count" id="codexCountPill">已收服 0 / 18 隻寶可夢（做完各話問題即可點亮）</span>
       </div>
       <div class="codex-list" id="codexList">
         <a class="codex-item" href="math-fractions.html" data-dex-id="arceus" data-codex-unit="el_unit_math_fractions_v1" data-ep="1" data-quiz-total="8">
@@ -1130,13 +1130,17 @@
           <span class="codex-av-wrap"><img src="assets/avatar-mewtwo.jpg" alt="超夢" /><span class="codex-star">？</span></span>
           <span class="codex-name">超夢</span>
         </a>
+        <a class="codex-item" href="chinese-reading.html" data-dex-id="celebi" data-codex-unit="el_unit_zh_reading_v1" data-ep="國語4" data-quiz-total="8">
+          <span class="codex-av-wrap"><img src="assets/avatar-celebi.jpg" alt="時拉比" /><span class="codex-star">？</span></span>
+          <span class="codex-name">時拉比</span>
+        </a>
       </div>
     </section>
 
     <nav class="filter-bar" aria-label="挑選故事分類">
       <button class="subj-btn active" data-subj="all">✨ 全部連載</button>
       <button class="subj-btn" data-subj="math">📖 數學：星光獸醫旅團 (6 話)</button>
-      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (3 話)</button>
+      <button class="subj-btn" data-subj="chinese">🍃 國語：森林觀察筆記 (4 話)</button>
       <button class="subj-btn" data-subj="science">🌿 自然篇（準備中）</button>
     </nav>
 
@@ -1392,6 +1396,32 @@
             <div class="tier-links">
               <div class="tier-btn">
                 <span class="tier-title">🛸 翻開國語第 3 話 →</span>
+                <span class="progress-pill" data-progress-slot>還沒翻過</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="unit-card" href="chinese-reading.html" data-order="4a-zh-reading" data-unit-key="el_unit_zh_reading_v1">
+            <div>
+              <div class="unit-cover-wrap">
+                <img class="unit-cover" src="assets/zh-read-s2.jpg" style="object-position: center 26%;" alt="小語與小水獺、時拉比在藍莓動物圖書館翻開時光繪本的繪本封面" />
+                <video class="unit-cover-vid" data-src="assets/anim/zh-read-s2-loop.mp4" style="object-position: center 26%;" muted loop playsinline preload="none" aria-hidden="true"></video>
+              </div>
+              <div class="unit-meta">
+                <span class="sem-pill sem-4b">📖 國語篇・第 4 話</span>
+                <span>🌿 藍莓圖書館・時光穹頂・溫室露臺</span>
+              </div>
+              <h2>時拉比與藍莓動物圖書館</h2>
+              <p class="unit-desc">跟著穿梭時空的時拉比解鎖閱讀四大神功！交叉查門診表不漏備註、破解順敘與倒敘陷阱、用大雨傘縮寫抓主旨，再從動作表情有憑有據讀懂動物的心！</p>
+              <div class="tags">
+                <span class="topic-chip">📋 非連續文本查表</span>
+                <span class="topic-chip alt">⏳ 順敘與倒敘</span>
+                <span class="topic-chip mint">🖍️ 主旨與推論</span>
+              </div>
+            </div>
+            <div class="tier-links">
+              <div class="tier-btn">
+                <span class="tier-title">🌿 翻開國語第 4 話 →</span>
                 <span class="progress-pill" data-progress-slot>還沒翻過</span>
               </div>
             </div>
@@ -2377,6 +2407,34 @@
               ability: '不眠（完全不會陷入睡眠狀態！）'
             }
           ]
+        },
+        celebi: {
+          no: 'No.0251', name: '時拉比', en: 'Celebi', cat: '時空穿越寶可夢',
+          ep: '國語4', epUrl: 'chinese-reading.html', epName: '國語第 4 話・藍莓動物圖書館',
+          unitKey: 'el_unit_zh_reading_v1', quizTotal: 8,
+          avatar: 'assets/avatar-celebi.jpg',
+          glow: '#bbf7d0', bg: '#15803d', glowDark: '#0b381e',
+          types: ['超能力', '草'],
+          weak: [{ t: '蟲', m: '4×' }, { t: '火', m: '2×' }, { t: '冰', m: '2×' }, { t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '幽靈', m: '2×' }, { t: '惡', m: '2×' }],
+          resist: [{ t: '水', m: '0.5×' }, { t: '草', m: '0.5×' }, { t: '電', m: '0.5×' }, { t: '格鬥', m: '0.5×' }, { t: '地面', m: '0.5×' }, { t: '超能力', m: '0.5×' }],
+          ability: '自然回復（退場立刻解除所有異常狀態！）',
+          move: '魔法葉 ／ 治癒之願',
+          size: '0.6 m ／ 5.0 kg',
+          formTip: '🌿 森林之神時拉比！切換「🌸 異色櫻花粉」就能欣賞超夢幻的粉紅花瓣時拉比，點下方還能看牠施展時空穿梭、魔法葉與治癒之願喔！',
+          story: '🌟 <strong>小語的旅團紀錄：</strong>國語第 4 話在藍莓動物圖書館帶著你穿梭順敘與倒敘時間軸，學會交叉查表、抓主旨與言行推論！',
+          forms: [
+            {
+              id: 'celebi', label: '🌿 嫩葉森林原貌',
+              glow: '#bbf7d0', bg: '#15803d', glowDark: '#0b381e',
+              size: '0.6 m ／ 5.0 kg'
+            },
+            {
+              id: 'celebi-shiny', label: '🌸 異色櫻花粉',
+              glow: '#fbcfe8', bg: '#db2777', glowDark: '#4a1230',
+              size: '0.6 m ／ 5.0 kg',
+              formTip: '🌸 宛如春天櫻花精靈般甜美夢幻的異色時拉比！拍動透亮小羽翼在花雨裡飛舞超可愛！'
+            }
+          ]
         }
       };
 
@@ -2423,7 +2481,8 @@
         metagross: { rim: 0x93c5fd, ring: 0x0284c7, flare: 0x38bdf8, shadowTint: 0x526b8c, rimStr: 0.92, clearcoat: 0.52, sheen: 0.04, envMul: 0.96, emisMul: 1.10 },
         latios:    { rim: 0x93c5fd, ring: 0x3b82f6, flare: 0x60a5fa, shadowTint: 0x5c72a6, rimStr: 0.90, clearcoat: 0.42, sheen: 0.14, envMul: 0.84, emisMul: 0.95 },
         gengar:    { rim: 0xe9d5ff, ring: 0x9333ea, flare: 0xc084fc, shadowTint: 0x5b467a, rimStr: 0.92, clearcoat: 0.36, sheen: 0.20, envMul: 0.84, emisMul: 1.20 },
-        mewtwo:    { rim: 0xc7d2fe, ring: 0x6366f1, flare: 0xa78bfa, shadowTint: 0x56548a, rimStr: 0.96, clearcoat: 0.44, sheen: 0.14, envMul: 0.90, emisMul: 1.15 }
+        mewtwo:    { rim: 0xc7d2fe, ring: 0x6366f1, flare: 0xa78bfa, shadowTint: 0x56548a, rimStr: 0.96, clearcoat: 0.44, sheen: 0.14, envMul: 0.90, emisMul: 1.15 },
+        celebi:    { rim: 0xbbf7d0, ring: 0x22c55e, flare: 0x4ade80, shadowTint: 0x4b7d64, rimStr: 0.92, clearcoat: 0.34, sheen: 0.24, envMul: 0.80, emisMul: 1.05 }
       };
 
       let currentDexId = 'arceus';
@@ -3998,6 +4057,79 @@
             })
           ];
           return [...(existingClips || []), ...extra];
+        }
+
+        // ==================== 8.6. CELEBI (FAIRY HOVER, FLUTTERING WINGS & TIME-TRAVEL SPIN!) ====================
+        if (dexId === 'celebi') {
+          const waist = find(/^Waist(_\d+)?$/i);
+          const spine1 = find(/^Spine1(_\d+)?$/i);
+          const spine2 = find(/^Spine2(_\d+)?$/i);
+          const neck = find(/^Neck(_\d+)?$/i);
+          const head = find(/^Head(_\d+)?$/i);
+          const lArm = find(/^LArm(_\d+)?$/i);
+          const rArm = find(/^RArm(_\d+)?$/i);
+          const lFore = find(/^LForeArm(_\d+)?$/i);
+          const rFore = find(/^RForeArm(_\d+)?$/i);
+          const lThigh = find(/^LThigh(_\d+)?$/i);
+          const rThigh = find(/^RThigh(_\d+)?$/i);
+          const lLeg = find(/^LLeg(_\d+)?$/i);
+          const rLeg = find(/^RLeg(_\d+)?$/i);
+          const lWing = find(/^LFeeler(_\d+)?$/i);
+          const rWing = find(/^RFeeler(_\d+)?$/i);
+          const lAnt = findChain(/^LFeeler(\d+)(?:_\d+)?$/i);
+          const rAnt = findChain(/^RFeeler(\d+)(?:_\d+)?$/i);
+
+          const poseCelebi = (api, w, p = {}) => {
+            const b = Math.sin(w);
+            const wingF = Math.sin(w * 6) * (0.28 + (p.flap || 0));
+            const cheer = p.cheer || 0;
+            const lean = p.lean || 0;
+            api.rot(waist, 0.10 + lean * 0.14 + b * 0.04, Math.sin(w * 0.5) * 0.08, Math.cos(w) * 0.06);
+            api.rot(spine1, -0.06 - cheer * 0.10, 0, 0);
+            api.rot(spine2, -0.06 - cheer * 0.08, 0, 0);
+            api.rot(neck, 0.04, 0, 0);
+            api.rot(head, -0.06 - cheer * 0.08 + b * 0.05, Math.sin(w) * 0.12, Math.cos(w) * 0.08);
+            // Relaxed floating fairy arms (zero T-pose!)
+            api.rot(lArm, 0.22 - cheer * 0.35, 0.20, -0.42 + cheer * 0.55 + b * 0.08);
+            api.rot(rArm, 0.22 - cheer * 0.35, -0.20, 0.42 - cheer * 0.55 - b * 0.08);
+            api.rot(lFore, -0.18, 0.15, -0.18);
+            api.rot(rFore, -0.18, -0.15, 0.18);
+            // Cute floating tucked fairy feet
+            api.rot(lThigh, -0.26 + b * 0.10, 0.06, -0.06);
+            api.rot(rThigh, -0.14 - b * 0.10, -0.06, 0.06);
+            api.rot(lLeg, 0.38, 0, 0);
+            api.rot(rLeg, 0.26, 0, 0);
+            // Rapid fairy wing flutter & gentle antenna sway
+            api.rot(lWing, 0, -0.18 - wingF, wingF * 0.4);
+            api.rot(rWing, 0, 0.18 + wingF, -wingF * 0.4);
+            lAnt.forEach((n, k) => api.rot(n, Math.sin(w * 2 - k * 0.4) * 0.06, 0, Math.cos(w - k * 0.4) * 0.04));
+            rAnt.forEach((n, k) => api.rot(n, Math.cos(w * 2 - k * 0.4) * 0.06, 0, -Math.sin(w - k * 0.4) * 0.04));
+          };
+
+          return [
+            buildClip('森林輕舞', 2.6, 30, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseCelebi(api, w);
+              api.motion(Math.sin(w) * 0.08, 0.24 + Math.sin(w * 2) * 0.08, Math.cos(w) * 0.05, 0.06, Math.sin(w) * 0.12, Math.cos(w) * 0.06);
+            }),
+            buildClip('時空穿梭', 2.0, 32, { isOneShot: true, isSpecial: true, flare: 1.6 }, (u, api) => {
+              const p = smoothBell(u, 0.05, 0.95);
+              poseCelebi(api, u * Math.PI * 4, { cheer: p * 0.7, flap: 0.28 });
+              const spin = u >= 0.10 && u <= 0.90 ? ((u - 0.10) / 0.80) * Math.PI * 2 : 0;
+              api.motion(Math.sin(spin) * 0.16, 0.24 + p * 0.34, Math.cos(spin) * 0.12 - 0.12, -p * 0.14, spin, p * 0.16);
+            }),
+            buildClip('魔法葉', 1.8, 28, { isOneShot: true, isSpecial: true, flare: 1.45 }, (u, api) => {
+              const charge = smoothBell(u, 0.0, 0.42);
+              const cast = smoothBell(u, 0.40, 0.92);
+              poseCelebi(api, u * Math.PI * 4, { cheer: charge * 0.5 + cast * 0.9, lean: cast * 0.6, flap: 0.22 });
+              api.motion(0, 0.24 + charge * 0.18 + cast * 0.12, -charge * 0.14 + cast * 0.22, -charge * 0.12 + cast * 0.18, 0, 0);
+            }),
+            buildClip('治癒之願', 2.4, 30, { isOneShot: false, flare: 1.3 }, (u, api) => {
+              const w = u * Math.PI * 2;
+              poseCelebi(api, w, { cheer: 0.55 + Math.sin(w * 2) * 0.20, flap: 0.16 });
+              api.motion(Math.sin(w) * 0.10, 0.30 + Math.sin(w * 2) * 0.10, 0, -0.06, Math.sin(w) * 0.22, Math.sin(w) * 0.08);
+            })
+          ];
         }
 
         // ==================== 8.5. OGERPON (PLAYFUL MASK STANCE + IVY CUDGEL SWING!) ====================
