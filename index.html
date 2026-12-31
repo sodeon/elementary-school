@@ -1908,13 +1908,11 @@
           ability: '不服輸（太晶化：面影輝映 速度＋1）',
           move: '棘藤棒（隨面具變屬性！）',
           size: '1.2 m ／ 39.8 kg',
-          formTip: '🍃 點點看下方 4 種面具，看看厄鬼椪的屬性、弱點和太晶化「面影輝映」能力怎麼瞬間變化喔！',
+          formTip: '🍃 切換下方 4 種面具，看看厄鬼椪的配色、屬性、弱點和太晶化「面影輝映」能力怎麼瞬間變化，還能點動作看她揮舞棘藤棒！',
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話從北上鄉來藍莓海濱當你最活潑的小夥伴！還會換上水井面具跟你一起破解省略符號陷阱！',
-          illustrated: true,
-          moves: ['🌿 棘藤棒', '🪵 木角', '🛡️ 尖刺防守'],
           forms: [
             {
-              id: 'ogerpon-teal', label: '🍃 碧草面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              id: 'ogerpon-teal', label: '🍃 碧草面具',
               glow: '#99f6e4', bg: '#0f766e', glowDark: '#0b3d3a',
               types: ['草'],
               weak: [{ t: '火', m: '2×' }, { t: '冰', m: '2×' }, { t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '蟲', m: '2×' }],
@@ -1923,7 +1921,7 @@
               formTip: '🍃 碧草面具：純草屬性，太晶化發動「面影輝映」時直接提升速度 1 階！'
             },
             {
-              id: 'ogerpon-wellspring', label: '💧 水井面具', illustrated: true, img: 'assets/avatar-ogerpon-wellspring.jpg',
+              id: 'ogerpon-wellspring', label: '💧 水井面具',
               glow: '#7dd3fc', bg: '#0369a1', glowDark: '#0c3554',
               types: ['草', '水'],
               weak: [{ t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '蟲', m: '2×' }],
@@ -1932,7 +1930,7 @@
               formTip: '💧 水井面具：棘藤棒變水屬性＋特性儲水免疫水招！太晶化時提升特防 1 階！'
             },
             {
-              id: 'ogerpon-hearthflame', label: '🔥 火灶面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              id: 'ogerpon-hearthflame', label: '🔥 火灶面具',
               glow: '#fdba74', bg: '#c2410c', glowDark: '#591c08',
               types: ['草', '火'],
               weak: [{ t: '毒', m: '2×' }, { t: '飛行', m: '2×' }, { t: '岩石', m: '2×' }],
@@ -1941,7 +1939,7 @@
               formTip: '🔥 火灶面具：棘藤棒變火屬性＋破格無視對手防禦特性，太晶化攻擊＋1 超猛！'
             },
             {
-              id: 'ogerpon-cornerstone', label: '🪨 礎石面具', illustrated: true, img: 'assets/avatar-ogerpon.jpg',
+              id: 'ogerpon-cornerstone', label: '🪨 礎石面具',
               glow: '#cbd5e1', bg: '#475569', glowDark: '#1e293b',
               types: ['草', '岩石'],
               weak: [{ t: '冰', m: '2×' }, { t: '格鬥', m: '2×' }, { t: '蟲', m: '2×' }, { t: '鋼', m: '2×' }],
@@ -1963,13 +1961,11 @@
           ability: '降雨（原始回歸：始源之海）',
           move: '根源波動 ／ 噴水',
           size: '4.5 m ／ 352.0 kg',
-          formTip: '🌊 切換「原始蓋歐卡」看看：專屬特性「始源之海」降下大雨，讓火屬性攻擊招式完全失效喔！',
+          formTip: '🌊 切換「原始蓋歐卡」與異色型態，再試試 6 種原版遊戲招式動作！專屬特性「始源之海」降下大雨，讓火屬性攻擊招式完全失效喔！',
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話在藍莓淺海灣躍出海面提醒你展開省略符號，也守護著小海龜回游的洋流！',
-          illustrated: true,
-          moves: ['🌊 根源波動', '💧 噴水', '⚡ 打雷'],
           forms: [
             {
-              id: 'kyogre-base', label: '🌊 海洋原貌', illustrated: true, img: 'assets/avatar-kyogre.jpg',
+              id: 'kyogre', label: '🌊 海洋原貌',
               glow: '#7dd3fc', bg: '#075985', glowDark: '#0b2545',
               size: '4.5 m ／ 352.0 kg',
               resist: [{ t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
@@ -1977,12 +1973,28 @@
               formTip: '🌊 登場就發動「降雨」讓水屬性招式威力變 1.5 倍，配「噴水」與「打雷必中」超帥氣！'
             },
             {
-              id: 'kyogre-primal', label: '✨ 原始蓋歐卡', illustrated: true, img: 'assets/avatar-kyogre.jpg',
+              id: 'kyogre-shiny', label: '✨ 異色粉紫',
+              glow: '#f9a8d4', bg: '#9d174d', glowDark: '#3f0c27',
+              size: '4.5 m ／ 352.0 kg',
+              resist: [{ t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+              ability: '降雨（一登場自動下雨！）',
+              formTip: '✨ 超稀有的粉紫異色蓋歐卡！在深海中閃著霓虹般的夢幻光澤！'
+            },
+            {
+              id: 'kyogre-primal', label: '✨ 原始蓋歐卡',
               glow: '#38bdf8', bg: '#0c4a6e', glowDark: '#061a33',
               size: '9.8 m ／ 430.0 kg',
               resist: [{ t: '火', m: '0× 始源之海' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
               ability: '始源之海（大雨澆熄火招！）',
               formTip: '✨ 攜帶靛藍色寶珠原始回歸後體長飆升到 9.8 公尺，「始源之海」讓對手的火屬性攻擊招式完全失效！'
+            },
+            {
+              id: 'kyogre-primal-shiny', label: '🌑 異色黑曜原始蓋歐卡',
+              glow: '#fde047', bg: '#1e293b', glowDark: '#090d16',
+              size: '9.8 m ／ 430.0 kg',
+              resist: [{ t: '火', m: '0× 始源之海' }, { t: '水', m: '0.5×' }, { t: '冰', m: '0.5×' }, { t: '鋼', m: '0.5×' }],
+              ability: '始源之海（大雨澆熄火招！）',
+              formTip: '🌑 原始回歸後的異色蓋歐卡化身帥氣黑曜海皇，全身紋路閃耀金色海洋能量！'
             }
           ]
         },
@@ -1996,16 +2008,33 @@
           weak: [{ t: '冰', m: '4×' }, { t: '岩石', m: '2×' }, { t: '龍', m: '2×' }, { t: '妖精', m: '2×' }],
           resist: [{ t: '地面', m: '0× 無效' }, { t: '草', m: '0.25×' }, { t: '火', m: '0.5×' }, { t: '水', m: '0.5×' }, { t: '格鬥', m: '0.5×' }, { t: '蟲', m: '0.5×' }],
           ability: '多重鱗片（滿血受傷減半！）／ 精神力',
-          move: '神速 ／ 龍之舞',
+          move: '神速 ／ 暴風',
           size: '2.2 m ／ 210.0 kg',
-          formTip: '🧡 溫柔善良的海洋郵差！隱藏特性「多重鱗片」讓牠滿血時受到的傷害直接減半，配「神速」先制出招超可靠！',
+          formTip: '🧡 溫柔善良的海洋郵差，還能切換《傳說 Z-A》最新登場的「超級快龍」與異色型態，點下方看 6 種原版遊戲動作喔！',
           story: '🌟 <strong>小語的旅團紀錄：</strong>第 5 話背著郵差包幫海濱診療室送小魚乾，還提醒你看清楚兩張折線圖的縱軸刻度！',
-          illustrated: true,
-          moves: ['⚡ 神速', '🐉 龍之舞', '🌪️ 暴風'],
           forms: [
             {
-              id: 'dragonite-base', label: '🧡 海洋郵差原貌', illustrated: true, img: 'assets/avatar-dragonite.jpg',
-              glow: '#fed7aa', bg: '#c2410c', glowDark: '#4f1e08'
+              id: 'dragonite', label: '🧡 海洋郵差原貌',
+              glow: '#fed7aa', bg: '#c2410c', glowDark: '#4f1e08',
+              size: '2.2 m ／ 210.0 kg'
+            },
+            {
+              id: 'dragonite-shiny', label: '✨ 異色翠綠',
+              glow: '#86efac', bg: '#15803d', glowDark: '#0c3b20',
+              size: '2.2 m ／ 210.0 kg',
+              formTip: '✨ 異色快龍換上一身復古翠綠龍鱗配上深紫羽翼，在天空飛翔超有辨識度！'
+            },
+            {
+              id: 'dragonite-mega', label: '🪽 超級快龍',
+              glow: '#fde68a', bg: '#b45309', glowDark: '#451a03',
+              size: '2.2 m ／ 290.0 kg',
+              formTip: '🪽 《傳說 Z-A》全新登場的超級快龍！頭上展開像哈克龍般的優雅白翼、尾巴點亮水晶寶珠，飛行速度與守護力全面爆發！'
+            },
+            {
+              id: 'dragonite-mega-shiny', label: '✨ 異色超級快龍',
+              glow: '#93c5fd', bg: '#1d4ed8', glowDark: '#172554',
+              size: '2.2 m ／ 290.0 kg',
+              formTip: '✨ 異色超級快龍宛如天空藍寶石般耀眼，展開白翼飛越雲海超夢幻！'
             }
           ]
         },
@@ -2021,21 +2050,31 @@
           ability: '飄浮（地面招式無效！）',
           move: '潔淨光芒 ／ 流星群',
           size: '2.0 m ／ 60.0 kg',
-          formTip: '💙 專屬招式「潔淨光芒」有 50% 機率降低對手特防；攜帶「心之水滴」還能強化本系超能力與龍屬性招式 1.2 倍喔！',
+          formTip: '💙 全部形態都支援 6 種原版遊戲招式動作！專屬招式「潔淨光芒」有 50% 機率降低對手特防；攜帶「心之水滴」還能強化超能力與龍屬性招式 1.2 倍喔！',
           story: '🌟 <strong>小語的旅團紀錄：</strong>在北上鄉森林與月牙湖畔用心靈感應分享眼前畫面，陪你把平淡日記升級成五感、擬人、譬喻與排比佳句！',
-          illustrated: true,
-          moves: ['✨ 潔淨光芒', '🐉 流星群', '💙 心靈投影'],
           forms: [
             {
-              id: 'latios-base', label: '💙 藍翼原貌', illustrated: true, img: 'assets/avatar-latios.jpg',
+              id: 'latios', label: '💙 藍翼原貌',
               glow: '#bfdbfe', bg: '#1d4ed8', glowDark: '#172554',
               size: '2.0 m ／ 60.0 kg'
             },
             {
-              id: 'latios-mega', label: '💜 超級拉帝歐斯', illustrated: true, img: 'assets/avatar-latios.jpg',
+              id: 'latios-shiny', label: '✨ 異色翡翠綠',
+              glow: '#6ee7b7', bg: '#047857', glowDark: '#063327',
+              size: '2.0 m ／ 60.0 kg',
+              formTip: '✨ 異色拉帝歐斯換上一身清爽的翡翠薄荷綠與金色雙眼，像森林裡的風之精靈！'
+            },
+            {
+              id: 'latios-mega', label: '💜 超級拉帝歐斯',
               glow: '#ddd6fe', bg: '#6d28d9', glowDark: '#2e1065',
               size: '2.3 m ／ 70.0 kg',
-              formTip: '💜 超級進化後速度與特攻大幅飛躍，飛行速度甚至能超越噴射機喔！'
+              formTip: '💜 超級進化後流線雙翼大幅展開，飛行速度甚至能超越噴射機喔！'
+            },
+            {
+              id: 'latios-mega-shiny', label: '✨ 異色超級拉帝歐斯',
+              glow: '#6ee7b7', bg: '#0f766e', glowDark: '#08332f',
+              size: '2.3 m ／ 70.0 kg',
+              formTip: '✨ 異色超級拉帝歐斯以碧綠機翼劃破長空，發出潔淨光芒與流星群超帥氣！'
             }
           ]
         }
@@ -2076,7 +2115,11 @@
         latias:    { rim: 0xffe4e6, ring: 0xfb7185, flare: 0xfda4af, shadowTint: 0x9474a6, rimStr: 0.88, clearcoat: 0.40, sheen: 0.18, envMul: 0.82, emisMul: 0.85 },
         togekiss:  { rim: 0xe0f2fe, ring: 0x60a5fa, flare: 0x93c5fd, shadowTint: 0x7b92c4, rimStr: 0.84, clearcoat: 0.26, sheen: 0.34, envMul: 0.62, emisMul: 0.75 },
         zygarde:   { rim: 0x86efac, ring: 0x34d399, flare: 0x22c55e, shadowTint: 0x587696, rimStr: 0.98, clearcoat: 0.38, sheen: 0.06, envMul: 0.82, emisMul: 1.55 },
-        miraidon:  { rim: 0xddd6fe, ring: 0x818cf8, flare: 0xa78bfa, shadowTint: 0x6a68b0, rimStr: 0.98, clearcoat: 0.56, sheen: 0.0,  envMul: 1.05, emisMul: 1.5 }
+        miraidon:  { rim: 0xddd6fe, ring: 0x818cf8, flare: 0xa78bfa, shadowTint: 0x6a68b0, rimStr: 0.98, clearcoat: 0.56, sheen: 0.0,  envMul: 1.05, emisMul: 1.5 },
+        ogerpon:   { rim: 0x99f6e4, ring: 0x14b8a6, flare: 0x2dd4bf, shadowTint: 0x5d8278, rimStr: 0.88, clearcoat: 0.28, sheen: 0.24, envMul: 0.72, emisMul: 0.95 },
+        kyogre:    { rim: 0x7dd3fc, ring: 0x0284c7, flare: 0x38bdf8, shadowTint: 0x486d98, rimStr: 0.94, clearcoat: 0.48, sheen: 0.06, envMul: 0.90, emisMul: 1.35 },
+        dragonite: { rim: 0xfde68a, ring: 0xf59e0b, flare: 0xfbbf24, shadowTint: 0x8a6d58, rimStr: 0.88, clearcoat: 0.34, sheen: 0.18, envMul: 0.82, emisMul: 0.90 },
+        latios:    { rim: 0x93c5fd, ring: 0x3b82f6, flare: 0x60a5fa, shadowTint: 0x5c72a6, rimStr: 0.90, clearcoat: 0.42, sheen: 0.14, envMul: 0.84, emisMul: 0.95 }
       };
 
       let currentDexId = 'arceus';
@@ -2388,6 +2431,30 @@
               d[i + 1] = Math.round(d[i + 1] * (1 - blueMask) + tg * blueMask);
               d[i + 2] = Math.round(d[i + 2] * (1 - blueMask) + tb * blueMask);
             }
+          } else if (variant === 'ogerpon-wellspring' || variant === 'ogerpon-hearthflame' || variant === 'ogerpon-cornerstone') {
+            // Shift Ogerpon Teal Mask emerald/teal hues -> Wellspring Ocean Blue / Hearthflame Fiery Orange-Red / Cornerstone Slate Stone
+            const tealMask = sstep(86, 114, hue) * (1 - sstep(184, 210, hue)) * sstep(0.14, 0.30, s);
+            if (tealMask > 0.01) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              let tr, tg, tb;
+              if (variant === 'ogerpon-wellspring') {
+                tr = Math.min(255, Math.round((0.06 + lum * 0.34) * 255));
+                tg = Math.min(255, Math.round((0.34 + lum * 0.52) * 255));
+                tb = Math.min(255, Math.round((0.64 + lum * 0.36) * 255));
+              } else if (variant === 'ogerpon-hearthflame') {
+                tr = Math.min(255, Math.round((0.68 + lum * 0.32) * 255));
+                tg = Math.min(255, Math.round((0.18 + lum * 0.36) * 255));
+                tb = Math.min(255, Math.round((0.05 + lum * 0.14) * 255));
+              } else {
+                const st = 0.34 + lum * 0.44;
+                tr = Math.min(255, Math.round(st * 246));
+                tg = Math.min(255, Math.round(st * 248));
+                tb = Math.min(255, Math.round(st * 255));
+              }
+              d[i]     = Math.round(d[i]     * (1 - tealMask) + tr * tealMask);
+              d[i + 1] = Math.round(d[i + 1] * (1 - tealMask) + tg * tealMask);
+              d[i + 2] = Math.round(d[i + 2] * (1 - tealMask) + tb * tealMask);
+            }
           }
         }
         ctx.putImageData(imgData, 0, 0);
@@ -2414,6 +2481,22 @@
           prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0xeab308, flare: 0xfacc15, shadowTint: 0x6b6040 });
         } else if (formId === 'gardevoir-mega-shiny') {
           prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x38bdf8, flare: 0x93c5fd, shadowTint: 0x3b4868, rimStr: 1.05 });
+        } else if (formId === 'latios-shiny' || formId === 'latios-mega-shiny' || formId === 'dragonite-shiny') {
+          prof = Object.assign({}, baseProf, { rim: 0x6ee7b7, ring: 0x10b981, flare: 0x34d399, shadowTint: 0x45756c, rimStr: 1.02 });
+        } else if (formId === 'latios-mega') {
+          prof = Object.assign({}, baseProf, { rim: 0xddd6fe, ring: 0x7c3aed, flare: 0xa78bfa, shadowTint: 0x5c538c, rimStr: 0.98 });
+        } else if (formId === 'kyogre-shiny') {
+          prof = Object.assign({}, baseProf, { rim: 0xf9a8d4, ring: 0xec4899, flare: 0xf472b6, shadowTint: 0x7a4f78, rimStr: 1.02 });
+        } else if (formId === 'kyogre-primal-shiny') {
+          prof = Object.assign({}, baseProf, { rim: 0xfde047, ring: 0x38bdf8, flare: 0xfbbf24, shadowTint: 0x2d3a52, rimStr: 1.14 });
+        } else if (formId === 'dragonite-mega-shiny') {
+          prof = Object.assign({}, baseProf, { rim: 0x93c5fd, ring: 0x2563eb, flare: 0x60a5fa, shadowTint: 0x456091, rimStr: 1.02 });
+        } else if (formId === 'ogerpon-wellspring') {
+          prof = Object.assign({}, baseProf, { rim: 0x7dd3fc, ring: 0x0284c7, flare: 0x38bdf8, shadowTint: 0x4a6f96, rimStr: 0.94 });
+        } else if (formId === 'ogerpon-hearthflame') {
+          prof = Object.assign({}, baseProf, { rim: 0xfdba74, ring: 0xea580c, flare: 0xf97316, shadowTint: 0x875042, rimStr: 0.96 });
+        } else if (formId === 'ogerpon-cornerstone') {
+          prof = Object.assign({}, baseProf, { rim: 0xe2e8f0, ring: 0x64748b, flare: 0x94a3b8, shadowTint: 0x5d6778, rimStr: 0.94 });
         }
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         rimLight.color.setHex(prof.rim);
@@ -3613,6 +3696,89 @@
           return [...(existingClips || []), ...extra];
         }
 
+        // ==================== 8.5. OGERPON (PLAYFUL MASK STANCE + IVY CUDGEL SWING!) ====================
+        if (dexId === 'ogerpon') {
+          const waist = find(/^waist_/i);
+          const spine1 = find(/^spine_01_/i);
+          const spine2 = find(/^spine_02_/i);
+          const neck = find(/^neck_/i);
+          const head = find(/^head_/i);
+          const lSh = find(/^left_shoulder_/i);
+          const rSh = find(/^right_shoulder_/i);
+          const lArm1 = find(/^left_arm_01_/i);
+          const lArm2 = find(/^left_arm_02_/i);
+          const rArm1 = find(/^right_arm_01_/i);
+          const rArm2 = find(/^right_arm_02_/i);
+          const lHand = find(/^left_hand_/i);
+          const rHand = find(/^right_hand_/i);
+          const club = find(/^feeler_e_01_/i);
+          const cloths = nodes.filter(n => /_cloth_/i.test(n.name));
+          const feelers = nodes.filter(n => /^feeler_a_0[1-6]_/i.test(n.name));
+
+          const swayOgerpon = (api, w, amp = 1) => {
+            cloths.forEach((b, idx) => {
+              const ph = w - (idx % 5) * 0.55;
+              api.rot(b, Math.sin(ph) * 0.08 * amp, 0, Math.cos(ph) * 0.06 * amp);
+            });
+            feelers.forEach((b, idx) => {
+              const ph = w - idx * 0.45;
+              api.rot(b, Math.sin(ph) * 0.06 * amp, Math.cos(ph) * 0.05 * amp, 0);
+            });
+          };
+
+          const baseStance = (api, w, extra = {}) => {
+            const b = Math.sin(w);
+            const cheer = extra.cheer || 0;
+            const swing = extra.swing || 0;
+            api.rot(waist, b * 0.03 - cheer * 0.08, Math.sin(w * 0.5) * 0.05 + swing * 0.28, 0);
+            api.rot(spine1, 0.04 + b * 0.03 - cheer * 0.08, swing * 0.24, 0);
+            api.rot(spine2, 0.02 + b * 0.02, swing * 0.18, 0);
+            api.rot(neck, -0.02, -swing * 0.12, 0);
+            api.rot(head, -0.04 + b * 0.04 - cheer * 0.10, Math.sin(w * 0.5) * 0.10 - swing * 0.18, Math.cos(w * 0.5) * 0.08);
+            // Relaxed cute arm pose (replaces T-pose!) with kimono sleeves draped naturally downward
+            api.rot(lSh, 0.06, 0, -0.14 + cheer * 0.28);
+            api.rot(lArm1, 0.14 - cheer * 0.36, 0.18, -0.68 + cheer * 0.85 - b * 0.05);
+            api.rot(lArm2, -0.18, 0.32, -0.16);
+            api.rot(lHand, 0, 0, -0.08);
+            api.rot(rSh, 0.04 - swing * 0.22, 0, 0.12 - cheer * 0.24);
+            api.rot(rArm1, -0.14 - cheer * 0.32 + swing * 0.65, -0.20 + swing * 0.35, 0.60 - cheer * 0.78 + b * 0.05);
+            api.rot(rArm2, -0.28 + swing * 0.28, -0.34, 0.16);
+            api.rot(rHand, 0.08, 0, 0.10);
+            api.rot(club, Math.sin(w) * 0.06 + swing * 0.28, 0, 0);
+          };
+
+          return [
+            buildClip('待機', 2.8, 28, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              baseStance(api, w);
+              swayOgerpon(api, w, 1.0);
+              api.motion(0, Math.abs(Math.sin(w)) * 0.05, 0, 0, Math.sin(w * 0.5) * 0.05, 0);
+            }),
+            buildClip('活力登場', 2.0, 28, { isOneShot: true, isSpecial: true, flare: 1.35 }, (u, api) => {
+              const hop = smoothBell(u, 0.08, 0.52);
+              const wave = smoothBell(u, 0.40, 0.92);
+              const w = u * Math.PI * 4;
+              baseStance(api, w, { cheer: hop * 0.7 + wave * 0.9 });
+              swayOgerpon(api, w, 1.7);
+              api.motion(0, hop * 0.28 + wave * 0.06, 0, -hop * 0.08, Math.sin(u * Math.PI * 2) * 0.16, 0);
+            }),
+            buildClip('開心轉圈', 2.6, 30, { isOneShot: false }, (u, api) => {
+              const w = u * Math.PI * 2;
+              baseStance(api, w * 2, { cheer: 0.55 });
+              swayOgerpon(api, w * 2, 1.8);
+              api.motion(0, 0.08 + Math.abs(Math.sin(w * 2)) * 0.10, 0, 0.03, w, Math.sin(w * 2) * 0.06);
+            }),
+            buildClip('棘藤棒揮擊', 1.8, 28, { isOneShot: true, isSpecial: true, flare: 1.5 }, (u, api) => {
+              const windup = smoothBell(u, 0.0, 0.36);
+              const smash = smoothBell(u, 0.34, 0.86);
+              const w = u * Math.PI * 4;
+              baseStance(api, w, { cheer: windup * 0.6, swing: -windup * 0.8 + smash * 1.35 });
+              swayOgerpon(api, w, 2.0);
+              api.motion(0, windup * 0.22 + smash * 0.08, -windup * 0.10 + smash * 0.22, -windup * 0.10 + smash * 0.14, -windup * 0.22 + smash * 0.30, 0);
+            })
+          ];
+        }
+
         // ==================== 9. RIGID SCULPTED FORMS (TOGEKISS / SHINY FORMS) ====================
         if (dexId === 'togekiss') {
           return [
@@ -3747,7 +3913,17 @@
           'mew-shiny': 'mew',
           'lucario-shiny': 'lucario',
           'gardevoir-mega-shiny': 'gardevoir-mega',
-          'latias-shiny': 'latias'
+          'latias-shiny': 'latias',
+          'latios-shiny': 'latios',
+          'latios-mega-shiny': 'latios-mega',
+          'kyogre-shiny': 'kyogre',
+          'kyogre-primal-shiny': 'kyogre-primal',
+          'dragonite-shiny': 'dragonite',
+          'dragonite-mega-shiny': 'dragonite-mega',
+          'ogerpon-teal': 'ogerpon',
+          'ogerpon-wellspring': 'ogerpon',
+          'ogerpon-hearthflame': 'ogerpon',
+          'ogerpon-cornerstone': 'ogerpon'
         };
         const modelFileKey = SHINY_BASE_MAP[form.id] || form.id;
         const wantsRareVariant = form.id.endsWith('-shiny');
@@ -3912,6 +4088,8 @@
                     mat.map = makeShinyVariantTexture(THREE, mat.map, 'mew-shiny', maxAniso);
                   } else if (form.id === 'lucario-shiny' && mat.map) {
                     mat.map = makeShinyVariantTexture(THREE, mat.map, 'lucario-shiny', maxAniso);
+                  } else if ((form.id === 'ogerpon-wellspring' || form.id === 'ogerpon-hearthflame' || form.id === 'ogerpon-cornerstone') && mat.map && !isEye) {
+                    mat.map = makeShinyVariantTexture(THREE, mat.map, form.id, maxAniso);
                   }
                 }
 
@@ -4088,7 +4266,23 @@
               'lucario-za':           { targetDim: 2.26, camDistMul: 0.94, fitWMul: 1.34 },
               'gardevoir':            { targetDim: 2.02, camDistMul: 1.02, fitWMul: 1.36 },
               'gardevoir-mega':       { targetDim: 2.24, camDistMul: 0.96, fitWMul: 1.32 },
-              'gardevoir-mega-shiny': { targetDim: 2.24, camDistMul: 0.96, fitWMul: 1.32 }
+              'gardevoir-mega-shiny': { targetDim: 2.24, camDistMul: 0.96, fitWMul: 1.32 },
+              'latios':               { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
+              'latios-shiny':         { targetDim: 1.98, camDistMul: 1.02, fitWMul: 1.36 },
+              'latios-mega':          { targetDim: 2.86, camDistMul: 0.86, fitWMul: 1.08 },
+              'latios-mega-shiny':    { targetDim: 2.86, camDistMul: 0.86, fitWMul: 1.08 },
+              'kyogre':               { targetDim: 2.08, camDistMul: 1.06, yLift: 0.14, fitWMul: 1.34 },
+              'kyogre-shiny':         { targetDim: 2.08, camDistMul: 1.06, yLift: 0.14, fitWMul: 1.34 },
+              'kyogre-primal':        { targetDim: 2.52, camDistMul: 1.06, yLift: 0.16, fitWMul: 1.38 },
+              'kyogre-primal-shiny':  { targetDim: 2.52, camDistMul: 1.06, yLift: 0.16, fitWMul: 1.38 },
+              'dragonite':            { targetDim: 2.02, camDistMul: 1.02, fitWMul: 1.36 },
+              'dragonite-shiny':      { targetDim: 2.02, camDistMul: 1.02, fitWMul: 1.36 },
+              'dragonite-mega':       { targetDim: 2.40, camDistMul: 0.94, yLift: 0.12, fitWMul: 1.28 },
+              'dragonite-mega-shiny': { targetDim: 2.40, camDistMul: 0.94, yLift: 0.12, fitWMul: 1.28 },
+              'ogerpon-teal':         { targetDim: 1.96, camDistMul: 1.02, fitWMul: 1.36 },
+              'ogerpon-wellspring':   { targetDim: 1.96, camDistMul: 1.02, fitWMul: 1.36 },
+              'ogerpon-hearthflame':  { targetDim: 1.96, camDistMul: 1.02, fitWMul: 1.36 },
+              'ogerpon-cornerstone':  { targetDim: 1.96, camDistMul: 1.02, fitWMul: 1.36 }
             };
             const fProf = FORM_FRAME_PROFILE[form.id] || {};
 
