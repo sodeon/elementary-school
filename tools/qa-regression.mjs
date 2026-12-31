@@ -27,10 +27,10 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
 
 const UNITS = [
   { file: 'math-fractions.html', key: 'el_unit_math_fractions_v1', hasBoard: false, modular: false },
-  { file: 'math-fraction-ops.html', key: 'el_unit_math_fraction_ops_v1', hasBoard: false, modular: false },
+  { file: 'math-fraction-ops.html', key: 'el_unit_math_fraction_ops_v1', hasBoard: false, modular: true, schemaVer: 2 },
   { file: 'math-four-ops.html', key: 'el_unit_math_four_ops_v1', hasBoard: false, modular: false },
   { file: 'math-decimals.html', key: 'el_unit_math_decimals_v1', hasBoard: false, modular: false },
-  { file: 'math-charts.html', key: 'el_unit_math_charts_v1', hasBoard: true, modular: false },
+  { file: 'math-charts.html', key: 'el_unit_math_charts_v1', hasBoard: true, modular: true, schemaVer: 2 },
   { file: 'math-triangles.html', key: 'el_unit_triangles_v1', hasBoard: true, modular: true },
   { file: 'chinese-rhetoric.html', key: 'el_unit_zh_rhetoric_v1', hasBoard: false, modular: true },
   { file: 'chinese-words.html', key: 'el_unit_zh_words_v1', hasBoard: false, modular: true },
@@ -143,7 +143,12 @@ async function navigate(cdp, url) {
     const handler = () => { loaded = true; resolve(); };
     cdp.on('Page.loadEventFired', handler);
   });
-  await cdp.send('Page.navigate', { url });
+  const curUrl = await evalJs(cdp, 'return window.location.href;').catch(() => '');
+  if (curUrl === url) {
+    await cdp.send('Page.reload', { ignoreCache: true });
+  } else {
+    await cdp.send('Page.navigate', { url });
+  }
   await Promise.race([loadPromise, sleep(4000)]);
   await sleep(180);
   return loaded;
@@ -184,6 +189,22 @@ async function verifyUnit(cdp, unit, errBuf) {
   // 1. Desktop 1280x860 Light
   await setViewport(cdp, 1280, 860, false);
   await navigate(cdp, `${BASE_URL}/${unit.file}`);
+  if (unit.schemaVer) {
+    // Verify legacy v1 stale save auto-invalidates safely while preserving permanent Pokédex unlocks
+    await evalJs(cdp, `
+      localStorage.clear();
+      localStorage.setItem('el_prefs_v1', JSON.stringify({theme:'light'}));
+      localStorage.setItem('el_codex_unlocked_v1', JSON.stringify({ '${unit.key}': { unlocked: true, bestScore: 8, quizTotal: 8 } }));
+      localStorage.setItem('${unit.key}', JSON.stringify({ stages: [true, true, true], stagesDone: 3, quizPicks: { q1: 99, stale: 'x' }, quizAnswered: 4, quizScore: 4 }));
+    `);
+    await navigate(cdp, `${BASE_URL}/${unit.file}`);
+    const inv = await evalJs(cdp, `
+      const st = JSON.parse(localStorage.getItem('${unit.key}') || '{}');
+      const cx = JSON.parse(localStorage.getItem('el_codex_unlocked_v1') || '{}');
+      return { schemaVer: st.schemaVer, picks: Object.keys(st.quizPicks || {}).length, stagesDone: st.stagesDone, unlocked: Boolean(st.partnerUnlocked && cx['${unit.key}']?.unlocked) };
+    `);
+    assert(inv.schemaVer === unit.schemaVer && inv.picks === 0 && inv.stagesDone === 0 && inv.unlocked, `${unit.file} schemaVer invalidation check failed: ${JSON.stringify(inv)}`);
+  }
   await evalJs(cdp, `localStorage.clear(); localStorage.setItem('el_prefs_v1', JSON.stringify({theme:'light'}));`);
   await navigate(cdp, `${BASE_URL}/${unit.file}`);
 

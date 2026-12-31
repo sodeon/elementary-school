@@ -47,7 +47,10 @@
       }
 
       const paneLore = document.getElementById('paneLore');
-      if (paneLore && Array.isArray(unit.journal.lore)) {
+      const hasLore = Array.isArray(unit.journal.lore) && unit.journal.lore.length > 0;
+      const tabsWrap = journalModal.querySelector('.modal-tabs');
+      if (tabsWrap && !hasLore) tabsWrap.style.display = 'none';
+      if (paneLore && hasLore) {
         paneLore.innerHTML = '<div class="lore-list">' + unit.journal.lore.map(function (item, qi) {
           const fallbackPartner = partners.length ? partners[qi % partners.length] : null;
           const avSrc = item.avatar || (fallbackPartner && fallbackPartner.avatar) || '';

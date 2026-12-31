@@ -50,6 +50,7 @@
     );
 
     const defaultUnitState = {
+      schemaVer: unit.meta.schemaVer || 0,
       scenesVisited: [],
       storyScenesSeen: 0,
       storyTotal: scenes.length,
@@ -215,6 +216,8 @@
     let immersion = false;
     let hintOpenMap = {};
     let warmupLastTry = {};
+    let warmupStepADone = {};
+    let warmupSubLastTry = {};
     let quizStreak = 0;
     let activeCleanup = null;
 
@@ -360,7 +363,7 @@
       }
     }
 
-    // 8. Warmup Slide Renderer (delegates 100% to Storyhouse.widgets registry)
+    // 8. Warmup Slide Renderer (supports both single-step & declarative two-step chained warmups!)
     function renderWarmupSlide(wIdx) {
       runCleanup();
       media.clearSceneState();
@@ -368,21 +371,33 @@
       wizardCardView.classList.remove('hidden');
 
       const item = warmups[wIdx];
+      const sub = item.substep || null;
       const solved = Boolean(state.stages[wIdx]);
+      const stepADone = solved || Boolean(sub && warmupStepADone[wIdx]);
       const lastTry = warmupLastTry[wIdx];
-      const hasTriedWrong = !solved && lastTry !== undefined && lastTry !== null;
+      const hasTriedWrong = !stepADone && lastTry !== undefined && lastTry !== null;
+      const subLastTry = warmupSubLastTry[wIdx];
+      const hasSubTriedWrong = Boolean(sub && stepADone && !solved && subLastTry !== undefined && subLastTry !== null);
       const widget = getWidgetFor(item);
+      const subWidget = sub ? getWidgetFor(sub) : null;
       const hintKey = 'w-' + wIdx;
 
+      const compLine = solved
+        ? item.comp.ok
+        : (sub && stepADone
+            ? (hasSubTriedWrong && sub.compTry ? sub.compTry : (sub.compAsk || item.comp.ask))
+            : (hasTriedWrong ? item.comp.try : item.comp.ask));
       const comp = Object.assign({}, item.comp, {
-        line: solved ? item.comp.ok : (hasTriedWrong ? item.comp.try : item.comp.ask)
+        line: compLine,
+        poster: (sub && stepADone && sub.compPoster) ? sub.compPoster : item.comp.poster,
+        vid: (sub && stepADone && sub.compVid) ? sub.compVid : item.comp.vid
       });
 
       const widgetCtx = {
         qid: 'warmup-' + wIdx,
-        locked: solved,
-        picked: solved ? item.ans : (hasTriedWrong ? lastTry : null),
-        isCorrect: solved,
+        locked: stepADone,
+        picked: stepADone ? item.ans : (hasTriedWrong ? lastTry : null),
+        isCorrect: stepADone,
         mode: 'warmup'
       };
 
@@ -390,36 +405,71 @@
         ? ((item.tryHints && item.tryHints[lastTry]) || item.tryFallback || '💭 再看一次畫面和語氣喔，試試看另一個！')
         : '';
 
+      let substepHtml = '';
+      let subCtx = null;
+      if (sub && subWidget) {
+        subCtx = {
+          qid: 'warmup-' + wIdx + '-b',
+          locked: solved,
+          picked: solved ? sub.ans : (hasSubTriedWrong ? subLastTry : null),
+          isCorrect: solved,
+          mode: 'warmup'
+        };
+        const subTryMsg = hasSubTriedWrong
+          ? ((sub.tryHints && sub.tryHints[subLastTry]) || sub.tryFallback || '💭 再看清楚條件喔，試試看另一個！')
+          : '';
+        substepHtml =
+          '<div class="wiz-substep' + (stepADone ? ' show' : '') + '">' +
+            '<p class="wiz-prompt" style="margin-bottom:8px;">' + sub.q + '</p>' +
+            (stepADone && !solved && sub.hint ? renderHintBlock(hintKey + '-b', sub.hint, Boolean(hintOpenMap[hintKey + '-b'])) : '') +
+            '<div class="wiz-widget-slot" data-substep-slot="1">' + subWidget.render(sub, subCtx) + '</div>' +
+            '<div class="wiz-fb ' + (solved ? 'show ok' : (hasSubTriedWrong ? 'show try' : '')) + '">' +
+              (solved ? sub.okExp : subTryMsg) +
+            '</div>' +
+          '</div>';
+      }
+
+      const helperBtnHtml = item.helperBtn
+        ? '<div class="wiz-helper-row"><button type="button" class="ghost-btn" data-open-modal="' + item.helperBtn.modal + '"' + (item.helperBtn.tab ? (' data-open-tab="' + item.helperBtn.tab + '"') : '') + '>' + item.helperBtn.label + '</button></div>'
+        : (wIdx === warmups.length - 1
+            ? '<div class="wiz-helper-row"><button type="button" class="ghost-btn" data-open-modal="journalModal">📖 翻開' + ((unit.journal && unit.journal.shortLabel) || '冒險手札') + '</button></div>'
+            : '');
+
       const bodyHtml =
         '<span class="wiz-kicker">' + (item.kicker || ('✨ 小暖身 ' + (wIdx + 1) + ' / ' + warmups.length + '（不計分）')) + '</span>' +
-        '<p class="wiz-prompt">' + item.q + '</p>' +
-        (!solved ? renderHintBlock(hintKey, item.hint, Boolean(hintOpenMap[hintKey])) : '') +
+        '<p class="wiz-prompt"' + (sub ? ' style="margin-bottom:8px;"' : '') + '>' + item.q + '</p>' +
+        (!stepADone ? renderHintBlock(hintKey, item.hint, Boolean(hintOpenMap[hintKey])) : '') +
         '<div class="wiz-widget-slot" data-widget-slot="1">' + widget.render(item, widgetCtx) + '</div>' +
-        '<div class="wiz-fb ' + (solved ? 'show ok' : (hasTriedWrong ? 'show try' : '')) + '">' +
-          (solved ? item.okExp : tryMsg) +
+        '<div class="wiz-fb ' + (stepADone ? 'show ok' : (hasTriedWrong ? 'show try' : '')) + '">' +
+          (stepADone ? item.okExp : tryMsg) +
         '</div>' +
-        (wIdx === warmups.length - 1
-          ? '<div class="wiz-helper-row"><button type="button" class="ghost-btn" data-open-modal="journalModal">📖 翻開' + ((unit.journal && unit.journal.shortLabel) || '冒險手札') + '</button></div>'
-          : '');
+        substepHtml +
+        helperBtnHtml;
 
       media.mountCompanionCard(wizardCardView, { solved: solved, companion: comp, bodyHtml: bodyHtml });
 
+      const cleanups = [];
       const slotEl = wizardCardView.querySelector('[data-widget-slot]');
       if (slotEl) {
         const onPick = function (val) {
-          if (solved) return;
+          if (stepADone) return;
           if (widget.isCorrect(item, val)) {
-            state.stages[wIdx] = true;
+            if (sub) {
+              warmupStepADone[wIdx] = true;
+            } else {
+              state.stages[wIdx] = true;
+              persistUnit();
+            }
             delete warmupLastTry[wIdx];
             hintOpenMap[hintKey] = false;
-            persistUnit();
           } else {
             warmupLastTry[wIdx] = val;
           }
           renderWarmupSlide(wIdx);
         };
         if (typeof widget.bind === 'function') {
-          activeCleanup = widget.bind(slotEl, item, Object.assign({}, widgetCtx, { onPick: onPick })) || null;
+          const fn = widget.bind(slotEl, item, Object.assign({}, widgetCtx, { onPick: onPick }));
+          if (typeof fn === 'function') cleanups.push(fn);
         } else {
           const handler = function (e) {
             const btn = e.target.closest('[data-widget-pick]');
@@ -429,8 +479,41 @@
             btn.blur();
           };
           slotEl.addEventListener('click', handler);
-          activeCleanup = function () { slotEl.removeEventListener('click', handler); };
+          cleanups.push(function () { slotEl.removeEventListener('click', handler); });
         }
+      }
+
+      const subSlotEl = sub ? wizardCardView.querySelector('[data-substep-slot]') : null;
+      if (sub && subWidget && subSlotEl && stepADone) {
+        const onSubPick = function (val) {
+          if (solved) return;
+          if (subWidget.isCorrect(sub, val)) {
+            state.stages[wIdx] = true;
+            delete warmupSubLastTry[wIdx];
+            hintOpenMap[hintKey + '-b'] = false;
+            persistUnit();
+          } else {
+            warmupSubLastTry[wIdx] = val;
+          }
+          renderWarmupSlide(wIdx);
+        };
+        if (typeof subWidget.bind === 'function') {
+          const fnB = subWidget.bind(subSlotEl, sub, Object.assign({}, subCtx, { onPick: onSubPick }));
+          if (typeof fnB === 'function') cleanups.push(fnB);
+        } else {
+          const handlerB = function (e) {
+            const btn = e.target.closest('[data-widget-pick]');
+            if (!btn || btn.disabled) return;
+            const raw = btn.dataset.widgetPick;
+            onSubPick(/^\d+$/.test(raw) ? Number(raw) : raw);
+            btn.blur();
+          };
+          subSlotEl.addEventListener('click', handlerB);
+          cleanups.push(function () { subSlotEl.removeEventListener('click', handlerB); });
+        }
+      }
+      if (cleanups.length) {
+        activeCleanup = function () { cleanups.forEach(function (fn) { try { fn(); } catch (e) {} }); };
       }
 
       wizPrevBtn.disabled = false;
@@ -727,8 +810,10 @@
     function stepForward(opts) {
       const fromKeyboard = Boolean(opts && opts.fromKeyboard);
       if (fromKeyboard && isUnansweredQuestionStep()) {
-        const fb = wizardCardView.querySelector('.wiz-fb');
         const isWarmup = wizStep >= WARMUP_START && wizStep < QUIZ_GATE_STEP;
+        const fbs = wizardCardView.querySelectorAll('.wiz-fb');
+        const wIdx = isWarmup ? (wizStep - WARMUP_START) : -1;
+        const fb = (isWarmup && warmupStepADone[wIdx] && fbs[1]) ? fbs[1] : fbs[0];
         if (fb && !fb.classList.contains('show')) {
           fb.className = 'wiz-fb show try';
           fb.textContent = isWarmup
@@ -900,7 +985,7 @@
       }
       const modalTrig = e.target.closest('[data-open-modal]');
       if (modalTrig) {
-        modalCtrl.openModal(modalTrig.dataset.openModal, 'log');
+        modalCtrl.openModal(modalTrig.dataset.openModal, modalTrig.dataset.openTab || 'log');
         modalTrig.blur();
       }
     });
@@ -955,6 +1040,8 @@
         store.resetPreservingCodex();
         hintOpenMap = {};
         warmupLastTry = {};
+        warmupStepADone = {};
+        warmupSubLastTry = {};
         wizStep = 0;
         setImmersion(true);
         modalCtrl.applyLoreStateUI();

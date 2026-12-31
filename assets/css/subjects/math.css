@@ -3,6 +3,21 @@
    Only loaded by modular Math units. Zero coupling to Chinese or Science CSS.
    ========================================================================== */
 
+/* ---- Standard Taiwan 108 Vertical Fraction & Mixed-Number Typography ---- */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.04;
+  font-weight: 900;
+}
+.frac .n { padding: 0 4px 2px; border-bottom: 2px solid currentColor; font-size: 0.92em; }
+.frac .d { padding: 2px 4px 0; font-size: 0.92em; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-weight: 900; }
+.mixed .w { font-size: 1.12em; }
+
 /* ---- Beat 2 & 3: Unified Left-Dialogue ━━➔ Right-Math Alignment Box ---- */
 .math-unified-box {
   border-radius: 17px;
@@ -122,6 +137,20 @@
   font-size: 1.02rem;
   animation: mathSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.math-align-row.row-check .math-life-cell {
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  animation: cardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.math-align-row.row-check .math-conn { color: #d97706; }
+.math-align-row.row-check .math-expr-cell {
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+  color: #b45309;
+  font-size: 1.01rem;
+  animation: mathSlideRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 .math-calc-pill {
   font-size: 0.73rem;
@@ -150,6 +179,13 @@
   background: #f0fdf4;
   border-color: #4ade80;
   color: #14532d;
+  font-weight: 800;
+  animation: cardIn 0.24s ease both;
+}
+.math-why-strip.check-strip {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  color: #92400e;
   font-weight: 800;
   animation: cardIn 0.24s ease both;
 }
@@ -237,6 +273,7 @@
   .math-expr-cell { padding: 4px 9px; font-size: 0.94rem; }
   .math-mini-av { width: 22px; height: 22px; }
   .math-why-strip { margin-top: 5px; padding: 4px 10px; font-size: 0.82rem; line-height: 1.36; }
+  .math-why-strip .frac { font-size: 0.82em; }
   .math-fig-card { padding: 6px 10px; margin-bottom: 7px; }
   .math-fig-svg-wrap svg { max-height: 118px; }
 }
@@ -263,6 +300,17 @@
   background: linear-gradient(135deg, #0f291e 0%, #26200f 100%);
   border-color: #34d399;
   color: #f0fdf4;
+}
+[data-theme="dark"] .math-align-row.row-check .math-life-cell,
+[data-theme="dark"] .math-align-row.row-check .math-expr-cell {
+  background: #2e220d;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+[data-theme="dark"] .math-why-strip.check-strip {
+  background: #2e220d;
+  border-color: #d97706;
+  color: #fde68a;
 }
 [data-theme="dark"] .math-calc-pill {
   background: #36250b;

@@ -209,7 +209,14 @@
       renderedBeat = beatNum;
 
       if (sceneChanged) {
-        if (liveAnim) pauseStageVideos(false);
+        const desiredNextClip = (beatNum <= 2) ? sc.vidBeforeLoop : (sc.vidAfterLoop || sc.vidBeforeLoop);
+        const curActiveVid = stageVids[activeVidSlot];
+        const keepSameClip = Boolean(
+          liveAnim && !showBoardNow && desiredNextClip && curActiveVid
+          && curActiveVid.dataset.clip === desiredNextClip
+          && curActiveVid.classList.contains('show') && !curActiveVid.paused
+        );
+        if (liveAnim && !keepSameClip) pauseStageVideos(false);
         renderedScene = sceneIdx;
         const isSameVisibleImg = (lastShownImgUrl === nextVisibleUrl);
         if (sceneAnimRaf1) cancelAnimationFrame(sceneAnimRaf1);
@@ -250,7 +257,8 @@
           steppedFromBeat2: steppedFromBeat2,
           board: sc.board,
           backdropUrl: sc.img || '',
-          defaultTone: 'oak',
+          defaultTone: sc.board.woodTone || 'oak',
+          toggleTitleBoard: sc.board.toggleTitleBoard,
           onToggle: function () { syncScene(sc, sceneIdx, beatIdx); }
         });
         if (boardActive) {

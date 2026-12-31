@@ -967,6 +967,18 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
   .lore-opt-btn { font-size: 0.78rem; padding: 5px 9px; }
 }
 
+.wiz-substep {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1.5px dashed #86efac;
+  display: none;
+}
+.wiz-substep.show { display: block; animation: cardIn 0.26s ease both; }
+
+@media (max-width: 759px) {
+  .wiz-substep { margin-top: 6px; padding-top: 6px; }
+}
+
 @media (min-width: 760px) and (max-height: 760px) {
   :root { --img-h: clamp(206px, calc(100dvh - 332px), 360px); }
   .wizard-main { padding: 8px 16px 8px; gap: 7px; }
@@ -1019,4 +1031,5 @@ body.immersion .exit-immersion-btn:focus-visible { opacity: 1; border-color: var
 [data-theme="dark"] .aha-who { color: #f472b6; }
 [data-theme="dark"] .beat-dot:not(.on):not(.done) { background: #2b4855; }
 [data-theme="dark"] .unlock-strip { background: linear-gradient(135deg, #10324f 0%, #2a200d 100%); border-color: #38bdf8; color: #bae6fd; }
+[data-theme="dark"] .wiz-substep { border-top-color: #22c55e; }
 

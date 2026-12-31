@@ -46,15 +46,38 @@
 
   function createUnitStore(unitKey, defaults, quizTotal) {
     const baseDefaults = deepClone(defaults);
-    const state = loadJSON(unitKey, baseDefaults);
+    const expectedSchema = (baseDefaults && typeof baseDefaults.schemaVer === 'number' && baseDefaults.schemaVer > 0)
+      ? baseDefaults.schemaVer
+      : 0;
+    let wasInvalidated = false;
+    let state = deepClone(baseDefaults);
+    try {
+      const raw = global.localStorage.getItem(unitKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') {
+          wasInvalidated = true;
+        } else if (expectedSchema > 0 && parsed.schemaVer !== expectedSchema) {
+          wasInvalidated = true;
+        } else {
+          state = Object.assign(deepClone(baseDefaults), parsed);
+        }
+      }
+    } catch (e) {
+      wasInvalidated = true;
+    }
 
-    // Bidirectional sync with permanent monotonic Pokédex store
+    // Bidirectional sync with permanent monotonic Pokédex store (preserved across schema invalidation!)
     try {
       const codexMap = loadJSON(KEYS.CODEX, {});
       if (codexMap[unitKey] && codexMap[unitKey].unlocked) {
         state.partnerUnlocked = true;
       }
     } catch (e) {}
+
+    if (wasInvalidated) {
+      saveJSON(unitKey, state);
+    }
 
     function syncPermanentCodex(ansCount, score) {
       if (quizTotal > 0 && ansCount >= quizTotal) {
@@ -87,6 +110,7 @@
 
     return {
       state: state,
+      wasInvalidated: wasInvalidated,
       save: save,
       syncPermanentCodex: syncPermanentCodex,
       resetPreservingCodex: resetPreservingCodex
