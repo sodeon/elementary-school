@@ -1,0 +1,2745 @@
+{
+  "source": "aqi94/pokemon-za-models",
+  "vault_raw_dir": "assets/models-vault/raw",
+  "vault_webp_dir": "assets/models-vault/webp",
+  "species_count": 70,
+  "model_count": 128,
+  "species": [
+    {
+      "slug": "mewtwo",
+      "zh": "超夢",
+      "en": "Mewtwo",
+      "pm_id": "0150",
+      "forms": [
+        {
+          "key": "mewtwo",
+          "label": "原貌",
+          "raw_file": "za__pm0150_00_00__model.glb",
+          "raw_kb": 14862,
+          "webp_js_kb": 3193,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "mewtwo-mega-x",
+          "label": "超級超夢 X",
+          "raw_file": "za__pm0150_51_00__model.glb",
+          "raw_kb": 11025,
+          "webp_js_kb": 2500,
+          "total_raw_anims": 77,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "mewtwo-mega-y",
+          "label": "超級超夢 Y",
+          "raw_file": "za__pm0150_52_00__model.glb",
+          "raw_kb": 6201,
+          "webp_js_kb": 2240,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "groudon",
+      "zh": "固拉多",
+      "en": "Groudon",
+      "pm_id": "0383",
+      "forms": [
+        {
+          "key": "groudon",
+          "label": "原貌",
+          "raw_file": "za__pm0383_00_00__model.glb",
+          "raw_kb": 9886,
+          "webp_js_kb": 3681,
+          "total_raw_anims": 62,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "groudon-primal",
+          "label": "原始固拉多",
+          "raw_file": "za__pm0383_51_00__model.glb",
+          "raw_kb": 13841,
+          "webp_js_kb": 5551,
+          "total_raw_anims": 49,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "darkrai",
+      "zh": "達克萊伊",
+      "en": "Darkrai",
+      "pm_id": "0491",
+      "forms": [
+        {
+          "key": "darkrai",
+          "label": "原貌",
+          "raw_file": "za__pm0491_00_00__model.glb",
+          "raw_kb": 11884,
+          "webp_js_kb": 2890,
+          "total_raw_anims": 65,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "darkrai-mega",
+          "label": "超級達克萊伊",
+          "raw_file": "za__pm0491_51_00__model.glb",
+          "raw_kb": 17233,
+          "webp_js_kb": 6330,
+          "total_raw_anims": 44,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "heatran",
+      "zh": "席多藍恩",
+      "en": "Heatran",
+      "pm_id": "0485",
+      "forms": [
+        {
+          "key": "heatran",
+          "label": "原貌",
+          "raw_file": "za__pm0485_00_00__model.glb",
+          "raw_kb": 8901,
+          "webp_js_kb": 3981,
+          "total_raw_anims": 58,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "heatran-mega",
+          "label": "超級席多藍恩",
+          "raw_file": "za__pm0485_51_00__model.glb",
+          "raw_kb": 9598,
+          "webp_js_kb": 4861,
+          "total_raw_anims": 49,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "cobalion",
+      "zh": "勾帕路翁",
+      "en": "Cobalion",
+      "pm_id": "0638",
+      "forms": [
+        {
+          "key": "cobalion",
+          "label": "原貌",
+          "raw_file": "za__pm0638_00_00__model.glb",
+          "raw_kb": 15268,
+          "webp_js_kb": 3955,
+          "total_raw_anims": 58,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "terrakion",
+      "zh": "代拉基翁",
+      "en": "Terrakion",
+      "pm_id": "0639",
+      "forms": [
+        {
+          "key": "terrakion",
+          "label": "原貌",
+          "raw_file": "za__pm0639_00_00__model.glb",
+          "raw_kb": 9485,
+          "webp_js_kb": 2735,
+          "total_raw_anims": 58,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "virizion",
+      "zh": "畢力吉翁",
+      "en": "Virizion",
+      "pm_id": "0640",
+      "forms": [
+        {
+          "key": "virizion",
+          "label": "原貌",
+          "raw_file": "za__pm0640_00_00__model.glb",
+          "raw_kb": 14199,
+          "webp_js_kb": 3368,
+          "total_raw_anims": 58,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "keldeo",
+      "zh": "凱路迪歐",
+      "en": "Keldeo",
+      "pm_id": "0647",
+      "forms": [
+        {
+          "key": "keldeo",
+          "label": "平常的樣子",
+          "raw_file": "za__pm0647_11_00__model.glb",
+          "raw_kb": 24389,
+          "webp_js_kb": 3593,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "keldeo-resolute",
+          "label": "覺悟的樣子",
+          "raw_file": "za__pm0647_12_00__model.glb",
+          "raw_kb": 26111,
+          "webp_js_kb": 3790,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "meloetta",
+      "zh": "美洛耶塔",
+      "en": "Meloetta",
+      "pm_id": "0648",
+      "forms": [
+        {
+          "key": "meloetta",
+          "label": "歌聲形態",
+          "raw_file": "za__pm0648_11_00__model.glb",
+          "raw_kb": 19488,
+          "webp_js_kb": 2883,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "meloetta-pirouette",
+          "label": "舞步形態",
+          "raw_file": "za__pm0648_12_00__model.glb",
+          "raw_kb": 20863,
+          "webp_js_kb": 2870,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "genesect",
+      "zh": "蓋諾賽克特",
+      "en": "Genesect",
+      "pm_id": "0649",
+      "forms": [
+        {
+          "key": "genesect",
+          "label": "原貌",
+          "raw_file": "za__pm0649_11_00__model.glb",
+          "raw_kb": 8898,
+          "webp_js_kb": 2355,
+          "total_raw_anims": 112,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "diancie",
+      "zh": "蒂安希",
+      "en": "Diancie",
+      "pm_id": "0772",
+      "forms": [
+        {
+          "key": "diancie",
+          "label": "原貌",
+          "raw_file": "za__pm0772_00_00__model.glb",
+          "raw_kb": 8695,
+          "webp_js_kb": 2400,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "diancie-mega",
+          "label": "超級蒂安希",
+          "raw_file": "za__pm0772_51_00__model.glb",
+          "raw_kb": 12424,
+          "webp_js_kb": 6493,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "hoopa",
+      "zh": "胡帕",
+      "en": "Hoopa",
+      "pm_id": "0774",
+      "forms": [
+        {
+          "key": "hoopa",
+          "label": "懲戒胡帕",
+          "raw_file": "za__pm0774_11_00__model.glb",
+          "raw_kb": 8739,
+          "webp_js_kb": 2159,
+          "total_raw_anims": 62,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "hoopa-unbound",
+          "label": "解放胡帕",
+          "raw_file": "za__pm0774_12_00__model.glb",
+          "raw_kb": 20593,
+          "webp_js_kb": 5763,
+          "total_raw_anims": 60,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "venusaur",
+      "zh": "妙蛙花",
+      "en": "Venusaur",
+      "pm_id": "0003",
+      "forms": [
+        {
+          "key": "venusaur",
+          "label": "原貌",
+          "raw_file": "za__pm0003_00_00__model.glb",
+          "raw_kb": 11460,
+          "webp_js_kb": 3414,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "venusaur-mega",
+          "label": "超級妙蛙花",
+          "raw_file": "za__pm0003_51_00__model.glb",
+          "raw_kb": 14035,
+          "webp_js_kb": 4237,
+          "total_raw_anims": 43,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "charizard",
+      "zh": "噴火龍",
+      "en": "Charizard",
+      "pm_id": "0006",
+      "forms": [
+        {
+          "key": "charizard",
+          "label": "原貌",
+          "raw_file": "za__pm0006_00_00__model.glb",
+          "raw_kb": 22023,
+          "webp_js_kb": 3087,
+          "total_raw_anims": 114,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "charizard-mega-x",
+          "label": "超級噴火龍 X",
+          "raw_file": "za__pm0006_51_00__model.glb",
+          "raw_kb": 17504,
+          "webp_js_kb": 4322,
+          "total_raw_anims": 78,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "charizard-mega-y",
+          "label": "超級噴火龍 Y",
+          "raw_file": "za__pm0006_52_00__model.glb",
+          "raw_kb": 15888,
+          "webp_js_kb": 4062,
+          "total_raw_anims": 78,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "blastoise",
+      "zh": "水箭龜",
+      "en": "Blastoise",
+      "pm_id": "0009",
+      "forms": [
+        {
+          "key": "blastoise",
+          "label": "原貌",
+          "raw_file": "za__pm0009_00_00__model.glb",
+          "raw_kb": 16921,
+          "webp_js_kb": 2735,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "blastoise-mega",
+          "label": "超級水箭龜",
+          "raw_file": "za__pm0009_51_00__model.glb",
+          "raw_kb": 15251,
+          "webp_js_kb": 4068,
+          "total_raw_anims": 87,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "pikachu",
+      "zh": "皮卡丘",
+      "en": "Pikachu",
+      "pm_id": "0025",
+      "forms": [
+        {
+          "key": "pikachu",
+          "label": "原貌",
+          "raw_file": "za__pm0025_00_00__model.glb",
+          "raw_kb": 13575,
+          "webp_js_kb": 2182,
+          "total_raw_anims": 126,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "raichu",
+      "zh": "雷丘",
+      "en": "Raichu",
+      "pm_id": "0026",
+      "forms": [
+        {
+          "key": "raichu",
+          "label": "原貌",
+          "raw_file": "za__pm0026_00_00__model.glb",
+          "raw_kb": 13523,
+          "webp_js_kb": 2819,
+          "total_raw_anims": 125,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "raichu-mega-x",
+          "label": "超級雷丘 X",
+          "raw_file": "za__pm0026_51_00__model.glb",
+          "raw_kb": 20135,
+          "webp_js_kb": 3198,
+          "total_raw_anims": 115,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "raichu-mega-y",
+          "label": "超級雷丘 Y",
+          "raw_file": "za__pm0026_52_00__model.glb",
+          "raw_kb": 18042,
+          "webp_js_kb": 4331,
+          "total_raw_anims": 77,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "meganium",
+      "zh": "大竺葵",
+      "en": "Meganium",
+      "pm_id": "0154",
+      "forms": [
+        {
+          "key": "meganium",
+          "label": "原貌",
+          "raw_file": "za__pm0154_00_00__model.glb",
+          "raw_kb": 13264,
+          "webp_js_kb": 2818,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "meganium-mega",
+          "label": "超級大竺葵",
+          "raw_file": "za__pm0154_51_00__model.glb",
+          "raw_kb": 12967,
+          "webp_js_kb": 4262,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "feraligatr",
+      "zh": "大力鱷",
+      "en": "Feraligatr",
+      "pm_id": "0160",
+      "forms": [
+        {
+          "key": "feraligatr",
+          "label": "原貌",
+          "raw_file": "za__pm0160_00_00__model.glb",
+          "raw_kb": 16989,
+          "webp_js_kb": 3116,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "feraligatr-mega",
+          "label": "超級大力鱷",
+          "raw_file": "za__pm0160_51_00__model.glb",
+          "raw_kb": 15478,
+          "webp_js_kb": 4511,
+          "total_raw_anims": 77,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "sceptile",
+      "zh": "蜥蜴王",
+      "en": "Sceptile",
+      "pm_id": "0254",
+      "forms": [
+        {
+          "key": "sceptile",
+          "label": "原貌",
+          "raw_file": "za__pm0254_00_00__model.glb",
+          "raw_kb": 14530,
+          "webp_js_kb": 3176,
+          "total_raw_anims": 60,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "sceptile-mega",
+          "label": "超級蜥蜴王",
+          "raw_file": "za__pm0254_51_00__model.glb",
+          "raw_kb": 13843,
+          "webp_js_kb": 4002,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "blaziken",
+      "zh": "火焰雞",
+      "en": "Blaziken",
+      "pm_id": "0257",
+      "forms": [
+        {
+          "key": "blaziken",
+          "label": "原貌",
+          "raw_file": "za__pm0257_00_00__model.glb",
+          "raw_kb": 14067,
+          "webp_js_kb": 3180,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "blaziken-mega",
+          "label": "超級火焰雞",
+          "raw_file": "za__pm0257_51_00__model.glb",
+          "raw_kb": 11328,
+          "webp_js_kb": 4159,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "swampert",
+      "zh": "巨沼怪",
+      "en": "Swampert",
+      "pm_id": "0260",
+      "forms": [
+        {
+          "key": "swampert",
+          "label": "原貌",
+          "raw_file": "za__pm0260_00_00__model.glb",
+          "raw_kb": 16054,
+          "webp_js_kb": 2458,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "swampert-mega",
+          "label": "超級巨沼怪",
+          "raw_file": "za__pm0260_51_00__model.glb",
+          "raw_kb": 14757,
+          "webp_js_kb": 2837,
+          "total_raw_anims": 79,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "emboar",
+      "zh": "炎武王",
+      "en": "Emboar",
+      "pm_id": "0500",
+      "forms": [
+        {
+          "key": "emboar",
+          "label": "原貌",
+          "raw_file": "za__pm0500_00_00__model.glb",
+          "raw_kb": 12402,
+          "webp_js_kb": 3713,
+          "total_raw_anims": 58,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "emboar-mega",
+          "label": "超級炎武王",
+          "raw_file": "za__pm0500_51_00__model.glb",
+          "raw_kb": 13443,
+          "webp_js_kb": 5517,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "delphox",
+      "zh": "妖火紅狐",
+      "en": "Delphox",
+      "pm_id": "0719",
+      "forms": [
+        {
+          "key": "delphox",
+          "label": "原貌",
+          "raw_file": "za__pm0719_00_00__model.glb",
+          "raw_kb": 16524,
+          "webp_js_kb": 4480,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "delphox-mega",
+          "label": "超級妖火紅狐",
+          "raw_file": "za__pm0719_51_00__model.glb",
+          "raw_kb": 15112,
+          "webp_js_kb": 5873,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "chesnaught",
+      "zh": "布里卡隆",
+      "en": "Chesnaught",
+      "pm_id": "0722",
+      "forms": [
+        {
+          "key": "chesnaught",
+          "label": "原貌",
+          "raw_file": "za__pm0722_00_00__model.glb",
+          "raw_kb": 14570,
+          "webp_js_kb": 3420,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "chesnaught-mega",
+          "label": "超級布里卡隆",
+          "raw_file": "za__pm0722_51_00__model.glb",
+          "raw_kb": 16656,
+          "webp_js_kb": 5762,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "hawlucha",
+      "zh": "摔角鷹人",
+      "en": "Hawlucha",
+      "pm_id": "0761",
+      "forms": [
+        {
+          "key": "hawlucha",
+          "label": "原貌",
+          "raw_file": "za__pm0761_00_00__model.glb",
+          "raw_kb": 24365,
+          "webp_js_kb": 3887,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "hawlucha-mega",
+          "label": "超級摔角鷹人",
+          "raw_file": "za__pm0761_51_00__model.glb",
+          "raw_kb": 25743,
+          "webp_js_kb": 6467,
+          "total_raw_anims": 85,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "eevee",
+      "zh": "伊布",
+      "en": "Eevee",
+      "pm_id": "0133",
+      "forms": [
+        {
+          "key": "eevee",
+          "label": "原貌",
+          "raw_file": "za__pm0133_00_00__model.glb",
+          "raw_kb": 15272,
+          "webp_js_kb": 2017,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "vaporeon",
+      "zh": "水伊布",
+      "en": "Vaporeon",
+      "pm_id": "0134",
+      "forms": [
+        {
+          "key": "vaporeon",
+          "label": "原貌",
+          "raw_file": "za__pm0134_00_00__model.glb",
+          "raw_kb": 14262,
+          "webp_js_kb": 2340,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "jolteon",
+      "zh": "雷伊布",
+      "en": "Jolteon",
+      "pm_id": "0135",
+      "forms": [
+        {
+          "key": "jolteon",
+          "label": "原貌",
+          "raw_file": "za__pm0135_00_00__model.glb",
+          "raw_kb": 16888,
+          "webp_js_kb": 2646,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "flareon",
+      "zh": "火伊布",
+      "en": "Flareon",
+      "pm_id": "0136",
+      "forms": [
+        {
+          "key": "flareon",
+          "label": "原貌",
+          "raw_file": "za__pm0136_00_00__model.glb",
+          "raw_kb": 9925,
+          "webp_js_kb": 2872,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "espeon",
+      "zh": "太陽伊布",
+      "en": "Espeon",
+      "pm_id": "0196",
+      "forms": [
+        {
+          "key": "espeon",
+          "label": "原貌",
+          "raw_file": "za__pm0196_00_00__model.glb",
+          "raw_kb": 19890,
+          "webp_js_kb": 3031,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "umbreon",
+      "zh": "月亮伊布",
+      "en": "Umbreon",
+      "pm_id": "0197",
+      "forms": [
+        {
+          "key": "umbreon",
+          "label": "原貌",
+          "raw_file": "za__pm0197_00_00__model.glb",
+          "raw_kb": 11479,
+          "webp_js_kb": 2023,
+          "total_raw_anims": 120,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "leafeon",
+      "zh": "葉伊布",
+      "en": "Leafeon",
+      "pm_id": "0470",
+      "forms": [
+        {
+          "key": "leafeon",
+          "label": "原貌",
+          "raw_file": "za__pm0470_00_00__model.glb",
+          "raw_kb": 17927,
+          "webp_js_kb": 3386,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "glaceon",
+      "zh": "冰伊布",
+      "en": "Glaceon",
+      "pm_id": "0471",
+      "forms": [
+        {
+          "key": "glaceon",
+          "label": "原貌",
+          "raw_file": "za__pm0471_00_00__model.glb",
+          "raw_kb": 19076,
+          "webp_js_kb": 2864,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "clefable",
+      "zh": "皮可西",
+      "en": "Clefable",
+      "pm_id": "0036",
+      "forms": [
+        {
+          "key": "clefable",
+          "label": "原貌",
+          "raw_file": "za__pm0036_00_00__model.glb",
+          "raw_kb": 10419,
+          "webp_js_kb": 2842,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "clefable-mega",
+          "label": "超級皮可西",
+          "raw_file": "za__pm0036_51_00__model.glb",
+          "raw_kb": 8035,
+          "webp_js_kb": 3006,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "jigglypuff",
+      "zh": "胖丁",
+      "en": "Jigglypuff",
+      "pm_id": "0039",
+      "forms": [
+        {
+          "key": "jigglypuff",
+          "label": "原貌",
+          "raw_file": "za__pm0039_00_00__model.glb",
+          "raw_kb": 16899,
+          "webp_js_kb": 2117,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "ampharos",
+      "zh": "電龍",
+      "en": "Ampharos",
+      "pm_id": "0181",
+      "forms": [
+        {
+          "key": "ampharos",
+          "label": "原貌",
+          "raw_file": "za__pm0181_00_00__model.glb",
+          "raw_kb": 11070,
+          "webp_js_kb": 2506,
+          "total_raw_anims": 65,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "ampharos-mega",
+          "label": "超級電龍",
+          "raw_file": "za__pm0181_51_00__model.glb",
+          "raw_kb": 11254,
+          "webp_js_kb": 3302,
+          "total_raw_anims": 43,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "altaria",
+      "zh": "七夕青鳥",
+      "en": "Altaria",
+      "pm_id": "0334",
+      "forms": [
+        {
+          "key": "altaria",
+          "label": "原貌",
+          "raw_file": "za__pm0334_00_00__model.glb",
+          "raw_kb": 23090,
+          "webp_js_kb": 3910,
+          "total_raw_anims": 118,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "altaria-mega",
+          "label": "超級七夕青鳥",
+          "raw_file": "za__pm0334_51_00__model.glb",
+          "raw_kb": 21077,
+          "webp_js_kb": 4559,
+          "total_raw_anims": 85,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "milotic",
+      "zh": "美納斯",
+      "en": "Milotic",
+      "pm_id": "0350",
+      "forms": [
+        {
+          "key": "milotic",
+          "label": "原貌",
+          "raw_file": "za__pm0350_00_00__model.glb",
+          "raw_kb": 24746,
+          "webp_js_kb": 3035,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "lopunny",
+      "zh": "長耳兔",
+      "en": "Lopunny",
+      "pm_id": "0428",
+      "forms": [
+        {
+          "key": "lopunny",
+          "label": "原貌",
+          "raw_file": "za__pm0428_00_00__model.glb",
+          "raw_kb": 13347,
+          "webp_js_kb": 2933,
+          "total_raw_anims": 65,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "lopunny-mega",
+          "label": "超級長耳兔",
+          "raw_file": "za__pm0428_51_00__model.glb",
+          "raw_kb": 8803,
+          "webp_js_kb": 3314,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "audino",
+      "zh": "差不多娃娃",
+      "en": "Audino",
+      "pm_id": "0531",
+      "forms": [
+        {
+          "key": "audino",
+          "label": "原貌",
+          "raw_file": "za__pm0531_00_00__model.glb",
+          "raw_kb": 12092,
+          "webp_js_kb": 2612,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "audino-mega",
+          "label": "超級差不多娃娃",
+          "raw_file": "za__pm0531_51_00__model.glb",
+          "raw_kb": 9941,
+          "webp_js_kb": 2969,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "emolga",
+      "zh": "電飛鼠",
+      "en": "Emolga",
+      "pm_id": "0587",
+      "forms": [
+        {
+          "key": "emolga",
+          "label": "原貌",
+          "raw_file": "za__pm0587_00_00__model.glb",
+          "raw_kb": 19217,
+          "webp_js_kb": 3076,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "pidgeot",
+      "zh": "大比鳥",
+      "en": "Pidgeot",
+      "pm_id": "0018",
+      "forms": [
+        {
+          "key": "pidgeot",
+          "label": "原貌",
+          "raw_file": "za__pm0018_00_00__model.glb",
+          "raw_kb": 27798,
+          "webp_js_kb": 5342,
+          "total_raw_anims": 121,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "pidgeot-mega",
+          "label": "超級大比鳥",
+          "raw_file": "za__pm0018_51_00__model.glb",
+          "raw_kb": 24695,
+          "webp_js_kb": 6179,
+          "total_raw_anims": 77,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "alakazam",
+      "zh": "胡地",
+      "en": "Alakazam",
+      "pm_id": "0065",
+      "forms": [
+        {
+          "key": "alakazam",
+          "label": "原貌",
+          "raw_file": "za__pm0065_00_00__model.glb",
+          "raw_kb": 17769,
+          "webp_js_kb": 3057,
+          "total_raw_anims": 111,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "alakazam-mega",
+          "label": "超級胡地",
+          "raw_file": "za__pm0065_51_00__model.glb",
+          "raw_kb": 10735,
+          "webp_js_kb": 4618,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "slowbro",
+      "zh": "呆殼獸",
+      "en": "Slowbro",
+      "pm_id": "0080",
+      "forms": [
+        {
+          "key": "slowbro",
+          "label": "原貌",
+          "raw_file": "za__pm0080_00_00__model.glb",
+          "raw_kb": 14227,
+          "webp_js_kb": 2327,
+          "total_raw_anims": 116,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "slowbro-mega",
+          "label": "超級呆殼獸",
+          "raw_file": "za__pm0080_51_00__model.glb",
+          "raw_kb": 7349,
+          "webp_js_kb": 3051,
+          "total_raw_anims": 45,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "gengar",
+      "zh": "耿鬼",
+      "en": "Gengar",
+      "pm_id": "0094",
+      "forms": [
+        {
+          "key": "gengar",
+          "label": "原貌",
+          "raw_file": "za__pm0094_00_00__model.glb",
+          "raw_kb": 14994,
+          "webp_js_kb": 2174,
+          "total_raw_anims": 120,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "gengar-mega",
+          "label": "超級耿鬼",
+          "raw_file": "za__pm0094_51_00__model.glb",
+          "raw_kb": 11044,
+          "webp_js_kb": 3367,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "kangaskhan",
+      "zh": "袋獸",
+      "en": "Kangaskhan",
+      "pm_id": "0115",
+      "forms": [
+        {
+          "key": "kangaskhan",
+          "label": "原貌",
+          "raw_file": "za__pm0115_00_00__model.glb",
+          "raw_kb": 13120,
+          "webp_js_kb": 3713,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "kangaskhan-mega",
+          "label": "超級袋獸",
+          "raw_file": "za__pm0115_51_00__model.glb",
+          "raw_kb": 10776,
+          "webp_js_kb": 4211,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "starmie",
+      "zh": "寶石海星",
+      "en": "Starmie",
+      "pm_id": "0121",
+      "forms": [
+        {
+          "key": "starmie",
+          "label": "原貌",
+          "raw_file": "za__pm0121_00_00__model.glb",
+          "raw_kb": 8175,
+          "webp_js_kb": 1920,
+          "total_raw_anims": 119,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "starmie-mega",
+          "label": "超級寶石海星",
+          "raw_file": "za__pm0121_51_00__model.glb",
+          "raw_kb": 5994,
+          "webp_js_kb": 2278,
+          "total_raw_anims": 43,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "gyarados",
+      "zh": "暴鯉龍",
+      "en": "Gyarados",
+      "pm_id": "0130",
+      "forms": [
+        {
+          "key": "gyarados",
+          "label": "原貌",
+          "raw_file": "za__pm0130_00_00__model.glb",
+          "raw_kb": 18153,
+          "webp_js_kb": 3837,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "gyarados-mega",
+          "label": "超級暴鯉龍",
+          "raw_file": "za__pm0130_51_00__model.glb",
+          "raw_kb": 17424,
+          "webp_js_kb": 6462,
+          "total_raw_anims": 79,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "aerodactyl",
+      "zh": "化石翼龍",
+      "en": "Aerodactyl",
+      "pm_id": "0142",
+      "forms": [
+        {
+          "key": "aerodactyl",
+          "label": "原貌",
+          "raw_file": "za__pm0142_00_00__model.glb",
+          "raw_kb": 23706,
+          "webp_js_kb": 3524,
+          "total_raw_anims": 118,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "aerodactyl-mega",
+          "label": "超級化石翼龍",
+          "raw_file": "za__pm0142_51_00__model.glb",
+          "raw_kb": 16615,
+          "webp_js_kb": 4715,
+          "total_raw_anims": 79,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "steelix",
+      "zh": "大鋼蛇",
+      "en": "Steelix",
+      "pm_id": "0208",
+      "forms": [
+        {
+          "key": "steelix",
+          "label": "原貌",
+          "raw_file": "za__pm0208_00_00__model.glb",
+          "raw_kb": 9176,
+          "webp_js_kb": 2248,
+          "total_raw_anims": 69,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "steelix-mega",
+          "label": "超級大鋼蛇",
+          "raw_file": "za__pm0208_51_00__model.glb",
+          "raw_kb": 15429,
+          "webp_js_kb": 3884,
+          "total_raw_anims": 78,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "scizor",
+      "zh": "巨鉗螳螂",
+      "en": "Scizor",
+      "pm_id": "0212",
+      "forms": [
+        {
+          "key": "scizor",
+          "label": "原貌",
+          "raw_file": "za__pm0212_00_00__model.glb",
+          "raw_kb": 20592,
+          "webp_js_kb": 2760,
+          "total_raw_anims": 115,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "scizor-mega",
+          "label": "超級巨鉗螳螂",
+          "raw_file": "za__pm0212_51_00__model.glb",
+          "raw_kb": 18199,
+          "webp_js_kb": 3986,
+          "total_raw_anims": 80,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "heracross",
+      "zh": "赫拉克羅斯",
+      "en": "Heracross",
+      "pm_id": "0214",
+      "forms": [
+        {
+          "key": "heracross",
+          "label": "原貌",
+          "raw_file": "za__pm0214_00_00__model.glb",
+          "raw_kb": 13412,
+          "webp_js_kb": 2402,
+          "total_raw_anims": 122,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "heracross-mega",
+          "label": "超級赫拉克羅斯",
+          "raw_file": "za__pm0214_51_00__model.glb",
+          "raw_kb": 8656,
+          "webp_js_kb": 3079,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "skarmory",
+      "zh": "盔甲鳥",
+      "en": "Skarmory",
+      "pm_id": "0227",
+      "forms": [
+        {
+          "key": "skarmory",
+          "label": "原貌",
+          "raw_file": "za__pm0227_00_00__model.glb",
+          "raw_kb": 21193,
+          "webp_js_kb": 3357,
+          "total_raw_anims": 121,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "skarmory-mega",
+          "label": "超級盔甲鳥",
+          "raw_file": "za__pm0227_51_00__model.glb",
+          "raw_kb": 16153,
+          "webp_js_kb": 4058,
+          "total_raw_anims": 79,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "houndoom",
+      "zh": "黑魯加",
+      "en": "Houndoom",
+      "pm_id": "0229",
+      "forms": [
+        {
+          "key": "houndoom",
+          "label": "原貌",
+          "raw_file": "za__pm0229_00_00__model.glb",
+          "raw_kb": 12401,
+          "webp_js_kb": 2941,
+          "total_raw_anims": 61,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "houndoom-mega",
+          "label": "超級黑魯加",
+          "raw_file": "za__pm0229_51_00__model.glb",
+          "raw_kb": 10368,
+          "webp_js_kb": 2720,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "tyranitar",
+      "zh": "班基拉斯",
+      "en": "Tyranitar",
+      "pm_id": "0248",
+      "forms": [
+        {
+          "key": "tyranitar",
+          "label": "原貌",
+          "raw_file": "za__pm0248_00_00__model.glb",
+          "raw_kb": 9163,
+          "webp_js_kb": 2705,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "tyranitar-mega",
+          "label": "超級班基拉斯",
+          "raw_file": "za__pm0248_51_00__model.glb",
+          "raw_kb": 8378,
+          "webp_js_kb": 2756,
+          "total_raw_anims": 44,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "mawile",
+      "zh": "大嘴娃",
+      "en": "Mawile",
+      "pm_id": "0303",
+      "forms": [
+        {
+          "key": "mawile",
+          "label": "原貌",
+          "raw_file": "za__pm0303_00_00__model.glb",
+          "raw_kb": 12217,
+          "webp_js_kb": 3017,
+          "total_raw_anims": 61,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "mawile-mega",
+          "label": "超級大嘴娃",
+          "raw_file": "za__pm0303_51_00__model.glb",
+          "raw_kb": 10709,
+          "webp_js_kb": 3457,
+          "total_raw_anims": 44,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "aggron",
+      "zh": "波士可多拉",
+      "en": "Aggron",
+      "pm_id": "0306",
+      "forms": [
+        {
+          "key": "aggron",
+          "label": "原貌",
+          "raw_file": "za__pm0306_00_00__model.glb",
+          "raw_kb": 10061,
+          "webp_js_kb": 2768,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "aggron-mega",
+          "label": "超級波士可多拉",
+          "raw_file": "za__pm0306_51_00__model.glb",
+          "raw_kb": 9285,
+          "webp_js_kb": 3319,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "manectric",
+      "zh": "雷電獸",
+      "en": "Manectric",
+      "pm_id": "0310",
+      "forms": [
+        {
+          "key": "manectric",
+          "label": "原貌",
+          "raw_file": "za__pm0310_00_00__model.glb",
+          "raw_kb": 12593,
+          "webp_js_kb": 3445,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "manectric-mega",
+          "label": "超級雷電獸",
+          "raw_file": "za__pm0310_51_00__model.glb",
+          "raw_kb": 8599,
+          "webp_js_kb": 3604,
+          "total_raw_anims": 40,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "sharpedo",
+      "zh": "巨牙鯊",
+      "en": "Sharpedo",
+      "pm_id": "0319",
+      "forms": [
+        {
+          "key": "sharpedo",
+          "label": "原貌",
+          "raw_file": "za__pm0319_00_00__model.glb",
+          "raw_kb": 4747,
+          "webp_js_kb": 1593,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "sharpedo-mega",
+          "label": "超級巨牙鯊",
+          "raw_file": "za__pm0319_51_00__model.glb",
+          "raw_kb": 5289,
+          "webp_js_kb": 1973,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "absol",
+      "zh": "阿勃梭魯",
+      "en": "Absol",
+      "pm_id": "0359",
+      "forms": [
+        {
+          "key": "absol",
+          "label": "原貌",
+          "raw_file": "za__pm0359_00_00__model.glb",
+          "raw_kb": 10567,
+          "webp_js_kb": 2894,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "absol-mega",
+          "label": "超級阿勃梭魯",
+          "raw_file": "za__pm0359_51_00__model.glb",
+          "raw_kb": 10595,
+          "webp_js_kb": 3508,
+          "total_raw_anims": 45,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "absol-mega-z",
+          "label": "超級阿勃梭魯 Z",
+          "raw_file": "za__pm0359_52_00__model.glb",
+          "raw_kb": 14282,
+          "webp_js_kb": 4150,
+          "total_raw_anims": 43,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "salamence",
+      "zh": "暴飛龍",
+      "en": "Salamence",
+      "pm_id": "0373",
+      "forms": [
+        {
+          "key": "salamence",
+          "label": "原貌",
+          "raw_file": "za__pm0373_00_00__model.glb",
+          "raw_kb": 17466,
+          "webp_js_kb": 3146,
+          "total_raw_anims": 118,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "salamence-mega",
+          "label": "超級暴飛龍",
+          "raw_file": "za__pm0373_51_00__model.glb",
+          "raw_kb": 11198,
+          "webp_js_kb": 3764,
+          "total_raw_anims": 78,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "metagross",
+      "zh": "巨金怪",
+      "en": "Metagross",
+      "pm_id": "0376",
+      "forms": [
+        {
+          "key": "metagross",
+          "label": "原貌",
+          "raw_file": "za__pm0376_00_00__model.glb",
+          "raw_kb": 8773,
+          "webp_js_kb": 2202,
+          "total_raw_anims": 117,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "metagross-mega",
+          "label": "超級巨金怪",
+          "raw_file": "za__pm0376_51_00__model.glb",
+          "raw_kb": 7010,
+          "webp_js_kb": 3293,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "staraptor",
+      "zh": "姆克鷹",
+      "en": "Staraptor",
+      "pm_id": "0398",
+      "forms": [
+        {
+          "key": "staraptor",
+          "label": "原貌",
+          "raw_file": "za__pm0398_00_00__model.glb",
+          "raw_kb": 24751,
+          "webp_js_kb": 4847,
+          "total_raw_anims": 113,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "staraptor-mega",
+          "label": "超級姆克鷹",
+          "raw_file": "za__pm0398_51_00__model.glb",
+          "raw_kb": 25998,
+          "webp_js_kb": 5992,
+          "total_raw_anims": 89,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "roserade",
+      "zh": "羅絲雷朵",
+      "en": "Roserade",
+      "pm_id": "0407",
+      "forms": [
+        {
+          "key": "roserade",
+          "label": "原貌",
+          "raw_file": "za__pm0407_00_00__model.glb",
+          "raw_kb": 14056,
+          "webp_js_kb": 3168,
+          "total_raw_anims": 63,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "garchomp",
+      "zh": "烈咬陸鯊",
+      "en": "Garchomp",
+      "pm_id": "0445",
+      "forms": [
+        {
+          "key": "garchomp",
+          "label": "原貌",
+          "raw_file": "za__pm0445_00_00__model.glb",
+          "raw_kb": 18248,
+          "webp_js_kb": 2689,
+          "total_raw_anims": 116,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "garchomp-mega",
+          "label": "超級烈咬陸鯊",
+          "raw_file": "za__pm0445_51_00__model.glb",
+          "raw_kb": 16184,
+          "webp_js_kb": 3235,
+          "total_raw_anims": 77,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "garchomp-mega-z",
+          "label": "超級烈咬陸鯊 Z",
+          "raw_file": "za__pm0445_52_00__model.glb",
+          "raw_kb": 10462,
+          "webp_js_kb": 4039,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "gallade",
+      "zh": "艾路雷朵",
+      "en": "Gallade",
+      "pm_id": "0475",
+      "forms": [
+        {
+          "key": "gallade",
+          "label": "原貌",
+          "raw_file": "za__pm0475_00_00__model.glb",
+          "raw_kb": 9486,
+          "webp_js_kb": 2053,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "gallade-mega",
+          "label": "超級艾路雷朵",
+          "raw_file": "za__pm0475_51_00__model.glb",
+          "raw_kb": 11389,
+          "webp_js_kb": 3400,
+          "total_raw_anims": 39,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "froslass",
+      "zh": "雪妖女",
+      "en": "Froslass",
+      "pm_id": "0478",
+      "forms": [
+        {
+          "key": "froslass",
+          "label": "原貌",
+          "raw_file": "za__pm0478_00_00__model.glb",
+          "raw_kb": 6833,
+          "webp_js_kb": 2030,
+          "total_raw_anims": 57,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "froslass-mega",
+          "label": "超級雪妖女",
+          "raw_file": "za__pm0478_51_00__model.glb",
+          "raw_kb": 10555,
+          "webp_js_kb": 4138,
+          "total_raw_anims": 44,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "excadrill",
+      "zh": "龍頭地鼠",
+      "en": "Excadrill",
+      "pm_id": "0530",
+      "forms": [
+        {
+          "key": "excadrill",
+          "label": "原貌",
+          "raw_file": "za__pm0530_00_00__model.glb",
+          "raw_kb": 12497,
+          "webp_js_kb": 3163,
+          "total_raw_anims": 71,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "excadrill-mega",
+          "label": "超級龍頭地鼠",
+          "raw_file": "za__pm0530_51_00__model.glb",
+          "raw_kb": 9502,
+          "webp_js_kb": 6292,
+          "total_raw_anims": 43,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    },
+    {
+      "slug": "chandelure",
+      "zh": "水晶燈火靈",
+      "en": "Chandelure",
+      "pm_id": "0609",
+      "forms": [
+        {
+          "key": "chandelure",
+          "label": "原貌",
+          "raw_file": "za__pm0609_00_00__model.glb",
+          "raw_kb": 15016,
+          "webp_js_kb": 4481,
+          "total_raw_anims": 59,
+          "clips": [
+            "待機",
+            "帥氣登場",
+            "疾風巡航",
+            "開心歡呼",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        },
+        {
+          "key": "chandelure-mega",
+          "label": "超級水晶燈火靈",
+          "raw_file": "za__pm0609_51_00__model.glb",
+          "raw_kb": 14405,
+          "webp_js_kb": 6595,
+          "total_raw_anims": 41,
+          "clips": [
+            "待機",
+            "超級登場",
+            "疾風巡航",
+            "咆哮",
+            "近戰突擊",
+            "必殺絕招"
+          ],
+          "has_rare": true
+        }
+      ]
+    }
+  ]
+}
