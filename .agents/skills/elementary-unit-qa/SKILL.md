@@ -28,7 +28,7 @@ Use local `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` over na
 | **Pokédex `pokedex.html`** | Desktop `1280×860` + **Mobile `390×844`** | Light + Dark | Zero horizontal overflow; Party Dock & filter rows stay single scrollable rows on mobile; Type/Feature/Search/Height modes accurate; `#dexModal` full-bleed `56dvh` stage with zero dock/info overlap. |
 | **Parent Admin `admin/index.html`** | Desktop `1280×860` | Light | Unit count and Pokédex count match `index.html` and `catalog.js`, 0 console errors. |
 
-Always visually inspect captured PNGs and 2fps AI-loop contact sheets via `read_file` before committing.
+Always visually inspect captured PNGs and 2fps AI-loop contact sheets via `read_file` before committing. Also run `node tools/qa-regression.mjs` (full 13-page functional & layout check) and `node tools/gen-storybook-loop.mjs audit` (verifies all `.mp4` clips stay rock-steady `< 0.30px` PTP / `< 0.08px` RMS with zero 6 Hz VAE shudder).
 
 ## 3. Safe Scripted Multi-File Editing Guardrail
 When updating multiple legacy HTML/CSS files via Node/Python scripts:

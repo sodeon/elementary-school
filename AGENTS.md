@@ -36,9 +36,9 @@
    - **精熟變題**：每題含至少 **2 組全新數字／情境的 `variants`**（正解索引分散、各變題 `hint` 對齊自身原文），答錯先給白話詳解再提供 **`🔄 換個數字再挑戰一次！`** 與低壓力 **`▶ 先看下一題`**。
 
 ## 視覺、動畫與極致垂直空間鐵則
-- **高畫質 AI 微動繪本標準管線**：
-  - 統一使用 Gemini API `gemini-omni-1.2-flash`（`1080p` `24fps` `16:9` `4s`，透過 `~/.local/bin/gemini-api` 呼叫，金鑰安全存於 Keychain 嚴禁印出），將無文字空白道具／看板基礎圖同設為 `first_frame` 與 `last_frame` 生成無縫循環，必以 `2fps` 目視驗收零變形鬼影。
-  - 連續劇幕數學區須 **0.00% 縮放、0.00px 位移** 像素級鎖定，於 `1280×720` 由 `ffmpeg` 疊加透明 PNG 數學圖表與因果轉場（`-crf 22 -an -movflags +faststart`，嚴禁純魔法閃光／模糊變形），雙緩衝切換確保 **0 閃爍**。
+- **高畫質 AI 微動繪本標準管線（生成即三腳架鎖鏡，絕不直接裸用原始輸出）**：
+  - 統一透過 **`node tools/gen-storybook-loop.mjs generate --first <img.jpg> --prompt "..." --out assets/anim/<name>.mp4`** 呼叫 Gemini API `gemini-omni-1.2-flash`（`1080p` `24fps` `16:9` `4s`，經由 `~/.local/bin/gemini-api`，金鑰安全存於 Keychain 嚴禁印出），將無文字空白基礎圖同設為 `first_frame` 與 `last_frame` 並自動注入嚴格靜態三腳架鎖鏡提示詞；工具於 **單次重採樣（`1080p ➔ 1280×720` Catmull-Rom 4-DOF 仿射鎖鏡）** 內建消除模型 4 幀週期（6 Hz）時序 VAE 水平微抖並自動把關殘餘位移（`PTP < 0.30px`、`RMS < 0.08px`），讓影片**一生成即完全穩定**，免事後靠人眼抓抖（仍以 `2fps` 目視排除角色變形鬼影；舊片或全站體檢可用 `node tools/gen-storybook-loop.mjs audit`）。
+  - 連續劇幕數學區須 **0.00% 縮放、0.00px 位移** 像素級鎖定，於穩鏡完成後的 `1280×720` 底片上由 `ffmpeg` 疊加透明 PNG 數學圖表與因果轉場（`-crf 21~22 -an -movflags +faststart`，嚴禁純魔法閃光／模糊變形），雙緩衝切換確保 **0 閃爍**。
 - **跨幕鏡位與站位多樣化**：獨立劇幕與單元間刻意輪換小語站位（左／右／中央前景／過肩）與多元明亮場景，練習題夥伴視窗（`.comp-media-wrap`）依站位設定焦點座標，不得固定裁切左側。
 - **全螢幕沉浸舞台 ＋ 極致垂直空間（Desktop + Mobile 永久規範）**：
   - **單元預設沉浸模式（`<body class="immersion">`）**：左側欄預設收合，左上留 `← 回故事屋`，底列最左為 `☰`（`Tab`/`Esc` 切換），「問 Gemini 老師」收納於側邊選單內不佔畫面；大圖尺寸鎖定不跳動。
