@@ -1462,31 +1462,12 @@
 
       const barTitleEl = document.getElementById("codexBarTitle");
       if (barTitleEl) {
-        barTitleEl.textContent = hasNewSection ? "✨ 新收錄 ｜ ❤️ 同行夥伴" : "❤️ 同行夥伴";
+        barTitleEl.textContent = hasNewSection ? "❤️ 同行夥伴 ｜ ✨ 新收錄" : "❤️ 同行夥伴";
       }
 
       const grid = document.getElementById("codexPartyGrid");
       if (grid) {
         const slots = [];
-        // Unified single vertical space: latest caught partners share the exact same row & height!
-        if (recentExtra.length > 0) {
-          recentExtra.forEach(id => {
-            const d = Catalog.DEX_DATA[id];
-            const col = (Catalog.TYPE_STYLE[d.types[0]] && Catalog.TYPE_STYLE[d.types[0]].bg) || "#f59e0b";
-            const isUnseen = unseenSet.has(id);
-            slots.push(`
-              <button type="button" class="party-chip filled new-catch" data-greet-id="${id}" style="--chip-col:${col}" title="新收錄！點我看看 ${d.name}" aria-label="新收錄 ${d.name}">
-                <span class="party-chip-av"><img src="${d.avatar}" alt="${d.name}" /></span>
-                <span class="party-chip-meta">
-                  <span class="party-chip-name">${d.name}</span>
-                </span>
-                ${isUnseen ? '<span class="party-chip-new">NEW</span>' : ''}
-              </button>
-            `);
-          });
-          slots.push('<span class="party-row-divider" aria-hidden="true"></span>');
-        }
-
         for (let i = 0; i < Catalog.MAX_PARTY; i++) {
           const id = party[i];
           if (id && Catalog.DEX_DATA[id]) {
@@ -1512,6 +1493,25 @@
               </a>
             `);
           }
+        }
+
+        // Unified single vertical space: latest caught partners sit cleanly right after the 6-slot team!
+        if (recentExtra.length > 0) {
+          slots.push('<span class="party-row-divider" aria-hidden="true"></span>');
+          recentExtra.forEach(id => {
+            const d = Catalog.DEX_DATA[id];
+            const col = (Catalog.TYPE_STYLE[d.types[0]] && Catalog.TYPE_STYLE[d.types[0]].bg) || "#f59e0b";
+            const isUnseen = unseenSet.has(id);
+            slots.push(`
+              <button type="button" class="party-chip filled new-catch" data-greet-id="${id}" style="--chip-col:${col}" title="新收錄！點我看看 ${d.name}" aria-label="新收錄 ${d.name}">
+                <span class="party-chip-av"><img src="${d.avatar}" alt="${d.name}" /></span>
+                <span class="party-chip-meta">
+                  <span class="party-chip-name">${d.name}</span>
+                </span>
+                ${isUnseen ? '<span class="party-chip-new">NEW</span>' : ''}
+              </button>
+            `);
+          });
         }
         grid.classList.toggle("has-new", recentExtra.length > 0);
         grid.innerHTML = slots.join("");
