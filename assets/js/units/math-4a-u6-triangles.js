@@ -382,12 +382,7 @@
         vidTrans: 'assets/anim/tri-s1-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s1-after-loop.mp4',
         board: {
-          badge: '📐 第 1 站・依邊分類白板',
           woodTone: 'oak',
-          guides: [
-            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
-            { img: 'assets/avatar-metagross.jpg', name: '巨金怪' }
-          ],
           svg: BOARD.s1
         },
         alt: '小語在密阿雷屋頂花園右側拿木尺和垂耳兔一起觀察左側畫板上的兩塊斜放三角形木架，巨金怪在右上晴空盤旋',
@@ -436,12 +431,7 @@
         vidTrans: 'assets/anim/tri-s2-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s2-after-loop.mp4',
         board: {
-          badge: '📐 第 2 站・依角分類白板',
           woodTone: 'rose',
-          guides: [
-            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
-            { img: 'assets/avatar-diancie.jpg', name: '蒂安希' }
-          ],
           svg: BOARD.s2
         },
         alt: '小語在左側陽光水晶露臺舉著透明藍色直角三角板，與蒂安希和三花貓一起測量右側粉金展板上的三片旋轉水晶三角形',
@@ -490,12 +480,7 @@
         vidTrans: 'assets/anim/tri-s3-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s3-after-loop.mp4',
         board: {
-          badge: '📐 第 3 站・雙重身分藍圖',
           woodTone: 'workshop',
-          guides: [
-            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
-            { img: 'assets/avatar-metagross.jpg', name: '巨金怪' }
-          ],
           svg: BOARD.s3
         },
         alt: '小語在右側陽光木工坊拿木尺與小柴犬、巨金怪一起看左側藍圖畫板上的三種屋頂支架草圖',
@@ -544,12 +529,7 @@
         vidTrans: 'assets/anim/tri-s4-trans.mp4',
         vidAfterLoop: 'assets/anim/tri-s4-after-loop.mp4',
         board: {
-          badge: '📐 第 4 站・全等配對白板',
           woodTone: 'sky',
-          guides: [
-            { img: 'assets/avatar-xiaomei.jpg', name: '小語' },
-            { img: 'assets/avatar-diancie.jpg', name: '蒂安希' }
-          ],
           svg: BOARD.s4
         },
         alt: '小語在星光廣場左側拿放大鏡與站立在板角的白頭翁一起觀察中央展板上翻轉旋轉的兩枚全等星光徽章，右側有蒂安希與巨金怪',
